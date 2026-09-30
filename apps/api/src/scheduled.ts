@@ -1,0 +1,55 @@
+import type { Bindings } from './env';
+import { addDays } from './lib/dates';
+
+/** Keys of `user_preferences.notification_settings`; a missing key means enabled. */
+export const NOTIFICATION_KINDS = ['interviewReminders', 'followUpReminders', 'targetAlerts', 'taskReminders'] as const;
+
+const enabled = (userCol: string, key: (typeof NOTIFICATION_KINDS)[number]) =>
+  `COALESCE((SELECT json_extract(p.notification_settings, '$.${key}') FROM user_preferences p WHERE p.user_id = ${userCol}), 1) != 0`;
+
+/**
+ * Hourly job: creates reminder notifications. `dedupe_key` + the unique index make
+ * reruns idempotent, so a reminder is only ever inserted once.
+ */
+export async function runScheduled(env: Bindings, nowMs = Date.now()) {
+  const DB = env.DB;
+  const today = new Date(nowMs).toISOString().slice(0, 10);
+  const tomorrow = addDays(today, 1);
+  const insert = `INSERT OR IGNORE INTO notifications (id, user_id, kind, title, link, dedupe_key, created_at)`;
+
+  await DB.batch([
+    DB.prepare(
+      `${insert}
+       SELECT lower(hex(randomblob(16))), i.user_id, 'interview_reminder',
+              'Interview with ' || co.name || ' in less than 24 hours', '/interviews?id=' || i.id,
+              'interview:' || i.id || ':24h', ?1
+       FROM interviews i JOIN applications a ON a.id = i.application_id JOIN companies co ON co.id = a.company_id
+       WHERE i.status = 'upcoming' AND i.scheduled_at BETWEEN ?1 AND ?1 + 86400000 AND ${enabled('i.user_id', 'interviewReminders')}`,
+    ).bind(nowMs),
+    DB.prepare(
+      `${insert}
+       SELECT lower(hex(randomblob(16))), a.user_id, 'follow_up',
+              'Follow up with ' || co.name || COALESCE(': ' || a.next_step, ''), '/applications?id=' || a.id,
+              'followup:' || a.id || ':' || a.next_step_date, ?1
+       FROM applications a JOIN companies co ON co.id = a.company_id
+       WHERE a.next_step_date IN (?2, ?3) AND a.status NOT IN ('rejected','withdrawn','selected')
+         AND ${enabled('a.user_id', 'followUpReminders')}`,
+    ).bind(nowMs, today, tomorrow),
+    DB.prepare(
+      `${insert}
+       SELECT lower(hex(randomblob(16))), t.user_id, 'target_overdue', 'Target overdue: ' || t.title, '/targets',
+              'target:' || t.id || ':overdue', ?1
+       FROM targets t
+       WHERE t.target_date < ?2 AND t.status != 'completed' AND t.auto_track = 0 AND t.current_value < t.target_value
+         AND ${enabled('t.user_id', 'targetAlerts')}`,
+    ).bind(nowMs, today),
+    DB.prepare(
+      `${insert}
+       SELECT lower(hex(randomblob(16))), k.user_id, 'task_due', 'Task due today: ' || k.title, '/tasks',
+              'task:' || k.id || ':' || k.due_date, ?1
+       FROM tasks k WHERE k.due_date = ?2 AND k.done = 0 AND ${enabled('k.user_id', 'taskReminders')}`,
+    ).bind(nowMs, today),
+    DB.prepare('DELETE FROM sessions WHERE expires_at < ?').bind(nowMs),
+    DB.prepare('DELETE FROM notifications WHERE read_at IS NOT NULL AND read_at < ?').bind(nowMs - 30 * 86_400_000),
+  ]);
+}

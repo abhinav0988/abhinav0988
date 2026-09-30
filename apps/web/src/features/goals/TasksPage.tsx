@@ -1,0 +1,192 @@
+import { useMemo, useState } from 'react';
+import { AlertTriangle, CalendarDays, CheckCircle2, ListTodo, Pencil, Plus, Search, Trash2 } from 'lucide-react';
+import { PRIORITIES, TASK_CATEGORIES, taskSchema, type Task } from '@progressstack/shared';
+import { fmtMinutes, fmtTime, relativeDay, todayStr } from '@/lib/format';
+import { targetsApi, tasksApi } from '@/lib/resources';
+import { useUrlDrawer } from '@/lib/useUrlState';
+import { cn } from '@/lib/utils';
+import { Button } from '@/components/ui/button';
+import { Checkbox, Input, Select, toOptions } from '@/components/ui/form';
+import { Card, EmptyState, Skeleton } from '@/components/ui/misc';
+import { StatusBadge } from '@/components/shared/badges';
+import { useConfirm } from '@/components/shared/confirm';
+import { FormSheet, formDefaults, type FieldDef } from '@/components/shared/FormSheet';
+import { PageHeader, StatCard } from '@/components/shared/StatCard';
+
+function TaskFormSheet({ open, onOpenChange, task }: { open: boolean; onOpenChange: (o: boolean) => void; task?: Task | null }) {
+  const save = tasksApi.useSave();
+  const { data: targets } = targetsApi.useList({ limit: 200 });
+  const fields: FieldDef[] = [
+    { name: 'title', label: 'Title', required: true, placeholder: 'e.g. Follow up with Google recruiter' },
+    { name: 'category', label: 'Category', type: 'select', options: toOptions(TASK_CATEGORIES), span: 1 },
+    { name: 'priority', label: 'Priority', type: 'select', options: toOptions(PRIORITIES), span: 1 },
+    { name: 'dueDate', label: 'Due Date', type: 'date', span: 1 },
+    { name: 'dueTime', label: 'Time', type: 'time', span: 1 },
+    { name: 'durationMin', label: 'Duration (minutes)', type: 'number', span: 1, step: '5' },
+    { name: 'targetId', label: 'Linked Target', type: 'select', options: (targets?.items ?? []).map((t) => ({ value: t.id, label: t.title })), placeholder: 'None', span: 1 },
+    { name: 'done', label: 'Completed', type: 'checkbox' },
+  ];
+  const defaults = formDefaults(task, { title: '', category: '', priority: 'medium', dueDate: todayStr(), dueTime: '', durationMin: '', targetId: '', done: false });
+  return (
+    <FormSheet
+      open={open}
+      onOpenChange={onOpenChange}
+      title={task ? 'Edit Task' : 'Add Task'}
+      icon={<ListTodo />}
+      schema={taskSchema}
+      fields={fields}
+      defaultValues={defaults}
+      loading={save.isPending}
+      submitLabel={task ? 'Save Changes' : 'Add Task'}
+      onSubmit={async (data) => {
+        await save.mutateAsync({ id: task?.id, data });
+        onOpenChange(false);
+      }}
+    />
+  );
+}
+
+function TaskRow({ task, onEdit, onDelete }: { task: Task; onEdit: () => void; onDelete: () => void }) {
+  const save = tasksApi.useSave({ silent: true });
+  const overdue = !task.done && task.dueDate !== null && task.dueDate < todayStr();
+  return (
+    <li className="group flex items-center gap-3 px-4 py-3 hover:bg-muted/40">
+      <Checkbox checked={task.done} onChange={(e) => save.mutate({ id: task.id, data: { done: e.target.checked } })} />
+      <div className="min-w-0 flex-1 cursor-pointer" onClick={onEdit}>
+        <p className={cn('truncate text-sm font-medium', task.done && 'text-muted-foreground line-through')}>{task.title}</p>
+        <div className="mt-0.5 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+          {task.dueDate && (
+            <span className={cn('flex items-center gap-1', overdue && 'text-red-500')}>
+              <CalendarDays className="size-3" /> {relativeDay(task.dueDate)}
+              {task.dueTime && `, ${fmtTime(task.dueTime)}`}
+            </span>
+          )}
+          {task.durationMin ? <span>· {fmtMinutes(task.durationMin)}</span> : null}
+        </div>
+      </div>
+      {task.category && <StatusBadge value={task.category} className="hidden sm:inline-flex" />}
+      {task.priority && <StatusBadge value={task.priority} />}
+      <div className="flex opacity-0 transition group-hover:opacity-100">
+        <Button variant="ghost" size="icon-sm" onClick={onEdit} aria-label="Edit">
+          <Pencil />
+        </Button>
+        <Button variant="ghost" size="icon-sm" onClick={onDelete} aria-label="Delete">
+          <Trash2 />
+        </Button>
+      </div>
+    </li>
+  );
+}
+
+export function TasksPage() {
+  const confirm = useConfirm();
+  const { creating, setCreating } = useUrlDrawer();
+  const [category, setCategory] = useState('');
+  const [priority, setPriority] = useState('');
+  const [q, setQ] = useState('');
+  const [quick, setQuick] = useState('');
+  const [showDone, setShowDone] = useState(false);
+  const [editing, setEditing] = useState<Task | null>(null);
+  const { data, isLoading } = tasksApi.useList({ category, priority, q, limit: 500, sort: 'due', dir: 'asc' });
+  const save = tasksApi.useSave({ silent: true });
+  const remove = tasksApi.useRemove();
+  const today = todayStr();
+
+  const groups = useMemo(() => {
+    const items = data?.items ?? [];
+    const open = items.filter((t) => !t.done);
+    return [
+      { key: 'overdue', title: 'Overdue', items: open.filter((t) => t.dueDate && t.dueDate < today) },
+      { key: 'today', title: 'Today', items: open.filter((t) => t.dueDate === today) },
+      { key: 'upcoming', title: 'Upcoming', items: open.filter((t) => t.dueDate && t.dueDate > today) },
+      { key: 'someday', title: 'No due date', items: open.filter((t) => !t.dueDate) },
+      { key: 'done', title: 'Completed', items: items.filter((t) => t.done) },
+    ];
+  }, [data, today]);
+  const countOf = (k: string) => groups.find((g) => g.key === k)?.items.length ?? 0;
+
+  const quickAdd = async () => {
+    if (!quick.trim()) return;
+    await save.mutateAsync({ data: { title: quick.trim(), dueDate: today } });
+    setQuick('');
+  };
+
+  return (
+    <>
+      <PageHeader
+        title="Tasks"
+        subtitle="Your to-dos for job search, study and life."
+        actions={
+          <Button variant="gradient" onClick={() => setCreating(true)}>
+            <Plus /> Add Task
+          </Button>
+        }
+      />
+      <div className="mb-5 grid grid-cols-2 gap-3 xl:grid-cols-4">
+        <StatCard icon={<CalendarDays />} label="Due Today" value={countOf('today')} tone="blue" />
+        <StatCard icon={<AlertTriangle />} label="Overdue" value={countOf('overdue')} tone="red" />
+        <StatCard icon={<ListTodo />} label="Upcoming" value={countOf('upcoming') + countOf('someday')} tone="violet" />
+        <StatCard icon={<CheckCircle2 />} label="Completed" value={countOf('done')} tone="green" />
+      </div>
+
+      <Card>
+        <div className="flex flex-wrap items-center gap-2 border-b px-4 py-3">
+          <div className="min-w-56 flex-1">
+            <Input icon={<Plus />} placeholder="Quick add a task for today and press Enter..." value={quick} onChange={(e) => setQuick(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && quickAdd()} />
+          </div>
+          <div className="w-36">
+            <Select options={toOptions(TASK_CATEGORIES)} placeholder="All categories" value={category} onChange={(e) => setCategory(e.target.value)} />
+          </div>
+          <div className="w-32">
+            <Select options={toOptions(PRIORITIES)} placeholder="Any priority" value={priority} onChange={(e) => setPriority(e.target.value)} />
+          </div>
+          <div className="w-48">
+            <Input icon={<Search />} placeholder="Search..." value={q} onChange={(e) => setQ(e.target.value)} />
+          </div>
+        </div>
+        {isLoading ? (
+          <div className="space-y-2 p-4">
+            {Array.from({ length: 5 }).map((_, i) => (
+              <Skeleton key={i} className="h-10" />
+            ))}
+          </div>
+        ) : !data?.items.length ? (
+          <EmptyState icon={<ListTodo />} title="No tasks" description="Add tasks to plan your day." />
+        ) : (
+          groups
+            .filter((g) => g.items.length && (g.key !== 'done' || showDone))
+            .map((g) => (
+              <section key={g.key}>
+                <h3 className={cn('bg-muted/40 px-4 py-2 text-xs font-semibold tracking-wide uppercase', g.key === 'overdue' ? 'text-red-500' : 'text-muted-foreground')}>
+                  {g.title} <span className="font-normal">({g.items.length})</span>
+                </h3>
+                <ul className="divide-y">
+                  {g.items.map((t) => (
+                    <TaskRow key={t.id} task={t} onEdit={() => setEditing(t)} onDelete={async () => (await confirm({ message: `Delete "${t.title}"?` })) && remove.mutate(t.id)} />
+                  ))}
+                </ul>
+              </section>
+            ))
+        )}
+        {countOf('done') > 0 && (
+          <div className="border-t px-4 py-2">
+            <Button variant="link" size="sm" onClick={() => setShowDone((v) => !v)}>
+              {showDone ? 'Hide completed' : `Show completed (${countOf('done')})`}
+            </Button>
+          </div>
+        )}
+      </Card>
+
+      <TaskFormSheet
+        open={creating || Boolean(editing)}
+        task={editing}
+        onOpenChange={(o) => {
+          if (!o) {
+            setCreating(false);
+            setEditing(null);
+          }
+        }}
+      />
+    </>
+  );
+}

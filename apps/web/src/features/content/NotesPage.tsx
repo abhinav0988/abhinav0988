@@ -1,0 +1,272 @@
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { useSearchParams } from 'react-router';
+import { Check, FileText, Loader2, Pin, PinOff, Plus, Search, StickyNote, Trash2, X } from 'lucide-react';
+import { NOTE_CATEGORIES, labelOf, type Note } from '@progressstack/shared';
+import { timeAgo } from '@/lib/format';
+import { companiesApi, notesApi, studyTopicsApi } from '@/lib/resources';
+import { useUrlDrawer } from '@/lib/useUrlState';
+import { cn } from '@/lib/utils';
+import { Button } from '@/components/ui/button';
+import { Input, Select, toOptions } from '@/components/ui/form';
+import { Card, EmptyState, Skeleton } from '@/components/ui/misc';
+import { StatusBadge, TagList } from '@/components/shared/badges';
+import { useConfirm } from '@/components/shared/confirm';
+import { TagInput } from '@/components/shared/TagInput';
+import { PageHeader } from '@/components/shared/StatCard';
+import { NoteEditor, noteText } from './NoteEditor';
+
+type Draft = {
+  title: string;
+  category: string;
+  tags: string[];
+  pinned: boolean;
+  content: string;
+  companyId: string;
+  topicId: string;
+  applicationId: string;
+};
+
+const draftOf = (n: Note | null, preset: Partial<Draft>): Draft => ({
+  title: n?.title ?? '',
+  category: n?.category ?? preset.category ?? 'study',
+  tags: n?.tags ?? [],
+  pinned: n?.pinned ?? false,
+  content: n?.content ?? '',
+  companyId: n?.companyId ?? preset.companyId ?? '',
+  topicId: n?.topicId ?? preset.topicId ?? '',
+  applicationId: n?.applicationId ?? preset.applicationId ?? '',
+});
+
+function NotePanel({ note, preset, onCreated, onClose }: { note: Note | null; preset: Partial<Draft>; onCreated: (id: string) => void; onClose: () => void }) {
+  const confirm = useConfirm();
+  const save = notesApi.useSave({ silent: true });
+  const create = notesApi.useSave();
+  const remove = notesApi.useRemove();
+  const { data: companies } = companiesApi.useList({ limit: 500 });
+  const { data: topics } = studyTopicsApi.useList({ limit: 200, sort: 'name', dir: 'asc' });
+  const [draft, setDraft] = useState<Draft>(() => draftOf(note, preset));
+  const [dirty, setDirty] = useState(false);
+  const [saved, setSaved] = useState(false);
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+
+  const update = (patch: Partial<Draft>) => {
+    setDraft((d) => ({ ...d, ...patch }));
+    setDirty(true);
+    setSaved(false);
+  };
+
+  const payload = (d: Draft) => ({ ...d, title: d.title.trim() || 'Untitled note' });
+
+  useEffect(() => {
+    if (!note || !dirty) return;
+    clearTimeout(timer.current);
+    timer.current = setTimeout(async () => {
+      await save.mutateAsync({ id: note.id, data: payload(draft) });
+      setDirty(false);
+      setSaved(true);
+    }, 800);
+    return () => clearTimeout(timer.current);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [draft, dirty, note?.id]);
+
+  return (
+    <Card className="flex h-full flex-col">
+      <div className="flex items-center gap-2 border-b px-4 py-3">
+        <input
+          value={draft.title}
+          onChange={(e) => update({ title: e.target.value })}
+          placeholder="Note title"
+          className="min-w-0 flex-1 bg-transparent text-lg font-semibold outline-none placeholder:text-muted-foreground/60"
+        />
+        {note && (
+          <span className="flex items-center gap-1 text-xs text-muted-foreground">
+            {save.isPending ? <Loader2 className="size-3.5 animate-spin" /> : saved ? <Check className="size-3.5 text-emerald-500" /> : null}
+            {save.isPending ? 'Saving' : saved ? 'Saved' : dirty ? 'Editing' : `Updated ${timeAgo(note.updatedAt)}`}
+          </span>
+        )}
+        <Button variant="ghost" size="icon-sm" onClick={() => update({ pinned: !draft.pinned })} aria-label={draft.pinned ? 'Unpin' : 'Pin'}>
+          {draft.pinned ? <PinOff /> : <Pin />}
+        </Button>
+        {note && (
+          <Button
+            variant="ghost"
+            size="icon-sm"
+            aria-label="Delete note"
+            onClick={async () => {
+              if (await confirm({ message: `Delete "${note.title}"?` })) {
+                await remove.mutateAsync(note.id);
+                onClose();
+              }
+            }}
+          >
+            <Trash2 />
+          </Button>
+        )}
+        <Button variant="ghost" size="icon-sm" onClick={onClose} aria-label="Close">
+          <X />
+        </Button>
+      </div>
+      <div className="grid gap-3 border-b px-4 py-3 sm:grid-cols-3">
+        <Select options={toOptions(NOTE_CATEGORIES)} value={draft.category} onChange={(e) => update({ category: e.target.value })} />
+        <Select
+          options={(companies?.items ?? []).map((c) => ({ value: c.id, label: c.name }))}
+          placeholder="No company"
+          value={draft.companyId}
+          onChange={(e) => update({ companyId: e.target.value })}
+        />
+        <Select
+          options={(topics?.items ?? []).map((t) => ({ value: t.id, label: t.name }))}
+          placeholder="No study topic"
+          value={draft.topicId}
+          onChange={(e) => update({ topicId: e.target.value })}
+        />
+        <div className="sm:col-span-3">
+          <TagInput value={draft.tags} onChange={(tags) => update({ tags })} />
+        </div>
+      </div>
+      <div className="flex-1 p-4">
+        <NoteEditor key={note?.id ?? 'new'} content={draft.content} onChange={(content) => update({ content })} />
+      </div>
+      {!note && (
+        <div className="flex justify-end gap-2 border-t px-4 py-3">
+          <Button variant="outline" onClick={onClose}>
+            Cancel
+          </Button>
+          <Button
+            variant="gradient"
+            loading={create.isPending}
+            onClick={async () => {
+              const row = await create.mutateAsync({ data: payload(draft) });
+              onCreated(row.id);
+            }}
+          >
+            Save Note
+          </Button>
+        </div>
+      )}
+    </Card>
+  );
+}
+
+function NoteCard({ note, active, onClick }: { note: Note; active: boolean; onClick: () => void }) {
+  const text = useMemo(() => noteText(note.content), [note.content]);
+  return (
+    <button
+      onClick={onClick}
+      className={cn('card-surface flex h-full flex-col gap-2 p-4 text-left transition hover:shadow-md', active && 'ring-2 ring-primary')}
+    >
+      <div className="flex items-start gap-2">
+        <p className="line-clamp-1 flex-1 font-semibold">{note.title}</p>
+        {note.pinned && <Pin className="size-4 shrink-0 fill-amber-400 text-amber-500" />}
+      </div>
+      <p className="line-clamp-3 flex-1 text-sm text-muted-foreground">{text || 'Empty note'}</p>
+      <div className="flex items-center justify-between gap-2">
+        <div className="flex items-center gap-1.5 overflow-hidden">
+          <StatusBadge value={note.category} />
+          <TagList tags={note.tags} max={2} />
+        </div>
+        <span className="shrink-0 text-[11px] text-muted-foreground">{timeAgo(note.updatedAt)}</span>
+      </div>
+    </button>
+  );
+}
+
+export function NotesPage() {
+  const [params] = useSearchParams();
+  const { selectedId, select, creating, setCreating } = useUrlDrawer();
+  const [category, setCategory] = useState('');
+  const [q, setQ] = useState('');
+  const companyFilter = params.get('companyId') ?? '';
+  const { data, isLoading } = notesApi.useList({ category, q, companyId: companyFilter, limit: 200 });
+  const { data: selected } = notesApi.useItem(selectedId);
+  const items = useMemo(() => {
+    const list = data?.items ?? [];
+    return [...list.filter((n) => n.pinned), ...list.filter((n) => !n.pinned)];
+  }, [data]);
+
+  const preset: Partial<Draft> = {
+    companyId: params.get('companyId') ?? undefined,
+    topicId: params.get('topicId') ?? undefined,
+    applicationId: params.get('applicationId') ?? undefined,
+    category: params.get('companyId') || params.get('applicationId') ? 'company' : undefined,
+  };
+  const panelOpen = creating || Boolean(selectedId);
+
+  return (
+    <>
+      <PageHeader
+        title="Notes"
+        subtitle="Capture learnings, interview notes and ideas."
+        actions={
+          <Button variant="gradient" onClick={() => setCreating(true)}>
+            <Plus /> New Note
+          </Button>
+        }
+      />
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap gap-2">
+          {['', ...NOTE_CATEGORIES].map((c) => (
+            <button
+              key={c || 'all'}
+              onClick={() => setCategory(c)}
+              className={cn(
+                'rounded-full border px-3.5 py-1.5 text-sm transition',
+                category === c ? 'border-primary bg-primary text-primary-foreground' : 'bg-card hover:bg-muted',
+              )}
+            >
+              {c ? labelOf(c) : 'All Notes'}
+            </button>
+          ))}
+        </div>
+        <div className="w-64">
+          <Input icon={<Search />} placeholder="Search notes..." value={q} onChange={(e) => setQ(e.target.value)} />
+        </div>
+      </div>
+
+      <div className={cn('grid gap-4', panelOpen && 'xl:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]')}>
+        <div className={cn(panelOpen && 'hidden xl:block')}>
+          {isLoading ? (
+            <div className="grid gap-3 sm:grid-cols-2">
+              {Array.from({ length: 6 }).map((_, i) => (
+                <Skeleton key={i} className="h-36" />
+              ))}
+            </div>
+          ) : items.length ? (
+            <div className={cn('grid gap-3 sm:grid-cols-2', !panelOpen && 'lg:grid-cols-3 2xl:grid-cols-4')}>
+              {items.map((n) => (
+                <NoteCard
+                  key={n.id}
+                  note={n}
+                  active={n.id === selectedId}
+                  onClick={() => select(n.id)}
+                />
+              ))}
+            </div>
+          ) : (
+            <Card>
+              <EmptyState icon={<StickyNote />} title="No notes yet" description="Write down what you learn, interview questions, and ideas." />
+            </Card>
+          )}
+        </div>
+        {panelOpen && (
+          <div className="xl:sticky xl:top-20 xl:self-start">
+            {creating ? (
+              <NotePanel
+                note={null}
+                preset={preset}
+                onCreated={select}
+                onClose={() => setCreating(false)}
+              />
+            ) : selected ? (
+              <NotePanel key={selected.id} note={selected} preset={preset} onCreated={() => {}} onClose={() => select(null)} />
+            ) : (
+              <Card className="flex h-64 items-center justify-center text-sm text-muted-foreground">
+                <FileText className="mr-2 size-4" /> Loading note...
+              </Card>
+            )}
+          </div>
+        )}
+      </div>
+    </>
+  );
+}

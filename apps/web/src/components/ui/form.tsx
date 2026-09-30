@@ -1,0 +1,89 @@
+import { forwardRef, type InputHTMLAttributes, type LabelHTMLAttributes, type ReactNode, type SelectHTMLAttributes, type TextareaHTMLAttributes } from 'react';
+import { ChevronDown } from 'lucide-react';
+import { labelOf } from '@progressstack/shared';
+import { cn } from '@/lib/utils';
+
+const fieldBase =
+  'w-full rounded-xl border border-input bg-card px-3 text-sm outline-none transition placeholder:text-muted-foreground/70 focus:border-ring focus:ring-2 focus:ring-ring/20 disabled:opacity-60';
+
+export const Input = forwardRef<HTMLInputElement, InputHTMLAttributes<HTMLInputElement> & { icon?: ReactNode }>(
+  ({ className, icon, ...props }, ref) =>
+    icon ? (
+      <div className="relative">
+        <span className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-muted-foreground [&_svg]:size-4">{icon}</span>
+        <input ref={ref} className={cn(fieldBase, 'h-10 pl-9', className)} {...props} />
+      </div>
+    ) : (
+      <input ref={ref} className={cn(fieldBase, 'h-10', className)} {...props} />
+    ),
+);
+Input.displayName = 'Input';
+
+export const Textarea = forwardRef<HTMLTextAreaElement, TextareaHTMLAttributes<HTMLTextAreaElement>>(({ className, ...props }, ref) => (
+  <textarea ref={ref} className={cn(fieldBase, 'min-h-20 py-2', className)} {...props} />
+));
+Textarea.displayName = 'Textarea';
+
+export type Option = { value: string; label: string };
+export const toOptions = (values: readonly string[]): Option[] => values.map((v) => ({ value: v, label: labelOf(v) }));
+
+export const Select = forwardRef<
+  HTMLSelectElement,
+  SelectHTMLAttributes<HTMLSelectElement> & { options: Option[]; placeholder?: string }
+>(({ className, options, placeholder, ...props }, ref) => (
+  <div className="relative">
+    <select ref={ref} className={cn(fieldBase, 'h-10 appearance-none pr-8', className)} {...props}>
+      {placeholder !== undefined && <option value="">{placeholder}</option>}
+      {options.map((o) => (
+        <option key={o.value} value={o.value}>
+          {o.label}
+        </option>
+      ))}
+    </select>
+    <ChevronDown className="pointer-events-none absolute top-1/2 right-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
+  </div>
+));
+Select.displayName = 'Select';
+
+export function Label({ className, ...props }: LabelHTMLAttributes<HTMLLabelElement>) {
+  return <label className={cn('text-xs font-medium text-foreground/80', className)} {...props} />;
+}
+
+export function Field({
+  label,
+  required,
+  error,
+  children,
+  className,
+  hint,
+}: {
+  label?: string;
+  required?: boolean;
+  error?: string;
+  hint?: string;
+  children: ReactNode;
+  className?: string;
+}) {
+  return (
+    <div className={cn('flex flex-col gap-1.5', className)}>
+      {label && (
+        <Label>
+          {label} {required && <span className="text-destructive">*</span>}
+          {!required && hint && <span className="font-normal text-muted-foreground"> ({hint})</span>}
+        </Label>
+      )}
+      {children}
+      {error && <p className="text-xs text-destructive">{error}</p>}
+    </div>
+  );
+}
+
+export const Checkbox = forwardRef<HTMLInputElement, Omit<InputHTMLAttributes<HTMLInputElement>, 'type'>>(({ className, ...props }, ref) => (
+  <input
+    ref={ref}
+    type="checkbox"
+    className={cn('size-4 shrink-0 cursor-pointer rounded border-input accent-[var(--primary)]', className)}
+    {...props}
+  />
+));
+Checkbox.displayName = 'Checkbox';

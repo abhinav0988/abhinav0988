@@ -1,0 +1,166 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: #f4f6fb;
+  --foreground: #0f172a;
+  --card: #ffffff;
+  --card-foreground: #0f172a;
+  --popover: #ffffff;
+  --muted: #f1f4f9;
+  --muted-foreground: #64748b;
+  --border: #e5e9f2;
+  --input: #dfe4ee;
+  --primary: #2563eb;
+  --primary-soft: #eff4ff;
+  --primary-foreground: #ffffff;
+  --accent: #eef2ff;
+  --accent-foreground: #3730a3;
+  --destructive: #ef4444;
+  --ring: #3b82f6;
+  --sidebar-from: #0b1437;
+  --sidebar-to: #2a1a6e;
+  --sidebar-foreground: #c7d2fe;
+  --sidebar-active: linear-gradient(90deg, #3b82f6, #7c3aed);
+}
+
+[data-color='violet'] {
+  --primary: #7c3aed;
+  --primary-soft: #f3edff;
+  --ring: #8b5cf6;
+}
+[data-color='pink'] {
+  --primary: #db2777;
+  --primary-soft: #fdf0f6;
+  --ring: #ec4899;
+}
+[data-color='orange'] {
+  --primary: #ea580c;
+  --primary-soft: #fff4ec;
+  --ring: #f97316;
+}
+[data-color='green'] {
+  --primary: #16a34a;
+  --primary-soft: #eefbf2;
+  --ring: #22c55e;
+}
+[data-color='teal'] {
+  --primary: #0d9488;
+  --primary-soft: #ecfbf9;
+  --ring: #14b8a6;
+}
+
+.dark {
+  --background: #070b1f;
+  --foreground: #e2e8f0;
+  --card: #0e1433;
+  --card-foreground: #e2e8f0;
+  --popover: #111842;
+  --muted: #151c44;
+  --muted-foreground: #94a3b8;
+  --border: #1e2754;
+  --input: #253065;
+  --primary-soft: color-mix(in srgb, var(--primary) 18%, transparent);
+  --accent: #1c1a4a;
+  --accent-foreground: #c4b5fd;
+  --sidebar-from: #070b22;
+  --sidebar-to: #1a1150;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-primary: var(--primary);
+  --color-primary-soft: var(--primary-soft);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-ring: var(--ring);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --font-sans: 'Inter', 'Segoe UI', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --radius-xl: 0.875rem;
+  --radius-2xl: 1.125rem;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: 'cv11', 'ss01';
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--primary) 25%, transparent);
+  }
+}
+
+@layer components {
+  .sidebar-bg {
+    background: linear-gradient(180deg, var(--sidebar-from) 0%, var(--sidebar-to) 100%);
+  }
+  .nav-active {
+    background: var(--sidebar-active);
+    box-shadow: 0 8px 20px -8px rgb(99 102 241 / 0.7);
+  }
+  .card-surface {
+    @apply rounded-2xl border bg-card text-card-foreground shadow-[0_1px_2px_rgb(16_24_40/0.04)];
+  }
+  .dark .card-surface {
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.03);
+  }
+  .scrollbar-thin {
+    scrollbar-width: thin;
+  }
+  .tiptap {
+    @apply min-h-[240px] outline-none;
+  }
+  .tiptap h1 {
+    @apply mt-3 mb-2 text-xl font-bold;
+  }
+  .tiptap h2 {
+    @apply mt-3 mb-1.5 text-lg font-semibold;
+  }
+  .tiptap h3 {
+    @apply mt-2 mb-1 text-base font-semibold;
+  }
+  .tiptap p {
+    @apply my-1;
+  }
+  .tiptap ul {
+    @apply my-1 list-disc pl-5;
+  }
+  .tiptap ol {
+    @apply my-1 list-decimal pl-5;
+  }
+  .tiptap blockquote {
+    @apply border-l-4 border-primary/40 pl-3 text-muted-foreground italic;
+  }
+  .tiptap code {
+    @apply rounded bg-muted px-1 py-0.5 text-[0.85em];
+  }
+  .tiptap pre {
+    @apply my-2 rounded-lg bg-muted p-3 text-sm;
+  }
+  .tiptap a {
+    @apply text-primary underline;
+  }
+  .tiptap p.is-editor-empty:first-child::before {
+    content: attr(data-placeholder);
+    @apply pointer-events-none float-left h-0 text-muted-foreground;
+  }
+}

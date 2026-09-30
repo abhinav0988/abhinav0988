@@ -1,0 +1,17 @@
+{
+  "name": "progressstack",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@10.15.1",
+  "scripts": {
+    "dev": "pnpm -r --parallel --filter api --filter web dev",
+    "build": "pnpm --filter web build",
+    "deploy": "pnpm build && pnpm --filter api run deploy",
+    "db:generate": "pnpm --filter api db:generate",
+    "db:migrate:local": "pnpm --filter api db:migrate:local",
+    "db:migrate:remote": "pnpm --filter api db:migrate:remote",
+    "db:seed:local": "pnpm --filter api db:seed:local",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test"
+  }
+}

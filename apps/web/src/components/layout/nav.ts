@@ -1,0 +1,78 @@
+import {
+  AlertTriangle,
+  BarChart3,
+  BookOpen,
+  Briefcase,
+  Building2,
+  Calendar,
+  ClipboardCheck,
+  Code2,
+  FileText,
+  FolderOpen,
+  GraduationCap,
+  LayoutDashboard,
+  ListChecks,
+  NotebookPen,
+  Settings,
+  Target,
+  Terminal,
+  Users,
+  type LucideIcon,
+} from 'lucide-react';
+
+export type NavItem = { to: string; label: string; icon: LucideIcon };
+
+export const NAV_MAIN: NavItem[] = [
+  { to: '/', label: 'Dashboard', icon: LayoutDashboard },
+  { to: '/companies', label: 'Companies', icon: Building2 },
+  { to: '/applications', label: 'Applications', icon: Briefcase },
+  { to: '/interviews', label: 'Interviews', icon: Users },
+  { to: '/study-plan', label: 'Study Plan', icon: GraduationCap },
+  { to: '/daily-log', label: 'Daily Log', icon: ClipboardCheck },
+  { to: '/targets', label: 'Targets', icon: Target },
+  { to: '/tasks', label: 'Tasks', icon: ListChecks },
+  { to: '/analytics', label: 'Analytics', icon: BarChart3 },
+  { to: '/calendar', label: 'Calendar', icon: Calendar },
+  { to: '/notes', label: 'Notes', icon: FileText },
+  { to: '/resources', label: 'Resources', icon: FolderOpen },
+];
+
+export const NAV_DEV: NavItem[] = [
+  { to: '/dev', label: 'Dev Dashboard', icon: Terminal },
+  { to: '/code-changes', label: 'Code Change Log', icon: Code2 },
+  { to: '/journal', label: 'Daily Journal', icon: NotebookPen },
+  { to: '/weak-points', label: 'Weak Points', icon: AlertTriangle },
+];
+
+export const NAV_SETTINGS: NavItem = { to: '/settings', label: 'Settings', icon: Settings };
+
+/** Where a search hit / notification for an entity type should open. */
+export const ENTITY_ROUTES: Record<string, string> = {
+  company: '/companies',
+  application: '/applications',
+  interview: '/interviews',
+  study_topic: '/study-plan',
+  daily_log: '/daily-log',
+  target: '/targets',
+  task: '/tasks',
+  note: '/notes',
+  resource: '/resources',
+  code_change: '/code-changes',
+  journal_entry: '/journal',
+  microservice: '/code-changes',
+  weak_point: '/weak-points',
+  calendar_event: '/calendar',
+};
+
+export const ENTITY_ICONS: Record<string, LucideIcon> = {
+  company: Building2,
+  application: Briefcase,
+  interview: Users,
+  study_topic: GraduationCap,
+  daily_log: ClipboardCheck,
+  target: Target,
+  note: FileText,
+  resource: BookOpen,
+  code_change: Code2,
+  journal_entry: NotebookPen,
+};
