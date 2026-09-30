@@ -94,7 +94,7 @@ function Hero() {
   );
 }
 
-function AuthLayout({ children, topRight }: { children: ReactNode; topRight: ReactNode }) {
+function AuthLayout({ children, footer }: { children: ReactNode; footer: ReactNode }) {
   const { user, loading } = useAuth();
   if (!loading && user) return <Navigate to="/" replace />;
   return (
@@ -103,9 +103,9 @@ function AuthLayout({ children, topRight }: { children: ReactNode; topRight: Rea
       <div className="relative flex flex-col overflow-hidden bg-gradient-to-br from-slate-50 via-indigo-50/60 to-violet-50 dark:from-background dark:via-background dark:to-background">
         <div className="pointer-events-none absolute -top-24 -right-24 size-80 rounded-full bg-violet-200/40 blur-3xl dark:bg-violet-500/10" />
         <div className="pointer-events-none absolute -bottom-32 -left-16 size-96 rounded-full bg-sky-200/40 blur-3xl dark:bg-sky-500/10" />
-        <div className="relative flex justify-end p-6 text-sm text-muted-foreground">{topRight}</div>
-        <div className="relative flex flex-1 items-center justify-center px-4 pb-10 sm:px-8">
+        <div className="relative flex flex-1 flex-col items-center justify-center px-4 py-10 sm:px-8">
           <div className="w-full max-w-md rounded-3xl border bg-card p-7 shadow-xl shadow-indigo-500/5 sm:p-9">{children}</div>
+          <p className="mt-6 text-sm text-muted-foreground">{footer}</p>
         </div>
       </div>
     </div>
@@ -238,7 +238,7 @@ export function SignupPage() {
 
   return (
     <AuthLayout
-      topRight={
+      footer={
         <>
           Already have an account?
           <Link to="/login" className="ml-2 inline-flex items-center gap-1 font-medium text-primary">
@@ -300,7 +300,7 @@ export function LoginPage() {
 
   return (
     <AuthLayout
-      topRight={
+      footer={
         <>
           New here?
           <Link to="/signup" className="ml-3 inline-flex items-center gap-1.5 font-medium text-primary">
