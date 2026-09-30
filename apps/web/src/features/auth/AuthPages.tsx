@@ -4,7 +4,23 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useQuery } from '@tanstack/react-query';
 import { z } from 'zod';
-import { ArrowRight, BarChart3, Briefcase, Building2, Check, Eye, EyeOff, GraduationCap, Lock, Mail, ShieldCheck, Target, User } from 'lucide-react';
+import {
+  ArrowRight,
+  BarChart3,
+  Briefcase,
+  Building2,
+  Check,
+  Database,
+  Eye,
+  EyeOff,
+  GraduationCap,
+  Lock,
+  Mail,
+  Shield,
+  ShieldCheck,
+  Target,
+  User,
+} from 'lucide-react';
 import { loginSchema, signupSchema } from '@progressstack/shared';
 import { ApiError, api } from '@/lib/api';
 import { toast } from 'sonner';
@@ -94,7 +110,13 @@ function Hero() {
   );
 }
 
-function AuthLayout({ children, footer }: { children: ReactNode; footer: ReactNode }) {
+function AuthLayout({
+  children,
+  footer,
+}: {
+  children: ReactNode;
+  footer: { prompt: string; to: string; action: string };
+}) {
   const { user, loading } = useAuth();
   if (!loading && user) return <Navigate to="/" replace />;
   return (
@@ -103,9 +125,21 @@ function AuthLayout({ children, footer }: { children: ReactNode; footer: ReactNo
       <div className="relative flex flex-col overflow-hidden bg-gradient-to-br from-slate-50 via-indigo-50/60 to-violet-50 dark:from-background dark:via-background dark:to-background">
         <div className="pointer-events-none absolute -top-24 -right-24 size-80 rounded-full bg-violet-200/40 blur-3xl dark:bg-violet-500/10" />
         <div className="pointer-events-none absolute -bottom-32 -left-16 size-96 rounded-full bg-sky-200/40 blur-3xl dark:bg-sky-500/10" />
-        <div className="relative flex flex-1 flex-col items-center justify-center px-4 py-10 sm:px-8">
-          <div className="w-full max-w-md rounded-3xl border bg-card p-7 shadow-xl shadow-indigo-500/5 sm:p-9">{children}</div>
-          <p className="mt-6 text-sm text-muted-foreground">{footer}</p>
+        <div className="relative flex flex-1 items-center justify-center px-4 py-10 sm:px-8">
+          <div className="w-full max-w-md rounded-3xl border bg-card p-7 shadow-xl shadow-indigo-500/5 sm:p-9">
+            {children}
+            <div className="mt-6">
+              <div className="mb-4 flex items-center gap-3 text-xs text-muted-foreground">
+                <span className="h-px flex-1 bg-border" /> {footer.prompt} <span className="h-px flex-1 bg-border" />
+              </div>
+              <Link
+                to={footer.to}
+                className="mx-auto flex h-10 w-fit items-center gap-2 rounded-full border border-primary/30 bg-primary-soft/50 px-7 text-sm font-medium text-primary transition-colors hover:bg-primary-soft"
+              >
+                {footer.action} <ArrowRight className="size-4" />
+              </Link>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -113,19 +147,30 @@ function AuthLayout({ children, footer }: { children: ReactNode; footer: ReactNo
 }
 
 function DataSafeNote() {
+  const points = [
+    { icon: <Lock />, title: 'Secure Sign-In', sub: '256-bit encryption' },
+    { icon: <Shield />, title: 'Your Privacy', sub: 'Never shared' },
+    { icon: <Database />, title: 'Encrypted Data', sub: 'Always protected' },
+  ];
   return (
-    <div className="mt-6">
-      <div className="mb-4 flex items-center gap-3 text-xs text-muted-foreground">
-        <span className="h-px flex-1 bg-border" /> Your Data is Safe <span className="h-px flex-1 bg-border" />
-      </div>
-      <div className="flex items-center gap-4 rounded-2xl bg-primary-soft p-4">
-        <div className="flex size-12 shrink-0 items-center justify-center rounded-full bg-primary/10">
-          <ShieldCheck className="size-7 fill-primary text-white dark:text-card" />
+    <div className="mt-6 rounded-2xl border border-primary/10 bg-gradient-to-br from-primary-soft/70 to-violet-50/60 p-4 dark:to-violet-500/5">
+      <div className="flex items-center gap-4">
+        <div className="flex size-14 shrink-0 items-center justify-center rounded-full bg-card shadow-md shadow-indigo-500/10">
+          <ShieldCheck className="size-8 fill-primary text-white dark:text-card" />
         </div>
         <div>
           <p className="text-sm font-semibold">Your Data is Safe</p>
-          <p className="text-xs text-muted-foreground">We keep your information secure and never share it with third parties.</p>
+          <p className="text-xs text-muted-foreground">We keep your information secure and private with industry-standard encryption.</p>
         </div>
+      </div>
+      <div className="mt-4 grid grid-cols-3 divide-x divide-primary/10 border-t border-primary/10 pt-3">
+        {points.map((p) => (
+          <div key={p.title} className="flex flex-col items-center gap-0.5 px-1 text-center">
+            <span className="mb-1 text-primary [&_svg]:size-4.5">{p.icon}</span>
+            <span className="text-xs font-medium">{p.title}</span>
+            <span className="text-[11px] text-muted-foreground">{p.sub}</span>
+          </div>
+        ))}
       </div>
     </div>
   );
@@ -237,16 +282,7 @@ export function SignupPage() {
   });
 
   return (
-    <AuthLayout
-      footer={
-        <>
-          Already have an account?
-          <Link to="/login" className="ml-2 inline-flex items-center gap-1 font-medium text-primary">
-            Login <ArrowRight className="size-4" />
-          </Link>
-        </>
-      }
-    >
+    <AuthLayout footer={{ prompt: 'Already have an account?', to: '/login', action: 'Login' }}>
       <CardTitle subtitle="Create your account and start tracking your career journey" />
       <form onSubmit={onSubmit} className="space-y-3">
         <AuthInput icon={<User />} label="Full Name" placeholder="Enter your full name" error={formState.errors.fullName?.message} {...register('fullName')} />
@@ -299,16 +335,7 @@ export function LoginPage() {
   });
 
   return (
-    <AuthLayout
-      footer={
-        <>
-          New here?
-          <Link to="/signup" className="ml-3 inline-flex items-center gap-1.5 font-medium text-primary">
-            Create an account <ArrowRight className="size-4" />
-          </Link>
-        </>
-      }
-    >
+    <AuthLayout footer={{ prompt: 'New here?', to: '/signup', action: 'Create an account' }}>
       <CardTitle title="Welcome back!" subtitle="Login to your account and continue your journey" />
       <form onSubmit={onSubmit} className="space-y-4">
         <AuthInput icon={<Mail />} label="Email Address" type="email" placeholder="Enter your email address" error={formState.errors.email?.message} {...register('email')} />
