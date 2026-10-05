@@ -227,6 +227,8 @@ function MicroservicesDialog({ open, onOpenChange }: { open: boolean; onOpenChan
 function CodeChangeFormSheet({ open, onOpenChange, change }: { open: boolean; onOpenChange: (o: boolean) => void; change?: CodeChange | null }) {
   const save = codeChangesApi.useSave();
   const { data: services } = microservicesApi.useList({ limit: 200 });
+  const saveMicroservice = microservicesApi.useSave();
+  const [newMicroservice, setNewMicroservice] = useState('');
   const [openedAt] = useState(() => Date.now());
   const formId = useId();
   const defaults = formDefaults(
@@ -267,14 +269,21 @@ function CodeChangeFormSheet({ open, onOpenChange, change }: { open: boolean; on
     resolver: zodResolver(codeChangeSchema as any),
     defaultValues: defaults,
   });
-  const { register, control, handleSubmit, formState, setError, reset, watch } = form;
+  const { register, control, handleSubmit, formState, setError, reset, setValue, watch } = form;
   const purpose = String(watch('purpose') ?? '');
   const status = String(watch('status') ?? '');
+  const selectedMicroserviceId = String(watch('microserviceId') ?? '');
 
   useEffect(() => {
     if (open) reset(defaults);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [open, change?.id, services?.items?.[0]?.id]);
+  }, [open, change?.id]);
+
+  useEffect(() => {
+    if (open && !change && !selectedMicroserviceId && services?.items[0]) {
+      setValue('microserviceId', services.items[0].id);
+    }
+  }, [change, open, selectedMicroserviceId, services?.items, setValue]);
 
   const errorOf = (name: string) => {
     const err = formState.errors[name];
@@ -311,7 +320,42 @@ function CodeChangeFormSheet({ open, onOpenChange, change }: { open: boolean; on
               </Field>
               <Field label="Microservice" required error={errorOf('microserviceId')}>
                 <Select options={serviceOptions} placeholder="Select microservice" {...register('microserviceId')} />
-                <p className="text-[11px] text-muted-foreground">Service this change belongs to.</p>
+                {serviceOptions.length ? (
+                  <p className="text-[11px] text-muted-foreground">Service this change belongs to.</p>
+                ) : (
+                  <div className="rounded-lg border border-dashed border-primary/40 bg-primary/5 p-2.5">
+                    <p className="mb-2 text-[11px] text-muted-foreground">Create your first microservice to continue.</p>
+                    <div className="flex gap-2">
+                      <Input
+                        aria-label="New microservice name"
+                        placeholder="e.g. appointment-service"
+                        value={newMicroservice}
+                        onChange={(e) => setNewMicroservice(e.target.value)}
+                        onKeyDown={async (e) => {
+                          if (e.key !== 'Enter' || !newMicroservice.trim()) return;
+                          e.preventDefault();
+                          const service = await saveMicroservice.mutateAsync({ data: { name: newMicroservice.trim() } });
+                          setValue('microserviceId', service.id, { shouldDirty: true, shouldValidate: true });
+                          setNewMicroservice('');
+                        }}
+                      />
+                      <Button
+                        type="button"
+                        size="sm"
+                        variant="outline"
+                        loading={saveMicroservice.isPending}
+                        disabled={!newMicroservice.trim()}
+                        onClick={async () => {
+                          const service = await saveMicroservice.mutateAsync({ data: { name: newMicroservice.trim() } });
+                          setValue('microserviceId', service.id, { shouldDirty: true, shouldValidate: true });
+                          setNewMicroservice('');
+                        }}
+                      >
+                        <Plus /> Add
+                      </Button>
+                    </div>
+                  </div>
+                )}
               </Field>
               <Field label="Environment" required error={errorOf('environment')}>
                 <Select options={toOptions(ENVIRONMENTS)} {...register('environment')} />
@@ -560,7 +604,7 @@ export function CodeChangesPage() {
             <Button variant="outline" onClick={() => setManage(true)}>
               <Settings2 /> Microservices
             </Button>
-            <Button variant="gradient" onClick={() => (services?.items.length ? setCreating(true) : setManage(true))}>
+            <Button variant="gradient" onClick={() => setCreating(true)}>
               <Plus /> Add Code Change
             </Button>
           </>
