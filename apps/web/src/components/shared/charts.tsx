@@ -48,9 +48,9 @@ export function DonutChart({
   const total = data.reduce((s, d) => s + d.value, 0);
   const slices = total > 0 ? data.filter((d) => d.value > 0) : [{ key: 'empty', value: 1, color: 'var(--muted)' }];
   return (
-    <div className={cn('flex flex-wrap items-center gap-5', className)}>
-      <div className="relative shrink-0" style={{ width: size, height: size }}>
-        <ResponsiveContainer>
+    <div className={cn('flex w-full min-w-0 max-w-full flex-wrap items-center gap-4 sm:gap-5', className)}>
+      <div className="relative mx-auto shrink-0 sm:mx-0" style={{ width: size, height: size }}>
+        <ResponsiveContainer width="100%" height="100%">
           <PieChart>
             <Pie
               data={slices}
@@ -74,14 +74,14 @@ export function DonutChart({
         </div>
       </div>
       {legend && (
-        <ul className="min-w-36 flex-1 space-y-2 text-sm">
+        <ul className="min-w-0 flex-1 basis-full space-y-2 text-sm sm:basis-40">
           {data.map((d, i) => (
-            <li key={d.key} className="flex items-center justify-between gap-3">
-              <span className="flex items-center gap-2 truncate">
+            <li key={d.key} className="flex min-w-0 items-center justify-between gap-2 sm:gap-3">
+              <span className="flex min-w-0 items-center gap-2">
                 <span className="size-2.5 shrink-0 rounded-full" style={{ background: d.color ?? colorFor(d.key, i) }} />
-                <span className="truncate">{d.label ?? labelOf(d.key)}</span>
+                <span className="line-clamp-2 break-words">{d.label ?? labelOf(d.key)}</span>
               </span>
-              <span className="text-muted-foreground tabular-nums">
+              <span className="shrink-0 text-muted-foreground tabular-nums">
                 {formatValue(d.value)}
                 {showPercent && total > 0 && ` (${Math.round((d.value / total) * 100)}%)`}
               </span>
@@ -156,14 +156,14 @@ export function HBarList({
 }) {
   const top = max ?? Math.max(1, ...items.map((i) => i.value));
   return (
-    <ul className="space-y-3">
+    <ul className="w-full min-w-0 space-y-3">
       {items.map((it, i) => (
-        <li key={it.key} className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)_auto] items-center gap-3 text-sm">
-          <span className="truncate">{it.label}</span>
-          <div className="h-2 overflow-hidden rounded-full bg-muted">
+        <li key={it.key} className="grid min-w-0 grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)_auto] items-center gap-2 text-sm sm:gap-3">
+          <span className="min-w-0 truncate">{it.label}</span>
+          <div className="h-2 min-w-0 overflow-hidden rounded-full bg-muted">
             <div className="h-full rounded-full" style={{ width: `${(it.value / top) * 100}%`, background: it.color ?? colorFor(it.key, i) }} />
           </div>
-          <span className="text-right text-muted-foreground tabular-nums">{it.right ?? formatValue(it.value)}</span>
+          <span className="shrink-0 text-right text-muted-foreground tabular-nums">{it.right ?? formatValue(it.value)}</span>
         </li>
       ))}
     </ul>

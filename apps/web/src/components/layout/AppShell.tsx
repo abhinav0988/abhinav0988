@@ -169,10 +169,14 @@ function Notifications() {
   return (
     <Popover>
       <PopoverTrigger asChild>
-        <button className="relative rounded-xl p-2 hover:bg-muted" aria-label="Notifications">
+        <button
+          type="button"
+          className="relative inline-flex size-11 items-center justify-center rounded-xl hover:bg-muted"
+          aria-label="Notifications"
+        >
           <Bell className="size-5" />
           {(data?.unread ?? 0) > 0 && (
-            <span className="absolute top-1 right-1 flex size-4 items-center justify-center rounded-full bg-red-500 text-[10px] font-semibold text-white">
+            <span className="absolute top-1.5 right-1.5 flex size-4 items-center justify-center rounded-full bg-red-500 text-[10px] font-semibold text-white">
               {Math.min(9, data!.unread)}
             </span>
           )}
@@ -216,11 +220,11 @@ function Topbar({
   const { user, logout } = useAuth();
   const navigate = useNavigate();
   return (
-    <header className="sticky top-0 z-30 flex h-16 items-center gap-3 px-4 md:px-6">
+    <header className="sticky top-0 z-30 flex h-16 items-center gap-2 px-3 sm:gap-3 sm:px-4 md:px-6">
       <button
         ref={menuButtonRef}
         type="button"
-        className="rounded-lg p-2 hover:bg-muted lg:hidden"
+        className="inline-flex size-11 shrink-0 items-center justify-center rounded-lg hover:bg-muted lg:hidden"
         onClick={onMenu}
         aria-label="Open menu"
         aria-expanded={menuExpanded ?? false}
@@ -229,23 +233,32 @@ function Topbar({
         <Menu className="size-5" />
       </button>
       <button
+        type="button"
         onClick={onSearch}
-        className="flex h-10 w-full max-w-sm items-center gap-2 rounded-xl border bg-card/90 px-3 text-sm text-muted-foreground shadow-sm hover:border-ring/50"
+        aria-label="Search"
+        className={cn(
+          'flex h-10 min-w-0 items-center gap-2 rounded-xl border bg-card/90 text-sm text-muted-foreground shadow-sm hover:border-ring/50',
+          // Compact icon trigger on narrow phones so notifications stay fully visible.
+          'w-full max-w-sm flex-1 px-3 max-[430px]:size-11 max-[430px]:max-w-none max-[430px]:flex-none max-[430px]:justify-center max-[430px]:px-0',
+        )}
       >
-        <Search className="size-4" />
-        <span className="flex-1 truncate text-left">Search companies, topics, notes...</span>
+        <Search className="size-4 shrink-0" />
+        <span className="min-w-0 flex-1 truncate text-left max-[430px]:hidden">Search companies, topics, notes...</span>
       </button>
-      <div className="ml-auto flex items-center gap-1 sm:gap-2">
+      <div className="ml-auto flex shrink-0 items-center gap-0.5 sm:gap-2">
         <span className="mr-2 hidden items-center gap-2 text-sm font-medium md:flex">
           <CalendarDays className="size-4" /> {format(new Date(), 'EEE, dd MMM yyyy')}
         </span>
         <Notifications />
         {user && (
           <DropdownMenu>
-            <DropdownMenuTrigger className="flex items-center gap-2 rounded-xl p-1 pr-2 hover:bg-muted">
+            <DropdownMenuTrigger
+              aria-label="Account menu"
+              className="inline-flex size-11 items-center justify-center gap-2 rounded-xl hover:bg-muted sm:h-auto sm:w-auto sm:justify-start sm:p-1 sm:pr-2"
+            >
               <UserAvatar name={user.fullName} avatarKey={user.avatarKey} size={32} />
               <span className="hidden text-sm font-medium sm:inline">{user.fullName.split(' ')[0]}</span>
-              <ChevronDown className="size-4 text-muted-foreground" />
+              <ChevronDown className="hidden size-4 text-muted-foreground sm:block" />
             </DropdownMenuTrigger>
             <DropdownMenuContent>
               <DropdownMenuItem onSelect={() => navigate('/settings')}>
@@ -358,17 +371,16 @@ export function AppShell() {
           menuExpanded={mobileOpen}
         />
         <OfflineBanner />
-        <main className="scrollbar-thin flex-1 overflow-y-auto px-4 pt-2 pb-6 md:px-6">
-          <div className="mx-auto max-w-[1500px]">
+        <main className="scrollbar-thin flex-1 overflow-x-hidden overflow-y-auto px-3 pt-2 pb-6 sm:px-4 md:px-6">
+          <div className="mx-auto w-full min-w-0 max-w-[1500px]">
             <Outlet />
           </div>
         </main>
       </div>
-      {searchOpen && (
-        <Suspense fallback={null}>
-          <CommandMenu open={searchOpen} onOpenChange={setSearchOpen} />
-        </Suspense>
-      )}
+      {/* Always mounted so Cmd/Ctrl+K works even when the menu is closed. */}
+      <Suspense fallback={null}>
+        <CommandMenu open={searchOpen} onOpenChange={setSearchOpen} />
+      </Suspense>
     </div>
   );
 }

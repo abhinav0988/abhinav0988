@@ -60,10 +60,10 @@ export function MiniCalendar({
   const today = todayStr();
 
   return (
-    <div className={cn('select-none', className)}>
-      <div className="mb-2 flex items-center justify-between">
-        <span className="text-sm font-semibold">{format(month, 'MMMM yyyy')}</span>
-        <div className="flex gap-1">
+    <div className={cn('w-full min-w-0 max-w-full select-none', className)}>
+      <div className="mb-2 flex min-w-0 items-center justify-between gap-2">
+        <span className="min-w-0 truncate text-sm font-semibold">{format(month, 'MMMM yyyy')}</span>
+        <div className="flex shrink-0 gap-1">
           <button type="button" className="rounded-lg border p-1 hover:bg-muted" onClick={() => setMonth(addMonths(month, -1))} aria-label="Previous month">
             <ChevronLeft className="size-4" />
           </button>
@@ -72,14 +72,14 @@ export function MiniCalendar({
           </button>
         </div>
       </div>
-      <div className="grid grid-cols-7 text-center text-[11px] text-muted-foreground">
+      <div className="grid min-w-0 grid-cols-7 text-center text-[11px] text-muted-foreground">
         {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map((d) => (
           <div key={d} className="py-1">
             {d}
           </div>
         ))}
       </div>
-      <div className="grid grid-cols-7 gap-y-0.5 text-center text-xs">
+      <div className="grid min-w-0 grid-cols-7 gap-y-0.5 text-center text-xs">
         {days.map((d) => {
           const key = format(d, 'yyyy-MM-dd');
           const isSel = key === selected;
@@ -89,7 +89,7 @@ export function MiniCalendar({
               key={key}
               onClick={() => onSelect?.(key)}
               className={cn(
-                'mx-auto flex size-8 flex-col items-center justify-center rounded-lg transition',
+                'mx-auto flex aspect-square w-full max-w-8 flex-col items-center justify-center rounded-lg transition',
                 !isSameMonth(d, month) && 'text-muted-foreground/50',
                 key === today && !isSel && 'font-bold text-primary',
                 isSel ? 'bg-primary text-primary-foreground' : 'hover:bg-muted',

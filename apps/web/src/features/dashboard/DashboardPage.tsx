@@ -158,7 +158,7 @@ function WidgetLink({ to, children = 'View All' }: { to: string; children?: Reac
 }
 
 function Empty({ children }: { children: ReactNode }) {
-  return <p className="py-8 text-center text-sm text-muted-foreground">{children}</p>;
+  return <p className="px-1 py-8 text-center text-sm leading-relaxed text-muted-foreground">{children}</p>;
 }
 
 function Banner() {
@@ -327,10 +327,10 @@ export function DashboardPage() {
   const goals = (weeklyGoals ? weekly : data.targets).slice(0, 4);
 
   return (
-    <div className="space-y-4">
-      <div className="flex items-center justify-between gap-4">
-        <div className="min-w-0">
-          <h1 className="text-[28px] leading-tight font-bold tracking-tight">
+    <div data-testid="main-dashboard" className="w-full min-w-0 max-w-full space-y-4">
+      <div className="flex min-w-0 items-center justify-between gap-4">
+        <div className="min-w-0 max-w-full">
+          <h1 className="text-3xl leading-tight font-bold tracking-tight sm:text-[28px]">
             {greeting()}, {user?.fullName.split(' ')[0]}! <span aria-hidden>👋</span>
           </h1>
           <p className="mt-1 text-sm text-muted-foreground">Track your job applications, learning progress and daily goals.</p>
@@ -339,7 +339,10 @@ export function DashboardPage() {
       </div>
 
       {show('kpis') && (
-        <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6 xl:[&>div]:gap-2.5 xl:[&>div]:px-3 [&>div>div:first-child]:rounded-full xl:[&>div>div:first-child]:size-11 xl:[&>div>div:first-child_svg]:size-5">
+        <div
+          data-testid="dashboard-kpis"
+          className="grid grid-cols-2 gap-3 max-[320px]:grid-cols-1 md:grid-cols-3 xl:grid-cols-6 xl:[&>div]:gap-2.5 xl:[&>div]:px-3 [&>div>div:first-child]:rounded-full xl:[&>div>div:first-child]:size-11 xl:[&>div>div:first-child_svg]:size-5"
+        >
           <StatCard
             icon={<Building2 />}
             label="Companies Applied"
@@ -368,31 +371,40 @@ export function DashboardPage() {
             }
             tone="red"
           />
-          <StatCard icon={<BookOpen />} label="Study Goal (Today)" value={`${hrs(k.studyTodayMin)} / ${hrs(k.studyGoalMin)} hrs`} tone="green">
-            <div className="mt-1.5 flex items-center gap-2">
-              <Progress value={studyPct} className="h-1.5 flex-1" />
-              <span className="text-[11px] text-muted-foreground tabular-nums">{Math.min(100, studyPct)}%</span>
+          <StatCard
+            icon={<BookOpen />}
+            label="Study Goal (Today)"
+            value={<span className="whitespace-nowrap">{`${hrs(k.studyTodayMin)} / ${hrs(k.studyGoalMin)} hrs`}</span>}
+            tone="green"
+          >
+            <div className="mt-1.5 flex w-full min-w-0 items-center gap-2">
+              <Progress value={studyPct} className="h-1.5 min-w-0 flex-1" />
+              <span className="shrink-0 text-[11px] text-muted-foreground tabular-nums">{Math.min(100, studyPct)}%</span>
             </div>
           </StatCard>
           <StatCard icon={<Clock />} label="Total Study Time" value={fmtHours(k.studyMonthMin)} sub="This Month" tone="slate" />
         </div>
       )}
 
-      <div className="grid gap-4 md:grid-cols-2 xl:flex">
+      <div className="grid min-w-0 max-w-full gap-4 md:grid-cols-2 xl:flex">
         {show('schedule') && (
-          <Card className="md:col-span-2 xl:min-w-0 xl:flex-[1.35]">
-            <CardHeader
-              title="Today's Schedule & Tasks"
-              action={
-                <div className="flex items-center gap-3">
-                  <WidgetLink to="/tasks" />
-                  <Button size="sm" variant="gradient" onClick={() => navigate('/tasks?new=1')}>
-                    <Plus /> Add Task
-                  </Button>
-                </div>
-              }
-            />
-            <div className="px-5 pb-4">
+          <Card className="min-w-0 max-w-full overflow-hidden md:col-span-2 xl:flex-[1.35]">
+            {/* Mobile: title on its own row; actions below so they aren't cramped. */}
+            <div className="flex min-w-0 flex-col gap-3 px-4 pt-4 pb-2 max-[430px]:gap-2.5 sm:px-5 sm:pt-4 sm:pb-3 min-[431px]:flex-row min-[431px]:items-start min-[431px]:justify-between">
+              <h3 className="min-w-0 text-[15px] font-semibold">{"Today's Schedule & Tasks"}</h3>
+              <div className="flex w-full min-w-0 items-center gap-2 max-[430px]:justify-between min-[431px]:w-auto min-[431px]:justify-end min-[431px]:gap-3">
+                <WidgetLink to="/tasks" />
+                <Button
+                  size="sm"
+                  variant="gradient"
+                  className="h-11 max-[430px]:min-w-0 max-[430px]:flex-1 min-[431px]:h-8"
+                  onClick={() => navigate('/tasks?new=1')}
+                >
+                  <Plus /> Add Task
+                </Button>
+              </div>
+            </div>
+            <div className="px-4 pb-4 sm:px-5">
               {data.todayTasks.length ? (
                 <ul className="space-y-2">
                   {data.todayTasks.slice(0, 6).map((t) => (
@@ -402,7 +414,7 @@ export function DashboardPage() {
               ) : (
                 <Empty>
                   Nothing scheduled today.{' '}
-                  <Link to="/tasks?new=1" className="text-primary">
+                  <Link to="/tasks?new=1" className="font-medium text-primary hover:underline">
                     Add a task
                   </Link>
                 </Empty>
@@ -412,9 +424,9 @@ export function DashboardPage() {
         )}
 
         {show('studyGoal') && (
-          <Card className="xl:min-w-0 xl:flex-1">
+          <Card className="min-w-0 max-w-full overflow-hidden xl:min-w-0 xl:flex-1">
             <CardHeader title="Study Time Goal" action={<WidgetLink to="/settings?tab=preferences">Edit Goal</WidgetLink>} />
-            <div className="flex flex-wrap items-center justify-center gap-4 px-5 pb-5">
+            <div className="flex min-w-0 flex-wrap items-center justify-center gap-4 px-4 pb-5 sm:px-5">
               <SegmentRing
                 segments={TIME_CATEGORIES.map((c) => ({ value: todayBy[c.key] ?? 0, color: c.color }))}
                 total={todayTotal}
@@ -424,14 +436,14 @@ export function DashboardPage() {
                 <span className="text-xl font-bold">{hm(todayTotal)}</span>
                 <span className="text-xs text-muted-foreground">of {fmtHours(k.studyGoalMin)}</span>
               </SegmentRing>
-              <ul className="min-w-32 flex-1 space-y-2.5 text-[13px]">
+              <ul className="min-w-0 flex-1 basis-40 space-y-2.5 text-[13px]">
                 {TIME_CATEGORIES.map((c) => (
-                  <li key={c.key} className="flex items-center justify-between gap-3">
-                    <span className="flex items-center gap-2">
-                      <span className="size-2.5 rounded-full" style={{ background: c.color }} />
-                      {c.label}
+                  <li key={c.key} className="flex min-w-0 items-center justify-between gap-3">
+                    <span className="flex min-w-0 items-center gap-2">
+                      <span className="size-2.5 shrink-0 rounded-full" style={{ background: c.color }} />
+                      <span className="truncate">{c.label}</span>
                     </span>
-                    <span className="text-muted-foreground tabular-nums">{hm(todayBy[c.key] ?? 0)}</span>
+                    <span className="shrink-0 text-muted-foreground tabular-nums">{hm(todayBy[c.key] ?? 0)}</span>
                   </li>
                 ))}
               </ul>
@@ -440,17 +452,18 @@ export function DashboardPage() {
         )}
 
         {show('quickActions') && (
-          <Card className="xl:min-w-0 xl:flex-1">
+          <Card className="min-w-0 max-w-full overflow-hidden xl:min-w-0 xl:flex-1">
             <CardHeader title="Quick Actions" />
-            <div className="grid grid-cols-3 gap-2.5 px-5 pb-5">
+            <div className="grid grid-cols-3 gap-2 px-4 pb-5 sm:gap-2.5 sm:px-5">
               {QUICK_ACTIONS.map((a) => (
                 <button
                   key={a.label}
+                  type="button"
                   onClick={() => navigate(a.to)}
-                  className={cn('flex flex-col items-center justify-center gap-2 rounded-xl border px-2 py-3.5 text-center text-xs font-medium transition hover:-translate-y-0.5 hover:shadow-md', a.tone)}
+                  className={cn('flex min-w-0 flex-col items-center justify-center gap-2 rounded-xl border px-1.5 py-3.5 text-center text-[11px] font-medium transition hover:-translate-y-0.5 hover:shadow-md sm:px-2 sm:text-xs', a.tone)}
                 >
-                  <a.icon className="size-5" />
-                  {a.label}
+                  <a.icon className="size-5 shrink-0" />
+                  <span className="leading-snug">{a.label}</span>
                 </button>
               ))}
             </div>
@@ -458,22 +471,24 @@ export function DashboardPage() {
         )}
       </div>
 
-      <div className="grid gap-4 md:grid-cols-2 xl:flex">
+      <div className="grid min-w-0 max-w-full gap-4 md:grid-cols-2 xl:flex">
         {show('recentApplications') && (
-          <Card className="xl:min-w-0 xl:flex-1">
+          <Card className="min-w-0 max-w-full overflow-hidden xl:flex-1">
             <CardHeader title="Recent Applications" action={<WidgetLink to="/applications" />} />
-            <ul className="space-y-1 px-3 pb-4">
+            <ul className="min-w-0 space-y-1 px-3 pb-4">
               {!data.recentApplications.length && <Empty>No applications yet.</Empty>}
               {data.recentApplications.map((a) => (
-                <li key={a.id} className="flex items-center gap-3 rounded-xl px-2 py-1.5 hover:bg-muted/60">
-                  <button className="flex min-w-0 flex-1 items-center gap-3 text-left" onClick={() => navigate(`/applications?id=${a.id}`)}>
+                <li key={a.id} className="flex min-w-0 items-center gap-2 rounded-xl px-2 py-1.5 hover:bg-muted/60 sm:gap-3">
+                  <button className="flex min-w-0 flex-1 items-center gap-2 text-left sm:gap-3" onClick={() => navigate(`/applications?id=${a.id}`)}>
                     <CompanyLogo name={a.companyName} logoKey={a.companyLogoKey} size={30} />
-                    <span className="min-w-0 flex-1">
+                    <span className="min-w-0 flex-1 overflow-hidden">
                       <span className="block truncate text-sm font-medium">{a.companyName}</span>
                       <span className="block truncate text-xs text-muted-foreground">{a.role}</span>
                     </span>
                     <span className="hidden shrink-0 text-[11px] text-muted-foreground sm:inline">{fmtDate(a.appliedDate, 'dd MMM yyyy')}</span>
-                    <StatusBadge value={a.status} />
+                    <span className="shrink-0">
+                      <StatusBadge value={a.status} />
+                    </span>
                   </button>
                   <RowMenu
                     actions={[
@@ -488,9 +503,9 @@ export function DashboardPage() {
         )}
 
         {show('topics') && (
-          <Card className="xl:min-w-0 xl:flex-1">
+          <Card className="min-w-0 max-w-full overflow-hidden xl:flex-1">
             <CardHeader title="Study Topics Progress" action={<WidgetLink to="/study-plan" />} />
-            <ul className="space-y-3 px-5 pb-5">
+            <ul className="min-w-0 space-y-3 px-4 pb-5 sm:px-5">
               {!data.topics.length && <Empty>No active topics.</Empty>}
               {data.topics.map((t) => {
                 const byMilestones = t.milestonesTotal > 0;
@@ -501,14 +516,14 @@ export function DashboardPage() {
                     : 0;
                 const { icon: Icon, tone } = TOPIC_ICONS[t.category] ?? DEFAULT_TOPIC_ICON;
                 return (
-                  <li key={t.id}>
-                    <Link to={`/study-plan?id=${t.id}`} className="flex items-center gap-3">
+                  <li key={t.id} className="min-w-0">
+                    <Link to={`/study-plan?id=${t.id}`} className="flex min-w-0 items-center gap-2 sm:gap-3">
                       <span className={cn('flex size-8 shrink-0 items-center justify-center rounded-lg', tone)}>
                         <Icon className="size-4" />
                       </span>
                       <span className="min-w-0 flex-1 truncate text-[13px]">{t.name}</span>
-                      <span className="w-28 shrink-0">
-                        <span className="block text-[11px] text-muted-foreground tabular-nums">
+                      <span className="w-20 shrink-0 sm:w-28">
+                        <span className="block truncate text-[11px] text-muted-foreground tabular-nums">
                           {byMilestones
                             ? `${t.milestonesDone} / ${t.milestonesTotal} topics`
                             : `${hrs(t.completedMinutes)}${t.estimatedHours ? ` / ${t.estimatedHours}` : ''} hrs`}
@@ -525,27 +540,27 @@ export function DashboardPage() {
         )}
 
         {(show('targets') || show('timeDistribution')) && (
-          <Card className="md:col-span-2 xl:min-w-0 xl:flex-[1.3]">
+          <Card className="min-w-0 max-w-full overflow-hidden md:col-span-2 xl:flex-[1.3]">
             {show('targets') && (
               <>
                 <CardHeader title={weeklyGoals ? 'Weekly Goals' : 'Active Goals'} action={<WidgetLink to="/targets">Edit</WidgetLink>} />
-                <ul className="space-y-3 px-5 pb-4">
+                <ul className="min-w-0 space-y-3 px-4 pb-4 sm:px-5">
                   {!data.targets.length && <Empty>No active goals.</Empty>}
                   {goals.map((t) => {
                     const p = pct(t.currentValue, t.targetValue);
                     const { icon: Icon, color } = TARGET_ICONS[t.category] ?? { icon: TargetIcon, color: 'text-primary' };
                     return (
-                      <li key={t.id}>
-                        <Link to={`/targets?id=${t.id}`} className="flex items-center gap-3 text-sm">
+                      <li key={t.id} className="min-w-0">
+                        <Link to={`/targets?id=${t.id}`} className="flex min-w-0 items-center gap-2 text-sm sm:gap-3">
                           <Icon className={cn('size-4 shrink-0', color)} />
                           <span className="min-w-0 flex-1 truncate">{t.title}</span>
-                          <span className="w-14 shrink-0 text-right text-xs text-muted-foreground tabular-nums">
+                          <span className="w-12 shrink-0 text-right text-xs text-muted-foreground tabular-nums sm:w-14">
                             {t.currentValue}/{t.targetValue}
                             {t.type === 'hours' ? 'h' : ''}
                           </span>
                           <Progress
                             value={p}
-                            className="h-1.5 w-20 shrink-0 sm:w-28"
+                            className="h-1.5 w-14 shrink-0 sm:w-28"
                             barClassName={t.status === 'behind' || t.status === 'overdue' ? 'bg-red-500' : t.status === 'completed' ? 'bg-emerald-500' : undefined}
                           />
                           <span className="w-9 shrink-0 text-right text-xs text-muted-foreground tabular-nums">{Math.min(100, p)}%</span>
@@ -557,10 +572,10 @@ export function DashboardPage() {
               </>
             )}
             {show('timeDistribution') && (
-              <div className={cn('px-5 pb-5', show('targets') ? 'border-t pt-4' : 'pt-5')}>
-                <div className="mb-3 flex items-baseline justify-between">
-                  <h3 className="text-sm font-semibold">Time Distribution (This Week)</h3>
-                  <span className="text-xs text-muted-foreground">{fmtMinutes(weekTotal)}</span>
+              <div className={cn('min-w-0 px-4 pb-5 sm:px-5', show('targets') ? 'border-t pt-4' : 'pt-5')}>
+                <div className="mb-3 flex min-w-0 items-baseline justify-between gap-2">
+                  <h3 className="min-w-0 text-sm font-semibold">Time Distribution (This Week)</h3>
+                  <span className="shrink-0 text-xs text-muted-foreground">{fmtMinutes(weekTotal)}</span>
                 </div>
                 <div className="flex h-3 overflow-hidden rounded-full bg-muted">
                   {weekTotal > 0 &&
@@ -571,7 +586,7 @@ export function DashboardPage() {
                 <div className="mt-2.5 flex flex-wrap gap-x-4 gap-y-1 text-xs">
                   {TIME_CATEGORIES.map((c) => (
                     <span key={c.key} className="flex items-center gap-1.5">
-                      <span className="size-2.5 rounded-full" style={{ background: c.color }} />
+                      <span className="size-2.5 shrink-0 rounded-full" style={{ background: c.color }} />
                       {c.label}
                       <span className="text-muted-foreground">{pct(weekBy[c.key] ?? 0, weekTotal)}%</span>
                     </span>
@@ -583,26 +598,28 @@ export function DashboardPage() {
         )}
       </div>
 
-      <div className="grid gap-4 md:grid-cols-2 xl:flex">
+      <div className="grid min-w-0 max-w-full gap-4 md:grid-cols-2 xl:flex">
         {show('upcomingInterviews') && (
-          <Card className="xl:min-w-0 xl:flex-1">
+          <Card className="min-w-0 max-w-full overflow-hidden xl:flex-1">
             <CardHeader title="Upcoming Interviews" action={<WidgetLink to="/interviews" />} />
-            <ul className="space-y-1 px-3 pb-4">
+            <ul className="min-w-0 space-y-1 px-3 pb-4">
               {!data.upcomingInterviews.length && <Empty>No upcoming interviews.</Empty>}
               {data.upcomingInterviews.map((i) => (
-                <li key={i.id} className="flex items-center gap-2.5 rounded-xl px-2 py-1.5 hover:bg-muted/60">
-                  <button className="flex min-w-0 flex-1 items-center gap-2.5 text-left" onClick={() => navigate(`/interviews?id=${i.id}`)}>
+                <li key={i.id} className="flex min-w-0 items-center gap-2 rounded-xl px-2 py-1.5 hover:bg-muted/60 sm:gap-2.5">
+                  <button className="flex min-w-0 flex-1 items-center gap-2 text-left sm:gap-2.5" onClick={() => navigate(`/interviews?id=${i.id}`)}>
                     <CompanyLogo name={i.companyName} logoKey={i.companyLogoKey} size={30} />
-                    <span className="min-w-0 flex-1">
+                    <span className="min-w-0 flex-1 overflow-hidden">
                       <span className="block truncate text-sm font-medium">{i.companyName}</span>
                       <span className="block truncate text-[11px] text-muted-foreground">{i.role}</span>
                     </span>
                     <span className="shrink-0 text-right text-[11px] leading-tight text-muted-foreground">
-                      {fmtDate(i.scheduledAt, 'dd MMM yyyy')}
+                      {fmtDate(i.scheduledAt, 'dd MMM')}
                       <br />
                       {fmtClock(i.scheduledAt)}
                     </span>
-                    <Badge tone={i.mode === 'onsite' ? 'orange' : 'blue'}>{labelOf(i.mode)}</Badge>
+                    <span className="hidden shrink-0 sm:inline">
+                      <Badge tone={i.mode === 'onsite' ? 'orange' : 'blue'}>{labelOf(i.mode)}</Badge>
+                    </span>
                   </button>
                   <RowMenu
                     actions={[
@@ -617,21 +634,22 @@ export function DashboardPage() {
         )}
 
         {show('statusChart') && (
-          <Card className="xl:min-w-0 xl:flex-1">
+          <Card className="min-w-0 max-w-full overflow-hidden xl:flex-1">
             <CardHeader title="Application Status" action={<WidgetLink to="/analytics">Analytics</WidgetLink>} />
-            <div className="px-5 pb-5">
+            <div className="min-w-0 px-4 pb-5 sm:px-5">
               <Suspense fallback={<Skeleton className="mx-auto size-[130px] rounded-full" />}>
-                <DonutChart data={statusSlices} centerValue={statusTotal} centerLabel="Total" size={130} className="justify-center" />
+                <DonutChart data={statusSlices} centerValue={statusTotal} centerLabel="Total" size={120} className="justify-center" />
               </Suspense>
             </div>
           </Card>
         )}
 
         {show('calendar') && (
-          <Card className="xl:min-w-0 xl:flex-[1.15]">
+          <Card className="min-w-0 max-w-full overflow-hidden xl:flex-[1.15]">
             <CardHeader title="Calendar" action={<WidgetLink to={`/calendar?date=${calDate}`} />} />
-            <div className="px-5 pb-5">
+            <div className="min-w-0 px-4 pb-5 sm:px-5">
               <MiniCalendar
+                className="w-full min-w-0 max-w-full"
                 selected={calDate}
                 onSelect={(d) => {
                   setCalDate(d);
@@ -643,9 +661,9 @@ export function DashboardPage() {
         )}
 
         {show('activities') && (
-          <Card className="xl:min-w-0 xl:flex-1">
+          <Card className="min-w-0 max-w-full overflow-hidden xl:flex-1">
             <CardHeader title="Recent Activities" action={<WidgetLink to="/analytics?section=activity" />} />
-            <ul className="px-3 pb-4">
+            <ul className="min-w-0 px-3 pb-4">
               {!data.recentActivities.length && <Empty>Your activity will show up here.</Empty>}
               {data.recentActivities.slice(0, 6).map((a) => (
                 <ActivityRow key={a.id} a={a} />
@@ -656,7 +674,7 @@ export function DashboardPage() {
       </div>
 
       {!totalApps && !data.topics.length && (
-        <Card className="flex flex-wrap items-center justify-between gap-3 p-5">
+        <Card className="flex min-w-0 max-w-full flex-wrap items-center justify-between gap-3 overflow-hidden p-5">
           <div>
             <p className="font-semibold">Welcome to ProgressStack!</p>
             <p className="text-sm text-muted-foreground">Start by adding your first application or study topic.</p>

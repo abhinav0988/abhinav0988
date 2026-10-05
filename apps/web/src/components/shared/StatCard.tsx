@@ -35,15 +35,24 @@ export function StatCard({
   className?: string;
 }) {
   return (
-    <div className={cn('card-surface flex items-center gap-3 p-4', className)}>
-      <div className={cn('flex size-12 shrink-0 items-center justify-center rounded-2xl [&_svg]:size-6', ICON_TONES[tone])}>{icon}</div>
-      <div className="min-w-0 flex-1">
-        <p className="truncate text-xs font-medium text-muted-foreground">{label}</p>
-        <p className="text-2xl leading-tight font-bold tracking-tight">{value}</p>
+    <div
+      className={cn(
+        // Mobile: stacked so 2-col KPI titles stay readable. Desktop: icon + content row.
+        'card-surface flex w-full min-w-0 max-w-full flex-col items-start gap-2.5 p-4',
+        'md:flex-row md:items-center md:gap-3',
+        className,
+      )}
+    >
+      <div className={cn('flex size-11 shrink-0 items-center justify-center rounded-2xl md:size-12 [&_svg]:size-5 md:[&_svg]:size-6', ICON_TONES[tone])}>
+        {icon}
+      </div>
+      <div className="min-w-0 w-full flex-1">
+        <p className="text-sm leading-snug font-medium text-muted-foreground md:text-xs md:leading-normal">{label}</p>
+        <p className="mt-0.5 text-3xl leading-none font-bold tracking-tight tabular-nums md:text-2xl md:leading-tight">{value}</p>
         {sub && (
           <p
             className={cn(
-              'truncate text-xs',
+              'mt-1 text-xs leading-snug md:line-clamp-2',
               subTone === 'up' && 'text-emerald-600 dark:text-emerald-400',
               subTone === 'down' && 'text-red-500',
               subTone === 'primary' && 'text-primary',
@@ -62,8 +71,8 @@ export function StatCard({
 export function PageHeader({ title, subtitle, actions }: { title: string; subtitle?: string; actions?: ReactNode }) {
   return (
     <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
-      <div>
-        <h1 className="text-[28px] leading-tight font-bold tracking-tight">{title}</h1>
+      <div className="min-w-0">
+        <h1 className="text-3xl leading-tight font-bold tracking-tight sm:text-[28px]">{title}</h1>
         {subtitle && <p className="text-sm text-muted-foreground">{subtitle}</p>}
       </div>
       {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}

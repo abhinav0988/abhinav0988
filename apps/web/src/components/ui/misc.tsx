@@ -22,15 +22,15 @@ export function CardHeader({
   className?: string;
 }) {
   return (
-    <div className={cn('flex items-start justify-between gap-3 px-5 pt-4 pb-3', className)}>
-      <div className="flex items-center gap-3">
-        {icon}
-        <div>
+    <div className={cn('flex min-w-0 items-start justify-between gap-2 px-3 pt-3 pb-2 sm:gap-3 sm:px-5 sm:pt-4 sm:pb-3', className)}>
+      <div className="flex min-w-0 items-center gap-2 sm:gap-3">
+        {icon ? <span className="shrink-0">{icon}</span> : null}
+        <div className="min-w-0">
           <h3 className="text-[15px] font-semibold">{title}</h3>
           {subtitle && <p className="text-xs text-muted-foreground">{subtitle}</p>}
         </div>
       </div>
-      {action}
+      {action ? <div className="shrink-0">{action}</div> : null}
     </div>
   );
 }
