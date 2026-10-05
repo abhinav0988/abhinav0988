@@ -206,7 +206,7 @@ function WeakPointFormDialog({ open, onOpenChange, point }: { open: boolean; onO
   const [step, setStep] = useState(0);
   const { data: journals } = journalApi.useList({ limit: 50 });
   const { data: resources } = resourcesApi.useList({ limit: 100 });
-  const { data: tasks } = tasksApi.useList({ limit: 100, done: false });
+  const { data: tasks } = tasksApi.useList({ limit: 100, status: 'pending' });
   const { data: topics } = studyTopicsApi.useList({ limit: 100 });
 
   const defaults = formDefaults(
@@ -509,7 +509,7 @@ function WeakPointFormDialog({ open, onOpenChange, point }: { open: boolean; onO
 
 export function WeakPointsPage() {
   const confirm = useConfirm();
-  const { creating, setCreating } = useUrlDrawer();
+  const { creating, setCreating, close } = useUrlDrawer();
   const [tab, setTab] = useState('');
   const [editing, setEditing] = useState<WeakPoint | null>(null);
   const { data, isLoading, isError, error, refetch } = weakPointsApi.useList({ limit: 200 });
@@ -618,8 +618,8 @@ export function WeakPointsPage() {
         point={editing}
         onOpenChange={(o) => {
           if (!o) {
-            setCreating(false);
             setEditing(null);
+            close();
           }
         }}
       />

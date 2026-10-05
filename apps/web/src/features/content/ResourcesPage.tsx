@@ -368,7 +368,7 @@ function ResourceCard({ r, onOpen }: { r: Resource; onOpen: () => void }) {
 }
 
 export function ResourcesPage() {
-  const { selectedId, select, creating, setCreating } = useUrlDrawer();
+  const { selectedId, select, creating, setCreating, close } = useUrlDrawer();
   const [type, setType] = useState('');
   const [category, setCategory] = useState('');
   const [view, setView] = useState('');
@@ -471,8 +471,8 @@ export function ResourcesPage() {
         resource={editing}
         onOpenChange={(o) => {
           if (!o) {
-            setCreating(false);
             setEditing(null);
+            close();
           }
         }}
       />

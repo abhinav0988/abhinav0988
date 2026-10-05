@@ -1,12 +1,14 @@
 # ProgressStack — Complete Feature Analysis
 
 **Analysis date:** 2026-10-05 (UTC)  
-**Git commit:** local working tree — Full mockup fidelity expansion (Dev Dashboard + Add screens; migration `0007_mockup_fidelity`)  
+**Git commit:** baseline `46851f1` + master full-stack audit fixes (task `status` open-list exclusion, invalidation, A11Y, visual suite; migration `0008_task_status`)  
 **Environment analyzed:** Local repository source (apps/web, apps/api, packages/shared, D1 migrations, wrangler.jsonc, tests).  
 **Method:** Trace UI → React Query → `/api` client → Hono routes → Zod/shared schemas → Drizzle/D1/R2. Claims below reflect implemented code, not design intent.  
-**Prior docs consulted (supporting only):** `docs/FEATURES.md`, `docs/QA_MASTER_TEST_RECORD.md`, `docs/SECURITY.md`, `docs/OAUTH_SETUP.md`. Where they conflict with source, **source wins** (noted in §39 / gaps).
+**Prior docs consulted (supporting only):** `docs/FEATURES.md`, `docs/QA_MASTER_TEST_RECORD.md`, `docs/SECURITY.md`, `docs/OAUTH_SETUP.md`, `docs/MASTER_FULLSTACK_QA_REPORT.md`. Where they conflict with source, **source wins**.
 
 **Modules discovered:** ~28 user-facing feature areas across 20 SPA routes + auth routes, ~38 DB tables (+ FTS5 virtual table), and a Worker API with generic CRUD plus specialized aggregates.
+
+**Master audit (2026-10-05):** P0=0, P1=0 open, P2 fixed for cancelled-task open lists / pickers / reminders, Tasks status UX, A11Y-001 stability, visual key-page screenshots. Release: **READY WITH ACCEPTED ITEMS** (OAuth secrets, CSRF Origin allow-list, full 15×N visual matrix, some capped pickers). See `docs/MASTER_FULLSTACK_QA_REPORT.md`.
 
 ---
 
@@ -21,7 +23,7 @@ ProgressStack is a **monorepo SPA + Cloudflare Worker API**:
 | Frontend | React 19, Vite 8, React Router 7, TanStack Query 5, Tailwind 4, TipTap, Recharts, Radix, react-hook-form | `apps/web` |
 | Shared | Zod schemas, enums, labels, TypeScript types | `packages/shared` |
 | Backend | Hono on Cloudflare Workers (`nodejs_compat`) | `apps/api` |
-| Database | Cloudflare D1 (SQLite) via Drizzle ORM | `apps/api/src/db/schema.ts`, migrations `0000`–`0007` |
+| Database | Cloudflare D1 (SQLite) via Drizzle ORM | `apps/api/src/db/schema.ts`, migrations `0000`–`0008` |
 | Files | Cloudflare R2 (`FILES` binding) | `apps/api/src/routes/files.ts` |
 | Auth | HttpOnly cookie session (`ps_session`), PBKDF2 passwords, optional Google/GitHub OAuth | `auth.ts`, `oauth.ts`, `session.ts` |
 | Automation | Hourly cron (`0 * * * *`) | `apps/api/src/scheduled.ts`, `wrangler.jsonc` triggers |

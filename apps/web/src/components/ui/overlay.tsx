@@ -53,7 +53,10 @@ function DialogHeader({ title, description, icon }: { title: ReactNode; descript
           <DialogPrimitive.Description className="sr-only">{title}</DialogPrimitive.Description>
         )}
       </div>
-      <DialogPrimitive.Close className="rounded-lg p-1 text-muted-foreground hover:bg-muted hover:text-foreground">
+      <DialogPrimitive.Close
+        aria-label="Close"
+        className="rounded-lg p-1 text-muted-foreground hover:bg-muted hover:text-foreground"
+      >
         <X className="size-5" />
       </DialogPrimitive.Close>
     </div>

@@ -5,12 +5,20 @@ import type { AppEnv } from '../env';
 import { logActivity } from '../lib/activity';
 import { getOwned, registerCrud, type Row } from '../lib/crud';
 
-function syncTaskStatus(data: Row, isCreate: boolean): Row {
+function syncTaskStatus(data: Row, isCreate: boolean, existing?: Row): Row {
   const d = { ...data };
   if (d.status !== undefined) {
     d.done = d.status === 'complete';
   } else if (d.done !== undefined) {
-    d.status = (d.done ? 'complete' : 'pending') as TaskStatus;
+    if (d.done) {
+      d.status = 'complete' as TaskStatus;
+    } else if (existing?.status === 'cancel') {
+      // Keep cancelled: a bare done:false must not reopen cancel → pending.
+      d.status = 'cancel' as TaskStatus;
+      d.done = false;
+    } else {
+      d.status = 'pending' as TaskStatus;
+    }
   } else if (isCreate) {
     d.status = 'pending';
     d.done = false;
@@ -35,7 +43,7 @@ registerCrud(taskRoutes, {
   defaultDir: 'asc',
   titleOf: (r) => r.title,
   async prepare(c, data, existing) {
-    const d = syncTaskStatus(data as Row, !existing);
+    const d = syncTaskStatus(data as Row, !existing, existing);
     if (d.targetId) await getOwned(c, targets, d.targetId, 'target');
     return d;
   },

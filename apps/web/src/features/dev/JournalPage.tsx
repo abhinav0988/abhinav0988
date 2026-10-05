@@ -333,7 +333,7 @@ export function JournalPage() {
       },
       { replace: true },
     );
-  const { creating, setCreating } = useUrlDrawer();
+  const { creating, setCreating, close } = useUrlDrawer();
   const [category, setCategory] = useState('');
   const [q, setQ] = useState('');
   const [editing, setEditing] = useState<JournalEntry | null>(null);
@@ -454,8 +454,8 @@ export function JournalPage() {
         date={date}
         onOpenChange={(o) => {
           if (!o) {
-            setCreating(false);
             setEditing(null);
+            close();
           }
         }}
       />

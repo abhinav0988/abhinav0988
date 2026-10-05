@@ -257,10 +257,13 @@ meRoutes.get('/export', async (c) => {
   const format = c.req.query('format') ?? 'csv';
   const userId = c.get('userId');
 
+  const EXPORT_ROW_CAP = 10_000;
   if (format === 'json') {
     const dump: Record<string, unknown[]> = {};
     for (const [key, table] of Object.entries(EXPORTABLE)) {
-      const { results } = await c.env.DB.prepare(`SELECT * FROM ${table} WHERE user_id = ?`).bind(userId).all();
+      const { results } = await c.env.DB.prepare(`SELECT * FROM ${table} WHERE user_id = ? LIMIT ?`)
+        .bind(userId, EXPORT_ROW_CAP)
+        .all();
       dump[key] = results;
     }
     c.header('Content-Disposition', 'attachment; filename="progressstack-export.json"');
@@ -269,8 +272,10 @@ meRoutes.get('/export', async (c) => {
 
   const table = EXPORTABLE[entity];
   if (!table) throw notFound('Export entity');
-  const { results } = await c.env.DB.prepare(`SELECT * FROM ${table} WHERE user_id = ? ORDER BY created_at DESC`)
-    .bind(userId)
+  const { results } = await c.env.DB.prepare(
+    `SELECT * FROM ${table} WHERE user_id = ? ORDER BY created_at DESC LIMIT ?`,
+  )
+    .bind(userId, EXPORT_ROW_CAP)
     .all<Record<string, unknown>>();
   return c.body(toCsv(results), 200, {
     'Content-Type': 'text/csv; charset=utf-8',

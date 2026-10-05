@@ -42,8 +42,8 @@ dashboardRoutes.get('/', async (c) => {
     ).bind(userId, today, monthStart),
     DB.prepare('SELECT daily_study_goal_min AS goal FROM user_preferences WHERE user_id = ?').bind(userId),
     DB.prepare(
-      `SELECT id, title, category, priority, due_time AS dueTime, duration_min AS durationMin, done FROM tasks
-       WHERE user_id = ? AND due_date = ? ORDER BY COALESCE(due_time, '99:99'), created_at`,
+      `SELECT id, title, category, priority, due_time AS dueTime, duration_min AS durationMin, status, done FROM tasks
+       WHERE user_id = ? AND due_date = ? AND status != 'cancel' ORDER BY COALESCE(due_time, '99:99'), created_at`,
     ).bind(userId, today),
     DB.prepare(
       `SELECT category, SUM(duration_min) AS minutes FROM daily_logs WHERE user_id = ? AND log_date = ? GROUP BY category`,
@@ -168,10 +168,9 @@ dashboardRoutes.get('/dev', async (c) => {
     DB.prepare(
       "SELECT COALESCE(SUM(duration_min), 0) AS m FROM daily_logs WHERE user_id = ? AND log_date = ? AND category = 'study'",
     ).bind(userId, today),
-    DB.prepare('SELECT COUNT(*) AS total, COALESCE(SUM(done), 0) AS done FROM tasks WHERE user_id = ? AND due_date = ?').bind(
-      userId,
-      today,
-    ),
+    DB.prepare(
+      "SELECT COUNT(*) AS total, COALESCE(SUM(done), 0) AS done FROM tasks WHERE user_id = ? AND due_date = ? AND status != 'cancel'",
+    ).bind(userId, today),
     DB.prepare('SELECT COUNT(*) AS n FROM journal_entries WHERE user_id = ? AND entry_date = ?').bind(userId, today),
     DB.prepare(
       `SELECT COUNT(*) AS n FROM weak_point_logs WHERE user_id = ? AND created_at BETWEEN ? AND ?`,
@@ -186,7 +185,7 @@ dashboardRoutes.get('/dev', async (c) => {
       "SELECT COALESCE(SUM(duration_min), 0) AS m FROM daily_logs WHERE user_id = ? AND log_date BETWEEN ? AND ? AND category = 'study'",
     ).bind(userId, weekStart, today),
     DB.prepare(
-      'SELECT COALESCE(SUM(done), 0) AS n FROM tasks WHERE user_id = ? AND due_date BETWEEN ? AND ?',
+      "SELECT COALESCE(SUM(CASE WHEN status = 'complete' THEN 1 ELSE 0 END), 0) AS n FROM tasks WHERE user_id = ? AND due_date BETWEEN ? AND ? AND status != 'cancel'",
     ).bind(userId, weekStart, today),
     DB.prepare('SELECT COUNT(*) AS n FROM journal_entries WHERE user_id = ? AND entry_date BETWEEN ? AND ?').bind(
       userId,
@@ -220,13 +219,13 @@ dashboardRoutes.get('/dev', async (c) => {
                 COALESCE(next_review_date, '9999'), created_at LIMIT 5`,
     ).bind(userId),
     DB.prepare(
-      "SELECT id, title, priority, due_date AS dueDate, done FROM tasks WHERE user_id = ? AND done = 0 AND (due_date IS NULL OR due_date >= ?) ORDER BY COALESCE(due_date, '9999') LIMIT 5",
+      "SELECT id, title, priority, due_date AS dueDate, status, done FROM tasks WHERE user_id = ? AND status = 'pending' AND (due_date IS NULL OR due_date >= ?) ORDER BY COALESCE(due_date, '9999') LIMIT 5",
     ).bind(userId, today),
     DB.prepare(
-      "SELECT id, title, priority, due_date AS dueDate FROM tasks WHERE user_id = ? AND done = 0 AND due_date IS NOT NULL AND due_date < ? ORDER BY due_date LIMIT 5",
+      "SELECT id, title, priority, due_date AS dueDate, status FROM tasks WHERE user_id = ? AND status = 'pending' AND due_date IS NOT NULL AND due_date < ? ORDER BY due_date LIMIT 5",
     ).bind(userId, today),
     DB.prepare(
-      "SELECT id, title, priority, due_date AS dueDate FROM tasks WHERE user_id = ? AND done = 0 AND due_date = ? ORDER BY COALESCE(due_time, '99:99') LIMIT 5",
+      "SELECT id, title, priority, due_date AS dueDate, status FROM tasks WHERE user_id = ? AND status = 'pending' AND due_date = ? ORDER BY COALESCE(due_time, '99:99') LIMIT 5",
     ).bind(userId, today),
     DB.prepare(
       `SELECT id, title, next_review_date AS nextReviewDate, progress FROM weak_points
@@ -255,7 +254,7 @@ dashboardRoutes.get('/dev', async (c) => {
       today,
     ),
     DB.prepare(
-      'SELECT DISTINCT due_date AS date FROM tasks WHERE user_id = ? AND done = 1 AND due_date IS NOT NULL AND due_date BETWEEN ? AND ?',
+      "SELECT DISTINCT due_date AS date FROM tasks WHERE user_id = ? AND status = 'complete' AND due_date IS NOT NULL AND due_date BETWEEN ? AND ?",
     ).bind(userId, streakFromDate, today),
     DB.prepare(
       `SELECT cc.changed_at AS at,

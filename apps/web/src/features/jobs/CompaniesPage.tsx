@@ -63,7 +63,7 @@ function CompanyEditSheet({ company, onClose }: { company: Company | null; onClo
 export function CompaniesPage() {
   const navigate = useNavigate();
   const confirm = useConfirm();
-  const { selectedId, select, creating, setCreating } = useUrlDrawer();
+  const { selectedId, select, creating, setCreating, close } = useUrlDrawer();
   const [tab, setTab] = useState('');
   const [q, setQ] = useState('');
   const [sort, setSort] = useState('applied');
@@ -311,8 +311,8 @@ export function CompaniesPage() {
         application={editingApp}
         onOpenChange={(o) => {
           if (!o) {
-            setCreating(false);
             setEditingApp(null);
+            close();
           }
         }}
       />

@@ -29,7 +29,7 @@ const TABS = [
 export function ApplicationsPage() {
   const navigate = useNavigate();
   const confirm = useConfirm();
-  const { selectedId, select, creating, setCreating } = useUrlDrawer();
+  const { selectedId, select, creating, setCreating, close } = useUrlDrawer();
   const [searchParams] = useSearchParams();
   const [tab, setTab] = useState(() => searchParams.get('status') ?? '');
   const [q, setQ] = useState('');
@@ -211,7 +211,7 @@ export function ApplicationsPage() {
       <ApplicationCharts />
 
       <ApplicationDrawer id={selectedId} onClose={() => select(null)} onEdit={(a) => setEditing(a)} />
-      <ApplicationFormSheet open={creating || Boolean(editing)} application={editing} onOpenChange={(o) => { if (!o) { setCreating(false); setEditing(null); } }} />
+      <ApplicationFormSheet open={creating || Boolean(editing)} application={editing} onOpenChange={(o) => { if (!o) { setEditing(null); close(); } }} />
     </>
   );
 }

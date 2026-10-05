@@ -287,7 +287,7 @@ function TopicListRow({ t, onOpen, onEdit, onDelete }: { t: StudyTopic; onOpen: 
 export function StudyPlanPage() {
   const navigate = useNavigate();
   const confirm = useConfirm();
-  const { selectedId, select, creating, setCreating } = useUrlDrawer();
+  const { selectedId, select, creating, setCreating, close } = useUrlDrawer();
   const [status, setStatus] = useState('');
   const [category, setCategory] = useState('');
   const [q, setQ] = useState('');
@@ -400,8 +400,8 @@ export function StudyPlanPage() {
                 <li key={task.id} className="flex items-center gap-2 text-sm">
                   <Checkbox
                     checked={task.done}
-                    onChange={(e) => saveTask.mutate({ id: task.id, data: { done: e.target.checked } })}
-                    aria-label={`Mark ${task.title} done`}
+                    onChange={(e) => saveTask.mutate({ id: task.id, data: { status: e.target.checked ? 'complete' : 'pending' } })}
+                    aria-label={task.done ? `Mark ${task.title} pending` : `Mark ${task.title} complete`}
                   />
                   <span className={cn('flex-1 truncate', task.done && 'line-through text-muted-foreground')}>{task.title}</span>
                   <span className="text-xs text-muted-foreground">{task.durationMin ? fmtMinutes(task.durationMin) : ''}</span>
@@ -491,8 +491,8 @@ export function StudyPlanPage() {
         topic={editing}
         onOpenChange={(o) => {
           if (!o) {
-            setCreating(false);
             setEditing(null);
+            close();
           }
         }}
       />

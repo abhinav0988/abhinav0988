@@ -32,7 +32,8 @@ export function useUrlDrawer() {
     // Clearing always drops both keys so consecutive close calls cannot race and leave `?new=1` open.
     select: (id: string | null) => update(id ? { id, new: null } : { id: null, new: null }),
     creating,
-    setCreating: (v: boolean) => update(v ? { new: '1', id: null } : { new: null, id: null }),
+    // Turning create off must not clear `id` — pages that dismiss any drawer should call `close()`.
+    setCreating: (v: boolean) => update(v ? { new: '1', id: null } : { new: null }),
     close: () => update({ new: null, id: null }),
   };
 }

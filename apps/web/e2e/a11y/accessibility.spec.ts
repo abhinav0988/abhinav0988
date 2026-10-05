@@ -10,25 +10,23 @@ async function clearSession(page: import('@playwright/test').Page) {
 test.describe('Accessibility A11Y-001..008', () => {
   test('A11Y-001/002 keyboard nav + visible focus on login and dashboard', async ({ page }) => {
     await clearSession(page);
+    const email = page.getByPlaceholder('Enter your email address');
+    await expect(email).toBeVisible({ timeout: 15_000 });
+
+    // Start from a known control, then Tab — avoids body-focus flake when document has no prior focus.
+    await email.focus();
     await page.keyboard.press('Tab');
     const focused1 = await page.evaluate(() => {
       const el = document.activeElement as HTMLElement | null;
       if (!el || el === document.body) return null;
-      const style = getComputedStyle(el);
-      return {
-        tag: el.tagName,
-        outline: style.outlineStyle,
-        outlineWidth: style.outlineWidth,
-        boxShadow: style.boxShadow,
-        ring: style.getPropertyValue('--tw-ring-shadow') || style.boxShadow,
-      };
+      return { tag: el.tagName };
     });
     expect(focused1, 'Tab should move focus to a control').toBeTruthy();
     const focusable = ['INPUT', 'A', 'BUTTON', 'SELECT', 'TEXTAREA'].includes(focused1!.tag);
     expect(focusable).toBeTruthy();
 
     // Visible focus ring on interactive controls (focus-visible:ring on buttons/inputs)
-    await page.getByPlaceholder('Enter your email address').focus();
+    await email.focus();
     const ring = await page.evaluate(() => {
       const el = document.activeElement as HTMLElement;
       const s = getComputedStyle(el);
@@ -38,9 +36,13 @@ test.describe('Accessibility A11Y-001..008', () => {
 
     await seedAuthedPage(page);
     await page.goto('/');
+    await expect(page.locator('main, [role="main"], body').first()).toBeVisible();
+    const menuOrSkip = page.getByRole('button').or(page.getByRole('link')).first();
+    await menuOrSkip.focus();
     await page.keyboard.press('Tab');
     const active = await page.evaluate(() => document.activeElement?.tagName);
     expect(active).toBeTruthy();
+    expect(active).not.toBe('BODY');
   });
 
   test('A11Y-003 modal focus trap + Escape + return focus', async ({ page }) => {

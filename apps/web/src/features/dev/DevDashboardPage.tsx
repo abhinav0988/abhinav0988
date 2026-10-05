@@ -20,6 +20,7 @@ import { buttonVariants } from '@/components/ui/button';
 import { Card, CardHeader, EmptyState, Progress, Skeleton } from '@/components/ui/misc';
 import { StatusBadge } from '@/components/shared/badges';
 import { BarChart, DonutChart, HBarList } from '@/components/shared/charts';
+import { QueryError } from '@/components/shared/QueryState';
 import { StatCard } from '@/components/shared/StatCard';
 import { useAuth } from '@/features/auth/AuthProvider';
 
@@ -99,7 +100,7 @@ const QUICK_ACTIONS = [
 
 export function DevDashboardPage() {
   const { user } = useAuth();
-  const { data } = useApiQuery<DevDashboard>(['dashboard', 'dev'], '/dashboard/dev');
+  const { data, isError, error, refetch, isLoading } = useApiQuery<DevDashboard>(['dashboard', 'dev'], '/dashboard/dev');
 
   return (
     <div
@@ -117,7 +118,9 @@ export function DevDashboardPage() {
         </div>
       </div>
 
-      {!data ? (
+      {isError ? (
+        <QueryError error={error} onRetry={() => refetch()} />
+      ) : isLoading || !data ? (
         <div className="grid gap-3 sm:gap-4 lg:grid-cols-3">
           {Array.from({ length: 6 }).map((_, i) => (
             <Skeleton key={i} className="h-48" />

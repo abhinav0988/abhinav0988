@@ -80,8 +80,9 @@ documentRoutes.get('/', async (c) => {
     .select()
     .from(documents)
     .where(and(...conds))
-    .orderBy(desc(documents.createdAt));
-  return c.json({ items: rows });
+    .orderBy(desc(documents.createdAt))
+    .limit(200);
+  return c.json({ items: rows, total: rows.length });
 });
 
 documentRoutes.post('/', async (c) => {

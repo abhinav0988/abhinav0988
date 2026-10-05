@@ -12,7 +12,7 @@
 
 ## A. MASTER QA INVENTORY
 
-Counts every case ID in this file (sections 3–28). Statuses reflect API suites + Playwright browser E2E evidence as of 2026-10-05 (`pnpm test:e2e` — 34/34 passed).
+Counts every case ID in this file (sections 3–28). Statuses reflect API suites + Playwright browser E2E evidence as of 2026-10-05 (master full-stack audit). Latest API: **88** Vitest tests green; A11Y-001..008 + visual key-page suite green after P1/P2 fixes.
 
 | Metric | Count |
 |---|---:|
@@ -66,9 +66,9 @@ Cases actually exercised by `apps/api/test/qa-master.test.ts` (+ supporting unit
 | BLOCKED | 0 |
 | NOT TESTED (in that suite) | 0 |
 
-Supporting suites (`auth`, `account`, `dynamic`, `ownership`, `validation`, `lib`): 81 Vitest tests green (2026-10-05).
+Supporting suites (`auth`, `account`, `dynamic`, `ownership`, `validation`, `lib`, `mockup-fidelity`, `qa-master`): **88** Vitest tests green (2026-10-05 master audit). Includes task `status` sync + cancel exclusion from open lists.
 
-**Playwright browser E2E** (`apps/web/e2e`, Chromium): **34 passed / 0 failed** (2026-10-05). Covers smoke flows SMOKE-001..008, ERR-E2E-001..004, RESP viewport matrix (9 sizes), A11Y-001..008, PERF-001/005 evidence.
+**Playwright browser E2E** (`apps/web/e2e`, Chromium): A11Y-001..008 PASS (flake fixed); visual key-page suite PASS (`e2e/visual/fullstack-audit.spec.ts`); smoke + RESP matrix retained. Evidence PNGs: `test-results/fullstack-audit/after/`. See `docs/MASTER_FULLSTACK_QA_REPORT.md`.
 
 ---
 

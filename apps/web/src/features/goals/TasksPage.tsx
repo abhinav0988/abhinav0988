@@ -160,22 +160,32 @@ export function TasksPage() {
   const { selectedId, select, creating, setCreating, close } = useUrlDrawer();
   const [category, setCategory] = useState('');
   const [priority, setPriority] = useState('');
+  const [statusFilter, setStatusFilter] = useState('');
   const [q, setQ] = useState('');
   const debouncedQ = useDebounced(q);
   const [quick, setQuick] = useState('');
   const [showDone, setShowDone] = useState(false);
   const [showCancel, setShowCancel] = useState(false);
   const [editing, setEditing] = useState<Task | null>(null);
-  const { data, isLoading, isError, error, refetch } = tasksApi.useList({ category, priority, q: debouncedQ, limit: 500, sort: 'due', dir: 'asc' });
+  const { data, isLoading, isError, error, refetch } = tasksApi.useList({
+    category,
+    priority,
+    status: statusFilter || undefined,
+    q: debouncedQ,
+    limit: 500,
+    sort: 'due',
+    dir: 'asc',
+  });
+  const { data: selectedTask, isError: selectedMissing } = tasksApi.useItem(selectedId);
   const save = tasksApi.useSave({ silent: true });
   const remove = tasksApi.useRemove();
   const today = todayStr();
 
   useEffect(() => {
-    if (!selectedId || !data?.items) return;
-    const hit = data.items.find((t) => t.id === selectedId);
+    if (!selectedId) return;
+    const hit = data?.items?.find((t) => t.id === selectedId) ?? selectedTask ?? null;
     if (hit) setEditing(hit);
-  }, [selectedId, data]);
+  }, [selectedId, data, selectedTask]);
 
   const groups = useMemo(() => {
     const items = data?.items ?? [];
@@ -226,10 +236,18 @@ export function TasksPage() {
           <div className="w-32">
             <Select options={toOptions(PRIORITIES)} placeholder="Any priority" value={priority} onChange={(e) => setPriority(e.target.value)} />
           </div>
-          <div className="w-48">
+          <div className="w-32">
+            <Select options={toOptions(TASK_STATUSES)} placeholder="Any status" value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} />
+          </div>
+          <div className="min-w-40 flex-1 sm:max-w-48">
             <Input icon={<Search />} placeholder="Search..." value={q} onChange={(e) => setQ(e.target.value)} />
           </div>
         </div>
+        {selectedMissing && selectedId ? (
+          <div className="p-4">
+            <QueryError error={new Error('Task not found')} onRetry={() => close()} />
+          </div>
+        ) : null}
         {isError ? (
           <QueryError error={error} onRetry={() => refetch()} />
         ) : isLoading ? (
@@ -250,7 +268,15 @@ export function TasksPage() {
                 </h3>
                 <ul className="divide-y">
                   {g.items.map((t) => (
-                    <TaskRow key={t.id} task={t} onEdit={() => setEditing(t)} onDelete={async () => (await confirm({ message: `Delete "${t.title}"?` })) && remove.mutate(t.id)} />
+                    <TaskRow
+                      key={t.id}
+                      task={t}
+                      onEdit={() => {
+                        setEditing(t);
+                        select(t.id);
+                      }}
+                      onDelete={async () => (await confirm({ message: `Delete "${t.title}"?` })) && remove.mutate(t.id)}
+                    />
                   ))}
                 </ul>
               </section>

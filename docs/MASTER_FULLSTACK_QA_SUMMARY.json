@@ -1,0 +1,72 @@
+{
+  "title": "ProgressStack Master Full-Stack QA Summary",
+  "date": "2026-10-05",
+  "commitBefore": "46851f18804e6f6c67bcf6ddb70a9adfe029cd27",
+  "branch": "main",
+  "baseline": {
+    "typecheck": "PASS",
+    "unitApiTests": { "passed": 87, "failed": 0 },
+    "e2e": { "passed": 63, "failed": 1, "note": "A11Y-001 flake before fix" },
+    "build": "PASS",
+    "auditProd": "PASS — no known vulnerabilities"
+  },
+  "afterFixes": {
+    "typecheck": "PASS",
+    "unitApiTests": { "passed": 88, "failed": 0 },
+    "e2e": { "passed": 67, "failed": 0, "note": "includes visual suite + A11Y + RESP + smoke" },
+    "build": "PASS",
+    "auditProd": "PASS"
+  },
+  "counts": {
+    "frontendRoutes": 22,
+    "apiModules": 26,
+    "dbTablesApprox": 38,
+    "screenshotsAfter": 33,
+    "p0Before": 0,
+    "p1Before": 7,
+    "p2Before": 18,
+    "p3Before": 6,
+    "p0After": 0,
+    "p1After": 0,
+    "p2AfterFixed": 16,
+    "p2Accepted": 2,
+    "p3Accepted": 4
+  },
+  "issuesFixed": [
+    "TASK-OPEN-001",
+    "TASK-PICK-001",
+    "TASK-REMIND-001",
+    "A11Y-001",
+    "TASK-FILTER-001",
+    "INV-STUDY-001",
+    "A11Y-TASK-CHK-001",
+    "TASK-STATUS-TEST-001",
+    "VIS-AUDIT-001",
+    "PS-001",
+    "PS-003",
+    "PS-005",
+    "PS-006",
+    "PS-007",
+    "PS-008",
+    "PS-009",
+    "PS-010",
+    "PS-011",
+    "PS-013",
+    "PS-014",
+    "PS-015",
+    "PS-016",
+    "DOC-LIST-001",
+    "TAG-INV-001",
+    "PS-018"
+  ],
+  "accepted": [
+    "AUTH-020 OAuth live secrets not configured in this env",
+    "SEC-CSRF-001 No Origin allow-list; SameSite=Lax + same-origin SPA accepted",
+    "VIS-MATRIX-001 Full 15-viewport x all-routes PNG matrix not regenerated; representative 3 viewports + existing RESP suite",
+    "PICKER-LIMIT-001 Some relation pickers still use capped list limits (200/500) without server typeahead",
+    "PS-012 Weak Point link Entity ID inputs (typeahead deferred)",
+    "PS-017 Drizzle meta snapshots lag journal (document; regenerate later)"
+  ],
+  "releaseRecommendation": "READY WITH ACCEPTED ITEMS",
+  "deployed": false
+}

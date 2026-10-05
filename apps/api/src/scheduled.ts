@@ -62,7 +62,7 @@ export async function runScheduled(env: Bindings, nowMs = Date.now()) {
       `${insert}
        SELECT lower(hex(randomblob(16))), k.user_id, 'task_due', 'Task due today: ' || k.title, '/tasks',
               'task:' || k.id || ':' || k.due_date, ?1
-       FROM tasks k WHERE k.due_date = ?2 AND k.done = 0 AND ${enabled('k.user_id', 'taskReminders')}`,
+       FROM tasks k WHERE k.due_date = ?2 AND k.status = 'pending' AND ${enabled('k.user_id', 'taskReminders')}`,
     ).bind(nowMs, today),
     DB.prepare('DELETE FROM sessions WHERE expires_at < ?').bind(nowMs),
     DB.prepare('DELETE FROM rate_limits WHERE reset_at < ?').bind(nowMs),

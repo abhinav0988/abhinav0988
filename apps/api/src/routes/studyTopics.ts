@@ -94,8 +94,8 @@ studyTopicRoutes.get('/stats', async (c) => {
       `SELECT DISTINCT log_date AS date FROM daily_logs WHERE user_id = ? AND category = 'study' AND log_date BETWEEN ? AND ?`,
     ).bind(userId, streakWindowStart, today),
     DB.prepare(
-      `SELECT id, title, priority, due_date AS dueDate, due_time AS dueTime, duration_min AS durationMin FROM tasks
-       WHERE user_id = ? AND category = 'study' AND done = 0 AND (due_date IS NULL OR due_date >= ?)
+      `SELECT id, title, priority, due_date AS dueDate, due_time AS dueTime, duration_min AS durationMin, status FROM tasks
+       WHERE user_id = ? AND category = 'study' AND status = 'pending' AND (due_date IS NULL OR due_date >= ?)
        ORDER BY COALESCE(due_date, '9999'), COALESCE(due_time, '99:99') LIMIT 5`,
     ).bind(userId, today),
   ]);

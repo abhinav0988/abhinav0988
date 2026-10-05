@@ -4,6 +4,42 @@ import { signup } from './helpers';
 const today = () => new Date().toISOString().slice(0, 10);
 const shift = (days: number) => new Date(Date.now() + days * 86_400_000).toISOString().slice(0, 10);
 
+describe('tasks status', () => {
+  it('syncs status with done and excludes cancel from open dashboard lists', async () => {
+    const { client } = await signup();
+    const pending = await client.post('/tasks', { title: 'Pending task', dueDate: today(), status: 'pending' });
+    expect(pending.status).toBe(201);
+    expect(pending.json).toMatchObject({ status: 'pending', done: false });
+
+    const complete = await client.post('/tasks', { title: 'Done task', dueDate: today(), status: 'complete' });
+    expect(complete.json).toMatchObject({ status: 'complete', done: true });
+
+    const cancelled = await client.post('/tasks', { title: 'Cancelled task', dueDate: today(), status: 'cancel' });
+    expect(cancelled.json).toMatchObject({ status: 'cancel', done: false });
+
+    const viaDone = await client.patch(`/tasks/${pending.json.id}`, { done: true });
+    expect(viaDone.json).toMatchObject({ status: 'complete', done: true });
+
+    const keepCancel = await client.patch(`/tasks/${cancelled.json.id}`, { done: false });
+    expect(keepCancel.json).toMatchObject({ status: 'cancel', done: false });
+
+    const listed = await client.get('/tasks?status=cancel');
+    expect(listed.json.total).toBe(1);
+    expect(listed.json.items[0].title).toBe('Cancelled task');
+
+    const dash = await client.get('/dashboard');
+    const todayTitles = (dash.json.todayTasks ?? []).map((t: { title: string }) => t.title);
+    expect(todayTitles).not.toContain('Cancelled task');
+    expect(todayTitles).toContain('Done task');
+
+    const dev = await client.get('/dashboard/dev');
+    const upcomingTitles = (dev.json.upcomingTasks ?? []).map((t: { title: string }) => t.title);
+    expect(upcomingTitles).not.toContain('Cancelled task');
+    const focusText = (dev.json.todayFocus ?? []).map((f: { title: string }) => f.title).join('\n');
+    expect(focusText).not.toContain('Cancelled task');
+  });
+});
+
 describe('communication', () => {
   it('supports CRUD, filters, search and pagination for the session user', async () => {
     const { client } = await signup();

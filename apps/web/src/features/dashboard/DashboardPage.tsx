@@ -192,7 +192,11 @@ function TaskRow({ task }: { task: DashTask }) {
   const tone = (task.category && TASK_TONES[task.category]) || DEFAULT_TASK_TONE;
   return (
     <li className="flex items-center gap-3">
-      <Checkbox checked={task.done} onChange={(e) => save.mutate({ id: task.id, data: { done: e.target.checked } })} aria-label={`Mark ${task.title} done`} />
+      <Checkbox
+        checked={task.done}
+        onChange={(e) => save.mutate({ id: task.id, data: { status: e.target.checked ? 'complete' : 'pending' } })}
+        aria-label={task.done ? `Mark ${task.title} pending` : `Mark ${task.title} complete`}
+      />
       <span className="w-16 shrink-0 text-xs text-muted-foreground tabular-nums">{task.dueTime ? fmtTime(task.dueTime) : 'Anytime'}</span>
       <div className={cn('flex min-w-0 flex-1 items-center gap-2 rounded-lg border-l-[3px] px-3 py-1.5', tone.pill)}>
         <span className={cn('min-w-0 flex-1 truncate text-sm', task.done && 'text-muted-foreground line-through')}>{task.title}</span>

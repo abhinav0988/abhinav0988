@@ -43,6 +43,7 @@ import { Card, CardHeader, EmptyState, PillTabs, Skeleton, Switch, Tabs, TabsCon
 import { Dialog, DialogContent } from '@/components/ui/overlay';
 import { useConfirm } from '@/components/shared/confirm';
 import { formDefaults } from '@/components/shared/FormSheet';
+import { QueryError } from '@/components/shared/QueryState';
 import { PageHeader, StatCard } from '@/components/shared/StatCard';
 import { TagInput } from '@/components/shared/TagInput';
 import { toast } from 'sonner';
@@ -268,7 +269,7 @@ function EntryFormDialog({
   const { data: weakPoints } = weakPointsApi.useList({ limit: 100 });
   const { data: journals } = journalApi.useList({ limit: 50 });
   const { data: topics } = studyTopicsApi.useList({ limit: 100 });
-  const { data: tasks } = tasksApi.useList({ limit: 100, done: false });
+  const { data: tasks } = tasksApi.useList({ limit: 100, status: 'pending' });
 
   const defaults = formDefaults(entry, { ...EMPTY_DEFAULTS, kind: entry?.kind ?? defaultKind, entryDate: entry?.entryDate ?? todayStr() });
 
@@ -619,7 +620,7 @@ function EntryFormDialog({
 
 export function CommunicationPage() {
   const confirm = useConfirm();
-  const { creating, setCreating } = useUrlDrawer();
+  const { creating, setCreating, close } = useUrlDrawer();
   const [kind, setKind] = useState<CommunicationKind>('sentence');
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState<'all' | 'practice' | 'practiced' | 'favorites'>('all');
@@ -677,19 +678,14 @@ export function CommunicationPage() {
       </div>
 
       {(statsError || isError) && (
-        <div className="mb-4 rounded-xl border border-destructive/40 bg-destructive/5 p-3 text-sm">
-          Could not load communication data. {(error as Error)?.message}
-          <Button
-            size="sm"
-            variant="outline"
-            className="ml-3"
-            onClick={() => {
+        <div className="mb-4">
+          <QueryError
+            error={error ?? statsError}
+            onRetry={() => {
               refetch();
               refetchStats();
             }}
-          >
-            Retry
-          </Button>
+          />
         </div>
       )}
 
@@ -793,8 +789,8 @@ export function CommunicationPage() {
         defaultKind={kind}
         onOpenChange={(o) => {
           if (!o) {
-            setCreating(false);
             setEditing(null);
+            close();
           }
         }}
       />

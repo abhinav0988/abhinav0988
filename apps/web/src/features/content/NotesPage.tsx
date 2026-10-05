@@ -172,7 +172,7 @@ function NoteCard({ note, active, onClick }: { note: Note; active: boolean; onCl
 
 export function NotesPage() {
   const [params] = useSearchParams();
-  const { selectedId, select, creating, setCreating } = useUrlDrawer();
+  const { selectedId, select, creating, setCreating, close } = useUrlDrawer();
   const [category, setCategory] = useState('');
   const [q, setQ] = useState('');
   const debouncedQ = useDebounced(q);
@@ -257,7 +257,7 @@ export function NotesPage() {
                 note={null}
                 preset={preset}
                 onCreated={select}
-                onClose={() => setCreating(false)}
+                onClose={() => close()}
               />
             ) : selected ? (
               <NotePanel key={selected.id} note={selected} preset={preset} onCreated={() => {}} onClose={() => select(null)} />

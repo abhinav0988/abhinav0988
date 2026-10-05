@@ -537,7 +537,7 @@ function CodeChangeDrawer({ id, onClose, onEdit }: { id: string | null; onClose:
 
 export function CodeChangesPage() {
   const confirm = useConfirm();
-  const { selectedId, select, creating, setCreating } = useUrlDrawer();
+  const { selectedId, select, creating, setCreating, close } = useUrlDrawer();
   const [microserviceId, setMicroserviceId] = useState('');
   const [environment, setEnvironment] = useState('');
   const [status, setStatus] = useState('');
@@ -671,8 +671,8 @@ export function CodeChangesPage() {
         change={editing}
         onOpenChange={(o) => {
           if (!o) {
-            setCreating(false);
             setEditing(null);
+            close();
           }
         }}
       />

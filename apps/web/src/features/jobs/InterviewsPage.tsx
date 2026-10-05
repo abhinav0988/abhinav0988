@@ -234,7 +234,7 @@ function InterviewDrawer({ id, onClose, onEdit }: { id: string | null; onClose: 
 export function InterviewsPage() {
   const confirm = useConfirm();
   const [params] = useSearchParams();
-  const { selectedId, select, creating, setCreating } = useUrlDrawer();
+  const { selectedId, select, creating, setCreating, close } = useUrlDrawer();
   const [tab, setTab] = useState('');
   const [q, setQ] = useState('');
   const [page, setPage] = useState(1);
@@ -402,8 +402,8 @@ export function InterviewsPage() {
         presetApplicationId={params.get('applicationId')}
         onOpenChange={(o) => {
           if (!o) {
-            setCreating(false);
             setEditing(null);
+            close();
           }
         }}
       />

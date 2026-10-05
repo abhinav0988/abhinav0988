@@ -39,8 +39,8 @@ calendarRoutes.get('/', async (c) => {
        WHERE a.user_id = ? AND a.next_step_date BETWEEN ? AND ? AND a.status NOT IN ('rejected','withdrawn')`,
     ).bind(userId, from, to),
     DB.prepare(
-      `SELECT id, title, due_date AS date, due_time AS time, duration_min AS durationMin, done, category FROM tasks
-       WHERE user_id = ? AND due_date BETWEEN ? AND ?`,
+      `SELECT id, title, due_date AS date, due_time AS time, duration_min AS durationMin, status, done, category FROM tasks
+       WHERE user_id = ? AND due_date BETWEEN ? AND ? AND status != 'cancel'`,
     ).bind(userId, from, to),
     DB.prepare(
       `SELECT l.id, l.log_date AS date, l.start_time AS time, l.end_time AS endTime, l.description, t.name AS topic
@@ -126,7 +126,7 @@ calendarRoutes.get('/', async (c) => {
         time: r.time,
         startsAt: null,
         endsAt: null,
-        done: Boolean(r.done),
+        done: r.status === 'complete' || Boolean(r.done),
       });
     }
   }

@@ -186,7 +186,7 @@ export function DailyLogPage() {
       { replace: true },
     );
   const shift = (n: number) => setDate(format(addDays(parseISO(date), n), 'yyyy-MM-dd'));
-  const { creating, setCreating } = useUrlDrawer();
+  const { creating, setCreating, close } = useUrlDrawer();
   const [editing, setEditing] = useState<DailyLog | null>(null);
   const { data, isLoading, isError, error, refetch } = dailyLogsApi.useList({ logDate: date, sort: 'start', dir: 'asc', limit: 200 });
   const { data: tasks } = tasksApi.useList({ dueDate: date, sort: 'time', dir: 'asc', limit: 50 });
@@ -288,7 +288,11 @@ export function DailyLogPage() {
               {!tasks?.items.length && <p className="py-4 text-center text-sm text-muted-foreground">No tasks due this day.</p>}
               {tasks?.items.map((t) => (
                 <li key={t.id} className="flex items-center gap-3 py-1">
-                  <Checkbox checked={t.done} onChange={(e) => saveTask.mutate({ id: t.id, data: { done: e.target.checked } })} />
+                  <Checkbox
+                    checked={t.done}
+                    onChange={(e) => saveTask.mutate({ id: t.id, data: { status: e.target.checked ? 'complete' : 'pending' } })}
+                    aria-label={t.done ? `Mark ${t.title} pending` : `Mark ${t.title} complete`}
+                  />
                   <span className={cn('flex-1 truncate text-sm', t.done && 'text-muted-foreground line-through')}>{t.title}</span>
                   {t.dueTime && <span className="text-xs text-muted-foreground">{fmtTime(t.dueTime)}</span>}
                 </li>
@@ -325,8 +329,8 @@ export function DailyLogPage() {
         date={date}
         onOpenChange={(o) => {
           if (!o) {
-            setCreating(false);
             setEditing(null);
+            close();
           }
         }}
       />

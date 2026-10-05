@@ -11,6 +11,7 @@ import {
 import type { AppEnv } from '../env';
 import { getOwned, registerCrud, type Row } from '../lib/crud';
 import { addDays, todayIn } from '../lib/dates';
+import { assertOwnFileKey } from '../lib/http';
 import { streakFrom } from '../lib/streak';
 
 export const communicationRoutes = new Hono<AppEnv>();
@@ -127,11 +128,7 @@ registerCrud(communicationRoutes, {
     if (out.studyTopicId) await getOwned(c, studyTopics, out.studyTopicId, 'study topic');
     if (out.taskId) await getOwned(c, tasks, out.taskId, 'task');
     if (out.interviewId) await getOwned(c, interviews, out.interviewId, 'interview');
-    if (out.audioKey && !String(out.audioKey).startsWith(`${c.get('userId')}/`)) {
-      out.audioKey = null;
-      out.audioMime = null;
-      out.audioSize = null;
-    }
+    assertOwnFileKey(c.get('userId'), out.audioKey, 'audioKey');
     return out;
   },
 });

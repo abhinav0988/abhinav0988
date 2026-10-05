@@ -126,7 +126,7 @@ export function CalendarPage() {
   const selected = params.get('date') ?? todayStr();
   const [month, setMonth] = useState(() => startOfMonth(parseISO(selected)));
   const [types, setTypes] = useState<string[]>([...CALENDAR_FILTER_TYPES]);
-  const { creating, setCreating } = useUrlDrawer();
+  const { creating, setCreating, close } = useUrlDrawer();
   const [editing, setEditing] = useState<CalendarEventRow | null>(null);
 
   const days = useMemo(
@@ -168,7 +168,7 @@ export function CalendarPage() {
       case 'study':
         return navigate(`/daily-log?date=${it.date}`);
       case 'target':
-        return navigate('/targets');
+        return navigate(it.sourceId ? `/targets?id=${encodeURIComponent(it.sourceId)}` : '/targets');
       case 'study_topic':
         return navigate(`/study-plan?id=${it.sourceId}`);
       case 'event':
@@ -311,8 +311,8 @@ export function CalendarPage() {
         date={selected}
         onOpenChange={(o) => {
           if (!o) {
-            setCreating(false);
             setEditing(null);
+            close();
           }
         }}
       />

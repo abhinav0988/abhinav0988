@@ -149,7 +149,7 @@ function TargetFormSheet({ open, onOpenChange, target }: { open: boolean; onOpen
 
 export function TargetsPage() {
   const confirm = useConfirm();
-  const { creating, setCreating, close } = useUrlDrawer();
+  const { selectedId, select, creating, setCreating, close } = useUrlDrawer();
   const [tab, setTab] = useState('');
   const [category, setCategory] = useState('');
   const [q, setQ] = useState('');
@@ -157,9 +157,15 @@ export function TargetsPage() {
   const [editing, setEditing] = useState<TargetRow | null>(null);
   const [selectedRows, setSelectedRows] = useState<string[]>([]);
   const { data, isLoading, isError, error, refetch } = targetsApi.useList({ category, q: debouncedQ, limit: 500 });
+  const { data: selectedTarget } = targetsApi.useItem(selectedId);
   const save = targetsApi.useSave({ silent: true });
   const remove = targetsApi.useRemove();
   const all = useMemo(() => (data?.items ?? []) as TargetRow[], [data]);
+  useEffect(() => {
+    if (!selectedId) return;
+    const hit = all.find((t) => t.id === selectedId) ?? (selectedTarget as TargetRow | undefined);
+    if (hit) setEditing(hit);
+  }, [selectedId, all, selectedTarget]);
   const editingLive = editing ? (all.find((t) => t.id === editing.id) ?? editing) : null;
   const rows = tab ? all.filter((t) => t.status === tab) : all;
   const count = (s: string) => all.filter((t) => t.status === s).length;
@@ -240,7 +246,7 @@ export function TargetsPage() {
       cell: (t) => (
         <RowMenu
           actions={[
-            { label: 'Edit', icon: <Pencil />, onClick: () => setEditing(t) },
+            { label: 'Edit', icon: <Pencil />, onClick: () => { setEditing(t); select(t.id); } },
             { label: 'Mark Completed', icon: <CheckCircle2 />, onClick: () => save.mutate({ id: t.id, data: { status: 'completed' } }) },
             { label: 'Delete', icon: <Trash2 />, destructive: true, onClick: async () => (await confirm({ message: `Delete "${t.title}"?` })) && remove.mutate(t.id) },
           ]}
@@ -290,7 +296,7 @@ export function TargetsPage() {
           loading={isLoading}
           error={isError ? error : undefined}
           onRetry={() => refetch()}
-          onRowClick={setEditing}
+          onRowClick={(t) => { setEditing(t); select(t.id); }}
           empty={<EmptyState icon={<Flag />} title="No targets" description="Create a target like 'Apply to 30 companies this month'." />}
         />
       </Card>
