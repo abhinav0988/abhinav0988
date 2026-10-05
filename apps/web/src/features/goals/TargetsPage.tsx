@@ -1,5 +1,7 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useId, useMemo, useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
+import { Controller, useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
 import { AlertTriangle, CheckCircle2, Clock, Flag, Minus, Pencil, Plus, Search, Target as TargetIcon, Trash2, X, Zap } from 'lucide-react';
 import { PRIORITIES, TARGET_CATEGORIES, TARGET_PERIODS, TARGET_STATUSES, TARGET_TYPES, labelOf, targetSchema, type Target, type TargetMilestone } from '@progressstack/shared';
 import { api } from '@/lib/api';
@@ -10,13 +12,15 @@ import { useDebounced } from '@/lib/useDebounced';
 import { useUrlDrawer } from '@/lib/useUrlState';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
-import { Checkbox, Input, Select, toOptions } from '@/components/ui/form';
-import { Card, CardHeader, EmptyState, PillTabs, Progress } from '@/components/ui/misc';
+import { Checkbox, Field, Input, Select, Textarea, toOptions } from '@/components/ui/form';
+import { Card, CardHeader, EmptyState, PillTabs, Progress, Switch } from '@/components/ui/misc';
+import { Sheet } from '@/components/ui/overlay';
 import { Badge, StatusBadge, TagList } from '@/components/shared/badges';
 import { BarChart, DonutChart } from '@/components/shared/charts';
 import { useConfirm } from '@/components/shared/confirm';
 import { DataTable, RowMenu, type Column } from '@/components/shared/DataTable';
-import { FormSheet, formDefaults, type FieldDef } from '@/components/shared/FormSheet';
+import { formDefaults } from '@/components/shared/FormSheet';
+import { TagInput } from '@/components/shared/TagInput';
 import { PageHeader, StatCard } from '@/components/shared/StatCard';
 
 type TargetRow = Target & { storedStatus?: string };
@@ -84,25 +88,9 @@ function TargetMilestones({ target }: { target: TargetRow }) {
   );
 }
 
-const FIELDS: FieldDef[] = [
-  { name: 'title', label: 'Target Title', required: true, placeholder: 'e.g. Apply to 30 companies' },
-  { name: 'category', label: 'Category', type: 'select', required: true, options: toOptions(TARGET_CATEGORIES), span: 1 },
-  { name: 'period', label: 'Period', type: 'select', options: toOptions(TARGET_PERIODS), span: 1 },
-  { name: 'type', label: 'Measure', type: 'radio', options: toOptions(TARGET_TYPES), span: 1 },
-  { name: 'targetValue', label: 'Target Value', type: 'number', required: true, span: 1, step: '0.5' },
-  { name: 'autoTrack', label: 'Auto-track progress from my logs, applications and interviews', type: 'switch' },
-  { name: 'currentValue', label: 'Current Value', type: 'number', span: 1, step: '0.5', hidden: (v) => Boolean(v.autoTrack) },
-  { name: 'priority', label: 'Priority', type: 'select', options: toOptions(PRIORITIES), span: 1 },
-  { name: 'startDate', label: 'Start Date', type: 'date', required: true, span: 1 },
-  { name: 'targetDate', label: 'Deadline', type: 'date', required: true, span: 1 },
-  { name: 'status', label: 'Status', type: 'select', required: true, options: toOptions(TARGET_STATUSES), span: 1 },
-  { name: 'description', label: 'Description', type: 'textarea', optional: true },
-  { name: 'tags', label: 'Tags', type: 'tags', optional: true },
-  { name: 'notes', label: 'Notes', type: 'textarea', optional: true },
-];
-
 function TargetFormSheet({ open, onOpenChange, target }: { open: boolean; onOpenChange: (o: boolean) => void; target?: TargetRow | null }) {
   const save = targetsApi.useSave();
+  const formId = useId();
   const today = todayStr();
   const defaults = formDefaults(target ? { ...target, status: target.storedStatus ?? target.status } : null, {
     title: '',
@@ -120,26 +108,42 @@ function TargetFormSheet({ open, onOpenChange, target }: { open: boolean; onOpen
     tags: [],
     notes: '',
   });
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const form = useForm<any>({ resolver: zodResolver(targetSchema as any), defaultValues: defaults });
+  const { register, control, handleSubmit, formState, reset, setError, watch } = form;
+  const autoTrack = Boolean(watch('autoTrack'));
+  useEffect(() => {
+    if (open) reset(defaults);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open, target?.id]);
+  const errorOf = (name: string) => formState.errors[name]?.message ? String(formState.errors[name].message) : undefined;
+  const submit = handleSubmit(async (data) => {
+    try {
+      await save.mutateAsync({ id: target?.id, data });
+      onOpenChange(false);
+    } catch (error) {
+      const fields = error instanceof Error && 'fields' in error ? (error as { fields?: Record<string, string[]> }).fields : undefined;
+      for (const [name, messages] of Object.entries(fields ?? {})) if (messages[0]) setError(name, { message: messages[0] });
+    }
+  });
   return (
-    <FormSheet
+    <Sheet
       open={open}
       onOpenChange={onOpenChange}
       title="Add / Edit Target"
-      description="Auto-tracked targets count job-search applications, interviews, and study hours/sessions in the date range."
+      description="Set measurable goals and track your progress automatically."
       icon={<TargetIcon />}
-      schema={targetSchema}
-      fields={FIELDS}
-      defaultValues={defaults}
-      loading={save.isPending}
-      submitLabel={target ? 'Save Changes' : 'Add Target'}
-      className="sm:max-w-[380px]"
-      onSubmit={async (data) => {
-        await save.mutateAsync({ id: target?.id, data });
-        onOpenChange(false);
-      }}
+      className="sm:max-w-[520px]"
+      footer={<><Button variant="outline" onClick={() => onOpenChange(false)}>Cancel</Button><Button form={formId} type="submit" variant="gradient" loading={save.isPending}><Plus /> {target ? 'Save Changes' : 'Add Target'}</Button></>}
     >
-      {target?.id ? <TargetMilestones target={target} /> : null}
-    </FormSheet>
+      {open && <form id={formId} onSubmit={submit} className="space-y-6">
+        <section className="space-y-3"><p className="text-sm font-semibold">1. Basic Information</p><Field label="Target Title" required error={errorOf('title')}><Input placeholder="e.g. Apply to 30 companies" {...register('title')} /></Field><div className="grid grid-cols-2 gap-3"><Field label="Category" required><Select options={toOptions(TARGET_CATEGORIES)} {...register('category')} /></Field><Field label="Period" required><Select options={toOptions(TARGET_PERIODS)} {...register('period')} /></Field></div></section>
+        <section className="space-y-3 border-t pt-5"><p className="text-sm font-semibold">2. Measurement & Progress</p><div className="grid grid-cols-2 gap-3"><Field label="Measure" required><Controller name="type" control={control} render={({ field }) => <div className="grid grid-cols-2 gap-2"><Button type="button" variant={field.value === 'count' ? 'gradient' : 'outline'} onClick={() => field.onChange('count')}># Count</Button><Button type="button" variant={field.value === 'hours' ? 'gradient' : 'outline'} onClick={() => field.onChange('hours')}>Hours</Button></div>} /></Field><Field label="Target Value" required error={errorOf('targetValue')}><Input type="number" min={0} step="0.5" placeholder="e.g. 30" {...register('targetValue')} /></Field></div><Controller name="autoTrack" control={control} render={({ field }) => <label className="flex cursor-pointer items-center gap-3 rounded-xl bg-primary/5 p-3 text-sm"><Switch checked={Boolean(field.value)} onCheckedChange={field.onChange} /><span><b className="block">Auto-track progress from my logs, applications and interviews</b><span className="text-xs text-muted-foreground">Updates progress from activity in this target’s date range.</span></span></label>} />{!autoTrack && <Field label="Current Value"><Input type="number" min={0} step="0.5" {...register('currentValue')} /></Field>}</section>
+        <section className="space-y-3 border-t pt-5"><p className="text-sm font-semibold">3. Timeline & Status</p><div className="grid grid-cols-2 gap-3"><Field label="Start Date" required error={errorOf('startDate')}><Input type="date" {...register('startDate')} /></Field><Field label="Deadline" required error={errorOf('targetDate')}><Input type="date" {...register('targetDate')} /></Field><Field label="Priority"><Select options={toOptions(PRIORITIES)} {...register('priority')} /></Field><Field label="Status" required><Select options={toOptions(TARGET_STATUSES)} {...register('status')} /></Field></div></section>
+        <section className="space-y-3 border-t pt-5"><p className="text-sm font-semibold">4. Additional Details</p><Field label="Description" hint="Optional"><Textarea rows={3} placeholder="Add a description for this target..." {...register('description')} /></Field><Field label="Tags" hint="Optional"><Controller name="tags" control={control} render={({ field }) => <TagInput value={field.value ?? []} onChange={field.onChange} />} /></Field><Field label="Notes" hint="Optional"><Textarea rows={3} placeholder="Any additional notes, strategy, or key points..." {...register('notes')} /></Field></section>
+        {target?.id && <TargetMilestones target={target} />}
+      </form>}
+    </Sheet>
   );
 }
 

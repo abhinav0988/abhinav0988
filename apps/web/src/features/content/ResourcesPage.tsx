@@ -1,5 +1,6 @@
-import { useRef, useState } from 'react';
-import type { UseFormReturn } from 'react-hook-form';
+import { useEffect, useId, useRef, useState } from 'react';
+import { Controller, useForm, type UseFormReturn } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
 import { toast } from 'sonner';
 import {
   Bookmark,
@@ -32,12 +33,13 @@ import { resourcesApi, studyTopicsApi } from '@/lib/resources';
 import { useUrlDrawer } from '@/lib/useUrlState';
 import { cn } from '@/lib/utils';
 import { Button, buttonVariants } from '@/components/ui/button';
-import { Input, Select, toOptions } from '@/components/ui/form';
+import { Field, Input, Select, Textarea, toOptions } from '@/components/ui/form';
 import { Card, EmptyState, PillTabs, Skeleton } from '@/components/ui/misc';
 import { Sheet } from '@/components/ui/overlay';
 import { StatusBadge, TagList } from '@/components/shared/badges';
 import { useConfirm } from '@/components/shared/confirm';
-import { FormSheet, formDefaults, type FieldDef } from '@/components/shared/FormSheet';
+import { formDefaults } from '@/components/shared/FormSheet';
+import { TagInput } from '@/components/shared/TagInput';
 import { QueryError } from '@/components/shared/QueryState';
 import { PageHeader } from '@/components/shared/StatCard';
 
@@ -95,22 +97,10 @@ function FileUploadField({ form }: { form: UseFormReturn<any> }) {
   );
 }
 
-const FIELDS: FieldDef[] = [
-  { name: 'title', label: 'Title', required: true, placeholder: 'e.g. Designing Data-Intensive Applications' },
-  { name: 'type', label: 'Type', type: 'select', required: true, options: toOptions(RESOURCE_TYPES), span: 1 },
-  { name: 'category', label: 'Category', type: 'select', options: toOptions(RESOURCE_CATEGORIES), span: 1 },
-  { name: 'url', label: 'URL', type: 'url', placeholder: 'https://...', icon: <Link2 />, optional: true },
-  { name: 'r2Key', type: 'custom', render: (form) => <FileUploadField form={form} /> },
-  { name: 'durationMin', label: 'Duration (minutes)', type: 'number', span: 1, hidden: (v) => v.type !== 'video' },
-  { name: 'pages', label: 'Pages', type: 'number', span: 1, hidden: (v) => v.type !== 'pdf' && v.type !== 'article' },
-  { name: 'thumbnailUrl', label: 'Thumbnail URL', type: 'url', optional: true },
-  { name: 'description', label: 'Description', type: 'textarea', optional: true },
-  { name: 'tags', label: 'Tags', type: 'tags', optional: true },
-  { name: 'notes', label: 'Notes', type: 'textarea', optional: true },
-];
-
 function ResourceFormSheet({ open, onOpenChange, resource }: { open: boolean; onOpenChange: (o: boolean) => void; resource?: Resource | null }) {
   const save = resourcesApi.useSave();
+  const { data: topics } = studyTopicsApi.useList({ limit: 200, sort: 'name', dir: 'asc' });
+  const formId = useId();
   const defaults = formDefaults(resource, {
     title: '',
     type: 'article',
@@ -124,23 +114,95 @@ function ResourceFormSheet({ open, onOpenChange, resource }: { open: boolean; on
     tags: [],
     notes: '',
   });
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const form = useForm<any>({ resolver: zodResolver(resourceSchema as any), defaultValues: defaults });
+  const { register, control, handleSubmit, formState, reset, setError, watch } = form;
+  const [includeStudyPlan, setIncludeStudyPlan] = useState(Boolean(resource?.topicId));
+
+  useEffect(() => {
+    if (open) {
+      reset(defaults);
+      setIncludeStudyPlan(Boolean(resource?.topicId));
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open, resource?.id]);
+
+  const errorOf = (name: string) => {
+    const error = formState.errors[name];
+    return error?.message ? String(error.message) : undefined;
+  };
+
+  const submit = handleSubmit(async (data) => {
+    try {
+      if (!includeStudyPlan) data.topicId = null;
+      await save.mutateAsync({ id: resource?.id, data });
+      onOpenChange(false);
+    } catch (error) {
+      if (error instanceof Error && 'fields' in error) {
+        const fields = (error as { fields?: Record<string, string[]> }).fields;
+        for (const [name, messages] of Object.entries(fields ?? {})) if (messages[0]) setError(name, { message: messages[0] });
+      }
+    }
+  });
+
   return (
-    <FormSheet
+    <Sheet
       open={open}
       onOpenChange={onOpenChange}
       title={resource ? 'Edit Resource' : 'Add Resource'}
+      description="Save a learning resource to your collection."
       icon={<BookOpen />}
-      schema={resourceSchema}
-      fields={FIELDS}
-      defaultValues={defaults}
-      loading={save.isPending}
-      submitLabel={resource ? 'Save Changes' : 'Add Resource'}
-      className="sm:max-w-[380px]"
-      onSubmit={async (data) => {
-        await save.mutateAsync({ id: resource?.id, data });
-        onOpenChange(false);
-      }}
-    />
+      className="sm:max-w-[500px]"
+      footer={
+        <>
+          <Button variant="outline" onClick={() => onOpenChange(false)}>Cancel</Button>
+          <Button type="submit" form={formId} variant="gradient" loading={save.isPending}><Plus /> {resource ? 'Save Changes' : 'Add Resource'}</Button>
+        </>
+      }
+    >
+      {open && (
+        <form id={formId} onSubmit={submit} className="space-y-6">
+          <section className="space-y-3">
+            <div><p className="text-sm font-semibold">1. Basic Information</p><p className="text-xs text-muted-foreground">Describe what you want to save.</p></div>
+            <Field label="Title" required error={errorOf('title')}><Input placeholder="e.g. Node.js Crash Course (2024)" {...register('title')} /></Field>
+            <div className="grid grid-cols-2 gap-3">
+              <Field label="Type" required error={errorOf('type')}><Select options={toOptions(RESOURCE_TYPES)} {...register('type')} /></Field>
+              <Field label="Category" error={errorOf('category')}><Select options={toOptions(RESOURCE_CATEGORIES)} placeholder="Select category" {...register('category')} /></Field>
+            </div>
+            <Field label="Description" hint="Optional" error={errorOf('description')}><Textarea rows={3} maxLength={2000} placeholder="Write a short description about this resource..." {...register('description')} /></Field>
+          </section>
+
+          <section className="space-y-3 border-t pt-5">
+            <div><p className="text-sm font-semibold">2. Source & File</p><p className="text-xs text-muted-foreground">Use a link, upload a file, or keep both.</p></div>
+            <Field label="URL" hint="Optional" error={errorOf('url')}><Input type="url" icon={<Link2 />} placeholder="https://..." {...register('url')} /></Field>
+            <FileUploadField form={form} />
+            <Field label="Thumbnail URL" hint="Optional" error={errorOf('thumbnailUrl')}><Input type="url" placeholder="https://..." {...register('thumbnailUrl')} /></Field>
+          </section>
+
+          <section className="space-y-3 border-t pt-5">
+            <div><p className="text-sm font-semibold">3. Learning Details</p><p className="text-xs text-muted-foreground">Track the resource in a useful, lightweight way.</p></div>
+            <div className="grid grid-cols-2 gap-3">
+              <Field label="Duration (minutes)" hint="Optional" error={errorOf('durationMin')}><Input type="number" min={0} placeholder="e.g. 85" {...register('durationMin')} /></Field>
+              <Field label="Pages" hint="Optional" error={errorOf('pages')}><Input type="number" min={0} placeholder="e.g. 42" {...register('pages')} /></Field>
+              <Field label="Status"><Controller name="isRead" control={control} render={({ field }) => <Select options={[{ value: 'false', label: 'To Read' }, { value: 'true', label: 'Read' }]} value={String(Boolean(field.value))} onChange={(e) => field.onChange(e.target.value === 'true')} />} /></Field>
+              <Field label="Favorite"><Controller name="bookmarked" control={control} render={({ field }) => <button type="button" onClick={() => field.onChange(!field.value)} className={cn('flex h-10 w-full items-center gap-2 rounded-xl border px-3 text-sm', field.value ? 'border-amber-400 bg-amber-50 text-amber-700 dark:bg-amber-500/10 dark:text-amber-300' : 'border-input')}><Bookmark className={cn('size-4', field.value && 'fill-current')} /> {field.value ? 'Saved as favorite' : 'Mark as favorite'}</button>} /></Field>
+            </div>
+          </section>
+
+          <section className="space-y-3 border-t pt-5">
+            <div><p className="text-sm font-semibold">4. Related Learning</p><p className="text-xs text-muted-foreground">Optionally link this resource to a study topic you own.</p></div>
+            <label className="flex cursor-pointer items-center gap-2 text-sm"><input type="checkbox" checked={includeStudyPlan} onChange={(e) => setIncludeStudyPlan(e.target.checked)} className="size-4 accent-[var(--primary)]" /> Add to Study Plan</label>
+            {includeStudyPlan && <Field label="Study Topic" hint="Optional" error={errorOf('topicId')}><Select options={(topics?.items ?? []).map((topic) => ({ value: topic.id, label: topic.name }))} placeholder="Select topic" {...register('topicId')} /></Field>}
+          </section>
+
+          <section className="space-y-3 border-t pt-5">
+            <div><p className="text-sm font-semibold">5. Organization</p><p className="text-xs text-muted-foreground">Add labels and private notes for later.</p></div>
+            <Field label="Tags" hint="Optional" error={errorOf('tags')}><Controller name="tags" control={control} render={({ field }) => <TagInput value={field.value ?? []} onChange={field.onChange} />} /></Field>
+            <Field label="Notes" hint="Optional" error={errorOf('notes')}><Textarea rows={3} maxLength={500} placeholder="Any additional notes, thoughts, or key takeaways..." {...register('notes')} /></Field>
+          </section>
+        </form>
+      )}
+    </Sheet>
   );
 }
 

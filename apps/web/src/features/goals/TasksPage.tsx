@@ -1,4 +1,6 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useId, useMemo, useState } from 'react';
+import { Controller, useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
 import { AlertTriangle, CalendarDays, CheckCircle2, ListTodo, Pencil, Plus, Search, Trash2 } from 'lucide-react';
 import { PRIORITIES, TASK_CATEGORIES, taskSchema, type Task } from '@progressstack/shared';
 import { fmtMinutes, fmtTime, relativeDay, todayStr } from '@/lib/format';
@@ -7,44 +9,41 @@ import { useDebounced } from '@/lib/useDebounced';
 import { useUrlDrawer } from '@/lib/useUrlState';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
-import { Checkbox, Input, Select, toOptions } from '@/components/ui/form';
+import { Checkbox, Field, Input, Select, toOptions } from '@/components/ui/form';
 import { Card, EmptyState, Skeleton } from '@/components/ui/misc';
+import { Sheet } from '@/components/ui/overlay';
 import { StatusBadge } from '@/components/shared/badges';
 import { useConfirm } from '@/components/shared/confirm';
-import { FormSheet, formDefaults, type FieldDef } from '@/components/shared/FormSheet';
+import { formDefaults } from '@/components/shared/FormSheet';
 import { QueryError } from '@/components/shared/QueryState';
 import { PageHeader, StatCard } from '@/components/shared/StatCard';
 
 function TaskFormSheet({ open, onOpenChange, task }: { open: boolean; onOpenChange: (o: boolean) => void; task?: Task | null }) {
   const save = tasksApi.useSave();
   const { data: targets } = targetsApi.useList({ limit: 200 });
-  const fields: FieldDef[] = [
-    { name: 'title', label: 'Title', required: true, placeholder: 'e.g. Follow up with Google recruiter' },
-    { name: 'category', label: 'Category', type: 'select', options: toOptions(TASK_CATEGORIES), span: 1 },
-    { name: 'priority', label: 'Priority', type: 'select', options: toOptions(PRIORITIES), span: 1 },
-    { name: 'dueDate', label: 'Due Date', type: 'date', span: 1 },
-    { name: 'dueTime', label: 'Time', type: 'time', span: 1 },
-    { name: 'durationMin', label: 'Duration (minutes)', type: 'number', span: 1, step: '5' },
-    { name: 'targetId', label: 'Linked Target', type: 'select', options: (targets?.items ?? []).map((t) => ({ value: t.id, label: t.title })), placeholder: 'None', span: 1 },
-    { name: 'done', label: 'Completed', type: 'checkbox' },
-  ];
+  const formId = useId();
   const defaults = formDefaults(task, { title: '', category: '', priority: 'medium', dueDate: todayStr(), dueTime: '', durationMin: '', targetId: '', done: false });
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const form = useForm<any>({ resolver: zodResolver(taskSchema as any), defaultValues: defaults });
+  const { register, control, handleSubmit, formState, reset } = form;
+  useEffect(() => { if (open) reset(defaults); /* eslint-disable-next-line react-hooks/exhaustive-deps */ }, [open, task?.id]);
+  const errorOf = (name: string) => formState.errors[name]?.message ? String(formState.errors[name].message) : undefined;
   return (
-    <FormSheet
+    <Sheet
       open={open}
       onOpenChange={onOpenChange}
       title={task ? 'Edit Task' : 'Add Task'}
+      description="Create a new task to keep track of your work."
       icon={<ListTodo />}
-      schema={taskSchema}
-      fields={fields}
-      defaultValues={defaults}
-      loading={save.isPending}
-      submitLabel={task ? 'Save Changes' : 'Add Task'}
-      onSubmit={async (data) => {
-        await save.mutateAsync({ id: task?.id, data });
-        onOpenChange(false);
-      }}
-    />
+      className="sm:max-w-[460px]"
+      footer={<><Button variant="outline" onClick={() => onOpenChange(false)}>Cancel</Button><Button form={formId} type="submit" variant="gradient" loading={save.isPending}><Plus /> {task ? 'Save Changes' : 'Add Task'}</Button></>}
+    >
+      {open && <form id={formId} onSubmit={handleSubmit(async (data) => { await save.mutateAsync({ id: task?.id, data }); onOpenChange(false); })} className="space-y-6">
+        <section className="space-y-3 rounded-2xl border p-4"><p className="text-sm font-semibold">Basic Information</p><Field label="Title" required error={errorOf('title')}><Input placeholder="e.g. Follow up with Google recruiter" {...register('title')} /></Field><div className="grid grid-cols-2 gap-3"><Field label="Category"><Select options={toOptions(TASK_CATEGORIES)} placeholder="Select category" {...register('category')} /></Field><Field label="Priority"><Select options={toOptions(PRIORITIES)} {...register('priority')} /></Field></div></section>
+        <section className="space-y-3 rounded-2xl border p-4"><p className="text-sm font-semibold">Schedule</p><div className="grid grid-cols-2 gap-3"><Field label="Due Date"><Input type="date" {...register('dueDate')} /></Field><Field label="Time"><Input type="time" {...register('dueTime')} /></Field><Field label="Duration (minutes)"><Input type="number" min={0} step="5" placeholder="e.g. 30" {...register('durationMin')} /></Field><Field label="Linked Target"><Select options={(targets?.items ?? []).map((t) => ({ value: t.id, label: t.title }))} placeholder="None" {...register('targetId')} /></Field></div></section>
+        <section className="rounded-2xl border p-4"><Controller name="done" control={control} render={({ field }) => <label className="flex cursor-pointer items-center gap-3 text-sm"><Checkbox checked={Boolean(field.value)} onChange={(e) => field.onChange(e.target.checked)} /><span><b className="block">Mark as completed</b><span className="text-xs text-muted-foreground">Set this if the task is already done.</span></span></label>} /></section>
+      </form>}
+    </Sheet>
   );
 }
 

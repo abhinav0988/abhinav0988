@@ -8,7 +8,7 @@ import { useDebounced } from '@/lib/useDebounced';
 import { useUrlDrawer } from '@/lib/useUrlState';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
-import { Input, Select, toOptions } from '@/components/ui/form';
+import { Field, Input, Select, toOptions } from '@/components/ui/form';
 import { Card, EmptyState, Skeleton } from '@/components/ui/misc';
 import { StatusBadge, TagList } from '@/components/shared/badges';
 import { useConfirm } from '@/components/shared/confirm';
@@ -61,6 +61,17 @@ function NotePanel({ note, preset, onCreated, onClose }: { note: Note | null; pr
 
   const payload = (d: Draft) => ({ ...d, title: d.title.trim() || 'Untitled note' });
 
+  const persist = async () => {
+    if (note) {
+      await save.mutateAsync({ id: note.id, data: payload(draft) });
+      setDirty(false);
+      setSaved(true);
+      return;
+    }
+    const row = await create.mutateAsync({ data: payload(draft) });
+    onCreated(row.id);
+  };
+
   useEffect(() => {
     if (!note || !dirty) return;
     clearTimeout(timer.current);
@@ -75,13 +86,12 @@ function NotePanel({ note, preset, onCreated, onClose }: { note: Note | null; pr
 
   return (
     <Card className="flex h-full flex-col">
-      <div className="flex items-center gap-2 border-b px-4 py-3">
-        <input
-          value={draft.title}
-          onChange={(e) => update({ title: e.target.value })}
-          placeholder="Note title"
-          className="min-w-0 flex-1 bg-transparent text-lg font-semibold outline-none placeholder:text-muted-foreground/60"
-        />
+      <div className="flex items-start gap-3 border-b px-5 py-4">
+        <div className="grid size-11 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-blue-600 to-violet-600 text-white"><FileText className="size-5" /></div>
+        <div className="min-w-0 flex-1">
+          <h2 className="text-lg font-semibold">{note ? 'Edit Note' : 'Create Note'}</h2>
+          <p className="text-sm text-muted-foreground">Write and organize your thoughts, ideas, and learnings.</p>
+        </div>
         {note && (
           <span className="flex items-center gap-1 text-xs text-muted-foreground">
             {save.isPending ? <Loader2 className="size-3.5 animate-spin" /> : saved ? <Check className="size-3.5 text-emerald-500" /> : null}
@@ -110,46 +120,29 @@ function NotePanel({ note, preset, onCreated, onClose }: { note: Note | null; pr
           <X />
         </Button>
       </div>
-      <div className="grid gap-3 border-b px-4 py-3 sm:grid-cols-3">
-        <Select options={toOptions(NOTE_CATEGORIES)} value={draft.category} onChange={(e) => update({ category: e.target.value })} />
-        <Select
-          options={(companies?.items ?? []).map((c) => ({ value: c.id, label: c.name }))}
-          placeholder="No company"
-          value={draft.companyId}
-          onChange={(e) => update({ companyId: e.target.value })}
-        />
-        <Select
-          options={(topics?.items ?? []).map((t) => ({ value: t.id, label: t.name }))}
-          placeholder="No study topic"
-          value={draft.topicId}
-          onChange={(e) => update({ topicId: e.target.value })}
-        />
-        <div className="sm:col-span-3">
-          <TagInput value={draft.tags} onChange={(tags) => update({ tags })} />
+      <div className="space-y-3 border-b px-5 py-4">
+        <Field label="Title" required>
+          <Input value={draft.title} onChange={(e) => update({ title: e.target.value })} placeholder="e.g. System Design Key Concepts" />
+        </Field>
+        <div className="grid gap-3 sm:grid-cols-3">
+          <Field label="Category" required><Select options={toOptions(NOTE_CATEGORIES)} value={draft.category} onChange={(e) => update({ category: e.target.value })} /></Field>
+          <Field label="Company" hint="Optional"><Select options={(companies?.items ?? []).map((c) => ({ value: c.id, label: c.name }))} placeholder="No company" value={draft.companyId} onChange={(e) => update({ companyId: e.target.value })} /></Field>
+          <Field label="Study Topic" hint="Optional"><Select options={(topics?.items ?? []).map((t) => ({ value: t.id, label: t.name }))} placeholder="No study topic" value={draft.topicId} onChange={(e) => update({ topicId: e.target.value })} /></Field>
         </div>
+        <Field label="Tags" hint="Optional">
+          <TagInput value={draft.tags} onChange={(tags) => update({ tags })} />
+        </Field>
       </div>
-      <div className="flex-1 p-4">
+      <div className="flex-1 p-5">
         <Suspense fallback={<Skeleton className="h-72 w-full rounded-xl" />}>
           <NoteEditor key={note?.id ?? 'new'} content={draft.content} onChange={(content) => update({ content })} />
         </Suspense>
       </div>
-      {!note && (
-        <div className="flex justify-end gap-2 border-t px-4 py-3">
-          <Button variant="outline" onClick={onClose}>
-            Cancel
-          </Button>
-          <Button
-            variant="gradient"
-            loading={create.isPending}
-            onClick={async () => {
-              const row = await create.mutateAsync({ data: payload(draft) });
-              onCreated(row.id);
-            }}
-          >
-            Save Note
-          </Button>
-        </div>
-      )}
+      <div className="flex items-center justify-end gap-2 border-t px-5 py-3">
+        {note && <span className="mr-auto text-xs text-muted-foreground">{save.isPending ? 'Saving…' : saved ? 'Saved' : 'Changes are saved automatically'}</span>}
+        <Button variant="outline" onClick={onClose}>Cancel</Button>
+        <Button variant="gradient" loading={note ? save.isPending : create.isPending} onClick={persist}><FileText /> Save Note</Button>
+      </div>
     </Card>
   );
 }

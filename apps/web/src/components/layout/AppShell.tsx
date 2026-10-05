@@ -39,8 +39,6 @@ function NavEntry({ item, onNavigate, collapsed }: { item: NavItem; onNavigate?:
   );
 }
 
-const SIDEBAR_HIDDEN = new Set(['/tasks']);
-
 function Sidebar({
   onNavigate,
   onClose,
@@ -95,7 +93,7 @@ function Sidebar({
         )}
       </div>
       <nav className={cn('scrollbar-thin relative flex-1 space-y-1 overflow-y-auto overflow-x-hidden pb-3', collapsed ? 'px-2' : 'px-3')}>
-        {NAV_MAIN.filter((i) => !SIDEBAR_HIDDEN.has(i.to) || pathname === i.to).map((item) => (
+        {NAV_MAIN.map((item) => (
           <NavEntry key={item.to} item={item} onNavigate={onNavigate} collapsed={collapsed} />
         ))}
         <button
