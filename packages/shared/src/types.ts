@@ -315,24 +315,31 @@ export interface CodeChangeFile {
   additions: number | null;
   deletions: number | null;
   note: string | null;
-  changeKind: 'added' | 'modified' | 'deleted' | null;
+  changeKind: 'added' | 'modified' | 'deleted' | 'renamed' | null;
+  diffText: string | null;
+  sortOrder: number;
 }
 
-export interface CodeChange {
+export interface CodeChange extends Tagged {
   id: string;
   microserviceId: string;
   microserviceName: string;
   environment: 'dev' | 'uat' | 'prod';
+  title: string;
   purpose: string;
   ticket: string | null;
   changeType: string | null;
   status: string;
+  sprint: string | null;
   additions: number;
   deletions: number;
   commitRef: string | null;
+  commitMessage: string | null;
   prNumber: string | null;
+  additionalNotes: string | null;
   changedAt: number;
   deployedAt: number | null;
+  updatedAt: number;
   files: CodeChangeFile[];
 }
 
@@ -349,43 +356,157 @@ export interface JournalEntry extends Owned, Tagged {
   entryDate: string;
   title: string;
   body: string | null;
+  reflectionSummary: string | null;
   category: string;
   mood: string | null;
   codeChangeId: string | null;
   codeChange?: CodeChange | null;
   items: JournalItem[];
+  updatedAt: number;
 }
 
-export interface WeakPoint extends Owned {
+export interface WeakPointAction {
+  id: string;
+  weakPointId: string;
   title: string;
+  dueDate: string | null;
+  completed: boolean;
+  sortOrder: number;
+}
+
+export interface WeakPointMilestone {
+  id: string;
+  weakPointId: string;
+  title: string;
+  targetPercent: number;
+  targetDate: string | null;
+  completed: boolean;
+  completedAt: number | null;
+  sortOrder: number;
+}
+
+export interface WeakPointLink {
+  id: string;
+  weakPointId: string;
+  linkType: string;
+  entityId: string | null;
+  label: string | null;
+  url: string | null;
+}
+
+export interface WeakPoint extends Owned, Tagged {
+  title: string;
+  category: string | null;
   description: string | null;
   actionPlan: string | null;
   progress: number;
   status: string;
   priority: string | null;
+  currentLevel: string | null;
+  targetLevel: string | null;
+  successCriteria: string | null;
+  confidenceLevel: string | null;
+  whyThisMatters: string | null;
+  rootCause: string | null;
+  identifiedSourceType: string | null;
+  identifiedSourceText: string | null;
+  practiceMethod: string | null;
+  timeCommitment: string | null;
+  reviewFrequency: string | null;
+  nextReviewDate: string | null;
   targetDate: string | null;
+  resolvedAt: number | null;
+  resolutionNotes: string | null;
+  additionalNotes: string | null;
   lastPracticedAt: number | null;
   journalEntryId: string | null;
   resourceId: string | null;
   taskId: string | null;
+  studyTopicId: string | null;
+  updatedAt: number;
+  actions?: WeakPointAction[];
+  milestones?: WeakPointMilestone[];
+  links?: WeakPointLink[];
   /** Progress points gained over the last 30 days, from the history log; null without history. */
   improvement30d: number | null;
 }
 
-export interface CommunicationEntry extends Owned {
+export interface CommunicationEntry extends Owned, Tagged {
   kind: 'sentence' | 'thought' | 'vocabulary' | 'speaking' | 'grammar';
   title: string;
   body: string | null;
   example: string | null;
   category: string | null;
+  topic: string | null;
+  situation: string | null;
+  tone: string | null;
+  status: string | null;
+  priority: string | null;
+  difficulty: string | null;
+  confidenceLevel: string | null;
+  source: string | null;
   favorite: boolean;
   done: boolean;
   durationMin: number | null;
   entryDate: string;
+  nextReviewDate: string | null;
+  notes: string | null;
+  weakPointId: string | null;
+  journalEntryId: string | null;
+  studyTopicId: string | null;
+  taskId: string | null;
+  interviewId: string | null;
+  originalSentence: string | null;
+  improvedSentence: string | null;
+  nativeMeaning: string | null;
+  usageContext: string | null;
+  grammarPoint: string | null;
+  grammarExplanation: string | null;
+  commonMistakes: string[] | null;
+  alternativeSentences: string[] | null;
+  originalThought: string | null;
+  improvedEnglish: string | null;
+  reflection: string | null;
+  word: string | null;
+  meaning: string | null;
+  pronunciation: string | null;
+  partOfSpeech: string | null;
+  exampleSentence: string | null;
+  ownSentence: string | null;
+  synonyms: string[] | null;
+  antonyms: string[] | null;
+  grammarTopic: string | null;
+  ruleText: string | null;
+  explanation: string | null;
+  correctExample: string | null;
+  incorrectExample: string | null;
+  correctedVersion: string | null;
+  practiceNotes: string | null;
+  speakingTopic: string | null;
+  speakingPrompt: string | null;
+  wordsSpoken: number | null;
+  pauseCount: number | null;
+  fillerWordsCount: number | null;
+  pronunciationScore: number | null;
+  fluencyScore: number | null;
+  grammarScore: number | null;
+  confidenceBefore: string | null;
+  confidenceAfter: string | null;
+  whatWentWell: string | null;
+  whatToImprove: string | null;
+  nextPracticeGoal: string | null;
+  audioKey: string | null;
+  audioMime: string | null;
+  audioSize: number | null;
+  audioDurationSec: number | null;
   updatedAt: number;
 }
 
 export interface CommunicationStats {
+  total: number;
+  practiced: number;
+  favorites: number;
+  dueReview: number;
   sentences: number;
   practicedSentences: number;
   favoriteSentences: number;

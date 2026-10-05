@@ -76,7 +76,7 @@ export type CalendarItemType = (typeof CALENDAR_FILTER_TYPES)[number];
 export const ENVIRONMENTS = ['dev', 'uat', 'prod'] as const;
 export const CODE_CHANGE_TYPES = ['feature', 'bug', 'chore', 'refactor'] as const;
 export const CODE_CHANGE_STATUSES = ['in_progress', 'in_review', 'completed', 'deployed'] as const;
-export const FILE_CHANGE_KINDS = ['added', 'modified', 'deleted'] as const;
+export const FILE_CHANGE_KINDS = ['added', 'modified', 'deleted', 'renamed'] as const;
 
 export const JOURNAL_CATEGORIES = [
   'work',
@@ -92,10 +92,47 @@ export const JOURNAL_ITEM_KINDS = ['learned', 'challenge', 'next_step'] as const
 export const MOODS = ['great', 'good', 'okay', 'low', 'bad'] as const;
 
 export const WEAK_POINT_STATUSES = ['not_started', 'in_progress', 'improving', 'resolved'] as const;
+export const WEAK_POINT_CATEGORIES = [
+  'system_design',
+  'dsa',
+  'backend',
+  'frontend',
+  'devops_cloud',
+  'databases',
+  'communication',
+  'behavioral',
+  'other',
+] as const;
+export const SKILL_LEVELS = ['beginner', 'intermediate', 'advanced', 'expert'] as const;
+export const CONFIDENCE_LEVELS = ['low', 'medium', 'high'] as const;
+export const PRACTICE_METHODS = ['practice', 'study', 'project', 'mock_interview', 'course', 'other'] as const;
+export const REVIEW_FREQUENCIES = ['daily', 'every_other_day', 'weekly', 'biweekly', 'monthly'] as const;
+export const IDENTIFIED_SOURCES = ['interview', 'work', 'study', 'self', 'feedback', 'other'] as const;
+export const WEAK_POINT_LINK_TYPES = [
+  'resource',
+  'journal_entry',
+  'task',
+  'study_topic',
+  'interview',
+  'company',
+  'external',
+] as const;
 
 /** One table backs all communication practice; `kind` selects which fields are meaningful. */
 export const COMMUNICATION_KINDS = ['sentence', 'thought', 'vocabulary', 'speaking', 'grammar'] as const;
 export type CommunicationKind = (typeof COMMUNICATION_KINDS)[number];
+export const COMMUNICATION_STATUSES = ['new', 'practicing', 'reviewing', 'mastered'] as const;
+export const COMMUNICATION_DIFFICULTIES = ['easy', 'medium', 'hard'] as const;
+export const COMMUNICATION_SOURCES = ['meeting', 'interview', 'self', 'course', 'article', 'other'] as const;
+export const PARTS_OF_SPEECH = [
+  'noun',
+  'verb',
+  'adjective',
+  'adverb',
+  'phrase',
+  'idiom',
+  'other',
+] as const;
 
 export const TIME_FORMATS = ['12h', '24h'] as const;
 export const DENSITIES = ['compact', 'comfortable', 'spacious'] as const;
@@ -117,6 +154,9 @@ export const TAGGABLE_ENTITIES = [
   'note',
   'resource',
   'journal_entry',
+  'code_change',
+  'communication',
+  'weak_point',
 ] as const;
 export type TaggableEntity = (typeof TAGGABLE_ENTITIES)[number];
 
@@ -128,6 +168,21 @@ const LABEL_OVERRIDES: Record<string, string> = {
   uat: 'UAT',
   prod: 'PROD',
   dev: 'DEV',
+  bug: 'Bug Fix',
+  feature: 'Feature',
+  chore: 'Chore',
+  refactor: 'Refactor',
+  in_progress: 'In Progress',
+  in_review: 'In Review',
+  completed: 'Completed',
+  deployed: 'Deployed',
+  added: 'Added',
+  modified: 'Modified',
+  deleted: 'Deleted',
+  renamed: 'Renamed',
+  every_other_day: 'Every other day',
+  biweekly: 'Biweekly',
+  mock_interview: 'Mock interview',
   devops_cloud: 'DevOps & Cloud',
   career_jobs: 'Career & Jobs',
   company_site: 'Company Site',

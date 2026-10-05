@@ -6,14 +6,18 @@ import { getOwned } from '../lib/crud';
 import { badRequest, newId, notFound, now } from '../lib/http';
 
 const MAX_BYTES = 10 * 1024 * 1024;
-const ALLOWED = /^(image\/(png|jpe?g|gif|webp|svg\+xml)|application\/pdf|text\/plain|application\/msword|application\/vnd\.openxmlformats-officedocument\.wordprocessingml\.document)$/;
-const PURPOSES = new Set(['logos', 'avatars', 'resources', 'docs', 'misc']);
+const MAX_AUDIO_BYTES = 25 * 1024 * 1024;
+const ALLOWED =
+  /^(image\/(png|jpe?g|gif|webp|svg\+xml)|application\/pdf|text\/plain|application\/msword|application\/vnd\.openxmlformats-officedocument\.wordprocessingml\.document|audio\/(mpeg|wav|webm|mp4|x-wav|wave))$/;
+const PURPOSES = new Set(['logos', 'avatars', 'resources', 'docs', 'audio', 'misc']);
 
 async function readFile(c: Context<AppEnv>) {
   const form = await c.req.parseBody();
   const file = form.file;
   if (!(file instanceof File)) throw badRequest('Missing file');
-  if (file.size > MAX_BYTES) throw badRequest('File is larger than 10 MB');
+  const isAudio = file.type.startsWith('audio/');
+  const limit = isAudio ? MAX_AUDIO_BYTES : MAX_BYTES;
+  if (file.size > limit) throw badRequest(`File is larger than ${isAudio ? 25 : 10} MB`);
   if (!ALLOWED.test(file.type)) throw badRequest(`Unsupported file type: ${file.type || 'unknown'}`);
   return { file, form };
 }

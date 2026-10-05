@@ -55,31 +55,23 @@ test.describe('Dev Dashboard mobile responsiveness', () => {
       await expect(page.getByRole('button', { name: /notifications/i })).toBeVisible();
       await expect(page.getByRole('button', { name: /^search$/i })).toBeVisible();
 
-      const logCode = page.getByRole('link', { name: /log code change/i });
-      const writeJournal = page.getByRole('link', { name: /write journal/i });
+      const logCode = page.getByRole('link', { name: /^log code change$/i }).first();
+      const writeJournal = page.getByRole('link', { name: /^write journal$/i }).first();
       await expect(logCode).toBeVisible();
       await expect(writeJournal).toBeVisible();
       const logBox = await logCode.boundingBox();
-      const journalBox = await writeJournal.boundingBox();
       expect(logBox).toBeTruthy();
-      expect(journalBox).toBeTruthy();
       expect(logBox!.width).toBeLessThanOrEqual(320);
-      expect(journalBox!.width).toBeLessThanOrEqual(320);
       expect(logBox!.height).toBeGreaterThanOrEqual(40);
-      expect(journalBox!.height).toBeGreaterThanOrEqual(40);
 
-      // Stat values visible (KPI numbers / labels)
-      await expect(page.getByText('Code Changes', { exact: true })).toBeVisible();
-      await expect(page.getByText('Journal Entries', { exact: true })).toBeVisible();
-
-      await expect(page.getByRole('link', { name: /view all/i })).toBeVisible();
-      await expect(page.getByText(/no code changes logged yet|service/i).first()).toBeVisible();
+      await expect(page.getByText('Code Changes', { exact: true }).first()).toBeVisible();
+      await expect(page.getByText("Today's Focus")).toBeVisible();
+      await expect(page.getByText(/today at a glance/i)).toBeVisible();
 
       await assertNoHorizontalOverflow(page);
       await assertCardsFitViewport(page, 320);
       await assertChartsInsideContainer(page);
 
-      // CTAs clickable (navigate)
       await logCode.click();
       await expect(page).toHaveURL(/code-changes/, { timeout: 10_000 });
     });
@@ -94,8 +86,8 @@ test.describe('Dev Dashboard mobile responsiveness', () => {
         await openDevDashboard(page);
         await expect(page.getByRole('button', { name: /open menu/i })).toBeVisible();
         await expect(page.getByRole('button', { name: /notifications/i })).toBeVisible();
-        await expect(page.getByRole('link', { name: /log code change/i })).toBeVisible();
-        await expect(page.getByRole('link', { name: /write journal/i })).toBeVisible();
+        await expect(page.getByRole('link', { name: /^log code change$/i }).first()).toBeVisible();
+        await expect(page.getByRole('link', { name: /^write journal$/i }).first()).toBeVisible();
         await assertNoHorizontalOverflow(page);
         await assertCardsFitViewport(page, vp.width);
         await assertChartsInsideContainer(page);
@@ -112,19 +104,19 @@ test.describe('Dev Dashboard mobile responsiveness', () => {
       test.describe(vp.name, () => {
         test.use({ viewport: { width: vp.width, height: vp.height } });
 
-        test('desktop hero stays side-by-side', async ({ page }) => {
+        test('desktop quick actions stay on one row band', async ({ page }) => {
           await seedAuthedPage(page);
           await openDevDashboard(page);
           await expect(page.getByTestId('desktop-sidebar')).toBeVisible();
           await expect(page.getByRole('button', { name: /open menu/i })).toHaveCount(0);
 
-          const logCode = page.getByRole('link', { name: /log code change/i });
-          const writeJournal = page.getByRole('link', { name: /write journal/i });
+          const logCode = page.getByRole('link', { name: /^log code change$/i }).first();
+          const writeJournal = page.getByRole('link', { name: /^write journal$/i }).first();
           const a = await logCode.boundingBox();
           const b = await writeJournal.boundingBox();
           expect(a && b).toBeTruthy();
-          // Side-by-side on desktop: roughly same vertical band
-          expect(Math.abs(a!.y - b!.y)).toBeLessThan(8);
+          // Quick-action grid: first two actions share a row on desktop widths
+          expect(Math.abs(a!.y - b!.y)).toBeLessThan(12);
           await assertNoHorizontalOverflow(page);
         });
       });

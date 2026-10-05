@@ -5,15 +5,24 @@ import {
   CALENDAR_EVENT_TYPES,
   CODE_CHANGE_STATUSES,
   CODE_CHANGE_TYPES,
+  COMMUNICATION_DIFFICULTIES,
   COMMUNICATION_KINDS,
+  COMMUNICATION_SOURCES,
+  COMMUNICATION_STATUSES,
+  CONFIDENCE_LEVELS,
   FILE_CHANGE_KINDS,
   DENSITIES,
   ENVIRONMENTS,
   EXPERIENCE_LEVELS,
   FONT_SIZES,
+  IDENTIFIED_SOURCES,
   LANGUAGES,
   NOTIFICATION_FREQUENCIES,
+  PARTS_OF_SPEECH,
+  PRACTICE_METHODS,
+  REVIEW_FREQUENCIES,
   SIDEBAR_STYLES,
+  SKILL_LEVELS,
   TIME_FORMATS,
   INTERVIEW_MODES,
   INTERVIEW_ROUNDS,
@@ -34,6 +43,8 @@ import {
   TARGET_STATUSES,
   TARGET_TYPES,
   TASK_CATEGORIES,
+  WEAK_POINT_CATEGORIES,
+  WEAK_POINT_LINK_TYPES,
   WEAK_POINT_STATUSES,
   WORK_MODES,
 } from './enums';
@@ -381,27 +392,44 @@ export const microserviceSchema = z.object({
 });
 export const microserviceUpdateSchema = microserviceSchema.partial();
 
+const stringList = (maxItems: number, maxLen: number) =>
+  z.array(z.string().trim().min(1).max(maxLen)).max(maxItems).optional();
+
 export const codeChangeFileSchema = z.object({
   path: z.string().trim().min(1).max(300),
   additions: optNum(0, 1e6),
   deletions: optNum(0, 1e6),
-  note: optStr(300),
+  note: optStr(500),
   changeKind: optEnum(FILE_CHANGE_KINDS),
+  diffText: optStr(20000),
+  sortOrder: optNum(0, 10000),
 });
-export const codeChangeSchema = z.object({
-  microserviceId: z.string().min(1),
-  environment: z.enum(ENVIRONMENTS),
-  purpose: z.string().trim().min(1, 'Purpose is required').max(500),
-  ticket: optStr(60),
-  changeType: optEnum(CODE_CHANGE_TYPES),
-  status: z.enum(CODE_CHANGE_STATUSES).default('in_progress'),
-  commitRef: optStr(80),
-  prNumber: optStr(30),
-  changedAt: z.coerce.number().int().positive(),
-  deployedAt: optNum(0),
-  files: z.array(codeChangeFileSchema).max(200).optional(),
-});
-export const codeChangeUpdateSchema = codeChangeSchema.partial();
+export const codeChangeSchema = z
+  .object({
+    microserviceId: z.string().min(1),
+    environment: z.enum(ENVIRONMENTS),
+    /** Optional for backward-compatible clients; API defaults from purpose when omitted. */
+    title: z.string().trim().min(1, 'Title is required').max(200).optional(),
+    purpose: z.string().trim().min(1, 'Purpose is required').max(1000),
+    ticket: optStr(60),
+    changeType: optEnum(CODE_CHANGE_TYPES),
+    status: z.enum(CODE_CHANGE_STATUSES).default('in_progress'),
+    sprint: optStr(80),
+    commitRef: optStr(80),
+    commitMessage: optStr(500),
+    prNumber: optStr(30),
+    additionalNotes: optStr(2000),
+    changedAt: z.coerce.number().int().positive(),
+    deployedAt: optNum(0, 4e12),
+    tags: tagsField(),
+    files: z.array(codeChangeFileSchema).max(200).optional(),
+  })
+  .superRefine((v, ctx) => {
+    if (v.deployedAt != null && v.deployedAt > 0 && v.deployedAt < v.changedAt) {
+      ctx.addIssue({ code: z.ZodIssueCode.custom, message: 'Deployed at cannot be before changed at', path: ['deployedAt'] });
+    }
+  });
+export const codeChangeUpdateSchema = codeChangeSchema.innerType().partial();
 
 export const journalItemSchema = z.object({
   kind: z.enum(JOURNAL_ITEM_KINDS),
@@ -413,6 +441,7 @@ export const journalEntrySchema = z.object({
   entryDate: reqDate(),
   title: z.string().trim().min(1, 'Title is required').max(200),
   body: optStr(20000),
+  reflectionSummary: optStr(2000),
   category: z.enum(JOURNAL_CATEGORIES).default('work'),
   mood: optEnum(MOODS),
   codeChangeId: optId(),
@@ -421,19 +450,76 @@ export const journalEntrySchema = z.object({
 });
 export const journalEntryUpdateSchema = journalEntrySchema.partial();
 
-export const weakPointSchema = z.object({
-  title: z.string().trim().min(1).max(200),
-  description: optStr(2000),
-  actionPlan: optStr(5000),
-  progress: optNum(0, 100),
-  status: z.enum(WEAK_POINT_STATUSES).default('not_started'),
-  priority: optEnum(PRIORITIES),
-  targetDate: optDate(),
-  journalEntryId: optId(),
-  resourceId: optId(),
-  taskId: optId(),
+export const weakPointActionSchema = z.object({
+  id: optId(),
+  title: z.string().trim().min(1).max(300),
+  dueDate: optDate(),
+  completed: z.boolean().optional(),
+  sortOrder: optNum(0, 10000),
 });
-export const weakPointUpdateSchema = weakPointSchema.partial();
+export const weakPointMilestoneSchema = z.object({
+  id: optId(),
+  title: z.string().trim().min(1).max(300),
+  targetPercent: z.coerce.number().int().min(0).max(100),
+  targetDate: optDate(),
+  completed: z.boolean().optional(),
+  completedAt: optNum(0, 4e12),
+  sortOrder: optNum(0, 10000),
+});
+export const weakPointLinkSchema = z.object({
+  id: optId(),
+  linkType: z.enum(WEAK_POINT_LINK_TYPES),
+  entityId: optId(),
+  label: optStr(200),
+  url: optUrl(),
+});
+export const weakPointSchema = z
+  .object({
+    title: z.string().trim().min(1).max(200),
+    category: optEnum(WEAK_POINT_CATEGORIES),
+    description: optStr(2000),
+    actionPlan: optStr(5000),
+    progress: optNum(0, 100),
+    status: z.enum(WEAK_POINT_STATUSES).default('not_started'),
+    priority: optEnum(PRIORITIES),
+    currentLevel: optEnum(SKILL_LEVELS),
+    targetLevel: optEnum(SKILL_LEVELS),
+    successCriteria: optStr(1000),
+    confidenceLevel: optEnum(CONFIDENCE_LEVELS),
+    whyThisMatters: optStr(2000),
+    rootCause: optStr(2000),
+    identifiedSourceType: optEnum(IDENTIFIED_SOURCES),
+    identifiedSourceText: optStr(200),
+    practiceMethod: optEnum(PRACTICE_METHODS),
+    timeCommitment: optStr(80),
+    reviewFrequency: optEnum(REVIEW_FREQUENCIES),
+    nextReviewDate: optDate(),
+    targetDate: optDate(),
+    resolvedAt: optNum(0, 4e12),
+    resolutionNotes: optStr(2000),
+    additionalNotes: optStr(2000),
+    journalEntryId: optId(),
+    resourceId: optId(),
+    taskId: optId(),
+    studyTopicId: optId(),
+    tags: tagsField(),
+    actions: z.array(weakPointActionSchema).max(50).optional(),
+    milestones: z.array(weakPointMilestoneSchema).max(20).optional(),
+    links: z.array(weakPointLinkSchema).max(50).optional(),
+  })
+  .superRefine((v, ctx) => {
+    if (v.status === 'resolved' && v.resolvedAt == null) {
+      // allowed — API may stamp resolvedAt
+    }
+    if (v.status !== 'resolved' && v.resolvedAt != null && v.resolvedAt > 0) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: 'resolvedAt is only valid when status is resolved',
+        path: ['resolvedAt'],
+      });
+    }
+  });
+export const weakPointUpdateSchema = weakPointSchema.innerType().partial();
 
 export const targetMilestoneSchema = z.object({
   title: z.string().trim().min(1).max(200),
@@ -443,18 +529,94 @@ export const targetMilestoneSchema = z.object({
 export const targetMilestoneUpdateSchema = targetMilestoneSchema.partial();
 
 // ---------- Communication ----------
-export const communicationEntrySchema = z.object({
-  kind: z.enum(COMMUNICATION_KINDS),
-  title: z.string().trim().min(1, 'Required').max(500),
-  body: optStr(5000),
-  example: optStr(1000),
-  category: optStr(60),
-  favorite: z.boolean().optional(),
-  done: z.boolean().optional(),
-  durationMin: optNum(0, 600),
-  entryDate: optDate(),
-});
-export const communicationEntryUpdateSchema = communicationEntrySchema.omit({ kind: true }).partial();
+const AUDIO_MIMES = ['audio/mpeg', 'audio/wav', 'audio/webm', 'audio/mp4', 'audio/x-wav', 'audio/wave'] as const;
+
+export const communicationEntrySchema = z
+  .object({
+    kind: z.enum(COMMUNICATION_KINDS),
+    title: z.string().trim().min(1, 'Required').max(500),
+    body: optStr(5000),
+    example: optStr(1000),
+    category: optStr(60),
+    topic: optStr(200),
+    situation: optStr(200),
+    tone: optStr(80),
+    status: optEnum(COMMUNICATION_STATUSES),
+    priority: optEnum(PRIORITIES),
+    difficulty: optEnum(COMMUNICATION_DIFFICULTIES),
+    confidenceLevel: optEnum(CONFIDENCE_LEVELS),
+    source: optEnum(COMMUNICATION_SOURCES),
+    favorite: z.boolean().optional(),
+    done: z.boolean().optional(),
+    durationMin: optNum(0, 600),
+    entryDate: optDate(),
+    nextReviewDate: optDate(),
+    notes: optStr(2000),
+    weakPointId: optId(),
+    journalEntryId: optId(),
+    studyTopicId: optId(),
+    taskId: optId(),
+    interviewId: optId(),
+    tags: tagsField(),
+    // Sentence
+    originalSentence: optStr(2000),
+    improvedSentence: optStr(2000),
+    nativeMeaning: optStr(2000),
+    usageContext: optStr(2000),
+    grammarPoint: optStr(300),
+    grammarExplanation: optStr(5000),
+    commonMistakes: stringList(20, 500),
+    alternativeSentences: stringList(20, 500),
+    // Thought
+    originalThought: optStr(5000),
+    improvedEnglish: optStr(5000),
+    reflection: optStr(5000),
+    // Vocabulary
+    word: optStr(200),
+    meaning: optStr(2000),
+    pronunciation: optStr(200),
+    partOfSpeech: optEnum(PARTS_OF_SPEECH),
+    exampleSentence: optStr(1000),
+    ownSentence: optStr(1000),
+    synonyms: stringList(20, 80),
+    antonyms: stringList(20, 80),
+    // Grammar
+    grammarTopic: optStr(300),
+    ruleText: optStr(2000),
+    explanation: optStr(5000),
+    correctExample: optStr(1000),
+    incorrectExample: optStr(1000),
+    correctedVersion: optStr(1000),
+    practiceNotes: optStr(2000),
+    // Speaking
+    speakingTopic: optStr(300),
+    speakingPrompt: optStr(2000),
+    wordsSpoken: optNum(0, 1e6),
+    pauseCount: optNum(0, 1e5),
+    fillerWordsCount: optNum(0, 1e5),
+    pronunciationScore: optNum(0, 100),
+    fluencyScore: optNum(0, 100),
+    grammarScore: optNum(0, 100),
+    confidenceBefore: optEnum(CONFIDENCE_LEVELS),
+    confidenceAfter: optEnum(CONFIDENCE_LEVELS),
+    whatWentWell: optStr(2000),
+    whatToImprove: optStr(2000),
+    nextPracticeGoal: optStr(1000),
+    audioKey: optStr(500),
+    audioMime: optStr(80),
+    audioSize: optNum(0, 25 * 1024 * 1024),
+    audioDurationSec: optNum(0, 36000),
+  })
+  .superRefine((v, ctx) => {
+    orderedRange('entryDate', 'nextReviewDate', 'Next review cannot be before practice date')(v, ctx);
+    if (v.audioMime && !AUDIO_MIMES.includes(v.audioMime as (typeof AUDIO_MIMES)[number])) {
+      ctx.addIssue({ code: z.ZodIssueCode.custom, message: 'Unsupported audio type', path: ['audioMime'] });
+    }
+    if (v.audioKey && !v.audioMime) {
+      ctx.addIssue({ code: z.ZodIssueCode.custom, message: 'audioMime required with audioKey', path: ['audioMime'] });
+    }
+  });
+export const communicationEntryUpdateSchema = communicationEntrySchema.innerType().omit({ kind: true }).partial();
 
 export type SignupInput = z.infer<typeof signupSchema>;
 export type LoginInput = z.infer<typeof loginSchema>;

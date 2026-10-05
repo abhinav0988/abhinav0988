@@ -11,11 +11,27 @@ import {
   weakPointSchema,
   weakPointUpdateSchema,
 } from '@progressstack/shared';
-import { codeChangeFiles, codeChanges, journalEntries, journalItems, microservices, resources, tasks, weakPointLogs, weakPoints } from '../db/schema';
+import {
+  codeChangeFiles,
+  codeChanges,
+  companies,
+  interviews,
+  journalEntries,
+  journalItems,
+  microservices,
+  resources,
+  studyTopics,
+  tasks,
+  weakPointActions,
+  weakPointLinks,
+  weakPointLogs,
+  weakPointMilestones,
+  weakPoints,
+} from '../db/schema';
 import type { AppEnv } from '../env';
 import { getOwned, registerCrud, type Ctx, type Row } from '../lib/crud';
 import { addDays, localParts, paddedEpochRange, startOfMonth, startOfWeek, todayIn } from '../lib/dates';
-import { chunk, defined, newId, notFound, validate } from '../lib/http';
+import { chunk, defined, newId, notFound, now, validate } from '../lib/http';
 import { streakFrom } from '../lib/streak';
 
 // ---------- Microservices ----------
@@ -70,7 +86,7 @@ async function replaceFiles(c: Ctx, codeChangeId: string, files: z.infer<typeof 
   await db.delete(codeChangeFiles).where(eq(codeChangeFiles.codeChangeId, codeChangeId));
   if (files?.length) {
     await db.insert(codeChangeFiles).values(
-      files.map((f) => ({
+      files.map((f, i) => ({
         id: newId(),
         codeChangeId,
         path: f.path,
@@ -78,6 +94,8 @@ async function replaceFiles(c: Ctx, codeChangeId: string, files: z.infer<typeof 
         deletions: f.deletions ?? null,
         note: f.note ?? null,
         changeKind: f.changeKind ?? null,
+        diffText: f.diffText ?? null,
+        sortOrder: f.sortOrder ?? i,
       })),
     );
   }
@@ -143,16 +161,22 @@ registerCrud(codeChangeRoutes, {
     status: codeChanges.status,
     changeType: codeChanges.changeType,
   },
-  searchColumns: [codeChanges.purpose, codeChanges.ticket, codeChanges.commitRef],
+  searchColumns: [codeChanges.title, codeChanges.purpose, codeChanges.ticket, codeChanges.commitRef, codeChanges.sprint],
   dateColumn: codeChanges.changedAt,
   sorts: { changed: codeChanges.changedAt, status: codeChanges.status },
   defaultSort: 'changed',
-  titleOf: (r) => `${r.microserviceName ?? ''}: ${r.purpose}`,
+  taggable: true,
+  hasUpdatedAt: true,
+  titleOf: (r) => `${r.microserviceName ?? ''}: ${r.title || r.purpose}`,
   createdSummary: (r) => `Logged code change in ${r.microserviceName} (${String(r.environment).toUpperCase()})`,
-  searchBody: (r) => [r.ticket, r.commitRef, ...(r.files ?? []).map((f: Row) => f.path)].filter(Boolean).join(' '),
+  searchBody: (r) =>
+    [r.title, r.ticket, r.commitRef, r.commitMessage, r.additionalNotes, ...(r.files ?? []).map((f: Row) => f.path)]
+      .filter(Boolean)
+      .join(' '),
   async prepare(c, data) {
     const { files, ...rest } = data as { files?: Row[] } & Row;
     if (rest.microserviceId) await getOwned(c, microservices, rest.microserviceId, 'microservice');
+    if (!rest.title && rest.purpose) rest.title = String(rest.purpose).slice(0, 200);
     if (files) {
       rest.additions = files.reduce((s: number, f: Row) => s + (f.additions ?? 0), 0);
       rest.deletions = files.reduce((s: number, f: Row) => s + (f.deletions ?? 0), 0);
@@ -282,14 +306,15 @@ registerCrud(journalRoutes, {
   createSchema: journalEntrySchema,
   updateSchema: journalEntryUpdateSchema,
   filters: { category: journalEntries.category, entryDate: journalEntries.entryDate, mood: journalEntries.mood },
-  searchColumns: [journalEntries.title, journalEntries.body],
+  searchColumns: [journalEntries.title, journalEntries.body, journalEntries.reflectionSummary],
   dateColumn: journalEntries.entryDate,
   sorts: { date: journalEntries.entryDate, created: journalEntries.createdAt },
   defaultSort: 'date',
   taggable: true,
+  hasUpdatedAt: true,
   titleOf: (r) => r.title,
   createdSummary: (r) => `Wrote journal - ${r.title}`,
-  searchBody: (r) => [r.body, ...(r.items ?? []).map((i: Row) => i.text)].filter(Boolean).join(' '),
+  searchBody: (r) => [r.body, r.reflectionSummary, ...(r.items ?? []).map((i: Row) => i.text)].filter(Boolean).join(' '),
   async prepare(c, data) {
     const { items: _items, ...rest } = data as { items?: Row[] } & Row;
     if (rest.codeChangeId) await getOwned(c, codeChanges, rest.codeChangeId, 'code change');
@@ -308,6 +333,110 @@ registerCrud(journalRoutes, {
 export const weakPointRoutes = new Hono<AppEnv>();
 const IMPROVEMENT_WINDOW_MS = 30 * 86_400_000;
 
+async function replaceWeakChildren(
+  c: Ctx,
+  weakPointId: string,
+  input: {
+    actions?: z.infer<typeof weakPointSchema>['actions'];
+    milestones?: z.infer<typeof weakPointSchema>['milestones'];
+    links?: z.infer<typeof weakPointSchema>['links'];
+  },
+) {
+  const db = c.get('db');
+  const userId = c.get('userId');
+  const ts = now();
+  if (input.actions !== undefined) {
+    await db.delete(weakPointActions).where(eq(weakPointActions.weakPointId, weakPointId));
+    if (input.actions.length) {
+      await db.insert(weakPointActions).values(
+        input.actions.map((a, i) => ({
+          id: newId(),
+          userId,
+          weakPointId,
+          title: a.title,
+          dueDate: a.dueDate ?? null,
+          completed: a.completed ?? false,
+          sortOrder: a.sortOrder ?? i,
+          createdAt: ts,
+          updatedAt: ts,
+        })),
+      );
+    }
+  }
+  if (input.milestones !== undefined) {
+    await db.delete(weakPointMilestones).where(eq(weakPointMilestones.weakPointId, weakPointId));
+    if (input.milestones.length) {
+      await db.insert(weakPointMilestones).values(
+        input.milestones.map((m, i) => ({
+          id: newId(),
+          userId,
+          weakPointId,
+          title: m.title,
+          targetPercent: m.targetPercent,
+          targetDate: m.targetDate ?? null,
+          completed: m.completed ?? false,
+          completedAt: m.completedAt ?? null,
+          sortOrder: m.sortOrder ?? i,
+          createdAt: ts,
+        })),
+      );
+    }
+  }
+  if (input.links !== undefined) {
+    await db.delete(weakPointLinks).where(eq(weakPointLinks.weakPointId, weakPointId));
+    if (input.links.length) {
+      await db.insert(weakPointLinks).values(
+        input.links.map((l) => ({
+          id: newId(),
+          userId,
+          weakPointId,
+          linkType: l.linkType,
+          entityId: l.entityId ?? null,
+          label: l.label ?? null,
+          url: l.url ?? null,
+          createdAt: ts,
+        })),
+      );
+    }
+  }
+}
+
+async function withWeakDetails(c: Ctx, rows: Row[]): Promise<Row[]> {
+  const improved = await withImprovement(c, rows);
+  const db = c.get('db');
+  const actions = new Map<string, Row[]>();
+  const milestones = new Map<string, Row[]>();
+  const links = new Map<string, Row[]>();
+  for (const part of chunk(improved.map((r) => r.id))) {
+    if (!part.length) continue;
+    for (const a of await db.select().from(weakPointActions).where(inArray(weakPointActions.weakPointId, part)))
+      actions.set(a.weakPointId, [...(actions.get(a.weakPointId) ?? []), a]);
+    for (const m of await db.select().from(weakPointMilestones).where(inArray(weakPointMilestones.weakPointId, part)))
+      milestones.set(m.weakPointId, [...(milestones.get(m.weakPointId) ?? []), m]);
+    for (const l of await db.select().from(weakPointLinks).where(inArray(weakPointLinks.weakPointId, part)))
+      links.set(l.weakPointId, [...(links.get(l.weakPointId) ?? []), l]);
+  }
+  return improved.map((r) => ({
+    ...r,
+    actions: (actions.get(r.id) ?? []).sort((a, b) => (a.sortOrder as number) - (b.sortOrder as number)),
+    milestones: (milestones.get(r.id) ?? []).sort((a, b) => (a.sortOrder as number) - (b.sortOrder as number)),
+    links: links.get(r.id) ?? [],
+  }));
+}
+
+async function assertWeakLinkTargets(c: Ctx, links: z.infer<typeof weakPointSchema>['links']) {
+  if (!links?.length) return;
+  for (const l of links) {
+    if (!l.entityId) continue;
+    if (l.linkType === 'resource') await getOwned(c, resources, l.entityId, 'resource');
+    else if (l.linkType === 'journal_entry') await getOwned(c, journalEntries, l.entityId, 'journal entry');
+    else if (l.linkType === 'task') await getOwned(c, tasks, l.entityId, 'task');
+    else if (l.linkType === 'study_topic') await getOwned(c, studyTopics, l.entityId, 'study topic');
+    else if (l.linkType === 'interview') await getOwned(c, interviews, l.entityId, 'interview');
+    else if (l.linkType === 'company') await getOwned(c, companies, l.entityId, 'company');
+  }
+}
+
 weakPointRoutes.get('/stats', async (c) => {
   const userId = c.get('userId');
   const today = todayIn(c.get('tz'));
@@ -318,6 +447,7 @@ weakPointRoutes.get('/stats', async (c) => {
               SUM(CASE WHEN status = 'resolved' THEN 1 ELSE 0 END) AS resolved,
               SUM(CASE WHEN status IN ('in_progress','improving') THEN 1 ELSE 0 END) AS inProgress,
               SUM(CASE WHEN status != 'resolved' AND target_date IS NOT NULL AND target_date < ?2 THEN 1 ELSE 0 END) AS overdue,
+              SUM(CASE WHEN next_review_date IS NOT NULL AND next_review_date <= ?2 AND status != 'resolved' THEN 1 ELSE 0 END) AS dueReview,
               ROUND(AVG(progress)) AS avgProgress,
               MAX(last_practiced_at) AS lastPracticedAt
        FROM weak_points WHERE user_id = ?1`,
@@ -333,6 +463,7 @@ weakPointRoutes.get('/stats', async (c) => {
     resolved: t.resolved ?? 0,
     inProgress: t.inProgress ?? 0,
     overdue: t.overdue ?? 0,
+    dueReview: t.dueReview ?? 0,
     avgProgress: t.total ? (t.avgProgress ?? 0) : null,
     lastPracticedAt: t.lastPracticedAt ?? null,
     updates30d: (gained.results[0] as Row | undefined)?.updates ?? 0,
@@ -345,30 +476,57 @@ registerCrud(weakPointRoutes, {
   noun: 'weak point',
   createSchema: weakPointSchema,
   updateSchema: weakPointUpdateSchema,
-  filters: { status: weakPoints.status },
-  searchColumns: [weakPoints.title, weakPoints.description],
-  sorts: { created: weakPoints.createdAt, progress: weakPoints.progress, target: weakPoints.targetDate },
+  filters: { status: weakPoints.status, category: weakPoints.category, priority: weakPoints.priority },
+  searchColumns: [weakPoints.title, weakPoints.description, weakPoints.whyThisMatters, weakPoints.rootCause],
+  sorts: { created: weakPoints.createdAt, progress: weakPoints.progress, target: weakPoints.targetDate, review: weakPoints.nextReviewDate },
   defaultSort: 'created',
   defaultDir: 'asc',
+  taggable: true,
+  hasUpdatedAt: true,
   titleOf: (r) => r.title,
+  searchBody: (r) =>
+    [r.description, r.actionPlan, r.whyThisMatters, r.rootCause, r.additionalNotes].filter(Boolean).join(' '),
   async prepare(c, data, existing) {
-    const out = { ...data } as Row;
+    const { actions, milestones, links, ...rest } = data as Row;
+    const out = { ...rest } as Row;
     if (out.journalEntryId) await getOwned(c, journalEntries, out.journalEntryId, 'journal entry');
     if (out.resourceId) await getOwned(c, resources, out.resourceId, 'resource');
     if (out.taskId) await getOwned(c, tasks, out.taskId, 'task');
+    if (out.studyTopicId) await getOwned(c, studyTopics, out.studyTopicId, 'study topic');
+    if (links !== undefined) await assertWeakLinkTargets(c, links);
     const progress = out.progress;
     if (progress !== undefined && progress !== null && (!existing || progress !== existing.progress)) {
       out.lastPracticedAt = Date.now();
     }
+    if (out.status === 'resolved' && !out.resolvedAt && (!existing || existing.status !== 'resolved')) {
+      out.resolvedAt = Date.now();
+    }
+    if (out.status && out.status !== 'resolved') out.resolvedAt = null;
+    void actions;
+    void milestones;
     return out;
   },
-  async afterCreate(c, row) {
+  async afterCreate(c, row, input) {
+    const payload = input as {
+      actions?: z.infer<typeof weakPointSchema>['actions'];
+      milestones?: z.infer<typeof weakPointSchema>['milestones'];
+      links?: z.infer<typeof weakPointSchema>['links'];
+    };
+    await replaceWeakChildren(c, row.id, payload);
     await logWeakPointProgress(c, row, 'Created');
   },
-  async afterUpdate(c, row, existing) {
+  async afterUpdate(c, row, existing, input) {
+    const payload = input as {
+      actions?: z.infer<typeof weakPointSchema>['actions'];
+      milestones?: z.infer<typeof weakPointSchema>['milestones'];
+      links?: z.infer<typeof weakPointSchema>['links'];
+    };
+    if (payload.actions !== undefined || payload.milestones !== undefined || payload.links !== undefined) {
+      await replaceWeakChildren(c, row.id, payload);
+    }
     if (row.progress !== existing.progress) await logWeakPointProgress(c, row, null);
   },
-  enrich: withImprovement,
+  enrich: withWeakDetails,
 });
 
 weakPointRoutes.get('/:id/history', async (c) => {

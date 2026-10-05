@@ -28,7 +28,25 @@ export const notesApi = createResource<Note>('/notes');
 export const resourcesApi = createResource<Resource>('/resources', ['study-topics']);
 export const calendarEventsApi = createResource<CalendarEventRow>('/calendar-events');
 export const microservicesApi = createResource<Microservice>('/microservices', ['code-changes']);
-export const codeChangesApi = createResource<CodeChange>('/code-changes', ['microservices', 'journal']);
-export const journalApi = createResource<JournalEntry>('/journal');
-export const weakPointsApi = createResource<WeakPoint>('/weak-points');
-export const communicationApi = createResource<CommunicationEntry>('/communication', ['profile-summary']);
+export const codeChangesApi = createResource<CodeChange>('/code-changes', [
+  'microservices',
+  'journal',
+  'dashboard',
+  'profile-summary',
+  'analytics',
+  'activities',
+]);
+export const journalApi = createResource<JournalEntry>('/journal', ['dashboard', 'profile-summary', 'analytics', 'activities']);
+export const weakPointsApi = createResource<WeakPoint>('/weak-points', [
+  'dashboard',
+  'profile-summary',
+  'analytics',
+  'activities',
+  'communication',
+]);
+export const communicationApi = createResource<CommunicationEntry>('/communication', [
+  'profile-summary',
+  'dashboard',
+  'analytics',
+  'activities',
+]);

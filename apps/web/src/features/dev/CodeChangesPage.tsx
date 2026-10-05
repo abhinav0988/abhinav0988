@@ -1,6 +1,7 @@
-import { useState } from 'react';
-import type { UseFormReturn } from 'react-hook-form';
-import { CheckCircle2, Code2, FileCode, GitPullRequest, Pencil, Plus, Rocket, Search, Server, Settings2, Trash2, X } from 'lucide-react';
+import { useEffect, useId, useState, type ReactNode } from 'react';
+import { Controller, useForm, type UseFormReturn } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { Check, CheckCircle2, Code2, FileCode, GitBranch, GitPullRequest, Pencil, Plus, Rocket, Search, Server, Settings2, Ticket, Trash2 } from 'lucide-react';
 import {
   CODE_CHANGE_STATUSES,
   CODE_CHANGE_TYPES,
@@ -11,19 +12,21 @@ import {
   type CodeChange,
   type CodeChangeFile,
 } from '@progressstack/shared';
-import { fmtDateTime } from '@/lib/format';
+import { ApiError } from '@/lib/api';
+import { fmtDateTime, fromLocalInput, toLocalInput } from '@/lib/format';
 import { useApiQuery } from '@/lib/queries';
 import { codeChangesApi, microservicesApi } from '@/lib/resources';
 import { useUrlDrawer } from '@/lib/useUrlState';
 import { Button } from '@/components/ui/button';
-import { Input, Select, toOptions } from '@/components/ui/form';
+import { Field, Input, Select, Textarea, toOptions } from '@/components/ui/form';
 import { Card, CardHeader, EmptyState, Skeleton } from '@/components/ui/misc';
 import { Dialog, DialogContent, Sheet } from '@/components/ui/overlay';
 import { StatusBadge } from '@/components/shared/badges';
 import { DonutChart } from '@/components/shared/charts';
 import { useConfirm } from '@/components/shared/confirm';
 import { DataTable, Pagination, RowMenu, type Column } from '@/components/shared/DataTable';
-import { FormSheet, formDefaults, type FieldDef } from '@/components/shared/FormSheet';
+import { formDefaults } from '@/components/shared/FormSheet';
+import { TagInput } from '@/components/shared/TagInput';
 import { PageHeader, StatCard } from '@/components/shared/StatCard';
 
 type FileDraft = { path: string; additions: string | number; deletions: string | number; note: string; changeKind: string };
@@ -37,31 +40,122 @@ function Diff({ add, del }: { add: number | null; del: number | null }) {
   );
 }
 
+function Section({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <section className="min-w-0 space-y-3">
+      <h3 className="text-sm font-semibold tracking-tight">{title}</h3>
+      {children}
+    </section>
+  );
+}
+
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 function FilesEditor({ form }: { form: UseFormReturn<any> }) {
   const files = (form.watch('files') as FileDraft[]) ?? [];
   const set = (next: FileDraft[]) => form.setValue('files', next, { shouldDirty: true });
   const update = (i: number, patch: Partial<FileDraft>) => set(files.map((f, idx) => (idx === i ? { ...f, ...patch } : f)));
+  const add = () => set([...files, { path: '', additions: '', deletions: '', note: '', changeKind: 'modified' }]);
+
   return (
-    <div className="flex flex-col gap-2">
-      <div className="flex items-center justify-between">
-        <span className="text-xs font-medium text-foreground/80">Files Changed</span>
-        <Button type="button" variant="ghost" size="sm" onClick={() => set([...files, { path: '', additions: '', deletions: '', note: '', changeKind: 'modified' }])}>
-          <Plus /> Add file
+    <div className="min-w-0 space-y-3">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <p className="text-sm font-semibold">Files Changed</p>
+          <p className="text-xs text-muted-foreground">Optional — totals are computed automatically.</p>
+        </div>
+        <Button type="button" size="sm" variant="gradient" onClick={add}>
+          <Plus /> Add File
         </Button>
       </div>
-      {files.map((f, i) => (
-        <div key={i} className="grid grid-cols-[minmax(0,1fr)_6.5rem_4.5rem_4.5rem_auto] gap-2">
-          <Input placeholder="src/main/java/.../OrderService.java" value={f.path} onChange={(e) => update(i, { path: e.target.value })} className="font-mono text-xs" />
-          <Select options={toOptions(FILE_CHANGE_KINDS)} value={f.changeKind} onChange={(e) => update(i, { changeKind: e.target.value })} placeholder="Kind" />
-          <Input type="number" placeholder="+" value={f.additions} onChange={(e) => update(i, { additions: e.target.value })} />
-          <Input type="number" placeholder="-" value={f.deletions} onChange={(e) => update(i, { deletions: e.target.value })} />
-          <Button type="button" variant="ghost" size="icon" onClick={() => set(files.filter((_, idx) => idx !== i))} aria-label="Remove file">
-            <X />
-          </Button>
+
+      {!files.length && (
+        <button
+          type="button"
+          onClick={add}
+          className="flex w-full flex-col items-center justify-center gap-1 rounded-xl border border-dashed px-4 py-8 text-sm text-muted-foreground transition hover:border-ring/50 hover:bg-muted/40"
+        >
+          <FileCode className="size-5" />
+          No files listed yet. Click to add one.
+        </button>
+      )}
+
+      {/* Mobile: stacked cards */}
+      <ul className="space-y-3 md:hidden">
+        {files.map((f, i) => (
+          <li key={i} className="min-w-0 space-y-2 rounded-xl border p-3">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-xs font-medium text-muted-foreground">#{i + 1}</span>
+              <Button type="button" variant="ghost" size="icon-sm" onClick={() => set(files.filter((_, idx) => idx !== i))} aria-label={`Remove file ${i + 1}`}>
+                <Trash2 />
+              </Button>
+            </div>
+            <Field label="File Path / Name">
+              <Input placeholder="src/services/appointmentTimer.ts" value={f.path} onChange={(e) => update(i, { path: e.target.value })} className="font-mono text-xs" />
+            </Field>
+            <div className="grid grid-cols-2 gap-2">
+              <Field label="Change Type">
+                <Select options={toOptions(FILE_CHANGE_KINDS)} value={f.changeKind} onChange={(e) => update(i, { changeKind: e.target.value })} />
+              </Field>
+              <div className="grid grid-cols-2 gap-2">
+                <Field label="+ Lines">
+                  <Input type="number" min={0} placeholder="0" value={f.additions} onChange={(e) => update(i, { additions: e.target.value })} />
+                </Field>
+                <Field label="- Lines">
+                  <Input type="number" min={0} placeholder="0" value={f.deletions} onChange={(e) => update(i, { deletions: e.target.value })} />
+                </Field>
+              </div>
+            </div>
+            <Field label="Purpose / Notes" hint="Optional">
+              <Input placeholder="What changed in this file?" value={f.note} onChange={(e) => update(i, { note: e.target.value })} />
+            </Field>
+          </li>
+        ))}
+      </ul>
+
+      {/* Desktop: table */}
+      {files.length > 0 && (
+        <div className="hidden min-w-0 overflow-x-auto rounded-xl border md:block">
+          <table className="w-full min-w-[40rem] text-left text-sm">
+            <thead className="border-b bg-muted/40 text-xs text-muted-foreground">
+              <tr>
+                <th className="w-10 px-3 py-2.5 font-medium">#</th>
+                <th className="px-3 py-2.5 font-medium">File Path / Name</th>
+                <th className="w-32 px-3 py-2.5 font-medium">Change Type</th>
+                <th className="w-28 px-3 py-2.5 font-medium">Lines (+ / -)</th>
+                <th className="px-3 py-2.5 font-medium">Purpose / Notes</th>
+                <th className="w-12 px-2 py-2.5" />
+              </tr>
+            </thead>
+            <tbody>
+              {files.map((f, i) => (
+                <tr key={i} className="border-b last:border-0">
+                  <td className="px-3 py-2 text-xs text-muted-foreground">{i + 1}</td>
+                  <td className="px-3 py-2">
+                    <Input placeholder="src/services/appointmentTimer.ts" value={f.path} onChange={(e) => update(i, { path: e.target.value })} className="h-9 font-mono text-xs" />
+                  </td>
+                  <td className="px-3 py-2">
+                    <Select options={toOptions(FILE_CHANGE_KINDS)} value={f.changeKind} onChange={(e) => update(i, { changeKind: e.target.value })} className="h-9" />
+                  </td>
+                  <td className="px-3 py-2">
+                    <div className="flex gap-1.5">
+                      <Input type="number" min={0} placeholder="+" value={f.additions} onChange={(e) => update(i, { additions: e.target.value })} className="h-9" />
+                      <Input type="number" min={0} placeholder="-" value={f.deletions} onChange={(e) => update(i, { deletions: e.target.value })} className="h-9" />
+                    </div>
+                  </td>
+                  <td className="px-3 py-2">
+                    <Input placeholder="What changed?" value={f.note} onChange={(e) => update(i, { note: e.target.value })} className="h-9" />
+                  </td>
+                  <td className="px-2 py-2">
+                    <Button type="button" variant="ghost" size="icon-sm" onClick={() => set(files.filter((_, idx) => idx !== i))} aria-label={`Remove file ${i + 1}`}>
+                      <Trash2 />
+                    </Button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
-      ))}
-      {!files.length && <p className="text-xs text-muted-foreground">Optional: list the files you touched. Totals are computed automatically.</p>}
+      )}
     </div>
   );
 }
@@ -134,19 +228,7 @@ function CodeChangeFormSheet({ open, onOpenChange, change }: { open: boolean; on
   const save = codeChangesApi.useSave();
   const { data: services } = microservicesApi.useList({ limit: 200 });
   const [openedAt] = useState(() => Date.now());
-  const fields: FieldDef[] = [
-    { name: 'microserviceId', label: 'Microservice', type: 'select', required: true, options: (services?.items ?? []).map((m) => ({ value: m.id, label: m.name })), span: 1 },
-    { name: 'environment', label: 'Environment', type: 'radio', options: toOptions(ENVIRONMENTS), span: 1 },
-    { name: 'purpose', label: 'Purpose', type: 'textarea', required: true, rows: 2, placeholder: 'e.g. Fix NPE when order has no shipping address' },
-    { name: 'ticket', label: 'Ticket', placeholder: 'e.g. JIRA-1234', span: 1 },
-    { name: 'changeType', label: 'Type', type: 'select', options: toOptions(CODE_CHANGE_TYPES), span: 1 },
-    { name: 'status', label: 'Status', type: 'select', required: true, options: toOptions(CODE_CHANGE_STATUSES), span: 1 },
-    { name: 'changedAt', label: 'Changed At', type: 'datetime', required: true, span: 1 },
-    { name: 'commitRef', label: 'Commit', placeholder: 'e.g. a1b2c3d', span: 1 },
-    { name: 'prNumber', label: 'PR #', placeholder: 'e.g. 482', span: 1 },
-    { name: 'deployedAt', label: 'Deployed At', type: 'datetime', span: 1, hidden: (v) => v.status !== 'deployed' },
-    { name: 'files', type: 'custom', render: (form) => <FilesEditor form={form} /> },
-  ];
+  const formId = useId();
   const defaults = formDefaults(
     change
       ? {
@@ -163,34 +245,178 @@ function CodeChangeFormSheet({ open, onOpenChange, change }: { open: boolean; on
     {
       microserviceId: services?.items[0]?.id ?? '',
       environment: 'dev',
+      title: '',
       purpose: '',
       ticket: '',
       changeType: 'feature',
       status: 'in_progress',
+      sprint: '',
       changedAt: openedAt,
       commitRef: '',
+      commitMessage: '',
       prNumber: '',
+      additionalNotes: '',
       deployedAt: null,
+      tags: [],
       files: [],
     },
   );
+
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const form = useForm<any>({
+    resolver: zodResolver(codeChangeSchema as any),
+    defaultValues: defaults,
+  });
+  const { register, control, handleSubmit, formState, setError, reset, watch } = form;
+  const purpose = String(watch('purpose') ?? '');
+  const status = String(watch('status') ?? '');
+
+  useEffect(() => {
+    if (open) reset(defaults);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open, change?.id, services?.items?.[0]?.id]);
+
+  const errorOf = (name: string) => {
+    const err = formState.errors[name];
+    return err?.message ? String(err.message) : undefined;
+  };
+
+  const onSubmit = handleSubmit(async (data) => {
+    try {
+      const files = ((data.files as FileDraft[]) ?? []).filter((f) => f.path.trim());
+      await save.mutateAsync({ id: change?.id, data: { ...data, files } });
+      onOpenChange(false);
+    } catch (e) {
+      if (e instanceof ApiError && e.fields) {
+        for (const [name, msgs] of Object.entries(e.fields)) if (msgs?.[0]) setError(name, { message: msgs[0] });
+      }
+    }
+  });
+
+  const serviceOptions = (services?.items ?? []).map((m) => ({ value: m.id, label: m.name }));
+
   return (
-    <FormSheet
-      open={open}
-      onOpenChange={onOpenChange}
-      title={change ? 'Edit Code Change' : 'Log Code Change'}
-      icon={<Code2 />}
-      schema={codeChangeSchema}
-      fields={fields}
-      defaultValues={defaults}
-      loading={save.isPending}
-      submitLabel={change ? 'Save Changes' : 'Log Change'}
-      onSubmit={async (data) => {
-        const files = ((data.files as FileDraft[]) ?? []).filter((f) => f.path.trim());
-        await save.mutateAsync({ id: change?.id, data: { ...data, files } });
-        onOpenChange(false);
-      }}
-    />
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      <DialogContent
+        title={change ? 'Edit Code Change' : 'Add Code Change'}
+        description="Log a code change across your microservices and environments."
+        icon={<Code2 />}
+        className="max-h-[92vh] w-[calc(100vw-1rem)] max-w-4xl overflow-y-auto sm:w-[calc(100vw-2rem)]"
+      >
+        <form id={formId} onSubmit={onSubmit} className="space-y-6">
+          <Section title="General Information">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <Field label="Title" required error={errorOf('title')} className="sm:col-span-2">
+                <Input placeholder="e.g. Fix appointment timer session close" {...register('title')} />
+              </Field>
+              <Field label="Microservice" required error={errorOf('microserviceId')}>
+                <Select options={serviceOptions} placeholder="Select microservice" {...register('microserviceId')} />
+                <p className="text-[11px] text-muted-foreground">Service this change belongs to.</p>
+              </Field>
+              <Field label="Environment" required error={errorOf('environment')}>
+                <Select options={toOptions(ENVIRONMENTS)} {...register('environment')} />
+                <p className="text-[11px] text-muted-foreground">Environment where this change was deployed.</p>
+              </Field>
+              <Field label="Change Type" error={errorOf('changeType')}>
+                <Select options={toOptions(CODE_CHANGE_TYPES)} {...register('changeType')} />
+              </Field>
+              <Field label="Status" required error={errorOf('status')}>
+                <Select options={toOptions(CODE_CHANGE_STATUSES)} {...register('status')} />
+              </Field>
+              <Field label="Sprint" hint="Optional" error={errorOf('sprint')}>
+                <Input placeholder="Sprint 24 / Q2 Week 3" {...register('sprint')} />
+              </Field>
+              <Field label="Changed At" required error={errorOf('changedAt')}>
+                <Controller
+                  name="changedAt"
+                  control={control}
+                  render={({ field }) => (
+                    <Input type="datetime-local" value={toLocalInput(field.value as number)} onChange={(e) => field.onChange(fromLocalInput(e.target.value))} />
+                  )}
+                />
+              </Field>
+            </div>
+          </Section>
+
+          <Section title="Description & Context">
+            <div className="grid grid-cols-1 gap-3 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
+              <Field label="Purpose / Description" required error={errorOf('purpose')}>
+                <Textarea
+                  rows={5}
+                  placeholder="Fixed the appointment timer issue where the session was not closing after 15 minutes..."
+                  {...register('purpose')}
+                  maxLength={1000}
+                  className="min-h-28"
+                />
+                <div className="flex items-center justify-between gap-2 text-[11px] text-muted-foreground">
+                  <span>Describe what changed, why it changed, and the impact.</span>
+                  <span className="tabular-nums">{purpose.length}/1000</span>
+                </div>
+              </Field>
+              <div className="space-y-3">
+                <Field label="Related Ticket" hint="Optional" error={errorOf('ticket')}>
+                  <Input icon={<Ticket />} placeholder="BUG-1243" {...register('ticket')} />
+                  <p className="text-[11px] text-muted-foreground">JIRA ticket, issue number or reference.</p>
+                </Field>
+                {status === 'deployed' && (
+                  <Field label="Deployed At" hint="Optional" error={errorOf('deployedAt')}>
+                    <Controller
+                      name="deployedAt"
+                      control={control}
+                      render={({ field }) => (
+                        <Input
+                          type="datetime-local"
+                          value={field.value ? toLocalInput(field.value as number) : ''}
+                          onChange={(e) => field.onChange(e.target.value ? fromLocalInput(e.target.value) : null)}
+                        />
+                      )}
+                    />
+                  </Field>
+                )}
+              </div>
+            </div>
+          </Section>
+
+          <FilesEditor form={form} />
+
+          <Section title="Commit Details">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <Field label="PR Number" hint="Optional" error={errorOf('prNumber')}>
+                <Input icon={<GitPullRequest />} placeholder="#4521" {...register('prNumber')} />
+              </Field>
+              <Field label="Commit Hash" hint="Optional" error={errorOf('commitRef')}>
+                <Input icon={<GitBranch />} placeholder="a1b2c3d" {...register('commitRef')} className="font-mono" />
+              </Field>
+              <Field label="Commit Message" hint="Optional" error={errorOf('commitMessage')} className="sm:col-span-2">
+                <Textarea rows={2} placeholder="fix(timer): close session after 15 minutes idle" {...register('commitMessage')} />
+              </Field>
+            </div>
+          </Section>
+
+          <Section title="Additional Notes">
+            <Field label="Notes" hint="Optional" error={errorOf('additionalNotes')}>
+              <Textarea rows={3} placeholder="Anything else worth remembering about this change..." {...register('additionalNotes')} />
+            </Field>
+            <Field label="Tags" hint="Optional" error={errorOf('tags')}>
+              <Controller name="tags" control={control} render={({ field }) => <TagInput value={(field.value as string[]) ?? []} onChange={field.onChange} />} />
+            </Field>
+          </Section>
+
+          {typeof formState.errors.root?.message === 'string' && (
+            <p className="text-sm text-destructive">{formState.errors.root.message}</p>
+          )}
+
+          <div className="flex flex-col-reverse gap-2 border-t pt-4 sm:flex-row sm:justify-end">
+            <Button type="button" variant="outline" className="h-11 w-full sm:w-auto" onClick={() => onOpenChange(false)}>
+              Cancel
+            </Button>
+            <Button type="submit" variant="gradient" className="h-11 w-full sm:w-auto" loading={save.isPending}>
+              <Check /> {change ? 'Save Changes' : 'Add Code Change'}
+            </Button>
+          </div>
+        </form>
+      </DialogContent>
+    </Dialog>
   );
 }
 
@@ -201,7 +427,7 @@ function CodeChangeDrawer({ id, onClose, onEdit }: { id: string | null; onClose:
     <Sheet
       open={Boolean(id)}
       onOpenChange={(o) => !o && onClose()}
-      title={c?.purpose ?? 'Code change'}
+      title={c?.title || c?.purpose || 'Code change'}
       icon={<Code2 />}
       description={c ? `${c.microserviceName} · ${c.environment.toUpperCase()}` : undefined}
       footer={
@@ -288,11 +514,12 @@ export function CodeChangesPage() {
     { key: 'service', header: 'Microservice', cell: (c) => <span className="font-mono text-xs">{c.microserviceName}</span> },
     {
       key: 'purpose',
-      header: 'Purpose',
+      header: 'Title',
       cell: (c) => (
         <div className="max-w-72">
-          <p className="line-clamp-1 font-medium">{c.purpose}</p>
+          <p className="line-clamp-1 font-medium">{c.title || c.purpose}</p>
           {c.ticket && <p className="font-mono text-xs text-muted-foreground">{c.ticket}</p>}
+          {c.sprint && <p className="text-xs text-muted-foreground">{c.sprint}</p>}
         </div>
       ),
     },
@@ -334,7 +561,7 @@ export function CodeChangesPage() {
               <Settings2 /> Microservices
             </Button>
             <Button variant="gradient" onClick={() => (services?.items.length ? setCreating(true) : setManage(true))}>
-              <Plus /> Log Change
+              <Plus /> Add Code Change
             </Button>
           </>
         }

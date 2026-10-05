@@ -1008,3 +1008,44 @@ Command: `E2E_BASE_URL=https://progressstack.blobforges.workers.dev pnpm --filte
 
 AUTH-020, PERF-001, PERF-005 — see **Accepted release exceptions** above. Not marked PASS.
 
+
+---
+
+# Test Run — 2026-10-05 (full mockup fidelity expansion — local)
+
+**Scope:** Migration `0007_mockup_fidelity`, expanded code/journal/communication/weak-point schemas + APIs, Dev Dashboard redesign, Add forms UI. Sidebar unchanged. **No deploy.**
+
+### Baseline (before changes)
+| Command | Result |
+|---|---|
+| `pnpm typecheck` | PASS |
+| `pnpm test` | PASS (82) |
+| `pnpm build` | PASS |
+| `pnpm test:e2e` | 58 PASS / 1 FAIL (A11Y-001 flaky Tab focus on login — pre-existing) |
+
+### New / updated QA IDs
+
+| ID | Area | Result | Notes |
+|---|---|---|---|
+| CODE-020 | Code change title/sprint/commitMessage/notes/tags/files(diff,sort,renamed) | PASS | `mockup-fidelity.test.ts` |
+| CODE-021 | Code change ownership + delete | PASS | |
+| JRN-020 | Journal reflectionSummary + typed items | PASS | |
+| COMM-020 | Typed fields per kind + stats (total/practiced/favorites/dueReview) | PASS | |
+| COMM-021 | Speaking audio metadata validation (MIME allow-list) | PASS | schema + upload purpose=audio |
+| WEAK-020 | Expanded fields + actions/milestones/links nested CRUD | PASS | |
+| DASH-DEV-020 | Dev dashboard empty → populated → decrement on delete | PASS | todayGlance/weekStats/streaks |
+| E2E-MOCK-001 | Add Code Change / Journal / Communication / Weak Point dialogs | PASS | `e2e/smoke/mockup-forms.spec.ts` (5/5) |
+| E2E-MOCK-002 | Dev Dashboard empty CTAs + populated recent change | PASS | same file |
+| RESP-DEV | Dev Dashboard mobile matrix | PASS | 9/9 after CTA grid updates |
+
+### Streak definitions (Dev Dashboard)
+| Streak | Active day rule |
+|---|---|
+| coding | Local calendar day with ≥1 `code_changes.changed_at` |
+| study | `daily_logs` with `category='study'` |
+| journaling | `journal_entries.entry_date` |
+| communication | `communication_entries.entry_date` |
+| taskCompletion | `tasks.due_date` where `done=1` |
+
+Streak uses existing `streakFrom()` (consecutive days ending today or yesterday).
+

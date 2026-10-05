@@ -124,26 +124,28 @@ For the frontend → API → DB → tests → dynamic-status map, see [COMPLETE_
 ## Dev journal
 
 ### Dev dashboard
-- Overview of code changes, journal, weak points, communication
+- Aggregate-only view: today at a glance, focus list, week stats, streaks, recent activity, microservice/env charts, study + communication + tasks/goals
+- Quick actions into Add screens (`?new=1`); empty states with CTAs
 
 ### Code change log
 - Microservices registry
-- Changes: type, environment, status, dates, notes
+- Changes: title, purpose, type, environment, status, sprint, ticket, PR, commit hash/message, notes, tags, files (kind including renamed, lines, note, optional diff text)
 - Stats for profile / analytics
 
 ### Daily journal
-- Mood, categories, learned / challenges / next steps
+- Title, mood, categories, main notes, reflection summary, tags
+- Learned / challenges / next steps (next steps support done + due date)
 - Optional link to a code change
 - Summary stats (no invented hours)
 
 ### Weak points
-- Track skill gaps with progress, priority, target date
-- Practice logs with history / improvement
+- Expanded planner: levels, confidence, why/root cause, practice plan, review cadence
+- Nested action items, milestones, typed links; practice logs with history / improvement
 
 ### Communication practice
-- Server-backed entries: sentence, thought, vocabulary, speaking, grammar
-- Favourites, done flag, practice duration, filters and stats
-- Feeds profile communication streak / counts
+- Server-backed typed entries: sentence, thought, vocabulary, speaking, grammar
+- Kind-specific fields, review dates, tags, favourites/done, optional speaking audio metadata (R2 upload)
+- Server stats (totals, practiced, favorites, due review, streak)
 
 ---
 

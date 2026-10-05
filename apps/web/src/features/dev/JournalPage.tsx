@@ -1,34 +1,46 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useId, useMemo, useState, type ReactNode } from 'react';
 import { Link, useSearchParams } from 'react-router';
-import type { UseFormReturn } from 'react-hook-form';
+import { Controller, useForm, type UseFormReturn } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
 import { addDays, endOfMonth, format, parseISO, startOfMonth } from 'date-fns';
-import { ChevronLeft, ChevronRight, Code2, Lightbulb, ListChecks, MountainSnow, NotebookPen, Pencil, Plus, Search, Trash2, X } from 'lucide-react';
+import { Check, ChevronLeft, ChevronRight, Code2, Lightbulb, ListChecks, MountainSnow, NotebookPen, Pencil, Plus, Search, Trash2, X } from 'lucide-react';
 import { JOURNAL_CATEGORIES, JOURNAL_ITEM_KINDS, MOODS, journalEntrySchema, labelOf, type JournalEntry, type JournalItem } from '@progressstack/shared';
-import { api } from '@/lib/api';
+import { ApiError, api } from '@/lib/api';
 import { fmtDate, fmtDateTime, todayStr } from '@/lib/format';
 import { useApiQuery, useInvalidate } from '@/lib/queries';
 import { codeChangesApi, journalApi } from '@/lib/resources';
 import { useUrlDrawer } from '@/lib/useUrlState';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
-import { Checkbox, Input, toOptions } from '@/components/ui/form';
+import { Checkbox, Field, Input, Select, Textarea, toOptions } from '@/components/ui/form';
 import { Card, CardHeader, EmptyState, Skeleton } from '@/components/ui/misc';
+import { Dialog, DialogContent } from '@/components/ui/overlay';
 import { StatusBadge, TagList } from '@/components/shared/badges';
 import { DonutChart } from '@/components/shared/charts';
 import { useConfirm } from '@/components/shared/confirm';
-import { FormSheet, formDefaults, type FieldDef } from '@/components/shared/FormSheet';
+import { formDefaults } from '@/components/shared/FormSheet';
 import { MiniCalendar } from '@/components/shared/MiniCalendar';
 import { QueryError } from '@/components/shared/QueryState';
 import { PageHeader } from '@/components/shared/StatCard';
+import { TagInput } from '@/components/shared/TagInput';
 
 const MOOD_EMOJI: Record<string, string> = { great: '🤩', good: '🙂', okay: '😐', low: '😕', bad: '😞' };
-const KIND_META: Record<string, { label: string; icon: React.ReactNode; tone: string }> = {
+const KIND_META: Record<string, { label: string; icon: ReactNode; tone: string }> = {
   learned: { label: 'What I learned', icon: <Lightbulb className="size-4" />, tone: 'text-emerald-600 dark:text-emerald-400' },
   challenge: { label: 'Challenges', icon: <MountainSnow className="size-4" />, tone: 'text-orange-500' },
   next_step: { label: 'Next steps', icon: <ListChecks className="size-4" />, tone: 'text-blue-600 dark:text-blue-400' },
 };
 
-type ItemDraft = { kind: string; text: string; done: boolean };
+type ItemDraft = { kind: string; text: string; done: boolean; dueDate: string };
+
+function Section({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <section className="min-w-0 space-y-3">
+      <h3 className="text-sm font-semibold tracking-tight">{title}</h3>
+      {children}
+    </section>
+  );
+}
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 function ItemsEditor({ form }: { form: UseFormReturn<any> }) {
@@ -38,83 +50,190 @@ function ItemsEditor({ form }: { form: UseFormReturn<any> }) {
   const add = (kind: string) => {
     const text = drafts[kind]?.trim();
     if (!text) return;
-    set([...items, { kind, text, done: false }]);
+    set([...items, { kind, text, done: false, dueDate: '' }]);
     setDrafts({ ...drafts, [kind]: '' });
   };
+  const update = (i: number, patch: Partial<ItemDraft>) => set(items.map((it, idx) => (idx === i ? { ...it, ...patch } : it)));
+
   return (
     <div className="space-y-4">
       {JOURNAL_ITEM_KINDS.map((kind) => (
-        <div key={kind} className="space-y-1.5">
+        <div key={kind} className="space-y-2">
           <p className={cn('flex items-center gap-1.5 text-xs font-medium', KIND_META[kind].tone)}>
             {KIND_META[kind].icon} {KIND_META[kind].label}
           </p>
-          {items.map((it, i) =>
-            it.kind === kind ? (
-              <div key={i} className="flex items-center gap-2 rounded-lg bg-muted/50 px-2.5 py-1.5 text-sm">
-                <span className="flex-1">{it.text}</span>
-                <button type="button" onClick={() => set(items.filter((_, idx) => idx !== i))} aria-label="Remove" className="text-muted-foreground hover:text-destructive">
-                  <X className="size-4" />
-                </button>
-              </div>
-            ) : null,
-          )}
-          <Input
-            placeholder="Type and press Enter..."
-            value={drafts[kind] ?? ''}
-            onChange={(e) => setDrafts({ ...drafts, [kind]: e.target.value })}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter') {
-                e.preventDefault();
-                add(kind);
-              }
-            }}
-          />
+          <ul className="space-y-2">
+            {items.map((it, i) =>
+              it.kind === kind ? (
+                <li key={i} className="min-w-0 space-y-2 rounded-xl border bg-muted/30 p-2.5 sm:flex sm:items-start sm:gap-2 sm:space-y-0">
+                  {kind === 'next_step' && (
+                    <Checkbox checked={it.done} onChange={(e) => update(i, { done: e.target.checked })} className="mt-2.5 shrink-0" aria-label="Done" />
+                  )}
+                  <div className="min-w-0 flex-1 space-y-2">
+                    <Input value={it.text} onChange={(e) => update(i, { text: e.target.value })} className="h-9" />
+                    {kind === 'next_step' && (
+                      <Input type="date" value={it.dueDate} onChange={(e) => update(i, { dueDate: e.target.value })} className="h-9 sm:max-w-44" />
+                    )}
+                  </div>
+                  <Button type="button" variant="ghost" size="icon-sm" onClick={() => set(items.filter((_, idx) => idx !== i))} aria-label="Remove" className="shrink-0">
+                    <X />
+                  </Button>
+                </li>
+              ) : null,
+            )}
+          </ul>
+          <div className="flex gap-2">
+            <Input
+              placeholder="Type and press Enter..."
+              value={drafts[kind] ?? ''}
+              onChange={(e) => setDrafts({ ...drafts, [kind]: e.target.value })}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter') {
+                  e.preventDefault();
+                  add(kind);
+                }
+              }}
+            />
+            <Button type="button" variant="outline" size="sm" onClick={() => add(kind)} className="shrink-0">
+              <Plus /> Add
+            </Button>
+          </div>
         </div>
       ))}
     </div>
   );
 }
 
-function EntryFormSheet({ open, onOpenChange, entry, date }: { open: boolean; onOpenChange: (o: boolean) => void; entry?: JournalEntry | null; date: string }) {
+function EntryFormDialog({ open, onOpenChange, entry, date }: { open: boolean; onOpenChange: (o: boolean) => void; entry?: JournalEntry | null; date: string }) {
   const save = journalApi.useSave();
   const { data: changes } = codeChangesApi.useList({ limit: 50 });
-  const fields: FieldDef[] = [
-    { name: 'title', label: 'Title', required: true, placeholder: 'e.g. Debugged the payment retry flow' },
-    { name: 'entryDate', label: 'Date', type: 'date', required: true, span: 1 },
-    { name: 'category', label: 'Category', type: 'select', required: true, options: toOptions(JOURNAL_CATEGORIES), span: 1 },
-    { name: 'mood', label: 'Mood', type: 'select', options: MOODS.map((m) => ({ value: m, label: `${MOOD_EMOJI[m]} ${labelOf(m)}` })), span: 1 },
-    {
-      name: 'codeChangeId',
-      label: 'Linked Code Change',
-      type: 'select',
-      options: (changes?.items ?? []).map((c) => ({ value: c.id, label: `${c.microserviceName}: ${c.purpose.slice(0, 50)}` })),
-      placeholder: 'None',
-      span: 1,
-    },
-    { name: 'body', label: 'Notes', type: 'textarea', rows: 5, placeholder: 'What happened today?', optional: true },
-    { name: 'items', type: 'custom', render: (form) => <ItemsEditor form={form} /> },
-    { name: 'tags', label: 'Tags', type: 'tags', optional: true },
-  ];
+  const formId = useId();
   const defaults = formDefaults(
-    entry ? { ...entry, items: entry.items.map((i) => ({ kind: i.kind, text: i.text, done: i.done })) } : null,
-    { title: '', entryDate: date, category: 'work', mood: '', codeChangeId: '', body: '', items: [], tags: [] },
+    entry
+      ? {
+          ...entry,
+          items: entry.items.map((i) => ({ kind: i.kind, text: i.text, done: i.done, dueDate: i.dueDate ?? '' })),
+        }
+      : null,
+    {
+      title: '',
+      entryDate: date,
+      category: 'work',
+      mood: '',
+      codeChangeId: '',
+      body: '',
+      reflectionSummary: '',
+      items: [],
+      tags: [],
+    },
   );
+
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const form = useForm<any>({
+    resolver: zodResolver(journalEntrySchema as any),
+    defaultValues: defaults,
+  });
+  const { register, control, handleSubmit, formState, setError, reset } = form;
+
+  useEffect(() => {
+    if (open) reset(defaults);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open, entry?.id, date]);
+
+  const errorOf = (name: string) => {
+    const err = formState.errors[name];
+    return err?.message ? String(err.message) : undefined;
+  };
+
+  const onSubmit = handleSubmit(async (data) => {
+    try {
+      const items = ((data.items as ItemDraft[]) ?? [])
+        .filter((i) => i.text.trim())
+        .map((i) => ({ ...i, dueDate: i.dueDate || null }));
+      await save.mutateAsync({ id: entry?.id, data: { ...data, items } });
+      onOpenChange(false);
+    } catch (e) {
+      if (e instanceof ApiError && e.fields) {
+        for (const [name, msgs] of Object.entries(e.fields)) if (msgs?.[0]) setError(name, { message: msgs[0] });
+      }
+    }
+  });
+
+  const changeOptions = (changes?.items ?? []).map((c) => ({
+    value: c.id,
+    label: `${c.microserviceName}: ${(c.title || c.purpose).slice(0, 50)}`,
+  }));
+
   return (
-    <FormSheet
-      open={open}
-      onOpenChange={onOpenChange}
-      title={entry ? 'Edit Entry' : 'New Journal Entry'}
-      icon={<NotebookPen />}
-      schema={journalEntrySchema}
-      fields={fields}
-      defaultValues={defaults}
-      loading={save.isPending}
-      submitLabel={entry ? 'Save Changes' : 'Save Entry'}
-      onSubmit={async (data) => {
-        await save.mutateAsync({ id: entry?.id, data });
-        onOpenChange(false);
-      }}
-    />
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      <DialogContent
+        title={entry ? 'Edit Journal Entry' : 'New Journal Entry'}
+        description="Reflect on your work, learnings and challenges."
+        icon={<NotebookPen />}
+        className="max-h-[92vh] w-[calc(100vw-1rem)] max-w-4xl overflow-y-auto sm:w-[calc(100vw-2rem)]"
+      >
+        <form id={formId} onSubmit={onSubmit} className="space-y-6">
+          <Section title="Basics">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <Field label="Title" required error={errorOf('title')} className="sm:col-span-2">
+                <Input placeholder="e.g. Debugged the payment retry flow" {...register('title')} />
+              </Field>
+              <Field label="Date" required error={errorOf('entryDate')}>
+                <Input type="date" {...register('entryDate')} />
+              </Field>
+              <Field label="Category" required error={errorOf('category')}>
+                <Select options={toOptions(JOURNAL_CATEGORIES)} {...register('category')} />
+              </Field>
+              <Field label="Mood" hint="Optional" error={errorOf('mood')}>
+                <Select
+                  options={MOODS.map((m) => ({ value: m, label: `${MOOD_EMOJI[m]} ${labelOf(m)}` }))}
+                  placeholder="Select mood"
+                  {...register('mood')}
+                />
+              </Field>
+              <Field label="Linked Code Change" hint="Optional" error={errorOf('codeChangeId')}>
+                <Select options={changeOptions} placeholder="None" {...register('codeChangeId')} />
+              </Field>
+            </div>
+          </Section>
+
+          <Section title="Main Notes">
+            <Field label="Notes" hint="Optional" error={errorOf('body')}>
+              <Textarea rows={5} placeholder="What happened today?" {...register('body')} className="min-h-28" />
+            </Field>
+          </Section>
+
+          <Section title="Learnings & Next Steps">
+            <ItemsEditor form={form} />
+          </Section>
+
+          <Section title="Tags">
+            <Field label="Tags" hint="Optional" error={errorOf('tags')}>
+              <Controller name="tags" control={control} render={({ field }) => <TagInput value={(field.value as string[]) ?? []} onChange={field.onChange} />} />
+            </Field>
+          </Section>
+
+          <Section title="Today's Summary / Reflection">
+            <Field label="Reflection" hint="Optional" error={errorOf('reflectionSummary')}>
+              <Textarea rows={4} placeholder="A short summary of today's work and how you feel about it..." {...register('reflectionSummary')} />
+            </Field>
+          </Section>
+
+          {typeof formState.errors.root?.message === 'string' && (
+            <p className="text-sm text-destructive">{formState.errors.root.message}</p>
+          )}
+
+          <div className="flex flex-col-reverse gap-2 border-t pt-4 sm:flex-row sm:justify-end">
+            <Button type="button" variant="outline" className="h-11 w-full sm:w-auto" onClick={() => onOpenChange(false)}>
+              Cancel
+            </Button>
+            <Button type="submit" variant="gradient" className="h-11 w-full sm:w-auto" loading={save.isPending}>
+              <Check /> {entry ? 'Save Changes' : 'Save Entry'}
+            </Button>
+          </div>
+        </form>
+      </DialogContent>
+    </Dialog>
   );
 }
 
@@ -150,11 +269,14 @@ function EntryCard({ entry, onEdit, onDelete }: { entry: JournalEntry; onEdit: (
         </div>
       </div>
       {entry.body && <p className="mb-3 text-sm whitespace-pre-wrap text-muted-foreground">{entry.body}</p>}
+      {entry.reflectionSummary && (
+        <p className="mb-3 rounded-xl border bg-muted/30 p-3 text-sm whitespace-pre-wrap text-muted-foreground">{entry.reflectionSummary}</p>
+      )}
       {entry.codeChange && (
         <Link to={`/code-changes?id=${entry.codeChange.id}`} className="mb-3 flex items-center gap-3 rounded-xl border bg-muted/30 p-3 hover:bg-muted/60">
           <Code2 className="size-4 text-primary" />
           <div className="min-w-0 flex-1">
-            <p className="truncate text-sm font-medium">{entry.codeChange.purpose}</p>
+            <p className="truncate text-sm font-medium">{entry.codeChange.title || entry.codeChange.purpose}</p>
             <p className="font-mono text-xs text-muted-foreground">
               {entry.codeChange.microserviceName} · {entry.codeChange.environment.toUpperCase()} · {fmtDateTime(entry.codeChange.changedAt)}
             </p>
@@ -182,7 +304,10 @@ function EntryCard({ entry, onEdit, onDelete }: { entry: JournalEntry; onEdit: (
                       ) : (
                         <span className="mt-2 size-1.5 shrink-0 rounded-full bg-muted-foreground/50" />
                       )}
-                      <span className={cn(i.done && 'text-muted-foreground line-through')}>{i.text}</span>
+                      <span className={cn('min-w-0', i.done && 'text-muted-foreground line-through')}>
+                        {i.text}
+                        {i.dueDate && <span className="ml-1 text-xs text-muted-foreground">· due {fmtDate(i.dueDate, 'dd MMM')}</span>}
+                      </span>
                     </li>
                   ))}
                 </ul>
@@ -323,7 +448,7 @@ export function JournalPage() {
         </div>
       </div>
 
-      <EntryFormSheet
+      <EntryFormDialog
         open={creating || Boolean(editing)}
         entry={editing}
         date={date}
