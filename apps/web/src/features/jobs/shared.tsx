@@ -39,7 +39,7 @@ import { api, fileUrl } from '@/lib/api';
 import { fmtDate, fmtDateTime, timeAgo, todayStr } from '@/lib/format';
 import { useInvalidate } from '@/lib/queries';
 import { QueryError } from '@/components/shared/QueryState';
-import { applicationsApi, companiesApi, notesApi } from '@/lib/resources';
+import { applicationsApi, notesApi } from '@/lib/resources';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { Input, Select, Textarea, toOptions } from '@/components/ui/form';
@@ -47,6 +47,7 @@ import { Card, CardHeader, EmptyState, Tabs, TabsContent, TabsList, TabsTrigger 
 import { Sheet } from '@/components/ui/overlay';
 import { CompanyLogo, StatusBadge, TagList, colorFor } from '@/components/shared/badges';
 import { BarChart, DonutChart, HBarList } from '@/components/shared/charts';
+import { CompanyTypeahead } from '@/components/shared/CompanyTypeahead';
 import { useConfirm } from '@/components/shared/confirm';
 import { FormSheet, formDefaults, type FieldDef } from '@/components/shared/FormSheet';
 import { useAuth } from '@/features/auth/AuthProvider';
@@ -141,8 +142,6 @@ export function ApplicationFormSheet({
 }) {
   const save = applicationsApi.useSave();
   const { preferences } = useAuth();
-  const { data: companies } = companiesApi.useList({ limit: 500 });
-  const companyNames = (companies?.items ?? []).map((c) => c.name);
   const isCompany = mode === 'company';
 
   const fields: FieldDef[] = [
@@ -152,18 +151,15 @@ export function ApplicationFormSheet({
       required: true,
       type: 'custom',
       render: (form) => (
-        <div className="flex flex-col gap-1.5">
-          <label className="text-xs font-medium text-foreground/80">
-            Company Name <span className="text-destructive">*</span>
-          </label>
-          <Input icon={<Building2 />} list="company-names" placeholder="e.g. Google" {...form.register('companyName')} />
-          <datalist id="company-names">
-            {companyNames.map((n) => (
-              <option key={n} value={n} />
-            ))}
-          </datalist>
-          {form.formState.errors.companyName && <p className="text-xs text-destructive">{String(form.formState.errors.companyName.message)}</p>}
-        </div>
+        <CompanyTypeahead
+          name="companyName"
+          value={String(form.watch('companyName') ?? '')}
+          onChange={(name) => {
+            form.setValue('companyName', name, { shouldDirty: true, shouldValidate: true });
+          }}
+          onBlur={() => form.trigger('companyName')}
+          error={form.formState.errors.companyName ? String(form.formState.errors.companyName.message) : undefined}
+        />
       ),
     },
     {

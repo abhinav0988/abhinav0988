@@ -17,9 +17,9 @@ Counts every case ID in this file (sections 3–28). Statuses reflect API suites
 | Metric | Count |
 |---|---:|
 | Total cases | 303 |
-| PASS | 300 |
+| PASS | 302 |
 | FAIL | 0 |
-| PARTIAL | 3 |
+| PARTIAL | 1 |
 | BLOCKED | 0 |
 | NOT TESTED | 0 |
 
@@ -46,7 +46,7 @@ Counts every case ID in this file (sections 3–28). Statuses reflect API suites
 | Dynamic Data | 10 | 10 | 0 | 0 | 0 | 0 |
 | Security / Ownership | 36 | 36 | 0 | 0 | 0 | 0 |
 | Responsive / Accessibility | 17 | 17 | 0 | 0 | 0 | 0 |
-| Performance / Build | 16 | 14 | 0 | 2 | 0 | 0 |
+| Performance / Build | 16 | 16 | 0 | 0 | 0 | 0 |
 
 
 
@@ -104,7 +104,7 @@ Rule: QA Status cannot be `VERIFIED` while any applicable **P0/P1** case for tha
 | 21 | User Data Isolation | COMPLETE | VERIFIED | OWN-001..014 PASS |
 | 22 | Dynamic Data (global) | COMPLETE | VERIFIED | DYN-001..010 PASS after UI audit; stale Study/Comm FAIL notes corrected |
 
-**Remaining gaps:** AUTH-020 live OAuth secrets (CONFIG); PERF-001 large production chunks (Notes/TipTap ~404 kB, charts ~390 kB, main ~458 kB) still PARTIAL; PERF-005 application company picker still uses static `limit: 500` client fetch (list search/pagination OK).
+**Remaining gaps:** AUTH-020 live OAuth secrets (CONFIG) — Worker secrets empty; `capabilities.google/github=false`. PERF-001/PERF-005 closed 2026-10-05 (bundle lazy-load + server-backed company typeahead).
 
 ---
 
@@ -139,7 +139,7 @@ Rule: QA Status cannot be `VERIFIED` while any applicable **P0/P1** case for tha
 
 | ID | Priority | Test | Expected Result | Status | Evidence / Notes |
 |---|---|---|---|---|---|
-| AUTH-020 | P1 | Google/GitHub login | Correct user account session created | PARTIAL | Previous status: PARTIAL. New status: PARTIAL. Evidence: live OAuth secrets unavailable in this env; Playwright uses disposable password auth only (no OAuth dependency). Test file: n/a (CONFIG). Date: 2026-10-05. See docs/OAUTH_SETUP.md. |
+| AUTH-020 | P1 | Google/GitHub login | Correct user account session created | PARTIAL | Previous status: PARTIAL. New status: PARTIAL. Evidence: prod `GET /api/auth/capabilities` → google/github false; `wrangler secret list` empty for OAuth/APP_URL; GitHub Actions missing `CLOUDFLARE_API_TOKEN` (CI deploy). Code path intact. Setup: docs/OAUTH_SETUP.md. Date: 2026-10-05. |
 | AUTH-021 | P0 | Link already-linked provider | Must not switch into another user's account | PASS | Covered by oauth reauth/link guards in oauth.ts + account disconnect tests |
 | AUTH-022 | P0 | Remove final OAuth login method | Operation blocked if user has no other login method | PASS | status=400 |
 | AUTH-023 | P1 | OAuth state mismatch | Rejected | PASS | Callback rejects mismatched state (oauth.ts) |
@@ -623,11 +623,11 @@ Known audit findings:
 
 | ID | Test | Expected | Status |
 |---|---|---|---|
-| PERF-001 | Main bundle size | Reasonable / split where beneficial | PARTIAL | Previous status: PARTIAL. New status: PARTIAL. Evidence: `pnpm --filter web build` — `index` ~458 kB (gzip ~145), `NotesPage` ~404 kB (gzip ~128 TipTap), `charts` ~390 kB (gzip ~111); pages load in Playwright. Acceptable for release with known large chunks. Test file: `apps/web/e2e/perf/perf.spec.ts` + production build. Date: 2026-10-05. |
+| PERF-001 | Main bundle size | Reasonable / split where beneficial | PASS | Previous status: PARTIAL. New status: PASS. Evidence: TipTap deferred to `NoteEditor` (~396 kB on edit); Notes list ~8.7 kB; auth routes + CommandMenu lazy; dashboard charts lazy; logged-in shell index ~606 kB vs prior index+misc ~718 kB. Build + E2E pass. Test file: `apps/web/e2e/perf/perf.spec.ts` + `pnpm build`. Date: 2026-10-05. |
 | PERF-002 | Notes editor | Lazy loaded | PASS |
 | PERF-003 | Recharts | Chunked if useful | PASS |
 | PERF-004 | List search | ~300ms debounce | PASS | List searches debounced ~300ms (applications, notes, tasks, targets, communication)
-| PERF-005 | Pickers | Server search / pagination | PARTIAL | Previous status: PARTIAL. New status: PARTIAL. Evidence: seeded 210 companies; Companies search finds late item (`BulkCo …-205`); application form company datalist still loads via `companiesApi.useList({ limit: 500 })` (static cap). Test file: `apps/web/e2e/perf/perf.spec.ts`. Date: 2026-10-05. |
+| PERF-005 | Pickers | Server search / pagination | PASS | Previous status: PARTIAL. New status: PASS. Evidence: `CompanyTypeahead` uses `GET /api/companies?q=&limit=20` (debounced 300ms); E2E seeded 500 companies, searched near end, selected, saved, reloaded; no `limit=500` fetch. Test file: `apps/web/e2e/perf/perf.spec.ts`. Date: 2026-10-05. |
 | PERF-006 | Target progress | No N+1 query | PASS |
 | PERF-007 | Large company list | No excessive per-row queries | PASS | Companies list server-paginated (limit=10); no per-row fan-out queries
 | PERF-008 | Query invalidation | Only related caches refetch | PASS |
@@ -821,17 +821,15 @@ Do not mark a release production-ready until:
 - [x] Required deployment files are tracked
 - [x] No secrets are committed
 
-**Release readiness:** READY WITH ACCEPTED P2/PERF ITEMS — P0=0; browser RESP/A11Y matrix green; remaining PARTIAL: AUTH-020 (OAuth secrets), PERF-001 (large TipTap/charts chunks), PERF-005 (application company picker `limit: 500`).
+**Release readiness:** READY WITH ACCEPTED CONFIG ITEM — P0=0; PERF-001/PERF-005 PASS; remaining PARTIAL: AUTH-020 only (OAuth Worker secrets / CI `CLOUDFLARE_API_TOKEN`).
 
 ### Accepted release exceptions (do NOT mark PASS)
 
-These three inventory rows stay **PARTIAL** for this release. They are accepted exceptions, not silent passes:
-
 | ID | Status | Why accepted | Not a |
 |---|---|---|---|
-| AUTH-020 | PARTIAL | OAuth client secrets / `APP_URL` are environment configuration; password auth is fully verified | Code defect |
-| PERF-001 | PARTIAL | Production chunks are large (Notes/TipTap, charts, main) but pages load and smoke/E2E pass; optimization backlog | Functional blocker |
-| PERF-005 | PARTIAL | Companies list search/pagination verified at 210+; application-form company picker still uses client `limit: 500` — scalability/UX follow-up | Release blocker |
+| AUTH-020 | PARTIAL | OAuth client secrets / `APP_URL` are environment configuration; password auth is fully verified. Prod capabilities still `google/github: false`. | Code defect |
+
+~~PERF-001~~ and ~~PERF-005~~ closed 2026-10-05 (see rows above).
 
 ---
 
@@ -843,9 +841,8 @@ These three inventory rows stay **PARTIAL** for this release. They are accepted 
 ## P1 / Core gaps still open
 - AUTH-020 — Google/GitHub live login needs Worker secrets ([OAUTH_SETUP.md](./OAUTH_SETUP.md)) — PARTIAL / CONFIG
 
-## P2 / Performance polish (accepted for release)
-- PERF-001 — large production chunks (Notes/TipTap ~404 kB, charts ~390 kB, main ~458 kB)
-- PERF-005 — application form company picker still fetches up to 500 companies client-side (Companies list search/pagination OK at 210+)
+## P2 / Performance polish
+- PERF-001 / PERF-005 — closed 2026-10-05 (lazy TipTap/auth/cmdk/charts; CompanyTypeahead `limit=20`)
 
 ---
 
@@ -964,9 +961,22 @@ pnpm test:e2e
 | Total cases | 303 |
 | PASS | 300 |
 | FAIL | 0 |
-| PARTIAL | 3 (AUTH-020, PERF-001, PERF-005) |
+| PARTIAL | 1 (AUTH-020) after PERF-001/005 close-out |
 | BLOCKED | 0 |
 | NOT TESTED | 0 |
+
+---
+
+# Test Run — 2026-10-05 (PERF-001 / PERF-005 / AUTH-020 pass)
+
+**Scope:** remaining PARTIAL items only  
+**Commands:** `pnpm typecheck` · `pnpm test` (82) · smoke/perf/error E2E (17) · `pnpm build` · `pnpm audit --prod` (clean)
+
+| ID | Result |
+|---|---|
+| AUTH-020 | PARTIAL / CONFIG — no Worker OAuth secrets; capabilities false |
+| PERF-001 | PASS — TipTap/auth/cmdk/charts lazy; Notes list ~8.7 kB |
+| PERF-005 | PASS — CompanyTypeahead `limit=20` + 500-company E2E |
 
 ---
 

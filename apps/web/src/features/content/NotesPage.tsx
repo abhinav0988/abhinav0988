@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router';
 import { Check, FileText, Loader2, Pin, PinOff, Plus, Search, StickyNote, Trash2, X } from 'lucide-react';
 import { NOTE_CATEGORIES, labelOf, type Note } from '@progressstack/shared';
@@ -15,7 +15,9 @@ import { useConfirm } from '@/components/shared/confirm';
 import { TagInput } from '@/components/shared/TagInput';
 import { QueryError } from '@/components/shared/QueryState';
 import { PageHeader } from '@/components/shared/StatCard';
-import { NoteEditor, noteText } from './NoteEditor';
+import { noteText } from './noteContent';
+
+const NoteEditor = lazy(() => import('./NoteEditor').then((m) => ({ default: m.NoteEditor })));
 
 type Draft = {
   title: string;
@@ -127,7 +129,9 @@ function NotePanel({ note, preset, onCreated, onClose }: { note: Note | null; pr
         </div>
       </div>
       <div className="flex-1 p-4">
-        <NoteEditor key={note?.id ?? 'new'} content={draft.content} onChange={(content) => update({ content })} />
+        <Suspense fallback={<Skeleton className="h-72 w-full rounded-xl" />}>
+          <NoteEditor key={note?.id ?? 'new'} content={draft.content} onChange={(content) => update({ content })} />
+        </Suspense>
       </div>
       {!note && (
         <div className="flex justify-end gap-2 border-t px-4 py-3">

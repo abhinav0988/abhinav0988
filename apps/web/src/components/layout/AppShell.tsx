@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { Link, NavLink, Navigate, Outlet, useLocation, useNavigate } from 'react-router';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { format } from 'date-fns';
@@ -8,14 +8,15 @@ import { api } from '@/lib/api';
 import { cn } from '@/lib/utils';
 import { timeAgo } from '@/lib/format';
 import { useAuth } from '@/features/auth/AuthProvider';
-import { BrandMark } from '@/features/auth/AuthPages';
+import { BrandMark } from '@/features/auth/BrandMark';
 import { UserAvatar } from '@/components/shared/badges';
 import { OfflineBanner } from '@/components/shared/QueryState';
 import { Button } from '@/components/ui/button';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/misc';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/overlay';
-import { CommandMenu } from './CommandMenu';
 import { NAV_DEV, NAV_MAIN, type NavItem } from './nav';
+
+const CommandMenu = lazy(() => import('./CommandMenu').then((m) => ({ default: m.CommandMenu })));
 
 function NavEntry({ item, onNavigate, collapsed }: { item: NavItem; onNavigate?: () => void; collapsed?: boolean }) {
   return (
@@ -262,7 +263,11 @@ export function AppShell() {
           </div>
         </main>
       </div>
-      <CommandMenu open={searchOpen} onOpenChange={setSearchOpen} />
+      {searchOpen && (
+        <Suspense fallback={null}>
+          <CommandMenu open={searchOpen} onOpenChange={setSearchOpen} />
+        </Suspense>
+      )}
     </div>
   );
 }

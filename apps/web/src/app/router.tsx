@@ -1,7 +1,6 @@
 import { lazy, Suspense, type ComponentType } from 'react';
 import { createBrowserRouter, Link } from 'react-router';
 import { AppShell } from '@/components/layout/AppShell';
-import { ForgotPasswordPage, LoginPage, ResetPasswordPage, SignupPage } from '@/features/auth/AuthPages';
 
 function page(loader: () => Promise<object>, name: string) {
   const Component = lazy(async () => ({ default: (await loader() as Record<string, ComponentType>)[name] }));
@@ -11,6 +10,8 @@ function page(loader: () => Promise<object>, name: string) {
     </Suspense>
   );
 }
+
+const auth = (name: string) => page(() => import('@/features/auth/AuthPages'), name);
 
 function NotFound() {
   return (
@@ -25,10 +26,10 @@ function NotFound() {
 }
 
 export const router = createBrowserRouter([
-  { path: '/login', element: <LoginPage /> },
-  { path: '/signup', element: <SignupPage /> },
-  { path: '/forgot-password', element: <ForgotPasswordPage /> },
-  { path: '/reset-password', element: <ResetPasswordPage /> },
+  { path: '/login', element: auth('LoginPage') },
+  { path: '/signup', element: auth('SignupPage') },
+  { path: '/forgot-password', element: auth('ForgotPasswordPage') },
+  { path: '/reset-password', element: auth('ResetPasswordPage') },
   {
     path: '/',
     element: <AppShell />,

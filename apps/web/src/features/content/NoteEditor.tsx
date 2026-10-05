@@ -1,30 +1,8 @@
-import { useEditor, EditorContent, type Editor, type JSONContent } from '@tiptap/react';
+import { useEditor, EditorContent, type Editor } from '@tiptap/react';
 import StarterKit from '@tiptap/starter-kit';
 import { Bold, Code, Heading2, Heading3, Italic, List, ListOrdered, Quote, Redo2, Strikethrough, Undo2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
-
-export function parseNoteContent(content: string): JSONContent | string {
-  if (!content) return '';
-  try {
-    const parsed = JSON.parse(content);
-    return parsed && typeof parsed === 'object' ? parsed : content;
-  } catch {
-    return content;
-  }
-}
-
-export function noteText(content: string): string {
-  const doc = parseNoteContent(content);
-  if (typeof doc === 'string') return doc;
-  const out: string[] = [];
-  const walk = (n: JSONContent) => {
-    if (n.text) out.push(n.text);
-    n.content?.forEach(walk);
-    if (n.type === 'paragraph' || n.type === 'heading') out.push(' ');
-  };
-  walk(doc);
-  return out.join('').replace(/\s+/g, ' ').trim();
-}
+import { parseNoteContent } from './noteContent';
 
 function ToolbarButton({ active, onClick, label, children }: { active?: boolean; onClick: () => void; label: string; children: React.ReactNode }) {
   return (

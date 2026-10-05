@@ -37,3 +37,30 @@ pnpm exec wrangler secret put APP_URL
 ```
 
 After secrets are set, redeploy (`pnpm run deploy`). `GET /api/auth/capabilities` reports which providers are live.
+
+## Production check (v0.2.x)
+
+As of 2026-10-05 production Worker secrets for OAuth are **not** configured:
+
+- `GET /api/auth/capabilities` → `{ "google": false, "github": false, ... }`
+- `wrangler secret list` (Worker `progressstack`) is empty for OAuth / `APP_URL`
+
+Until the five secrets above are set and redeployed, **AUTH-020 stays PARTIAL / CONFIG**. Do not mark PASS without a live Google and GitHub login/callback smoke.
+
+### Production smoke after secrets
+
+1. Confirm capabilities: `curl -s https://<APP_URL>/api/auth/capabilities`
+2. Google: login → callback → new account; logout → login again; Settings → Connected Accounts → unlink (when not last provider)
+3. GitHub: same
+4. OAuth-only reauth: sensitive Settings actions require fresh provider sign-in (`?reauth=1`)
+
+## CI / Deploy secrets (GitHub Actions)
+
+Workflow: `.github/workflows/deploy.yml`
+
+| Repository secret | Required for | Notes |
+| --- | --- | --- |
+| `CLOUDFLARE_API_TOKEN` | `deploy` job | **Currently missing** — CI deploy fails without it. Needs Workers Scripts + D1 + R2 edit. |
+| `CLOUDFLARE_ACCOUNT_ID` | `deploy` job | Present |
+
+OAuth Worker secrets are **not** set via GitHub Actions; use `wrangler secret put` (or Cloudflare dashboard) on the Worker. They are not required for the CI check job (typecheck / test / build).

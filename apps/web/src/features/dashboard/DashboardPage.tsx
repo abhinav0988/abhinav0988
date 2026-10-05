@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react';
+import { lazy, Suspense, useState, type ReactNode } from 'react';
 import { Link, useNavigate } from 'react-router';
 import {
   BookOpen,
@@ -36,7 +36,6 @@ import { Card, CardHeader, Progress, Skeleton } from '@/components/ui/misc';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/form';
 import { Badge, CompanyLogo, StatusBadge, colorFor } from '@/components/shared/badges';
-import { DonutChart } from '@/components/shared/charts';
 import { useConfirm } from '@/components/shared/confirm';
 import { RowMenu } from '@/components/shared/DataTable';
 import { MiniCalendar } from '@/components/shared/MiniCalendar';
@@ -45,6 +44,8 @@ import { StatCard } from '@/components/shared/StatCard';
 import { ENTITY_ICONS, ENTITY_ROUTES } from '@/components/layout/nav';
 import { useAuth } from '@/features/auth/AuthProvider';
 import bannerImage from '@/assets/dashboard-banner.jpg';
+
+const DonutChart = lazy(() => import('@/components/shared/charts').then((m) => ({ default: m.DonutChart })));
 
 type DashTask = { id: string; title: string; category: string | null; priority: string | null; dueTime: string | null; durationMin: number | null; done: boolean };
 type DashApp = { id: string; role: string; status: string; appliedDate: string | null; companyName: string; companyLogoKey: string | null };
@@ -619,7 +620,9 @@ export function DashboardPage() {
           <Card className="xl:min-w-0 xl:flex-1">
             <CardHeader title="Application Status" action={<WidgetLink to="/analytics">Analytics</WidgetLink>} />
             <div className="px-5 pb-5">
-              <DonutChart data={statusSlices} centerValue={statusTotal} centerLabel="Total" size={130} className="justify-center" />
+              <Suspense fallback={<Skeleton className="mx-auto size-[130px] rounded-full" />}>
+                <DonutChart data={statusSlices} centerValue={statusTotal} centerLabel="Total" size={130} className="justify-center" />
+              </Suspense>
             </div>
           </Card>
         )}

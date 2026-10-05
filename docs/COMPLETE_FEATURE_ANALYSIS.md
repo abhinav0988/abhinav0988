@@ -342,19 +342,24 @@ COMP-009/010, INT-005, CAL-007, WEAK-008/011, ANA-007/008, TARGET-008, CODE-010,
 
 DASH-011, ERR-001/002/005/008/009/010, A11Y-004/005, PERF-007 — shared `QueryError`/`OfflineBanner`, zero-delta copy, tab/icon a11y.
 
-### P2 (remaining polish / accepted)
+### Remaining CONFIG
 
 | ID | Gap |
 | --- | --- |
-| AUTH-020 | OAuth secrets (CONFIG) — P1 CONFIG |
-| PERF-001 | Large TipTap / charts / main chunks (pages load; PARTIAL) |
-| PERF-005 | Application company picker still `limit: 500` client fetch |
+| AUTH-020 | OAuth secrets (CONFIG) — set Worker `GOOGLE_*` / `GITHUB_*` / `APP_URL`; CI needs `CLOUDFLARE_API_TOKEN` |
+
+### Closed 2026-10-05 (PERF pass)
+
+| ID | Change |
+| --- | --- |
+| PERF-001 | Lazy TipTap (`NoteEditor`), auth routes, CommandMenu; dashboard charts lazy; Notes list ~8.7 kB |
+| PERF-005 | `CompanyTypeahead` → `GET /companies?q=&limit=20` (debounced); E2E 500 companies |
 
 ### After this Playwright pass
 
-1. ~~Playwright smoke + nine-viewport matrix + a11y~~ — done (`pnpm test:e2e` 34/34).  
-2. Regenerate [FEATURES.md](./FEATURES.md) from this file when product copy needs refresh.  
-3. Production gate: 0 P0; AUTH-020 accepted as CONFIG until secrets; PERF-001/005 accepted P2.
+1. ~~Playwright smoke + nine-viewport matrix + a11y~~ — done.  
+2. ~~PERF-001 / PERF-005~~ — done.  
+3. Production gate: 0 P0; AUTH-020 remains CONFIG until secrets.
 
 ---
 
