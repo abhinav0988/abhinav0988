@@ -29,8 +29,10 @@ export function useUrlDrawer() {
 
   return {
     selectedId,
-    select: (id: string | null) => update(id ? { id, new: null } : { id: null }),
+    // Clearing always drops both keys so consecutive close calls cannot race and leave `?new=1` open.
+    select: (id: string | null) => update(id ? { id, new: null } : { id: null, new: null }),
     creating,
-    setCreating: (v: boolean) => update(v ? { new: '1', id: null } : { new: null }),
+    setCreating: (v: boolean) => update(v ? { new: '1', id: null } : { new: null, id: null }),
+    close: () => update({ new: null, id: null }),
   };
 }

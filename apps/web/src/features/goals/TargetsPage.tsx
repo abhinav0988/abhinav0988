@@ -149,7 +149,7 @@ function TargetFormSheet({ open, onOpenChange, target }: { open: boolean; onOpen
 
 export function TargetsPage() {
   const confirm = useConfirm();
-  const { creating, setCreating } = useUrlDrawer();
+  const { creating, setCreating, close } = useUrlDrawer();
   const [tab, setTab] = useState('');
   const [category, setCategory] = useState('');
   const [q, setQ] = useState('');
@@ -344,8 +344,8 @@ export function TargetsPage() {
         target={editingLive}
         onOpenChange={(o) => {
           if (!o) {
-            setCreating(false);
             setEditing(null);
+            close();
           }
         }}
       />

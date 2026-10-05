@@ -36,13 +36,78 @@ function TaskFormSheet({ open, onOpenChange, task }: { open: boolean; onOpenChan
       description="Create a new task to keep track of your work."
       icon={<ListTodo />}
       className="sm:max-w-[460px]"
-      footer={<><Button variant="outline" onClick={() => onOpenChange(false)}>Cancel</Button><Button form={formId} type="submit" variant="gradient" loading={save.isPending}><Plus /> {task ? 'Save Changes' : 'Add Task'}</Button></>}
+      footer={
+        <>
+          <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
+            Cancel
+          </Button>
+          <Button form={formId} type="submit" variant="gradient" loading={save.isPending}>
+            <Plus /> {task ? 'Save Changes' : 'Add Task'}
+          </Button>
+        </>
+      }
     >
-      {open && <form id={formId} onSubmit={handleSubmit(async (data) => { await save.mutateAsync({ id: task?.id, data }); onOpenChange(false); })} className="space-y-6">
-        <section className="space-y-3 rounded-2xl border p-4"><p className="text-sm font-semibold">Basic Information</p><Field label="Title" required error={errorOf('title')}><Input placeholder="e.g. Follow up with Google recruiter" {...register('title')} /></Field><div className="grid grid-cols-2 gap-3"><Field label="Category"><Select options={toOptions(TASK_CATEGORIES)} placeholder="Select category" {...register('category')} /></Field><Field label="Priority"><Select options={toOptions(PRIORITIES)} {...register('priority')} /></Field></div></section>
-        <section className="space-y-3 rounded-2xl border p-4"><p className="text-sm font-semibold">Schedule</p><div className="grid grid-cols-2 gap-3"><Field label="Due Date"><Input type="date" {...register('dueDate')} /></Field><Field label="Time"><Input type="time" {...register('dueTime')} /></Field><Field label="Duration (minutes)"><Input type="number" min={0} step="5" placeholder="e.g. 30" {...register('durationMin')} /></Field><Field label="Linked Target"><Select options={(targets?.items ?? []).map((t) => ({ value: t.id, label: t.title }))} placeholder="None" {...register('targetId')} /></Field></div></section>
-        <section className="rounded-2xl border p-4"><Controller name="done" control={control} render={({ field }) => <label className="flex cursor-pointer items-center gap-3 text-sm"><Checkbox checked={Boolean(field.value)} onChange={(e) => field.onChange(e.target.checked)} /><span><b className="block">Mark as completed</b><span className="text-xs text-muted-foreground">Set this if the task is already done.</span></span></label>} /></section>
-      </form>}
+      {open && (
+        <form
+          id={formId}
+          onSubmit={handleSubmit(async (data) => {
+            await save.mutateAsync({ id: task?.id, data });
+            onOpenChange(false);
+          })}
+          className="space-y-6"
+        >
+          <section className="space-y-3 rounded-2xl border p-4">
+            <p className="text-sm font-semibold">Basic Information</p>
+            <Field label="Title" required error={errorOf('title')}>
+              <Input placeholder="e.g. Follow up with Google recruiter" {...register('title')} />
+            </Field>
+            <div className="grid grid-cols-2 gap-3">
+              <Field label="Category">
+                <Select options={toOptions(TASK_CATEGORIES)} placeholder="Select category" {...register('category')} />
+              </Field>
+              <Field label="Priority">
+                <Select options={toOptions(PRIORITIES)} {...register('priority')} />
+              </Field>
+            </div>
+          </section>
+          <section className="space-y-3 rounded-2xl border p-4">
+            <p className="text-sm font-semibold">Schedule</p>
+            <div className="grid grid-cols-2 gap-3">
+              <Field label="Due Date">
+                <Input type="date" {...register('dueDate')} />
+              </Field>
+              <Field label="Time">
+                <Input type="time" {...register('dueTime')} />
+              </Field>
+              <Field label="Duration (minutes)">
+                <Input type="number" min={0} step="5" placeholder="e.g. 30" {...register('durationMin')} />
+              </Field>
+              <Field label="Linked Target">
+                <Select
+                  options={(targets?.items ?? []).map((t) => ({ value: t.id, label: t.title }))}
+                  placeholder="None"
+                  {...register('targetId')}
+                />
+              </Field>
+            </div>
+          </section>
+          <section className="rounded-2xl border p-4">
+            <Controller
+              name="done"
+              control={control}
+              render={({ field }) => (
+                <label className="flex cursor-pointer items-center gap-3 text-sm">
+                  <Checkbox checked={Boolean(field.value)} onChange={(e) => field.onChange(e.target.checked)} />
+                  <span>
+                    <b className="block">Mark as completed</b>
+                    <span className="text-xs text-muted-foreground">Set this if the task is already done.</span>
+                  </span>
+                </label>
+              )}
+            />
+          </section>
+        </form>
+      )}
     </Sheet>
   );
 }
@@ -81,7 +146,7 @@ function TaskRow({ task, onEdit, onDelete }: { task: Task; onEdit: () => void; o
 
 export function TasksPage() {
   const confirm = useConfirm();
-  const { selectedId, select, creating, setCreating } = useUrlDrawer();
+  const { selectedId, select, creating, setCreating, close } = useUrlDrawer();
   const [category, setCategory] = useState('');
   const [priority, setPriority] = useState('');
   const [q, setQ] = useState('');
@@ -192,9 +257,8 @@ export function TasksPage() {
         task={editing}
         onOpenChange={(o) => {
           if (!o) {
-            setCreating(false);
             setEditing(null);
-            select(null);
+            close();
           }
         }}
       />
