@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState, type RefObject } from 'react';
 import { Link, NavLink, Navigate, Outlet, useLocation, useNavigate } from 'react-router';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { format } from 'date-fns';
@@ -27,54 +27,83 @@ function NavEntry({ item, onNavigate, collapsed }: { item: NavItem; onNavigate?:
       title={collapsed ? item.label : undefined}
       className={({ isActive }) =>
         cn(
-          'flex items-center rounded-xl py-2 text-[13.5px] font-medium transition',
+          'flex min-w-0 items-center rounded-xl py-2 text-[13.5px] font-medium transition',
           collapsed ? 'justify-center px-2' : 'gap-3 px-3',
           isActive ? 'nav-active text-white' : 'text-sidebar-foreground/80 hover:bg-white/8 hover:text-white',
         )
       }
     >
       <item.icon className="size-[18px] shrink-0" />
-      {!collapsed && item.label}
+      {!collapsed && <span className="min-w-0 truncate">{item.label}</span>}
     </NavLink>
   );
 }
 
 const SIDEBAR_HIDDEN = new Set(['/tasks']);
 
-function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
+function Sidebar({
+  onNavigate,
+  onClose,
+  mobile,
+  closeButtonRef,
+}: {
+  onNavigate?: () => void;
+  onClose?: () => void;
+  mobile?: boolean;
+  closeButtonRef?: RefObject<HTMLButtonElement | null>;
+}) {
   const { user, preferences } = useAuth();
   const { pathname } = useLocation();
-  const collapsed = preferences?.sidebarStyle === 'collapsed';
+  // Mobile drawer is always expanded; desktop respects the collapse preference.
+  const collapsed = !mobile && preferences?.sidebarStyle === 'collapsed';
   const inDev = NAV_DEV.some((i) => pathname.startsWith(i.to));
   const [devOpen, setDevOpen] = useState(inDev);
   return (
-    <aside className={cn('sidebar-bg relative flex h-full flex-col overflow-hidden text-white transition-[width]', collapsed ? 'w-[72px]' : 'w-60')}>
+    <aside
+      data-testid={mobile ? 'mobile-sidebar' : 'desktop-sidebar'}
+      className={cn(
+        'sidebar-bg relative flex flex-col overflow-hidden text-white',
+        mobile ? 'h-dvh w-full' : cn('h-full transition-[width]', collapsed ? 'w-[72px]' : 'w-60'),
+      )}
+    >
       {!collapsed && (
         <svg className="pointer-events-none absolute inset-x-0 bottom-24 h-72 w-full opacity-30" viewBox="0 0 240 280" preserveAspectRatio="none" aria-hidden>
-          <path d="M0 120 C60 80 120 180 240 110 L240 280 L0 280Z" fill="url(#sb-wave)" />
+          <path d="M0 120 C60 80 120 180 240 110 L240 280 L0 280Z" fill={`url(#${mobile ? 'sb-wave-m' : 'sb-wave'})`} />
           <path d="M0 170 C80 130 150 230 240 160" stroke="rgb(167 139 250 / 0.5)" strokeWidth="1" fill="none" />
           <defs>
-            <linearGradient id="sb-wave" x1="0" y1="0" x2="0" y2="1">
+            <linearGradient id={mobile ? 'sb-wave-m' : 'sb-wave'} x1="0" y1="0" x2="0" y2="1">
               <stop offset="0" stopColor="#6d5dfc" stopOpacity="0.55" />
               <stop offset="1" stopColor="#6d5dfc" stopOpacity="0" />
             </linearGradient>
           </defs>
         </svg>
       )}
-      <div className={cn('relative pb-5 pt-5', collapsed ? 'px-2' : 'px-5')}>
-        <Link to="/" onClick={onNavigate} className={cn(collapsed && 'flex justify-center')} title={collapsed ? 'ProgressStack' : undefined}>
+      <div className={cn('relative flex items-start gap-2 pb-5 pt-5', collapsed ? 'justify-center px-2' : 'px-5')}>
+        <Link to="/" onClick={onNavigate} className={cn('min-w-0', collapsed && 'flex justify-center')} title={collapsed ? 'ProgressStack' : undefined}>
           <BrandMark light compact={collapsed} />
         </Link>
+        {mobile && (
+          <button
+            ref={closeButtonRef}
+            type="button"
+            onClick={onClose}
+            className="ml-auto inline-flex size-11 shrink-0 items-center justify-center rounded-lg hover:bg-white/10"
+            aria-label="Close navigation"
+          >
+            <X className="size-5" />
+          </button>
+        )}
       </div>
-      <nav className={cn('scrollbar-thin relative flex-1 space-y-1 overflow-y-auto pb-3', collapsed ? 'px-2' : 'px-3')}>
+      <nav className={cn('scrollbar-thin relative flex-1 space-y-1 overflow-y-auto overflow-x-hidden pb-3', collapsed ? 'px-2' : 'px-3')}>
         {NAV_MAIN.filter((i) => !SIDEBAR_HIDDEN.has(i.to) || pathname === i.to).map((item) => (
           <NavEntry key={item.to} item={item} onNavigate={onNavigate} collapsed={collapsed} />
         ))}
         <button
+          type="button"
           onClick={() => setDevOpen(!devOpen)}
           title={collapsed ? 'Dev Journal' : undefined}
           className={cn(
-            'mt-3 flex w-full items-center rounded-xl py-2 text-[13.5px] font-medium text-sidebar-foreground/60 hover:bg-white/8 hover:text-white',
+            'mt-3 flex w-full min-w-0 items-center rounded-xl py-2 text-[13.5px] font-medium text-sidebar-foreground/60 hover:bg-white/8 hover:text-white',
             collapsed ? 'justify-center px-2' : 'gap-3 px-3',
           )}
           aria-expanded={devOpen}
@@ -82,35 +111,35 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
           <Terminal className="size-[18px] shrink-0" />
           {!collapsed && (
             <>
-              <span className="flex-1 text-left">Dev Journal</span>
-              <ChevronDown className={cn('size-4 transition', devOpen && 'rotate-180')} />
+              <span className="min-w-0 flex-1 truncate text-left">Dev Journal</span>
+              <ChevronDown className={cn('size-4 shrink-0 transition', devOpen && 'rotate-180')} />
             </>
           )}
         </button>
         {devOpen && (
-          <div className={cn('space-y-1', !collapsed && 'ml-4 border-l border-white/10 pl-2')}>
+          <div className={cn('min-w-0 space-y-1', !collapsed && 'ml-4 border-l border-white/10 pl-2')}>
             {NAV_DEV.map((item) => (
               <NavEntry key={item.to} item={item} onNavigate={onNavigate} collapsed={collapsed} />
             ))}
           </div>
         )}
       </nav>
-      <div className={cn('pb-4', collapsed ? 'px-2' : 'px-3')}>
+      <div className={cn('shrink-0 pb-4', collapsed ? 'px-2' : 'px-3')}>
         {user && (
           <Link
             to="/settings"
             onClick={onNavigate}
             title={collapsed ? user.fullName : undefined}
-            className={cn('flex items-center rounded-2xl bg-white/8', collapsed ? 'justify-center p-2' : 'gap-3 p-2.5')}
+            className={cn('flex min-w-0 items-center overflow-hidden rounded-2xl bg-white/8', collapsed ? 'justify-center p-2' : 'gap-3 p-2.5')}
           >
             <UserAvatar name={user.fullName} avatarKey={user.avatarKey} size={34} />
             {!collapsed && (
               <>
-                <div className="min-w-0 flex-1">
+                <div className="min-w-0 flex-1 overflow-hidden">
                   <p className="truncate text-sm font-medium">{user.fullName}</p>
                   <p className="truncate text-xs text-sidebar-foreground/70">{user.email}</p>
                 </div>
-                <ChevronRight className="size-4 text-sidebar-foreground/70" />
+                <ChevronRight className="size-4 shrink-0 text-sidebar-foreground/70" />
               </>
             )}
           </Link>
@@ -173,12 +202,30 @@ function Notifications() {
   );
 }
 
-function Topbar({ onMenu, onSearch }: { onMenu: () => void; onSearch: () => void }) {
+function Topbar({
+  onMenu,
+  onSearch,
+  menuButtonRef,
+  menuExpanded,
+}: {
+  onMenu: () => void;
+  onSearch: () => void;
+  menuButtonRef?: RefObject<HTMLButtonElement | null>;
+  menuExpanded?: boolean;
+}) {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
   return (
     <header className="sticky top-0 z-30 flex h-16 items-center gap-3 px-4 md:px-6">
-      <button className="rounded-lg p-2 hover:bg-muted lg:hidden" onClick={onMenu} aria-label="Open menu">
+      <button
+        ref={menuButtonRef}
+        type="button"
+        className="rounded-lg p-2 hover:bg-muted lg:hidden"
+        onClick={onMenu}
+        aria-label="Open menu"
+        aria-expanded={menuExpanded ?? false}
+        aria-controls="mobile-navigation"
+      >
         <Menu className="size-5" />
       </button>
       <button
@@ -227,8 +274,46 @@ export function AppShell() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const location = useLocation();
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const wasOpenRef = useRef(false);
 
   useEffect(() => setMobileOpen(false), [location.pathname]);
+
+  // Lock page scroll / horizontal overflow while the mobile drawer is open.
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const html = document.documentElement;
+    const body = document.body;
+    const prevHtmlOverflow = html.style.overflow;
+    const prevBodyOverflow = body.style.overflow;
+    html.style.overflow = 'hidden';
+    body.style.overflow = 'hidden';
+    return () => {
+      html.style.overflow = prevHtmlOverflow;
+      body.style.overflow = prevBodyOverflow;
+    };
+  }, [mobileOpen]);
+
+  // Escape closes drawer; focus moves to close control on open and returns to menu on close.
+  useEffect(() => {
+    if (mobileOpen) {
+      wasOpenRef.current = true;
+      const t = window.setTimeout(() => closeButtonRef.current?.focus(), 0);
+      const onKey = (e: KeyboardEvent) => {
+        if (e.key === 'Escape') setMobileOpen(false);
+      };
+      document.addEventListener('keydown', onKey);
+      return () => {
+        window.clearTimeout(t);
+        document.removeEventListener('keydown', onKey);
+      };
+    }
+    if (wasOpenRef.current) {
+      wasOpenRef.current = false;
+      menuButtonRef.current?.focus();
+    }
+  }, [mobileOpen]);
 
   if (loading) {
     return (
@@ -239,23 +324,39 @@ export function AppShell() {
   }
   if (!user) return <Navigate to="/login" replace state={{ from: location.pathname }} />;
 
+  const closeMobile = () => setMobileOpen(false);
+
   return (
-    <div className="flex h-full">
+    <div className="flex h-full overflow-x-hidden">
       <div className="hidden h-full shrink-0 lg:block">
         <Sidebar />
       </div>
       {mobileOpen && (
-        <div className="fixed inset-0 z-50 flex lg:hidden">
-          <div className="h-full shadow-2xl">
-            <Sidebar onNavigate={() => setMobileOpen(false)} />
+        <>
+          <div
+            data-testid="mobile-sidebar-backdrop"
+            className="fixed inset-0 z-40 bg-black/40 lg:hidden"
+            onClick={closeMobile}
+            aria-hidden="true"
+          />
+          <div
+            id="mobile-navigation"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Navigation"
+            className="fixed top-0 left-0 z-50 h-dvh w-[min(84vw,280px)] max-w-[280px] shadow-2xl transition-transform duration-200 ease-out lg:hidden"
+          >
+            <Sidebar mobile onNavigate={closeMobile} onClose={closeMobile} closeButtonRef={closeButtonRef} />
           </div>
-          <button className="flex-1 bg-slate-950/40" onClick={() => setMobileOpen(false)} aria-label="Close menu">
-            <X className="m-4 size-6 text-white" />
-          </button>
-        </div>
+        </>
       )}
       <div className="relative flex min-w-0 flex-1 flex-col overflow-hidden bg-gradient-to-br from-[#f3f4ff] via-background to-[#f4efff] dark:from-background dark:via-background dark:to-background">
-        <Topbar onMenu={() => setMobileOpen(true)} onSearch={() => setSearchOpen(true)} />
+        <Topbar
+          onMenu={() => setMobileOpen(true)}
+          onSearch={() => setSearchOpen(true)}
+          menuButtonRef={menuButtonRef}
+          menuExpanded={mobileOpen}
+        />
         <OfflineBanner />
         <main className="scrollbar-thin flex-1 overflow-y-auto px-4 pt-2 pb-6 md:px-6">
           <div className="mx-auto max-w-[1500px]">

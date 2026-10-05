@@ -52,15 +52,16 @@ export const assertNoPageOverflow = assertNoHorizontalOverflow;
 
 export async function openMobileNavIfNeeded(page: Page) {
   // Desktop: sidebar visible. Tablet/mobile: open drawer via menu control.
-  const desktopAside = page.locator('aside').filter({ hasNot: page.locator('[aria-label="Close menu"]') }).first();
+  const desktopAside = page.getByTestId('desktop-sidebar');
   if (await desktopAside.isVisible().catch(() => false)) return;
 
   const menu = page.getByRole('button', { name: /open menu/i }).first();
   await expect(menu).toBeVisible({ timeout: 5_000 });
   await menu.click();
-  // Mobile drawer: close-backdrop + aside become interactive
-  await expect(page.getByRole('button', { name: /close menu/i })).toBeVisible({ timeout: 5_000 });
+  // Mobile drawer: close control inside drawer (exact name; backdrop uses a different label)
+  await expect(page.getByTestId('mobile-sidebar')).toBeVisible({ timeout: 5_000 });
+  await expect(page.getByRole('button', { name: 'Close navigation' })).toBeVisible({ timeout: 5_000 });
   await expect(page.getByRole('link', { name: /dashboard/i }).first()).toBeVisible();
-  await page.getByRole('button', { name: /close menu/i }).click();
-  await expect(page.getByRole('button', { name: /close menu/i })).toHaveCount(0, { timeout: 5_000 });
+  await page.getByRole('button', { name: 'Close navigation' }).click();
+  await expect(page.getByTestId('mobile-sidebar')).toHaveCount(0, { timeout: 5_000 });
 }
