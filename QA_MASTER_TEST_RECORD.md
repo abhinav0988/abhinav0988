@@ -968,3 +968,33 @@ pnpm test:e2e
 | BLOCKED | 0 |
 | NOT TESTED | 0 |
 
+---
+
+# Test Run — 2026-10-05 (production deploy + smoke)
+
+**Deploy:** `pnpm db:migrate:remote` (0006_p1_gaps ✅) + `pnpm run deploy`  
+**URL:** https://progressstack.blobforges.workers.dev  
+**Version ID:** `ec3094cb-e7b4-4e2b-a70d-38e18e30af8d`  
+**Commit:** `3763f8c` (+ follow-up prod smoke harness)
+
+### Production checklist (Playwright)
+
+Command: `E2E_BASE_URL=https://progressstack.blobforges.workers.dev pnpm --filter web exec playwright test e2e/prod` → **2 passed**
+
+| Check | Result |
+|---|---|
+| signup / dashboard load | PASS |
+| create company → application → interview | PASS |
+| study log / study plan | PASS |
+| communication entry | PASS |
+| profile/settings save | PASS |
+| logout / login again | PASS |
+| mobile 375px overflow + menu + notifications | PASS |
+| browser console clean | PASS |
+| `/api/health` | PASS (`{"ok":true}`) |
+| notifications feed (cron sink) | PASS |
+
+### Accepted exceptions (unchanged — still PARTIAL)
+
+AUTH-020, PERF-001, PERF-005 — see **Accepted release exceptions** above. Not marked PASS.
+
