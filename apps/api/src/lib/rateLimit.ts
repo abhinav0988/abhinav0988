@@ -24,6 +24,10 @@ export const AUTH_LIMITS = {
   signupEmail: { name: 'signup:email', limit: 3, windowSec: 60 * 60 },
   /** Wrong current-password confirmations on account-security endpoints, per user. */
   reauthUser: { name: 'reauth:user', limit: 5, windowSec: 15 * 60 },
+  /** Forgot-password requests per IP. */
+  forgotIp: { name: 'forgot:ip', limit: 10, windowSec: 15 * 60 },
+  /** Forgot-password requests per email (whether or not the account exists). */
+  forgotEmail: { name: 'forgot:email', limit: 3, windowSec: 60 * 60 },
 } satisfies Record<string, RateRule>;
 
 export type RateResult = { allowed: boolean; count: number; retryAfterSec: number };

@@ -69,6 +69,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (!data?.preferences) return;
     applyTheme(data.preferences.theme, data.preferences.primaryColor);
     applyDisplay(data.preferences);
+    document.documentElement.lang = data.preferences.language || 'en';
   }, [data?.preferences]);
 
   if (data?.preferences) {

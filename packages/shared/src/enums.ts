@@ -101,6 +101,11 @@ export const DENSITIES = ['compact', 'comfortable', 'spacious'] as const;
 export const FONT_SIZES = ['small', 'medium', 'large'] as const;
 export const SIDEBAR_STYLES = ['expanded', 'collapsed'] as const;
 export const EXPERIENCE_LEVELS = ['student', 'fresher', '0_1', '1_3', '3_5', '5_plus'] as const;
+/** UI language codes persisted on preferences; strings remain English until full i18n lands. */
+export const LANGUAGES = ['en', 'hi', 'es', 'fr', 'de', 'pt'] as const;
+export type Language = (typeof LANGUAGES)[number];
+export const NOTIFICATION_FREQUENCIES = ['hourly', 'daily', 'weekly'] as const;
+export type NotificationFrequency = (typeof NOTIFICATION_FREQUENCIES)[number];
 
 export const TAGGABLE_ENTITIES = [
   'application',
@@ -137,6 +142,15 @@ const LABEL_OVERRIDES: Record<string, string> = {
   '5_plus': '5+ years',
   '12h': '12-hour',
   '24h': '24-hour',
+  en: 'English',
+  hi: 'Hindi',
+  es: 'Spanish',
+  fr: 'French',
+  de: 'German',
+  pt: 'Portuguese',
+  hourly: 'Every hour',
+  daily: 'Once a day',
+  weekly: 'Once a week',
 };
 
 export function labelOf(value: string | null | undefined): string {

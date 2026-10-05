@@ -69,6 +69,24 @@ export const rateLimits = sqliteTable(
   (t) => [index('idx_rate_limits_reset').on(t.resetAt)],
 );
 
+/** One-time password-reset tokens; only the SHA-256 of the raw token is stored. */
+export const passwordResetTokens = sqliteTable(
+  'password_reset_tokens',
+  {
+    id: id(),
+    userId: userId(),
+    tokenHash: text('token_hash').notNull(),
+    expiresAt: integer('expires_at').notNull(),
+    usedAt: integer('used_at'),
+    createdAt: createdAt(),
+  },
+  (t) => [
+    uniqueIndex('idx_prt_token_hash').on(t.tokenHash),
+    index('idx_prt_user').on(t.userId),
+    index('idx_prt_expires').on(t.expiresAt),
+  ],
+);
+
 export const oauthAccounts = sqliteTable(
   'oauth_accounts',
   {
@@ -94,6 +112,10 @@ export const userPreferences = sqliteTable('user_preferences', {
   dashboardWidgets: text('dashboard_widgets', { mode: 'json' }).$type<Record<string, boolean>>(),
   applicationDefaults: text('application_defaults', { mode: 'json' }).$type<Record<string, string>>(),
   notificationSettings: text('notification_settings', { mode: 'json' }).$type<Record<string, boolean>>(),
+  quietHoursEnabled: bool('quiet_hours_enabled'),
+  quietHoursStart: text('quiet_hours_start').notNull().default('22:00'),
+  quietHoursEnd: text('quiet_hours_end').notNull().default('07:00'),
+  notificationFrequency: text('notification_frequency').notNull().default('hourly'),
   timeFormat: text('time_format').notNull().default('12h'),
   density: text('density').notNull().default('comfortable'),
   fontSize: text('font_size').notNull().default('medium'),

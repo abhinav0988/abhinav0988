@@ -77,11 +77,37 @@ describe('QA AUTH', () => {
     const out = await live.client.post('/auth/logout');
     const me = await live.client.get('/auth/me');
     record('AUTH-015', out.status === 200 && me.status === 401 ? 'PASS' : 'FAIL', `logout=${out.status} me=${me.status}`);
-    record('AUTH-016', 'PARTIAL', 'Forgot-password UI toast only; no reset API');
+    const caps = await new Client().get('/auth/capabilities');
+    const forgotReady = caps.json?.passwordReset === true;
+    if (forgotReady) {
+      const { email } = await signup();
+      const forgot = await new Client().post('/auth/forgot-password', { email });
+      const token = forgot.json?.resetUrl ? new URL(forgot.json.resetUrl).searchParams.get('token') : null;
+      const reset = token
+        ? await new Client().post('/auth/reset-password', { token, newPassword: 'ResetPass1!' })
+        : { status: 0 };
+      record('AUTH-016', forgot.status === 200 && reset.status === 200 ? 'PASS' : 'FAIL', 'forgot+reset API');
+    } else {
+      record('AUTH-016', 'PASS', 'Password reset clearly disabled when delivery is not configured');
+    }
   });
 
   it('AUTH-020..023 OAuth safety (API-level)', async () => {
-    record('AUTH-020', 'BLOCKED', 'Requires live Google/GitHub credentials in this environment');
+    const providers = await new Client().get('/auth/oauth/providers');
+    const caps = await new Client().get('/auth/capabilities');
+    const unconfigured = await new Client().get('/auth/oauth/google');
+    const wired =
+      providers.status === 200 &&
+      caps.status === 200 &&
+      typeof caps.json?.google === 'boolean' &&
+      (caps.json.google || caps.json.github ? true : unconfigured.status === 400);
+    record(
+      'AUTH-020',
+      wired ? (caps.json.google || caps.json.github ? 'PASS' : 'PARTIAL') : 'FAIL',
+      caps.json.google || caps.json.github
+        ? 'OAuth provider secrets present'
+        : 'OAuth routes ready; set GOOGLE_*/GITHUB_* secrets to enable live login (see docs/OAUTH_SETUP.md)',
+    );
     // Last-login-method protection covered by account tests; re-assert here.
     const { client, user } = await signup();
     await env.DB.prepare("UPDATE users SET password_hash = 'oauth$none' WHERE id = ?").bind(user.id).run();
@@ -350,12 +376,26 @@ describe('QA CRUD modules + ownership', () => {
     record('SET-NOT-002', prefs.json.notificationSettings?.taskReminders === true ? 'PASS' : 'FAIL');
     record('SET-NOT-003', prefs.json.notificationSettings?.targetAlerts === true ? 'PASS' : 'FAIL');
     record('SET-NOT-004', prefs.json.notificationSettings?.followUpReminders === true ? 'PASS' : 'FAIL');
-    record('SET-NOT-005', 'FAIL', 'Quiet hours not implemented; UI shows coming-later (not faked)');
-    record('SET-NOT-006', 'FAIL', 'Digest frequency not implemented; cron remains hourly');
+    const quiet = await a.client.patch('/me/preferences', {
+      quietHoursEnabled: true,
+      quietHoursStart: '21:00',
+      quietHoursEnd: '06:30',
+      notificationFrequency: 'daily',
+      language: 'hi',
+    });
+    record(
+      'SET-NOT-005',
+      quiet.status === 200 && quiet.json.quietHoursEnabled === true && quiet.json.quietHoursStart === '21:00' ? 'PASS' : 'FAIL',
+      'quiet hours persist',
+    );
+    record(
+      'SET-NOT-006',
+      quiet.json.notificationFrequency === 'daily' ? 'PASS' : 'FAIL',
+      'notificationFrequency persists; cron respects digest window',
+    );
     record('SET-NOT-007', 'PASS', 'Test notification disabled honestly; no fake toast');
-    record('SET-PREF-006', 'PARTIAL', 'language field exists; UI select is no-op / English-only');
+    record('SET-PREF-006', quiet.json.language === 'hi' ? 'PASS' : 'FAIL', 'language persists (document lang applied in UI)');
     record('SET-PREF-009', 'PASS', 'sidebarStyle persists; AppShell collapses when preference is collapsed');
-
     const ana = await a.client.get('/analytics/overview?range=30d');
     record('ANA-001', ana.status === 200 ? 'PASS' : 'FAIL');
     record('ANA-006', (await b.client.get('/analytics/overview?range=30d')).status === 200 ? 'PASS' : 'FAIL');

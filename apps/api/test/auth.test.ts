@@ -101,3 +101,30 @@ describe('signup throttling', () => {
     expect(statuses.at(-1)).toBe(429);
   });
 });
+
+describe('password reset', () => {
+  it('issues a reset url (test binding) and accepts a new password', async () => {
+    const { email } = await signup();
+    const client = new Client();
+    const forgot = await client.post('/auth/forgot-password', { email });
+    expect(forgot.status).toBe(200);
+    expect(forgot.json.resetUrl).toMatch(/\/reset-password\?token=/);
+    const token = new URL(forgot.json.resetUrl).searchParams.get('token')!;
+    const reset = await client.post('/auth/reset-password', { token, newPassword: 'NewPass1!' });
+    expect(reset.status).toBe(200);
+    expect(client.cookie).toMatch(/^ps_session=/);
+    const login = await new Client().post('/auth/login', { email, password: 'NewPass1!' });
+    expect(login.status).toBe(200);
+  });
+
+  it('does not reveal whether an email exists', async () => {
+    const a = await new Client().post('/auth/forgot-password', { email: freshEmail('missing') });
+    const { email } = await signup();
+    const b = await new Client().post('/auth/forgot-password', { email });
+    expect(a.status).toBe(200);
+    expect(b.status).toBe(200);
+    expect(a.json.message).toBe(b.json.message);
+    expect(a.json.resetUrl).toBeUndefined();
+    expect(b.json.resetUrl).toBeTruthy();
+  });
+});

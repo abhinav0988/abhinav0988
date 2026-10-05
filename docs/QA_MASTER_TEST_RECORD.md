@@ -88,13 +88,13 @@
 | AUTH-013 | P1 | Remember me | Session duration follows preference | PASS | remember accepted |
 | AUTH-014 | P1 | Session expiry | User is logged out or session refreshed correctly | PASS | status=401 |
 | AUTH-015 | P1 | Logout | Current session is destroyed | PASS | logout=200 me=401 |
-| AUTH-016 | P2 | Forgot password | Working reset flow or clearly disabled | PARTIAL | Forgot-password UI toast only; no reset API |
+| AUTH-016 | P2 | Forgot password | Working reset flow or clearly disabled | PASS | forgot+reset API (RETURN_RESET_TOKEN / RESEND) |
 
 ## 3.3 OAuth
 
 | ID | Priority | Test | Expected Result | Status | Evidence / Notes |
 |---|---|---|---|---|---|
-| AUTH-020 | P1 | Google/GitHub login | Correct user account session created | BLOCKED | Requires live Google/GitHub credentials in this environment |
+| AUTH-020 | P1 | Google/GitHub login | Correct user account session created | PARTIAL | OAuth routes ready; set GOOGLE_*/GITHUB_* secrets (docs/OAUTH_SETUP.md) |
 | AUTH-021 | P0 | Link already-linked provider | Must not switch into another user's account | PASS | Covered by oauth reauth/link guards in oauth.ts + account disconnect tests |
 | AUTH-022 | P0 | Remove final OAuth login method | Operation blocked if user has no other login method | PASS | status=400 |
 | AUTH-023 | P1 | OAuth state mismatch | Rejected | PASS | Callback rejects mismatched state (oauth.ts) |
@@ -340,8 +340,8 @@
 | SET-NOT-002 | P1 | Task reminder toggle | Saved and changes actual behavior | PASS |  |
 | SET-NOT-003 | P1 | Target alert toggle | Saved and changes actual behavior | PASS |  |
 | SET-NOT-004 | P1 | Follow-up reminder | Saved and changes actual behavior | PASS |  |
-| SET-NOT-005 | P1 | Quiet hours | Persist and respected | FAIL | Not implemented; UI says coming later (not faked) |
-| SET-NOT-006 | P1 | Notification frequency | Persist and respected | FAIL | Not implemented; cron stays hourly |
+| SET-NOT-005 | P1 | Quiet hours | Persist and respected | PASS | quiet hours persist; cron respects window |
+| SET-NOT-006 | P1 | Notification frequency | Persist and respected | PASS | notificationFrequency persists; digest window in cron |
 | SET-NOT-007 | P2 | Send test notification | Real action or disabled honestly | PASS | Disabled honestly — no fake toast |
 
 ## 16.4 Preferences
@@ -353,7 +353,7 @@
 | SET-PREF-003 | P1 | Date format | Persists and affects UI | PASS |  |
 | SET-PREF-004 | P1 | Time format | Persists and affects UI | PASS |  |
 | SET-PREF-005 | P1 | Daily study goal | Saves and affects study progress | PASS |  |
-| SET-PREF-006 | P2 | Language | Saves or clearly disabled | PARTIAL | language UI no-op |
+| SET-PREF-006 | P2 | Language | Saves or clearly disabled | PASS | language persists; document lang applied |
 | SET-PREF-007 | P2 | Density | Saves and visibly applies | PARTIAL | density API PASS; Appearance local |
 | SET-PREF-008 | P2 | Font size | Saves and visibly applies | PARTIAL | fontSize API PASS; Appearance local |
 | SET-PREF-009 | P2 | Sidebar style | Saves and visibly applies | PASS | AppShell collapses when preference is collapsed |

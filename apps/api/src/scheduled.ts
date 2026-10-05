@@ -1,5 +1,6 @@
 import type { Bindings } from './env';
 import { addDays } from './lib/dates';
+import { allowsByFrequency, inQuietHours } from './lib/quietHours';
 
 /** Keys of `user_preferences.notification_settings`; a missing key means enabled. */
 export const NOTIFICATION_KINDS = ['interviewReminders', 'followUpReminders', 'targetAlerts', 'taskReminders'] as const;
@@ -7,9 +8,23 @@ export const NOTIFICATION_KINDS = ['interviewReminders', 'followUpReminders', 't
 const enabled = (userCol: string, key: (typeof NOTIFICATION_KINDS)[number]) =>
   `COALESCE((SELECT json_extract(p.notification_settings, '$.${key}') FROM user_preferences p WHERE p.user_id = ${userCol}), 1) != 0`;
 
+type PrefRow = {
+  userId: string;
+  timezone: string;
+  weekStart: 'monday' | 'sunday';
+  quietHoursEnabled: number;
+  quietHoursStart: string;
+  quietHoursEnd: string;
+  notificationFrequency: string;
+};
+
 /**
  * Hourly job: creates reminder notifications. `dedupe_key` + the unique index make
  * reruns idempotent, so a reminder is only ever inserted once.
+ *
+ * Quiet hours and digest frequency are applied per user (timezone-aware) after the
+ * candidate inserts — rows for users currently in quiet hours or outside their digest
+ * window are deleted in the same batch.
  */
 export async function runScheduled(env: Bindings, nowMs = Date.now()) {
   const DB = env.DB;
@@ -51,6 +66,38 @@ export async function runScheduled(env: Bindings, nowMs = Date.now()) {
     ).bind(nowMs, today),
     DB.prepare('DELETE FROM sessions WHERE expires_at < ?').bind(nowMs),
     DB.prepare('DELETE FROM rate_limits WHERE reset_at < ?').bind(nowMs),
+    DB.prepare('DELETE FROM password_reset_tokens WHERE expires_at < ? OR used_at IS NOT NULL').bind(nowMs),
     DB.prepare('DELETE FROM notifications WHERE read_at IS NOT NULL AND read_at < ?').bind(nowMs - 30 * 86_400_000),
   ]);
+
+  // Drop notifications created this tick for users in quiet hours or outside digest window.
+  const prefs = await DB.prepare(
+    `SELECT user_id AS userId, timezone, week_start AS weekStart,
+            quiet_hours_enabled AS quietHoursEnabled, quiet_hours_start AS quietHoursStart,
+            quiet_hours_end AS quietHoursEnd, notification_frequency AS notificationFrequency
+     FROM user_preferences`,
+  ).all<PrefRow>();
+
+  const blocked: string[] = [];
+  for (const p of prefs.results ?? []) {
+    const quiet =
+      p.quietHoursEnabled === 1 && inQuietHours(nowMs, p.timezone || 'UTC', p.quietHoursStart || '22:00', p.quietHoursEnd || '07:00');
+    const freqOk = allowsByFrequency(
+      nowMs,
+      p.timezone || 'UTC',
+      (p.weekStart === 'sunday' ? 'sunday' : 'monday') as 'monday' | 'sunday',
+      p.notificationFrequency || 'hourly',
+    );
+    if (quiet || !freqOk) blocked.push(p.userId);
+  }
+  if (blocked.length) {
+    // Chunk to stay under D1 bind limits.
+    for (let i = 0; i < blocked.length; i += 40) {
+      const chunk = blocked.slice(i, i + 40);
+      const placeholders = chunk.map(() => '?').join(',');
+      await DB.prepare(`DELETE FROM notifications WHERE created_at = ? AND user_id IN (${placeholders})`)
+        .bind(nowMs, ...chunk)
+        .run();
+    }
+  }
 }

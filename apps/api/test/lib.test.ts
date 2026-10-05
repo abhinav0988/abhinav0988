@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { hashPassword, randomToken, sha256Hex, verifyPassword } from '../src/lib/crypto';
 import { addDays, daysBetween, localParts, minutesBetween, paddedEpochRange, startOfMonth, startOfWeek } from '../src/lib/dates';
+import { allowsByFrequency, inQuietHours, minutesOf } from '../src/lib/quietHours';
 import { toFtsQuery } from '../src/lib/search';
 import { deriveTargetStatus } from '../src/routes/targets';
 
@@ -110,5 +111,31 @@ describe('deriveTargetStatus', () => {
   it('is in progress when on pace', () => {
     expect(deriveTargetStatus(target, 5, '2026-09-15')).toBe('in_progress');
     expect(deriveTargetStatus(target, 0, '2026-09-01')).toBe('in_progress');
+  });
+});
+
+describe('quiet hours & digest frequency', () => {
+  it('parses HH:MM into minutes', () => {
+    expect(minutesOf('00:00')).toBe(0);
+    expect(minutesOf('09:30')).toBe(9 * 60 + 30);
+    expect(minutesOf('23:59')).toBe(23 * 60 + 59);
+  });
+
+  it('detects overnight quiet windows', () => {
+    // 2026-06-15 23:00 UTC = 23:00 in UTC
+    const late = Date.parse('2026-06-15T23:00:00Z');
+    const early = Date.parse('2026-06-16T06:00:00Z');
+    const midday = Date.parse('2026-06-16T12:00:00Z');
+    expect(inQuietHours(late, 'UTC', '22:00', '07:00')).toBe(true);
+    expect(inQuietHours(early, 'UTC', '22:00', '07:00')).toBe(true);
+    expect(inQuietHours(midday, 'UTC', '22:00', '07:00')).toBe(false);
+  });
+
+  it('gates daily digests to 09:00 local', () => {
+    const nine = Date.parse('2026-06-15T09:15:00Z');
+    const ten = Date.parse('2026-06-15T10:15:00Z');
+    expect(allowsByFrequency(nine, 'UTC', 'monday', 'daily')).toBe(true);
+    expect(allowsByFrequency(ten, 'UTC', 'monday', 'daily')).toBe(false);
+    expect(allowsByFrequency(ten, 'UTC', 'monday', 'hourly')).toBe(true);
   });
 });

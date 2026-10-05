@@ -36,6 +36,13 @@
       "when": 1790870215680,
       "tag": "0004_dynamic_data",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "6",
+      "when": 1790900000000,
+      "tag": "0005_prefs_reset",
+      "breakpoints": true
     }
   ]
 }

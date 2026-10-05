@@ -10,6 +10,8 @@ import {
   ENVIRONMENTS,
   EXPERIENCE_LEVELS,
   FONT_SIZES,
+  LANGUAGES,
+  NOTIFICATION_FREQUENCIES,
   SIDEBAR_STYLES,
   TIME_FORMATS,
   INTERVIEW_MODES,
@@ -112,6 +114,13 @@ export const loginSchema = z.object({
   password: z.string().min(1).max(128),
   remember: z.boolean().default(true),
 });
+export const forgotPasswordSchema = z.object({
+  email: z.string().trim().toLowerCase().email().max(254),
+});
+export const resetPasswordSchema = z.object({
+  token: z.string().min(20).max(200),
+  newPassword: passwordSchema,
+});
 export const SOCIAL_LINK_KEYS = ['linkedin', 'github', 'portfolio', 'twitter'] as const;
 export const profileSchema = z
   .object({
@@ -142,10 +151,11 @@ export const passwordChangeSchema = z.object({
 export const accountDeleteSchema = z.object({
   currentPassword: currentPasswordField(),
 });
+const quietTime = () => z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, 'Use HH:MM (24-hour)');
 export const preferencesSchema = z.object({
   theme: z.enum(['light', 'dark', 'system']).optional(),
   primaryColor: z.enum(['blue', 'violet', 'pink', 'orange', 'green', 'teal']).optional(),
-  language: z.string().max(10).optional(),
+  language: z.enum(LANGUAGES).optional(),
   timezone: z.string().max(60).optional(),
   dateFormat: z.string().max(30).optional(),
   weekStart: z.enum(['monday', 'sunday']).optional(),
@@ -160,6 +170,10 @@ export const preferencesSchema = z.object({
     })
     .optional(),
   notificationSettings: z.record(z.boolean()).optional(),
+  quietHoursEnabled: z.boolean().optional(),
+  quietHoursStart: quietTime().optional(),
+  quietHoursEnd: quietTime().optional(),
+  notificationFrequency: z.enum(NOTIFICATION_FREQUENCIES).optional(),
   timeFormat: z.enum(TIME_FORMATS).optional(),
   density: z.enum(DENSITIES).optional(),
   fontSize: z.enum(FONT_SIZES).optional(),
@@ -431,4 +445,6 @@ export const communicationEntryUpdateSchema = communicationEntrySchema.omit({ ki
 
 export type SignupInput = z.infer<typeof signupSchema>;
 export type LoginInput = z.infer<typeof loginSchema>;
+export type ForgotPasswordInput = z.infer<typeof forgotPasswordSchema>;
+export type ResetPasswordInput = z.infer<typeof resetPasswordSchema>;
 export type PreferencesInput = z.infer<typeof preferencesSchema>;

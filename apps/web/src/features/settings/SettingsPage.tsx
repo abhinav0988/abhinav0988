@@ -9,6 +9,8 @@ import { Bell, BookOpen, Briefcase, Camera, Check, ChevronRight, Database, Downl
 import {
   EXPERIENCE_LEVELS,
   JOB_TYPES,
+  LANGUAGES,
+  NOTIFICATION_FREQUENCIES,
   WORK_MODES,
   labelOf,
   passwordSchema,
@@ -365,9 +367,11 @@ function AccountSection() {
 
 function NotificationsSection() {
   const { user, preferences, updatePreferences } = useAuth();
-  const settings = preferences?.notificationSettings ?? {};
+  if (!preferences) return null;
+  const settings = preferences.notificationSettings ?? {};
   const change = (key: string, value: boolean) =>
     updatePreferences({ notificationSettings: { ...settings, [key]: value } }).catch((e: Error) => toast.error(e.message));
+  const save = (input: PreferencesInput) => updatePreferences(input).catch((e: Error) => toast.error(e.message));
   return (
     <div className="space-y-4">
       <section className="flex items-center gap-3">
@@ -376,7 +380,7 @@ function NotificationsSection() {
         </span>
         <div>
           <h2 className="text-xl font-bold">Notifications</h2>
-          <p className="text-sm text-muted-foreground">In-app reminders created by the hourly job. Only the toggles below change real behaviour.</p>
+          <p className="text-sm text-muted-foreground">In-app reminders from the hourly job. Quiet hours and digest frequency are enforced server-side.</p>
         </div>
       </section>
       <Card className="overflow-hidden">
@@ -400,12 +404,51 @@ function NotificationsSection() {
         </div>
       </Card>
       <Card>
-        <CardHeader title="Delivery" subtitle="Reminders appear in the in-app bell. Email and browser push are not available yet." />
-        <div className="space-y-2 px-5 pb-5 text-sm text-muted-foreground">
-          <p>
-            Signed in as <span className="font-medium text-foreground">{user?.email}</span>.
+        <CardHeader title="Quiet hours" subtitle="No new reminders are created while you are in this local-time window." />
+        <div className="space-y-4 px-5 pb-5">
+          <div className="flex items-center justify-between gap-3">
+            <div>
+              <p className="text-sm font-semibold">Enable quiet hours</p>
+              <p className="text-xs text-muted-foreground">Uses your preferences timezone ({preferences.timezone}).</p>
+            </div>
+            <Switch checked={preferences.quietHoursEnabled} onCheckedChange={(v) => save({ quietHoursEnabled: v })} />
+          </div>
+          <div className="grid gap-3 sm:grid-cols-2">
+            <Field label="Starts">
+              <Input
+                type="time"
+                value={preferences.quietHoursStart}
+                disabled={!preferences.quietHoursEnabled}
+                onChange={(e) => save({ quietHoursStart: e.target.value })}
+              />
+            </Field>
+            <Field label="Ends">
+              <Input
+                type="time"
+                value={preferences.quietHoursEnd}
+                disabled={!preferences.quietHoursEnabled}
+                onChange={(e) => save({ quietHoursEnd: e.target.value })}
+              />
+            </Field>
+          </div>
+        </div>
+      </Card>
+      <Card>
+        <CardHeader title="Digest frequency" subtitle="How often the server may create new reminders (still checked every hour)." />
+        <div className="space-y-3 px-5 pb-5">
+          <Field label="Frequency">
+            <Select
+              options={toOptions(NOTIFICATION_FREQUENCIES)}
+              value={preferences.notificationFrequency}
+              onChange={(e) => save({ notificationFrequency: e.target.value as PreferencesInput['notificationFrequency'] })}
+            />
+          </Field>
+          <p className="text-xs text-muted-foreground">
+            Daily and weekly digests land at 09:00 in your timezone. Weekly uses your week-start day.
           </p>
-          <p>Quiet hours, digests and test sends are coming later — they are not faked here.</p>
+          <p className="text-xs text-muted-foreground">
+            Signed in as <span className="font-medium text-foreground">{user?.email}</span>. Reminders appear in the in-app bell.
+          </p>
         </div>
       </Card>
     </div>
@@ -473,8 +516,12 @@ function PreferencesSection() {
       <Card>
         <CardHeader title="Language & Region" subtitle="Set your language, time zone and regional preferences." icon={<span className="rounded-xl bg-blue-50 p-2 text-blue-600"><Globe2 className="size-5" /></span>} />
         <div className="grid gap-4 px-5 pb-5 sm:grid-cols-2">
-          <Field label="Language" hint="Only English is available right now.">
-            <Select options={[{ value: 'en', label: 'English' }]} value={preferences.language ?? 'en'} onChange={(e) => save({ language: e.target.value })} />
+          <Field label="Language" hint="Sets the document language; full UI translation comes later.">
+            <Select
+              options={LANGUAGES.map((l) => ({ value: l, label: labelOf(l) }))}
+              value={preferences.language ?? 'en'}
+              onChange={(e) => save({ language: e.target.value as PreferencesInput['language'] })}
+            />
           </Field>
           <Field label="Time Zone">
             <Select options={timezones().map((z) => ({ value: z, label: z }))} value={preferences.timezone} onChange={(e) => save({ timezone: e.target.value })} />

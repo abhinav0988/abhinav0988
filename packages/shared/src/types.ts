@@ -36,6 +36,10 @@ export interface Preferences {
   dashboardWidgets: Record<string, boolean> | null;
   applicationDefaults: Record<string, string> | null;
   notificationSettings: Record<string, boolean> | null;
+  quietHoursEnabled: boolean;
+  quietHoursStart: string;
+  quietHoursEnd: string;
+  notificationFrequency: 'hourly' | 'daily' | 'weekly';
   timeFormat: '12h' | '24h';
   density: 'compact' | 'comfortable' | 'spacious';
   fontSize: 'small' | 'medium' | 'large';

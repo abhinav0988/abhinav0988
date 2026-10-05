@@ -51,8 +51,18 @@ Open http://localhost:5173 during development. You can also use http://127.0.0.1
    cd apps/api
    pnpm exec wrangler r2 bucket create progressstack-files
    ```
-2. Optional OAuth secrets: `pnpm exec wrangler secret put GOOGLE_CLIENT_ID`, and the same for `GOOGLE_CLIENT_SECRET`, `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` and `APP_URL`. Register `https://<your-domain>/api/auth/oauth/<google|github>/callback` as the redirect URI with each provider.
-3. `pnpm db:migrate:remote && pnpm run deploy`
+2. Optional OAuth secrets (enables Google / GitHub buttons on login):
+   ```bash
+   cd apps/api
+   pnpm exec wrangler secret put GOOGLE_CLIENT_ID
+   pnpm exec wrangler secret put GOOGLE_CLIENT_SECRET
+   pnpm exec wrangler secret put GITHUB_CLIENT_ID
+   pnpm exec wrangler secret put GITHUB_CLIENT_SECRET
+   pnpm exec wrangler secret put APP_URL   # e.g. https://progressstack.blobforges.workers.dev
+   ```
+   Register `https://<your-domain>/api/auth/oauth/<google|github>/callback` as the redirect URI with each provider. See [docs/OAUTH_SETUP.md](docs/OAUTH_SETUP.md).
+3. Optional password-reset email: `pnpm exec wrangler secret put RESEND_API_KEY` and `EMAIL_FROM` (e.g. `ProgressStack <noreply@yourdomain.com>`). Without this, the forgot-password page stays clearly disabled in production; tests use `RETURN_RESET_TOKEN`.
+4. `pnpm db:migrate:remote && pnpm run deploy`
 
 ### CI
 
@@ -63,4 +73,4 @@ Add the repository secrets `CLOUDFLARE_API_TOKEN` (the token needs Workers Scrip
 
 - Auth uses email and password (PBKDF2-SHA256) with D1-backed sessions in an httpOnly cookie. Google and GitHub OAuth are optional. Login and signup are rate limited; see [docs/SECURITY.md](docs/SECURITY.md) for the auth, validation and security-header policies.
 - Global search (Ctrl K) uses a D1 FTS5 table that is kept in sync by the API on every create, update and delete.
-- An hourly cron creates in-app notifications for upcoming interviews, follow-ups, due tasks and targets at risk. Each kind can be switched off in Settings under Notifications.
+- An hourly cron creates in-app notifications for upcoming interviews, follow-ups, due tasks and targets at risk. Each kind can be switched off in Settings; quiet hours and digest frequency (hourly / daily / weekly) are enforced server-side in the user's timezone.

@@ -18,7 +18,12 @@ export default defineWorkersConfig(async () => {
             compatibilityFlags: ['nodejs_compat'],
             d1Databases: ['DB'],
             r2Buckets: ['FILES'],
-            bindings: { TEST_MIGRATIONS: migrations, SESSION_TTL_DAYS: '30' },
+            bindings: {
+              TEST_MIGRATIONS: migrations,
+              SESSION_TTL_DAYS: '30',
+              RETURN_RESET_TOKEN: '1',
+              APP_URL: 'http://localhost',
+            },
           },
         },
       },
