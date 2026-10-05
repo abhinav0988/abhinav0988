@@ -1,9 +1,22 @@
 import { Hono } from 'hono';
-import { taskSchema, taskUpdateSchema } from '@progressstack/shared';
+import { taskSchema, taskUpdateSchema, type TaskStatus } from '@progressstack/shared';
 import { targets, tasks } from '../db/schema';
 import type { AppEnv } from '../env';
 import { logActivity } from '../lib/activity';
 import { getOwned, registerCrud, type Row } from '../lib/crud';
+
+function syncTaskStatus(data: Row, isCreate: boolean): Row {
+  const d = { ...data };
+  if (d.status !== undefined) {
+    d.done = d.status === 'complete';
+  } else if (d.done !== undefined) {
+    d.status = (d.done ? 'complete' : 'pending') as TaskStatus;
+  } else if (isCreate) {
+    d.status = 'pending';
+    d.done = false;
+  }
+  return d;
+}
 
 export const taskRoutes = new Hono<AppEnv>();
 
@@ -13,21 +26,21 @@ registerCrud(taskRoutes, {
   noun: 'task',
   createSchema: taskSchema,
   updateSchema: taskUpdateSchema,
-  filters: { dueDate: tasks.dueDate, category: tasks.category, priority: tasks.priority, targetId: tasks.targetId },
+  filters: { dueDate: tasks.dueDate, category: tasks.category, priority: tasks.priority, targetId: tasks.targetId, status: tasks.status },
   boolFilters: { done: tasks.done },
   searchColumns: [tasks.title],
   dateColumn: tasks.dueDate,
-  sorts: { due: tasks.dueDate, time: tasks.dueTime, title: tasks.title, created: tasks.createdAt },
+  sorts: { due: tasks.dueDate, time: tasks.dueTime, title: tasks.title, created: tasks.createdAt, status: tasks.status },
   defaultSort: 'due',
   defaultDir: 'asc',
   titleOf: (r) => r.title,
-  async prepare(c, data) {
-    const d = data as Row;
+  async prepare(c, data, existing) {
+    const d = syncTaskStatus(data as Row, !existing);
     if (d.targetId) await getOwned(c, targets, d.targetId, 'target');
     return d;
   },
   async afterUpdate(c, row, existing) {
-    if (row.done && !existing.done) {
+    if ((row.status === 'complete' || row.done) && !(existing.status === 'complete' || existing.done)) {
       await logActivity(c.get('db'), c.get('userId'), 'completed', `Completed task - ${row.title}`, 'task', row.id);
     }
   },

@@ -54,6 +54,8 @@ export const TARGET_PERIODS = ['daily', 'weekly', 'monthly', 'custom'] as const;
 export const TARGET_STATUSES = ['in_progress', 'completed', 'behind', 'overdue'] as const;
 
 export const TASK_CATEGORIES = ['application', 'study', 'career', 'interview', 'personal'] as const;
+export const TASK_STATUSES = ['pending', 'complete', 'cancel'] as const;
+export type TaskStatus = (typeof TASK_STATUSES)[number];
 
 export const NOTE_CATEGORIES = ['study', 'interview', 'company', 'personal', 'ideas'] as const;
 

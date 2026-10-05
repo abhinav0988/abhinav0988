@@ -43,6 +43,7 @@ import {
   TARGET_STATUSES,
   TARGET_TYPES,
   TASK_CATEGORIES,
+  TASK_STATUSES,
   WEAK_POINT_CATEGORIES,
   WEAK_POINT_LINK_TYPES,
   WEAK_POINT_STATUSES,
@@ -333,6 +334,8 @@ export const taskSchema = z.object({
   dueDate: optDate(),
   dueTime: optTime(),
   durationMin: optNum(0, 1440),
+  status: z.enum(TASK_STATUSES).default('pending'),
+  /** Kept in sync with status (`complete` ↔ true) for dashboard aggregations. */
   done: z.boolean().optional(),
   targetId: optId(),
 });

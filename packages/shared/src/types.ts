@@ -1,4 +1,4 @@
-import type { ApplicationStatus, CalendarEventType, CalendarItemType } from './enums';
+import type { ApplicationStatus, CalendarEventType, CalendarItemType, TaskStatus } from './enums';
 
 export interface ListResponse<T> {
   items: T[];
@@ -214,6 +214,7 @@ export interface Task extends Owned {
   dueDate: string | null;
   dueTime: string | null;
   durationMin: number | null;
+  status: TaskStatus;
   done: boolean;
   targetId: string | null;
 }

@@ -13,6 +13,7 @@ import {
   RESOURCE_TYPES,
   STUDY_STATUSES,
   TARGET_TYPES,
+  TASK_STATUSES,
   WEAK_POINT_LINK_TYPES,
   WORK_MODES,
 } from '@progressstack/shared';
@@ -366,11 +367,16 @@ export const tasks = sqliteTable(
     dueDate: text('due_date'),
     dueTime: text('due_time'),
     durationMin: integer('duration_min'),
+    status: text('status', { enum: TASK_STATUSES }).notNull().default('pending'),
     done: bool('done'),
     targetId: text('target_id').references(() => targets.id, { onDelete: 'set null' }),
     createdAt: createdAt(),
   },
-  (t) => [index('idx_tasks_user_due').on(t.userId, t.dueDate)],
+  (t) => [
+    index('idx_tasks_user_due').on(t.userId, t.dueDate),
+    index('idx_tasks_user_status').on(t.userId, t.status),
+    check('chk_task_status', sql`${t.status} IN (${inList(TASK_STATUSES)})`),
+  ],
 );
 
 export const calendarEvents = sqliteTable(
