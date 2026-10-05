@@ -101,13 +101,14 @@ function LogFormSheet({ open, onOpenChange, log, date }: { open: boolean; onOpen
     <FormSheet
       open={open}
       onOpenChange={onOpenChange}
-      title={log ? 'Edit Log' : 'Add Log'}
+      title="Add / Edit Log"
       icon={<Clock />}
       schema={dailyLogSchema}
       fields={fields}
       defaultValues={defaults}
       loading={save.isPending}
       submitLabel={log ? 'Save Changes' : 'Add Log'}
+      className="sm:max-w-[370px]"
       onSubmit={async (data) => {
         await save.mutateAsync({ id: log?.id, data });
         onOpenChange(false);

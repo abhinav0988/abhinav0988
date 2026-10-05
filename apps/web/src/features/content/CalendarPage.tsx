@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router';
 import { addDays, addMonths, eachDayOfInterval, endOfMonth, endOfWeek, format, isSameMonth, parseISO, startOfMonth, startOfWeek } from 'date-fns';
 import { CalendarDays, ChevronLeft, ChevronRight, Clock, Plus } from 'lucide-react';
-import { CALENDAR_EVENT_TYPES, calendarEventSchema, labelOf, type CalendarEventRow, type CalendarItem } from '@progressstack/shared';
+import { CALENDAR_EVENT_TYPES, CALENDAR_FILTER_TYPES, calendarEventSchema, labelOf, type CalendarEventRow, type CalendarItem } from '@progressstack/shared';
 import { api } from '@/lib/api';
 import { fmtDate, fmtTime, relativeDay, todayStr } from '@/lib/format';
 import { calendarEventsApi } from '@/lib/resources';
@@ -13,6 +13,7 @@ import { Checkbox, toOptions } from '@/components/ui/form';
 import { Card, CardHeader } from '@/components/ui/misc';
 import { useConfirm } from '@/components/shared/confirm';
 import { useCalendarRange } from '@/components/shared/MiniCalendar';
+import { MiniCalendar } from '@/components/shared/MiniCalendar';
 import { FormSheet, formDefaults, type FieldDef } from '@/components/shared/FormSheet';
 import { PageHeader } from '@/components/shared/StatCard';
 import { useAuth } from '@/features/auth/AuthProvider';
@@ -24,6 +25,7 @@ export const EVENT_COLORS: Record<string, string> = {
   follow_up: '#ef4444',
   task: '#f59e0b',
   personal: '#f97316',
+  deadline: '#e11d48',
 };
 
 const FIELDS: FieldDef[] = [
@@ -122,7 +124,7 @@ export function CalendarPage() {
   const [params, setParams] = useSearchParams();
   const selected = params.get('date') ?? todayStr();
   const [month, setMonth] = useState(() => startOfMonth(parseISO(selected)));
-  const [types, setTypes] = useState<string[]>([...CALENDAR_EVENT_TYPES]);
+  const [types, setTypes] = useState<string[]>([...CALENDAR_FILTER_TYPES]);
   const { creating, setCreating } = useUrlDrawer();
   const [editing, setEditing] = useState<CalendarEventRow | null>(null);
 
@@ -132,7 +134,7 @@ export function CalendarPage() {
   );
   const from = format(days[0], 'yyyy-MM-dd');
   const to = format(days[days.length - 1], 'yyyy-MM-dd');
-  const typeParam = types.length === CALENDAR_EVENT_TYPES.length ? undefined : types.join(',') || 'none';
+  const typeParam = types.length === CALENDAR_FILTER_TYPES.length ? undefined : types.join(',') || 'none';
   const { data } = useCalendarRange(from, to, typeParam);
   const today = todayStr();
   const upcomingTo = format(addDays(parseISO(today), 14), 'yyyy-MM-dd');
@@ -164,6 +166,10 @@ export function CalendarPage() {
         return navigate('/tasks');
       case 'study':
         return navigate(`/daily-log?date=${it.date}`);
+      case 'target':
+        return navigate('/targets');
+      case 'study_topic':
+        return navigate(`/study-plan?id=${it.sourceId}`);
       case 'event':
         return setEditing(await api.get<CalendarEventRow>(`/calendar-events/${it.sourceId}`));
     }
@@ -177,13 +183,22 @@ export function CalendarPage() {
     <>
       <PageHeader
         title="Calendar"
-        subtitle="Interviews, applications, study sessions and tasks in one place."
+        subtitle="Interviews, applications, follow-ups, study sessions, tasks and deadlines in one place."
         actions={
           <Button variant="gradient" onClick={() => setCreating(true)}>
             <Plus /> Add Event
           </Button>
         }
       />
+      <div className="mb-4 flex flex-wrap gap-2">
+        {CALENDAR_FILTER_TYPES.map((t) => (
+          <label key={t} className={cn('flex cursor-pointer items-center gap-2 rounded-xl border bg-card px-3 py-2 text-sm font-medium', types.includes(t) && 'border-primary/40 bg-primary-soft')}>
+            <Checkbox checked={types.includes(t)} onChange={() => toggleType(t)} />
+            <span className="size-2.5 rounded-full" style={{ background: EVENT_COLORS[t] }} />
+            {labelOf(t)}
+          </label>
+        ))}
+      </div>
       <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_320px]">
         <Card className="overflow-hidden">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b px-4 py-3">
@@ -257,17 +272,8 @@ export function CalendarPage() {
         </Card>
 
         <div className="space-y-4">
-          <Card>
-            <CardHeader title="Event Types" />
-            <div className="grid grid-cols-2 gap-2 px-5 pb-5">
-              {CALENDAR_EVENT_TYPES.map((t) => (
-                <label key={t} className="flex cursor-pointer items-center gap-2 text-sm">
-                  <Checkbox checked={types.includes(t)} onChange={() => toggleType(t)} />
-                  <span className="size-2.5 rounded-full" style={{ background: EVENT_COLORS[t] }} />
-                  {labelOf(t)}
-                </label>
-              ))}
-            </div>
+          <Card className="p-4">
+            <MiniCalendar selected={selected} onSelect={selectDate} />
           </Card>
           <Card>
             <CardHeader title={fmtDate(selected, 'EEEE, dd MMM')} subtitle={`${selectedItems.length} events`} />

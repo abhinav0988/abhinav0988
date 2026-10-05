@@ -1,14 +1,27 @@
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { Link, useNavigate } from 'react-router';
 import {
   BookOpen,
+  Braces,
   Briefcase,
   Building2,
-  CalendarDays,
+  CalendarPlus,
   CheckCircle2,
   Clock,
+  Cloud,
+  Code2,
+  Database,
+  Eye,
+  FileText,
+  FlaskConical,
+  MessageCircle,
+  Network,
+  NotebookPen,
+  Pencil,
   Plus,
+  Server,
   Target as TargetIcon,
+  Trash2,
   Trophy,
   Users,
   XCircle,
@@ -16,21 +29,34 @@ import {
 } from 'lucide-react';
 import { labelOf, type Activity, type Target } from '@progressstack/shared';
 import { useApiQuery } from '@/lib/queries';
-import { fmtDate, fmtDateTime, fmtHours, fmtMinutes, fmtTime, greeting, pct, relativeDay, timeAgo, todayStr } from '@/lib/format';
-import { tasksApi } from '@/lib/resources';
+import { fmtClock, fmtDate, fmtHours, fmtMinutes, fmtTime, greeting, pct, timeAgo, todayStr } from '@/lib/format';
+import { interviewsApi, tasksApi } from '@/lib/resources';
 import { cn } from '@/lib/utils';
 import { Card, CardHeader, Progress, Skeleton } from '@/components/ui/misc';
+import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/form';
 import { Badge, CompanyLogo, StatusBadge, colorFor } from '@/components/shared/badges';
-import { DonutChart, HBarList, RingProgress } from '@/components/shared/charts';
+import { DonutChart } from '@/components/shared/charts';
+import { useConfirm } from '@/components/shared/confirm';
+import { RowMenu } from '@/components/shared/DataTable';
 import { MiniCalendar } from '@/components/shared/MiniCalendar';
 import { StatCard } from '@/components/shared/StatCard';
 import { ENTITY_ICONS, ENTITY_ROUTES } from '@/components/layout/nav';
 import { useAuth } from '@/features/auth/AuthProvider';
+import bannerImage from '@/assets/dashboard-banner.jpg';
 
 type DashTask = { id: string; title: string; category: string | null; priority: string | null; dueTime: string | null; durationMin: number | null; done: boolean };
 type DashApp = { id: string; role: string; status: string; appliedDate: string | null; companyName: string; companyLogoKey: string | null };
-type DashTopic = { id: string; name: string; category: string; status: string; estimatedHours: number | null; completedMinutes: number };
+type DashTopic = {
+  id: string;
+  name: string;
+  category: string;
+  status: string;
+  estimatedHours: number | null;
+  completedMinutes: number;
+  milestonesTotal: number;
+  milestonesDone: number;
+};
 type DashInterview = { id: string; round: string; mode: string; scheduledAt: number; role: string; companyName: string; companyLogoKey: string | null };
 type CatMinutes = { category: string; minutes: number };
 
@@ -59,14 +85,69 @@ export type DashboardData = {
   recentActivities: Activity[];
 };
 
-const QUICK_ACTIONS: { label: string; to: string; icon: LucideIcon; tone: string }[] = [
-  { label: 'Add Application', to: '/applications?new=1', icon: Briefcase, tone: 'bg-blue-100 text-blue-600 dark:bg-blue-500/15 dark:text-blue-300' },
-  { label: 'Add Interview', to: '/interviews?new=1', icon: Users, tone: 'bg-violet-100 text-violet-600 dark:bg-violet-500/15 dark:text-violet-300' },
-  { label: 'Add Study Log', to: '/daily-log?new=1', icon: BookOpen, tone: 'bg-emerald-100 text-emerald-600 dark:bg-emerald-500/15 dark:text-emerald-300' },
-  { label: 'Add Target', to: '/targets?new=1', icon: TargetIcon, tone: 'bg-orange-100 text-orange-600 dark:bg-orange-500/15 dark:text-orange-300' },
+const TIME_CATEGORIES = [
+  { key: 'study', label: 'Study', color: '#3b82f6' },
+  { key: 'job_search', label: 'Applications', color: '#8b5cf6' },
+  { key: 'interview_prep', label: 'Interview Prep', color: '#f59e0b' },
+  { key: 'other', label: 'Other', color: '#94a3b8' },
 ];
 
-function WidgetLink({ to, children = 'View all' }: { to: string; children?: React.ReactNode }) {
+const STATUS_GROUPS = [
+  { key: 'applied', label: 'Applied', statuses: ['applied', 'oa'], color: '#3b82f6' },
+  { key: 'interview', label: 'Interview', statuses: ['technical', 'hr'], color: '#8b5cf6' },
+  { key: 'selected', label: 'Selected', statuses: ['offer', 'selected'], color: '#10b981' },
+  { key: 'rejected', label: 'Rejected', statuses: ['rejected', 'withdrawn'], color: '#ef4444' },
+];
+
+const QUICK_ACTIONS: { label: string; to: string; icon: LucideIcon; tone: string }[] = [
+  { label: 'Add Company', to: '/companies?new=1', icon: Building2, tone: 'border-blue-200 bg-blue-50 text-blue-600 dark:border-blue-500/25 dark:bg-blue-500/10 dark:text-blue-300' },
+  { label: 'Log Application', to: '/applications?new=1', icon: FileText, tone: 'border-emerald-200 bg-emerald-50 text-emerald-600 dark:border-emerald-500/25 dark:bg-emerald-500/10 dark:text-emerald-300' },
+  { label: 'Add Interview', to: '/interviews?new=1', icon: Users, tone: 'border-violet-200 bg-violet-50 text-violet-600 dark:border-violet-500/25 dark:bg-violet-500/10 dark:text-violet-300' },
+  { label: 'Log Study Time', to: '/daily-log?new=1', icon: BookOpen, tone: 'border-green-200 bg-green-50 text-green-600 dark:border-green-500/25 dark:bg-green-500/10 dark:text-green-300' },
+  { label: 'Set Target', to: '/targets?new=1', icon: TargetIcon, tone: 'border-orange-200 bg-orange-50 text-orange-600 dark:border-orange-500/25 dark:bg-orange-500/10 dark:text-orange-300' },
+  { label: 'Add Note', to: '/notes?new=1', icon: NotebookPen, tone: 'border-pink-200 bg-pink-50 text-pink-600 dark:border-pink-500/25 dark:bg-pink-500/10 dark:text-pink-300' },
+];
+
+const TASK_TONES: Record<string, { pill: string; badge: 'blue' | 'green' | 'red' | 'violet' | 'amber' | 'slate' }> = {
+  application: { pill: 'border-blue-400 bg-blue-50/70 dark:bg-blue-500/10', badge: 'blue' },
+  study: { pill: 'border-emerald-400 bg-emerald-50/70 dark:bg-emerald-500/10', badge: 'green' },
+  career: { pill: 'border-rose-400 bg-rose-50/70 dark:bg-rose-500/10', badge: 'red' },
+  interview: { pill: 'border-violet-400 bg-violet-50/70 dark:bg-violet-500/10', badge: 'violet' },
+  personal: { pill: 'border-amber-400 bg-amber-50/70 dark:bg-amber-500/10', badge: 'amber' },
+};
+const DEFAULT_TASK_TONE = { pill: 'border-slate-300 bg-slate-50 dark:bg-slate-500/10', badge: 'slate' as const };
+
+const TOPIC_ICONS: Record<string, { icon: LucideIcon; tone: string }> = {
+  dsa: { icon: Braces, tone: 'bg-orange-100 text-orange-600 dark:bg-orange-500/15 dark:text-orange-300' },
+  system_design: { icon: Network, tone: 'bg-violet-100 text-violet-600 dark:bg-violet-500/15 dark:text-violet-300' },
+  backend: { icon: Server, tone: 'bg-amber-100 text-amber-600 dark:bg-amber-500/15 dark:text-amber-300' },
+  frontend: { icon: Code2, tone: 'bg-rose-100 text-rose-600 dark:bg-rose-500/15 dark:text-rose-300' },
+  databases: { icon: Database, tone: 'bg-blue-100 text-blue-600 dark:bg-blue-500/15 dark:text-blue-300' },
+  devops_cloud: { icon: Cloud, tone: 'bg-teal-100 text-teal-600 dark:bg-teal-500/15 dark:text-teal-300' },
+  testing: { icon: FlaskConical, tone: 'bg-emerald-100 text-emerald-600 dark:bg-emerald-500/15 dark:text-emerald-300' },
+  soft_skills: { icon: MessageCircle, tone: 'bg-pink-100 text-pink-600 dark:bg-pink-500/15 dark:text-pink-300' },
+};
+const DEFAULT_TOPIC_ICON = { icon: BookOpen, tone: 'bg-slate-100 text-slate-600 dark:bg-slate-500/15 dark:text-slate-300' };
+
+const TARGET_ICONS: Record<string, { icon: LucideIcon; color: string }> = {
+  job_search: { icon: Briefcase, color: 'text-orange-500' },
+  study: { icon: BookOpen, color: 'text-emerald-500' },
+  interview: { icon: Users, color: 'text-violet-500' },
+  projects: { icon: Code2, color: 'text-blue-500' },
+  personal: { icon: TargetIcon, color: 'text-pink-500' },
+};
+
+const hrs = (min: number) => Math.round((min / 60) * 10) / 10;
+
+/** "2h 05m" style used by the study-time widgets. */
+const hm = (min: number) => `${Math.floor(min / 60)}h ${String(Math.round(min % 60)).padStart(2, '0')}m`;
+
+/** "30 mins" / "1 hr" / "1.5 hrs" style used for task durations. */
+const duration = (min: number) => (min < 60 ? `${min} mins` : `${hrs(min)} ${hrs(min) === 1 ? 'hr' : 'hrs'}`);
+
+const TASK_LABELS: Record<string, string> = { application: 'Application', study: 'Study', career: 'Career', interview: 'Interview', personal: 'Personal' };
+
+function WidgetLink({ to, children = 'View All' }: { to: string; children?: ReactNode }) {
   return (
     <Link to={to} className="text-xs font-medium text-primary hover:underline">
       {children}
@@ -74,42 +155,122 @@ function WidgetLink({ to, children = 'View all' }: { to: string; children?: Reac
   );
 }
 
-function TaskRow({ task }: { task: DashTask }) {
-  const save = tasksApi.useSave({ silent: true });
+function Empty({ children }: { children: ReactNode }) {
+  return <p className="py-8 text-center text-sm text-muted-foreground">{children}</p>;
+}
+
+function Banner() {
   return (
-    <li className="flex items-center gap-3 py-2">
-      <Checkbox checked={task.done} onChange={(e) => save.mutate({ id: task.id, data: { done: e.target.checked } })} />
-      <div className="min-w-0 flex-1">
-        <p className={cn('truncate text-sm', task.done && 'text-muted-foreground line-through')}>{task.title}</p>
-        {task.category && <p className="text-xs text-muted-foreground">{labelOf(task.category)}</p>}
+    <div className="relative -mt-2 -mr-4 hidden h-32 w-[min(50%,600px)] shrink-0 overflow-hidden md:-mr-6 md:block">
+      <img
+        src={bannerImage}
+        alt=""
+        className="absolute inset-0 size-full object-cover object-[70%_58%] dark:opacity-80"
+        style={{
+          maskImage: 'linear-gradient(to right, transparent, black 35%), linear-gradient(to top, transparent, black 30%)',
+          maskComposite: 'intersect',
+          WebkitMaskImage: 'linear-gradient(to right, transparent, black 35%), linear-gradient(to top, transparent, black 30%)',
+          WebkitMaskComposite: 'source-in',
+        }}
+      />
+      <p className="absolute top-5 left-8 -rotate-6 font-['Caveat',cursive] text-xl leading-5 font-semibold text-indigo-900/85 dark:text-indigo-100">
+        Small Steps
+        <br />
+        <span className="pl-4">Big Opportunities</span>
+      </p>
+    </div>
+  );
+}
+
+function TaskRow({ task }: { task: DashTask }) {
+  const navigate = useNavigate();
+  const confirm = useConfirm();
+  const save = tasksApi.useSave({ silent: true });
+  const remove = tasksApi.useRemove();
+  const tone = (task.category && TASK_TONES[task.category]) || DEFAULT_TASK_TONE;
+  return (
+    <li className="flex items-center gap-3">
+      <Checkbox checked={task.done} onChange={(e) => save.mutate({ id: task.id, data: { done: e.target.checked } })} aria-label={`Mark ${task.title} done`} />
+      <span className="w-16 shrink-0 text-xs text-muted-foreground tabular-nums">{task.dueTime ? fmtTime(task.dueTime) : 'Anytime'}</span>
+      <div className={cn('flex min-w-0 flex-1 items-center gap-2 rounded-lg border-l-[3px] px-3 py-1.5', tone.pill)}>
+        <span className={cn('min-w-0 flex-1 truncate text-sm', task.done && 'text-muted-foreground line-through')}>{task.title}</span>
+        {task.category && <Badge tone={tone.badge}>{TASK_LABELS[task.category] ?? labelOf(task.category)}</Badge>}
+        {task.durationMin ? <span className="w-14 shrink-0 text-right text-xs text-muted-foreground">{duration(task.durationMin)}</span> : null}
       </div>
-      <span className="shrink-0 text-xs text-muted-foreground">
-        {task.dueTime ? fmtTime(task.dueTime) : task.durationMin ? fmtMinutes(task.durationMin) : ''}
-      </span>
+      <RowMenu
+        actions={[
+          { label: 'Edit', icon: <Pencil />, onClick: () => navigate(`/tasks?id=${task.id}`) },
+          {
+            label: 'Delete',
+            icon: <Trash2 />,
+            destructive: true,
+            onClick: async () => {
+              if (await confirm({ message: `Delete the task "${task.title}"?` })) remove.mutate(task.id);
+            },
+          },
+        ]}
+      />
     </li>
+  );
+}
+
+/** Ring split into category segments, scaled against the daily goal. */
+function SegmentRing({ segments, total, size = 150, stroke = 16, children }: { segments: { value: number; color: string }[]; total: number; size?: number; stroke?: number; children?: ReactNode }) {
+  const r = (size - stroke) / 2;
+  const c = 2 * Math.PI * r;
+  let offset = 0;
+  return (
+    <div className="relative shrink-0" style={{ width: size, height: size }}>
+      <svg width={size} height={size} className="-rotate-90">
+        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="var(--muted)" strokeWidth={stroke} />
+        {total > 0 &&
+          segments
+            .filter((s) => s.value > 0)
+            .map((s, i) => {
+              const len = (s.value / total) * c;
+              const el = (
+                <circle
+                  key={i}
+                  cx={size / 2}
+                  cy={size / 2}
+                  r={r}
+                  fill="none"
+                  stroke={s.color}
+                  strokeWidth={stroke}
+                  strokeDasharray={`${len} ${c - len}`}
+                  strokeDashoffset={-offset}
+                />
+              );
+              offset += len;
+              return el;
+            })}
+      </svg>
+      <div className="absolute inset-0 flex flex-col items-center justify-center text-center">{children}</div>
+    </div>
   );
 }
 
 function ActivityRow({ a }: { a: Activity }) {
   const Icon = (a.entityType && ENTITY_ICONS[a.entityType]) || Clock;
   const route = a.entityType ? ENTITY_ROUTES[a.entityType] : undefined;
+  const color = colorFor(a.entityType ?? 'x');
   const content = (
     <>
-      <span className="flex size-8 shrink-0 items-center justify-center rounded-full" style={{ background: `${colorFor(a.entityType ?? 'x')}22`, color: colorFor(a.entityType ?? 'x') }}>
-        <Icon className="size-4" />
+      <span className="flex size-7 shrink-0 items-center justify-center rounded-lg" style={{ background: `${color}1f`, color }}>
+        <Icon className="size-3.5" />
       </span>
-      <span className="min-w-0 flex-1 truncate text-sm">{a.summary}</span>
-      <span className="shrink-0 text-xs text-muted-foreground">{timeAgo(a.createdAt)}</span>
+      <span className="min-w-0 flex-1 truncate text-[13px]">{a.summary}</span>
+      <span className="shrink-0 text-[11px] text-muted-foreground">{timeAgo(a.createdAt)}</span>
     </>
   );
   return (
     <li>
       {route && a.entityId && a.action !== 'deleted' ? (
-        <Link to={`${route}?id=${a.entityId}`} className="flex items-center gap-3 rounded-xl px-2 py-2 hover:bg-muted">
+        <Link to={`${route}?id=${a.entityId}`} className="flex items-center gap-2.5 rounded-lg px-2 py-1.5 hover:bg-muted">
           {content}
         </Link>
       ) : (
-        <div className="flex items-center gap-3 px-2 py-2">{content}</div>
+        <div className="flex items-center gap-2.5 px-2 py-1.5">{content}</div>
       )}
     </li>
   );
@@ -118,9 +279,9 @@ function ActivityRow({ a }: { a: Activity }) {
 function DashboardSkeleton() {
   return (
     <div className="space-y-4">
-      <Skeleton className="h-10 w-72" />
-      <div className="grid grid-cols-2 gap-3 xl:grid-cols-5">
-        {Array.from({ length: 5 }).map((_, i) => (
+      <Skeleton className="h-28 w-full" />
+      <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
+        {Array.from({ length: 6 }).map((_, i) => (
           <Skeleton key={i} className="h-24" />
         ))}
       </div>
@@ -137,155 +298,215 @@ export function DashboardPage() {
   const { user, preferences } = useAuth();
   const navigate = useNavigate();
   const [calDate, setCalDate] = useState(todayStr());
-  const { data, isLoading } = useApiQuery<DashboardData>(['dashboard'], '/dashboard');
+  const saveInterview = interviewsApi.useSave();
+  const { data, isLoading, isError, error, refetch } = useApiQuery<DashboardData>(['dashboard'], '/dashboard');
   const show = (key: string) => preferences?.dashboardWidgets?.[key] !== false;
 
-  if (isLoading || !data) return <DashboardSkeleton />;
+  if (isLoading) return <DashboardSkeleton />;
+  if (isError || !data) {
+    return (
+      <div className="flex flex-col items-center justify-center gap-3 py-20 text-center">
+        <p className="text-sm text-muted-foreground">{(error as Error)?.message || 'Could not load the dashboard.'}</p>
+        <Button variant="outline" onClick={() => refetch()}>
+          Retry
+        </Button>
+      </div>
+    );
+  }
   const k = data.kpis;
   const studyPct = pct(k.studyTodayMin, k.studyGoalMin);
+  const todayBy = Object.fromEntries(data.todayTime.map((r) => [r.category, r.minutes]));
   const todayTotal = data.todayTime.reduce((s, r) => s + r.minutes, 0);
+  const weekBy = Object.fromEntries(data.weekTime.map((r) => [r.category, r.minutes]));
   const weekTotal = data.weekTime.reduce((s, r) => s + r.minutes, 0);
+  const statusSlices = STATUS_GROUPS.map((g) => ({
+    key: g.key,
+    label: g.label,
+    color: g.color,
+    value: g.statuses.reduce((s, st) => s + (data.statusCounts[st] ?? 0), 0),
+  }));
   const totalApps = Object.values(data.statusCounts).reduce((s, n) => s + n, 0);
-  const tasksDone = data.todayTasks.filter((t) => t.done).length;
+  const statusTotal = statusSlices.reduce((s, d) => s + d.value, 0);
+  const weekly = data.targets.filter((t) => t.period === 'weekly');
+  const weeklyGoals = weekly.length > 0;
+  const goals = (weeklyGoals ? weekly : data.targets).slice(0, 4);
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div>
+      <div className="flex items-center justify-between gap-4">
+        <div className="min-w-0">
           <h1 className="text-[28px] leading-tight font-bold tracking-tight">
-            {greeting()}, {user?.fullName.split(' ')[0]} <span aria-hidden>👋</span>
+            {greeting()}, {user?.fullName.split(' ')[0]}! <span aria-hidden>👋</span>
           </h1>
-          <p className="text-sm text-muted-foreground">Keep pushing, you're doing great! Here's your progress overview.</p>
+          <p className="mt-1 text-sm text-muted-foreground">Track your job applications, learning progress and daily goals.</p>
         </div>
-        <p className="text-sm text-muted-foreground">{fmtDate(data.today, 'EEEE, dd MMMM yyyy')}</p>
+        <Banner />
       </div>
 
       {show('kpis') && (
-        <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-5">
-          <StatCard icon={<Building2 />} label="Companies Applied" value={k.companiesApplied} sub={`+${k.companiesThisWeek} this week`} subTone="up" tone="blue" />
-          <StatCard icon={<Users />} label="Interviews" value={k.interviews} sub={`${k.upcomingInterviews} upcoming`} subTone="primary" tone="violet" />
-          <StatCard icon={<Trophy />} label="Offers" value={k.offers} sub={`+${k.offersThisMonth} this month`} subTone="up" tone="green" />
-          <StatCard icon={<XCircle />} label="Rejected" value={k.rejected} sub="Keep going!" tone="red" />
-          <StatCard icon={<Clock />} label="Study Time" value={fmtHours(k.studyMonthMin)} sub={`${fmtMinutes(k.studyTodayMin)} today`} subTone="primary" tone="amber" />
+        <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6 xl:[&>div]:gap-2.5 xl:[&>div]:px-3 [&>div>div:first-child]:rounded-full xl:[&>div>div:first-child]:size-11 xl:[&>div>div:first-child_svg]:size-5">
+          <StatCard icon={<Building2 />} label="Companies Applied" value={k.companiesApplied} sub={`↑ +${k.companiesThisWeek} this week`} subTone="up" tone="blue" />
+          <StatCard icon={<Briefcase />} label="Interviews" value={k.interviews} sub={`${k.upcomingInterviews} upcoming`} subTone="primary" tone="violet" />
+          <StatCard icon={<Trophy />} label="Offers / Selected" value={k.offers} sub={`↑ +${k.offersThisMonth} this month`} subTone="up" tone="amber" />
+          <StatCard
+            icon={<XCircle />}
+            label="Rejected"
+            value={k.rejected}
+            sub={
+              <Link to="/applications?status=rejected" className="text-primary hover:underline">
+                View all
+              </Link>
+            }
+            tone="red"
+          />
+          <StatCard icon={<BookOpen />} label="Study Goal (Today)" value={`${hrs(k.studyTodayMin)} / ${hrs(k.studyGoalMin)} hrs`} tone="green">
+            <div className="mt-1.5 flex items-center gap-2">
+              <Progress value={studyPct} className="h-1.5 flex-1" />
+              <span className="text-[11px] text-muted-foreground tabular-nums">{Math.min(100, studyPct)}%</span>
+            </div>
+          </StatCard>
+          <StatCard icon={<Clock />} label="Total Study Time" value={fmtHours(k.studyMonthMin)} sub="This Month" tone="slate" />
         </div>
       )}
 
-      <div className="grid gap-4 lg:grid-cols-3">
+      <div className="grid gap-4 md:grid-cols-2 xl:flex">
         {show('schedule') && (
-          <Card>
-            <CardHeader title="Today's Schedule" subtitle={`${tasksDone}/${data.todayTasks.length} tasks done`} action={<WidgetLink to="/tasks" />} />
+          <Card className="md:col-span-2 xl:min-w-0 xl:flex-[1.35]">
+            <CardHeader
+              title="Today's Schedule & Tasks"
+              action={
+                <div className="flex items-center gap-3">
+                  <WidgetLink to="/tasks" />
+                  <Button size="sm" variant="gradient" onClick={() => navigate('/tasks?new=1')}>
+                    <Plus /> Add Task
+                  </Button>
+                </div>
+              }
+            />
             <div className="px-5 pb-4">
               {data.todayTasks.length ? (
-                <ul className="divide-y">
+                <ul className="space-y-2">
                   {data.todayTasks.slice(0, 6).map((t) => (
                     <TaskRow key={t.id} task={t} />
                   ))}
                 </ul>
               ) : (
-                <p className="py-8 text-center text-sm text-muted-foreground">
-                  Nothing scheduled today. <Link to="/tasks?new=1" className="text-primary">Add a task</Link>
-                </p>
+                <Empty>
+                  Nothing scheduled today.{' '}
+                  <Link to="/tasks?new=1" className="text-primary">
+                    Add a task
+                  </Link>
+                </Empty>
               )}
             </div>
           </Card>
         )}
 
         {show('studyGoal') && (
-          <Card>
-            <CardHeader title="Today's Study Goal" action={<WidgetLink to="/daily-log">Open log</WidgetLink>} />
-            <div className="flex flex-col items-center gap-3 px-5 pb-5">
-              <RingProgress value={studyPct} size={140} stroke={12}>
-                <span className="text-center">
-                  <span className="block text-xl font-bold">{fmtMinutes(k.studyTodayMin)}</span>
-                  <span className="text-xs font-normal text-muted-foreground">of {fmtMinutes(k.studyGoalMin)}</span>
-                </span>
-              </RingProgress>
-              <p className="text-sm text-muted-foreground">
-                {studyPct >= 100 ? 'Goal reached - great work!' : `${studyPct}% complete, ${fmtMinutes(Math.max(0, k.studyGoalMin - k.studyTodayMin))} to go`}
-              </p>
-              {todayTotal > 0 && (
-                <div className="w-full">
-                  <HBarList items={data.todayTime.map((r) => ({ key: r.category, label: labelOf(r.category), value: r.minutes }))} formatValue={fmtMinutes} />
-                </div>
-              )}
+          <Card className="xl:min-w-0 xl:flex-1">
+            <CardHeader title="Study Time Goal" action={<WidgetLink to="/settings?tab=preferences">Edit Goal</WidgetLink>} />
+            <div className="flex flex-wrap items-center justify-center gap-4 px-5 pb-5">
+              <SegmentRing
+                segments={TIME_CATEGORIES.map((c) => ({ value: todayBy[c.key] ?? 0, color: c.color }))}
+                total={todayTotal}
+                size={124}
+                stroke={14}
+              >
+                <span className="text-xl font-bold">{hm(todayTotal)}</span>
+                <span className="text-xs text-muted-foreground">of {fmtHours(k.studyGoalMin)}</span>
+              </SegmentRing>
+              <ul className="min-w-32 flex-1 space-y-2.5 text-[13px]">
+                {TIME_CATEGORIES.map((c) => (
+                  <li key={c.key} className="flex items-center justify-between gap-3">
+                    <span className="flex items-center gap-2">
+                      <span className="size-2.5 rounded-full" style={{ background: c.color }} />
+                      {c.label}
+                    </span>
+                    <span className="text-muted-foreground tabular-nums">{hm(todayBy[c.key] ?? 0)}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
           </Card>
         )}
 
         {show('quickActions') && (
-          <Card>
+          <Card className="xl:min-w-0 xl:flex-1">
             <CardHeader title="Quick Actions" />
-            <div className="grid grid-cols-2 gap-3 px-5 pb-5">
+            <div className="grid grid-cols-3 gap-2.5 px-5 pb-5">
               {QUICK_ACTIONS.map((a) => (
                 <button
                   key={a.label}
                   onClick={() => navigate(a.to)}
-                  className="flex flex-col items-center gap-2 rounded-2xl border p-4 text-sm font-medium transition hover:border-primary/40 hover:bg-muted/50"
+                  className={cn('flex flex-col items-center justify-center gap-2 rounded-xl border px-2 py-3.5 text-center text-xs font-medium transition hover:-translate-y-0.5 hover:shadow-md', a.tone)}
                 >
-                  <span className={cn('flex size-11 items-center justify-center rounded-xl', a.tone)}>
-                    <a.icon className="size-5" />
-                  </span>
+                  <a.icon className="size-5" />
                   {a.label}
                 </button>
               ))}
             </div>
           </Card>
         )}
+      </div>
 
+      <div className="grid gap-4 md:grid-cols-2 xl:flex">
         {show('recentApplications') && (
-          <Card className="lg:col-span-2">
+          <Card className="xl:min-w-0 xl:flex-1">
             <CardHeader title="Recent Applications" action={<WidgetLink to="/applications" />} />
-            <div className="overflow-x-auto px-2 pb-3">
-              {data.recentApplications.length ? (
-                <table className="w-full text-sm">
-                  <thead>
-                    <tr className="text-left text-xs text-muted-foreground">
-                      <th className="px-3 py-2 font-medium">Company</th>
-                      <th className="px-3 py-2 font-medium">Role</th>
-                      <th className="px-3 py-2 font-medium">Applied</th>
-                      <th className="px-3 py-2 font-medium">Status</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {data.recentApplications.map((a) => (
-                      <tr key={a.id} className="cursor-pointer border-t hover:bg-muted/50" onClick={() => navigate(`/applications?id=${a.id}`)}>
-                        <td className="px-3 py-2.5">
-                          <div className="flex items-center gap-2">
-                            <CompanyLogo name={a.companyName} logoKey={a.companyLogoKey} size={26} />
-                            <span className="font-medium">{a.companyName}</span>
-                          </div>
-                        </td>
-                        <td className="px-3 py-2.5 text-muted-foreground">{a.role}</td>
-                        <td className="px-3 py-2.5 text-xs whitespace-nowrap text-muted-foreground">{fmtDate(a.appliedDate)}</td>
-                        <td className="px-3 py-2.5">
-                          <StatusBadge value={a.status} />
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              ) : (
-                <p className="py-8 text-center text-sm text-muted-foreground">No applications yet.</p>
-              )}
-            </div>
+            <ul className="space-y-1 px-3 pb-4">
+              {!data.recentApplications.length && <Empty>No applications yet.</Empty>}
+              {data.recentApplications.map((a) => (
+                <li key={a.id} className="flex items-center gap-3 rounded-xl px-2 py-1.5 hover:bg-muted/60">
+                  <button className="flex min-w-0 flex-1 items-center gap-3 text-left" onClick={() => navigate(`/applications?id=${a.id}`)}>
+                    <CompanyLogo name={a.companyName} logoKey={a.companyLogoKey} size={30} />
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate text-sm font-medium">{a.companyName}</span>
+                      <span className="block truncate text-xs text-muted-foreground">{a.role}</span>
+                    </span>
+                    <span className="hidden shrink-0 text-[11px] text-muted-foreground sm:inline">{fmtDate(a.appliedDate, 'dd MMM yyyy')}</span>
+                    <StatusBadge value={a.status} />
+                  </button>
+                  <RowMenu
+                    actions={[
+                      { label: 'View details', icon: <Eye />, onClick: () => navigate(`/applications?id=${a.id}`) },
+                      { label: 'Schedule interview', icon: <CalendarPlus />, onClick: () => navigate(`/interviews?new=1&applicationId=${a.id}`) },
+                    ]}
+                  />
+                </li>
+              ))}
+            </ul>
           </Card>
         )}
 
         {show('topics') && (
-          <Card>
+          <Card className="xl:min-w-0 xl:flex-1">
             <CardHeader title="Study Topics Progress" action={<WidgetLink to="/study-plan" />} />
-            <ul className="space-y-3.5 px-5 pb-5">
-              {!data.topics.length && <p className="py-6 text-center text-sm text-muted-foreground">No active topics.</p>}
+            <ul className="space-y-3 px-5 pb-5">
+              {!data.topics.length && <Empty>No active topics.</Empty>}
               {data.topics.map((t) => {
-                const p = t.estimatedHours ? pct(t.completedMinutes, t.estimatedHours * 60) : 0;
+                const byMilestones = t.milestonesTotal > 0;
+                const p = byMilestones
+                  ? pct(t.milestonesDone, t.milestonesTotal)
+                  : t.estimatedHours
+                    ? pct(t.completedMinutes, t.estimatedHours * 60)
+                    : 0;
+                const { icon: Icon, tone } = TOPIC_ICONS[t.category] ?? DEFAULT_TOPIC_ICON;
                 return (
                   <li key={t.id}>
-                    <Link to={`/study-plan?id=${t.id}`} className="block">
-                      <div className="mb-1 flex justify-between text-sm">
-                        <span className="truncate">{t.name}</span>
-                        <span className="text-muted-foreground tabular-nums">{Math.min(100, p)}%</span>
-                      </div>
-                      <Progress value={p} />
+                    <Link to={`/study-plan?id=${t.id}`} className="flex items-center gap-3">
+                      <span className={cn('flex size-8 shrink-0 items-center justify-center rounded-lg', tone)}>
+                        <Icon className="size-4" />
+                      </span>
+                      <span className="min-w-0 flex-1 truncate text-[13px]">{t.name}</span>
+                      <span className="w-28 shrink-0">
+                        <span className="block text-[11px] text-muted-foreground tabular-nums">
+                          {byMilestones
+                            ? `${t.milestonesDone} / ${t.milestonesTotal} topics`
+                            : `${hrs(t.completedMinutes)}${t.estimatedHours ? ` / ${t.estimatedHours}` : ''} hrs`}
+                        </span>
+                        <Progress value={p} className="mt-1 h-1.5" />
+                      </span>
+                      <span className="w-9 shrink-0 text-right text-xs text-muted-foreground tabular-nums">{Math.min(100, p)}%</span>
                     </Link>
                   </li>
                 );
@@ -294,63 +515,92 @@ export function DashboardPage() {
           </Card>
         )}
 
-        {show('targets') && (
-          <Card>
-            <CardHeader title="Active Goals" action={<WidgetLink to="/targets" />} />
-            <ul className="space-y-3.5 px-5 pb-5">
-              {!data.targets.length && <p className="py-6 text-center text-sm text-muted-foreground">No active goals.</p>}
-              {data.targets.map((t) => (
-                <li key={t.id}>
-                  <div className="mb-1 flex items-center justify-between gap-2 text-sm">
-                    <span className="truncate">{t.title}</span>
-                    <span className="shrink-0 text-xs text-muted-foreground tabular-nums">
-                      {t.currentValue}/{t.targetValue}
-                      {t.type === 'hours' ? 'h' : ''}
+        {(show('targets') || show('timeDistribution')) && (
+          <Card className="md:col-span-2 xl:min-w-0 xl:flex-[1.3]">
+            {show('targets') && (
+              <>
+                <CardHeader title={weeklyGoals ? 'Weekly Goals' : 'Active Goals'} action={<WidgetLink to="/targets">Edit</WidgetLink>} />
+                <ul className="space-y-3 px-5 pb-4">
+                  {!data.targets.length && <Empty>No active goals.</Empty>}
+                  {goals.map((t) => {
+                    const p = pct(t.currentValue, t.targetValue);
+                    const { icon: Icon, color } = TARGET_ICONS[t.category] ?? { icon: TargetIcon, color: 'text-primary' };
+                    return (
+                      <li key={t.id}>
+                        <Link to={`/targets?id=${t.id}`} className="flex items-center gap-3 text-sm">
+                          <Icon className={cn('size-4 shrink-0', color)} />
+                          <span className="min-w-0 flex-1 truncate">{t.title}</span>
+                          <span className="w-14 shrink-0 text-right text-xs text-muted-foreground tabular-nums">
+                            {t.currentValue}/{t.targetValue}
+                            {t.type === 'hours' ? 'h' : ''}
+                          </span>
+                          <Progress
+                            value={p}
+                            className="h-1.5 w-20 shrink-0 sm:w-28"
+                            barClassName={t.status === 'behind' || t.status === 'overdue' ? 'bg-red-500' : t.status === 'completed' ? 'bg-emerald-500' : undefined}
+                          />
+                          <span className="w-9 shrink-0 text-right text-xs text-muted-foreground tabular-nums">{Math.min(100, p)}%</span>
+                        </Link>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </>
+            )}
+            {show('timeDistribution') && (
+              <div className={cn('px-5 pb-5', show('targets') ? 'border-t pt-4' : 'pt-5')}>
+                <div className="mb-3 flex items-baseline justify-between">
+                  <h3 className="text-sm font-semibold">Time Distribution (This Week)</h3>
+                  <span className="text-xs text-muted-foreground">{fmtMinutes(weekTotal)}</span>
+                </div>
+                <div className="flex h-3 overflow-hidden rounded-full bg-muted">
+                  {weekTotal > 0 &&
+                    TIME_CATEGORIES.map((c) => (
+                      <div key={c.key} style={{ width: `${((weekBy[c.key] ?? 0) / weekTotal) * 100}%`, background: c.color }} title={`${c.label}: ${fmtMinutes(weekBy[c.key] ?? 0)}`} />
+                    ))}
+                </div>
+                <div className="mt-2.5 flex flex-wrap gap-x-4 gap-y-1 text-xs">
+                  {TIME_CATEGORIES.map((c) => (
+                    <span key={c.key} className="flex items-center gap-1.5">
+                      <span className="size-2.5 rounded-full" style={{ background: c.color }} />
+                      {c.label}
+                      <span className="text-muted-foreground">{pct(weekBy[c.key] ?? 0, weekTotal)}%</span>
                     </span>
-                  </div>
-                  <Progress value={pct(t.currentValue, t.targetValue)} barClassName={t.status === 'behind' || t.status === 'overdue' ? 'bg-red-500' : t.status === 'completed' ? 'bg-emerald-500' : undefined} />
-                  <p className="mt-1 text-[11px] text-muted-foreground">Due {relativeDay(t.targetDate)}</p>
-                </li>
-              ))}
-            </ul>
+                  ))}
+                </div>
+              </div>
+            )}
           </Card>
         )}
+      </div>
 
-        {show('timeDistribution') && (
-          <Card>
-            <CardHeader title="Time This Week" subtitle={fmtHours(weekTotal)} />
-            <div className="px-5 pb-5">
-              <DonutChart
-                data={data.weekTime.map((r) => ({ key: r.category, value: r.minutes }))}
-                centerValue={fmtMinutes(weekTotal)}
-                centerLabel="Total"
-                formatValue={fmtMinutes}
-                size={140}
-              />
-            </div>
-          </Card>
-        )}
-
+      <div className="grid gap-4 md:grid-cols-2 xl:flex">
         {show('upcomingInterviews') && (
-          <Card>
+          <Card className="xl:min-w-0 xl:flex-1">
             <CardHeader title="Upcoming Interviews" action={<WidgetLink to="/interviews" />} />
             <ul className="space-y-1 px-3 pb-4">
-              {!data.upcomingInterviews.length && <p className="py-6 text-center text-sm text-muted-foreground">No upcoming interviews.</p>}
+              {!data.upcomingInterviews.length && <Empty>No upcoming interviews.</Empty>}
               {data.upcomingInterviews.map((i) => (
-                <li key={i.id}>
-                  <Link to={`/interviews?id=${i.id}`} className="flex items-center gap-3 rounded-xl px-2 py-2 hover:bg-muted">
-                    <CompanyLogo name={i.companyName} logoKey={i.companyLogoKey} size={34} />
-                    <div className="min-w-0 flex-1">
-                      <p className="truncate text-sm font-medium">{i.companyName}</p>
-                      <p className="truncate text-xs text-muted-foreground">
-                        {labelOf(i.round)} · {i.role}
-                      </p>
-                    </div>
-                    <div className="text-right">
-                      <Badge tone="violet">{relativeDay(i.scheduledAt)}</Badge>
-                      <p className="mt-0.5 text-[11px] text-muted-foreground">{fmtDateTime(i.scheduledAt).split(', ')[1]}</p>
-                    </div>
-                  </Link>
+                <li key={i.id} className="flex items-center gap-2.5 rounded-xl px-2 py-1.5 hover:bg-muted/60">
+                  <button className="flex min-w-0 flex-1 items-center gap-2.5 text-left" onClick={() => navigate(`/interviews?id=${i.id}`)}>
+                    <CompanyLogo name={i.companyName} logoKey={i.companyLogoKey} size={30} />
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate text-sm font-medium">{i.companyName}</span>
+                      <span className="block truncate text-[11px] text-muted-foreground">{i.role}</span>
+                    </span>
+                    <span className="shrink-0 text-right text-[11px] leading-tight text-muted-foreground">
+                      {fmtDate(i.scheduledAt, 'dd MMM yyyy')}
+                      <br />
+                      {fmtClock(i.scheduledAt)}
+                    </span>
+                    <Badge tone={i.mode === 'onsite' ? 'orange' : 'blue'}>{labelOf(i.mode)}</Badge>
+                  </button>
+                  <RowMenu
+                    actions={[
+                      { label: 'View details', icon: <Eye />, onClick: () => navigate(`/interviews?id=${i.id}`) },
+                      { label: 'Mark completed', icon: <CheckCircle2 />, onClick: () => saveInterview.mutate({ id: i.id, data: { status: 'completed' } }) },
+                    ]}
+                  />
                 </li>
               ))}
             </ul>
@@ -358,29 +608,35 @@ export function DashboardPage() {
         )}
 
         {show('statusChart') && (
-          <Card>
+          <Card className="xl:min-w-0 xl:flex-1">
             <CardHeader title="Application Status" action={<WidgetLink to="/analytics">Analytics</WidgetLink>} />
             <div className="px-5 pb-5">
-              <DonutChart data={Object.entries(data.statusCounts).map(([key, value]) => ({ key, value }))} centerValue={totalApps} centerLabel="Total" size={140} />
+              <DonutChart data={statusSlices} centerValue={statusTotal} centerLabel="Total" size={130} className="justify-center" />
             </div>
           </Card>
         )}
 
         {show('calendar') && (
-          <Card>
-            <CardHeader title="Calendar" icon={<CalendarDays />} action={<WidgetLink to={`/calendar?date=${calDate}`}>Open</WidgetLink>} />
+          <Card className="xl:min-w-0 xl:flex-[1.15]">
+            <CardHeader title="Calendar" action={<WidgetLink to={`/calendar?date=${calDate}`} />} />
             <div className="px-5 pb-5">
-              <MiniCalendar selected={calDate} onSelect={(d) => { setCalDate(d); navigate(`/calendar?date=${d}`); }} />
+              <MiniCalendar
+                selected={calDate}
+                onSelect={(d) => {
+                  setCalDate(d);
+                  navigate(`/calendar?date=${d}`);
+                }}
+              />
             </div>
           </Card>
         )}
 
         {show('activities') && (
-          <Card className={cn(show('calendar') ? 'lg:col-span-2' : 'lg:col-span-3')}>
-            <CardHeader title="Recent Activities" icon={<CheckCircle2 />} />
+          <Card className="xl:min-w-0 xl:flex-1">
+            <CardHeader title="Recent Activities" action={<WidgetLink to="/analytics?section=activity" />} />
             <ul className="px-3 pb-4">
-              {!data.recentActivities.length && <p className="py-6 text-center text-sm text-muted-foreground">Your activity will show up here.</p>}
-              {data.recentActivities.map((a) => (
+              {!data.recentActivities.length && <Empty>Your activity will show up here.</Empty>}
+              {data.recentActivities.slice(0, 6).map((a) => (
                 <ActivityRow key={a.id} a={a} />
               ))}
             </ul>

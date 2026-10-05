@@ -1,13 +1,11 @@
 import { Hono } from 'hono';
 import { and, desc, eq, isNull, sql } from 'drizzle-orm';
-import { labelOf, type CalendarItem } from '@progressstack/shared';
+import { isValidDate, labelOf, type CalendarItem } from '@progressstack/shared';
 import { activities, notifications } from '../db/schema';
 import type { AppEnv } from '../env';
 import { addDays, localParts, paddedEpochRange, startOfMonth, todayIn } from '../lib/dates';
 import { badRequest, notFound } from '../lib/http';
 import { searchIndex } from '../lib/search';
-
-const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 
 // ---------- Unified calendar ----------
 export const calendarRoutes = new Hono<AppEnv>();
@@ -18,13 +16,13 @@ calendarRoutes.get('/', async (c) => {
   const today = todayIn(tz);
   const from = c.req.query('from') ?? startOfMonth(today);
   const to = c.req.query('to') ?? addDays(startOfMonth(today), 41);
-  if (!DATE_RE.test(from) || !DATE_RE.test(to)) throw badRequest('from/to must be YYYY-MM-DD');
+  if (!isValidDate(from) || !isValidDate(to)) throw badRequest('from/to must be valid YYYY-MM-DD dates');
   const types = new Set((c.req.query('types') ?? '').split(',').filter(Boolean));
   const want = (t: string) => types.size === 0 || types.has(t);
   const [fromMs, toMs] = paddedEpochRange(from, to);
   const DB = c.env.DB;
 
-  const [ints, appsApplied, appsNext, taskRows, studyRows, eventRows] = await DB.batch([
+  const [ints, appsApplied, appsNext, taskRows, studyRows, eventRows, targetRows, topicRows] = await DB.batch([
     DB.prepare(
       `SELECT i.id, i.round, i.scheduled_at AS startsAt, i.duration_min AS durationMin, i.status, co.name AS company
        FROM interviews i JOIN applications a ON a.id = i.application_id JOIN companies co ON co.id = a.company_id
@@ -53,6 +51,13 @@ calendarRoutes.get('/', async (c) => {
       `SELECT id, title, type, starts_at AS startsAt, ends_at AS endsAt, description FROM calendar_events
        WHERE user_id = ? AND starts_at BETWEEN ? AND ?`,
     ).bind(userId, fromMs, toMs),
+    DB.prepare(
+      `SELECT id, title, target_date AS date, current_value AS currentValue, target_value AS targetValue, status FROM targets
+       WHERE user_id = ? AND target_date BETWEEN ? AND ?`,
+    ).bind(userId, from, to),
+    DB.prepare(
+      `SELECT id, name, target_date AS date, status FROM study_topics WHERE user_id = ? AND target_date BETWEEN ? AND ?`,
+    ).bind(userId, from, to),
   ]);
 
   const items: CalendarItem[] = [];
@@ -156,6 +161,39 @@ calendarRoutes.get('/', async (c) => {
       startsAt: r.startsAt,
       endsAt: r.endsAt,
     });
+  }
+
+  if (want('deadline')) {
+    for (const r of targetRows.results as R[]) {
+      items.push({
+        id: `target:${r.id}`,
+        source: 'target',
+        sourceId: r.id,
+        type: 'deadline',
+        title: `Target due: ${r.title}`,
+        subtitle: `${r.currentValue} / ${r.targetValue}`,
+        date: r.date,
+        time: null,
+        startsAt: null,
+        endsAt: null,
+        done: r.status === 'completed' || r.currentValue >= r.targetValue,
+      });
+    }
+    for (const r of topicRows.results as R[]) {
+      items.push({
+        id: `study_topic:${r.id}`,
+        source: 'study_topic',
+        sourceId: r.id,
+        type: 'deadline',
+        title: `Study deadline: ${r.name}`,
+        subtitle: labelOf(r.status),
+        date: r.date,
+        time: null,
+        startsAt: null,
+        endsAt: null,
+        done: r.status === 'completed',
+      });
+    }
   }
 
   const inRange = items.filter((i) => i.date >= from && i.date <= to);

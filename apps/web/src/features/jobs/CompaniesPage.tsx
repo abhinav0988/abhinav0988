@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
-import { Building2, CalendarClock, CheckCircle2, Eye, Globe, MapPin, Pencil, Plus, Search, Send, StickyNote, Trash2, Trophy, Users, XCircle } from 'lucide-react';
+import { Building2, CalendarClock, CheckCircle2, Eye, Filter, Globe, MapPin, Pencil, Plus, Search, Send, StickyNote, Trash2, Trophy, Users, XCircle } from 'lucide-react';
 import { companySchema, type Company, type CompanySummary } from '@progressstack/shared';
 import { useQuery } from '@tanstack/react-query';
 import { api } from '@/lib/api';
@@ -8,7 +8,7 @@ import { fmtDate } from '@/lib/format';
 import { applicationsApi, companiesApi } from '@/lib/resources';
 import { useUrlDrawer } from '@/lib/useUrlState';
 import { Button } from '@/components/ui/button';
-import { Input, Select } from '@/components/ui/form';
+import { Checkbox, Input, Select } from '@/components/ui/form';
 import { Card, EmptyState, PillTabs, Progress } from '@/components/ui/misc';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/overlay';
 import { CompanyLogo, StatusBadge, colorFor } from '@/components/shared/badges';
@@ -71,6 +71,7 @@ export function CompaniesPage() {
   const [editingCompany, setEditingCompany] = useState<Company | null>(null);
   const [editingApp, setEditingApp] = useState<Application | null>(null);
   const [drawerAppId, setDrawerAppId] = useState<string | null>(null);
+  const [selectedRows, setSelectedRows] = useState<string[]>([]);
 
   const list = companiesApi.useList({ status: tab, q, sort, page, limit: 10 });
   const { data: stats } = useApplicationStats();
@@ -89,6 +90,26 @@ export function CompaniesPage() {
   const openAppId = drawerAppId ?? hitCompany?.latestApplicationId ?? (selectedId ? hitApps?.items[0]?.id : null) ?? null;
 
   const columns: Column<CompanySummary>[] = [
+    {
+      key: 'select',
+      header: (
+        <Checkbox
+          checked={rows.length > 0 && rows.every((r) => selectedRows.includes(r.id))}
+          onChange={(e) => setSelectedRows(e.target.checked ? rows.map((r) => r.id) : [])}
+          aria-label="Select all companies"
+        />
+      ),
+      className: 'w-10 !px-3',
+      headerClassName: 'w-10 !px-3',
+      cell: (c) => (
+        <Checkbox
+          checked={selectedRows.includes(c.id)}
+          onClick={(e) => e.stopPropagation()}
+          onChange={(e) => setSelectedRows((ids) => (e.target.checked ? [...ids, c.id] : ids.filter((id) => id !== c.id)))}
+          aria-label={`Select ${c.name}`}
+        />
+      ),
+    },
     {
       key: 'company',
       header: 'Company',
@@ -222,12 +243,32 @@ export function CompaniesPage() {
             <div className="w-56">
               <Input icon={<Search />} placeholder="Search companies..." value={q} onChange={(e) => { setQ(e.target.value); setPage(1); }} />
             </div>
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="outline" size="sm" className="h-10">
+                  <Filter /> Filter
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end">
+                {TABS.map((item) => (
+                  <DropdownMenuItem
+                    key={item.value || 'all'}
+                    onSelect={() => {
+                      setTab(item.value);
+                      setPage(1);
+                    }}
+                  >
+                    {item.label}
+                  </DropdownMenuItem>
+                ))}
+              </DropdownMenuContent>
+            </DropdownMenu>
             <Select
-              className="w-36"
+              className="w-32"
               value={sort}
               onChange={(e) => setSort(e.target.value)}
               options={[
-                { value: 'applied', label: 'Sort: Applied' },
+                { value: 'applied', label: 'Sort' },
                 { value: 'name', label: 'Sort: Name' },
                 { value: 'status', label: 'Sort: Status' },
                 { value: 'updated', label: 'Sort: Updated' },

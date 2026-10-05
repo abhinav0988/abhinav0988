@@ -6,15 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="ProgressStack - track applications, study plans and daily progress." />
     <title>ProgressStack</title>
-    <script>
-      try {
-        const t = localStorage.getItem('ps-theme');
-        const dark = t === 'dark' || ((!t || t === 'system') && matchMedia('(prefers-color-scheme: dark)').matches);
-        if (dark) document.documentElement.classList.add('dark');
-        const c = localStorage.getItem('ps-color');
-        if (c) document.documentElement.dataset.color = c;
-      } catch {}
-    </script>
+    <script src="/theme-init.js"></script>
   </head>
   <body>
     <div id="root"></div>

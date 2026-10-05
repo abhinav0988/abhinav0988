@@ -1,8 +1,9 @@
 import { createContext, useContext, useEffect, type ReactNode } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { toast } from 'sonner';
 import type { LoginInput, Preferences, PreferencesInput, SignupInput, User } from '@progressstack/shared';
 import { ApiError, api, setUnauthorizedHandler } from '@/lib/api';
-import { setDefaultDateFormat } from '@/lib/format';
+import { setDefaultDateFormat, setTimeFormat } from '@/lib/format';
 
 type Me = { user: User; preferences: Preferences } | null;
 
@@ -32,6 +33,18 @@ export function applyTheme(theme: string | undefined, color: string | undefined)
   localStorage.setItem('ps-color', color ?? 'blue');
 }
 
+export function applyDisplay(p: Pick<Preferences, 'density' | 'fontSize' | 'reduceMotion' | 'highContrast'>) {
+  const ds = document.documentElement.dataset;
+  const set = (key: string, value: string | null) => (value ? (ds[key] = value) : delete ds[key]);
+  set('density', p.density !== 'comfortable' ? p.density : null);
+  set('fontSize', p.fontSize !== 'medium' ? p.fontSize : null);
+  set('motion', p.reduceMotion ? 'reduce' : null);
+  set('contrast', p.highContrast ? 'high' : null);
+}
+
+/** Preferences that change how dates and periods are computed server-side. */
+const DATA_SHAPING_PREFS = ['timezone', 'weekStart', 'dailyStudyGoalMin'] as const;
+
 export function AuthProvider({ children }: { children: ReactNode }) {
   const qc = useQueryClient();
   const { data, isLoading } = useQuery({
@@ -53,10 +66,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [qc]);
 
   useEffect(() => {
-    if (data?.preferences) applyTheme(data.preferences.theme, data.preferences.primaryColor);
+    if (!data?.preferences) return;
+    applyTheme(data.preferences.theme, data.preferences.primaryColor);
+    applyDisplay(data.preferences);
   }, [data?.preferences]);
 
-  if (data?.preferences) setDefaultDateFormat(data.preferences.dateFormat);
+  if (data?.preferences) {
+    setDefaultDateFormat(data.preferences.dateFormat);
+    setTimeFormat(data.preferences.timeFormat);
+  }
 
   useEffect(() => {
     const mq = matchMedia('(prefers-color-scheme: dark)');
@@ -81,14 +99,20 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const prefsMutation = useMutation({
     mutationFn: (input: PreferencesInput) => api.patch<Preferences>('/me/preferences', input),
-    onMutate: (input) => {
+    onMutate: async (input) => {
+      await qc.cancelQueries({ queryKey: ['me'] });
       const prev = qc.getQueryData<Me>(['me']);
       if (prev) qc.setQueryData<NonNullable<Me>>(['me'], { ...prev, preferences: { ...prev.preferences, ...input } as Preferences });
+      return { prev };
     },
-    onSuccess: (preferences) => {
+    onError: (e: Error, _input, ctx) => {
+      if (ctx?.prev) qc.setQueryData<Me>(['me'], ctx.prev);
+      toast.error(e.message || 'Could not save preferences');
+    },
+    onSuccess: (preferences, input) => {
       const prev = qc.getQueryData<Me>(['me']);
       if (prev) qc.setQueryData<NonNullable<Me>>(['me'], { ...prev, preferences });
-      qc.invalidateQueries({ queryKey: ['dashboard'] });
+      if (DATA_SHAPING_PREFS.some((k) => k in input)) qc.invalidateQueries({ predicate: (q) => q.queryKey[0] !== 'me' });
     },
   });
 
@@ -109,8 +133,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       endSession();
     },
     endSession,
+    // Failures are rolled back and reported by the mutation itself.
     updatePreferences: async (input) => {
-      await prefsMutation.mutateAsync(input);
+      await prefsMutation.mutateAsync(input).catch(() => undefined);
     },
     setUser: (user) => {
       const prev = qc.getQueryData<Me>(['me']);

@@ -1,5 +1,5 @@
 import { Hono } from 'hono';
-import { and, eq, inArray, sql } from 'drizzle-orm';
+import { and, asc, eq, inArray, sql } from 'drizzle-orm';
 import { z } from 'zod';
 import {
   codeChangeSchema,
@@ -11,10 +11,12 @@ import {
   weakPointSchema,
   weakPointUpdateSchema,
 } from '@progressstack/shared';
-import { codeChangeFiles, codeChanges, journalEntries, journalItems, microservices, weakPoints } from '../db/schema';
+import { codeChangeFiles, codeChanges, journalEntries, journalItems, microservices, weakPointLogs, weakPoints } from '../db/schema';
 import type { AppEnv } from '../env';
 import { getOwned, registerCrud, type Ctx, type Row } from '../lib/crud';
+import { addDays, localParts, paddedEpochRange, startOfMonth, startOfWeek, todayIn } from '../lib/dates';
 import { chunk, defined, newId, notFound, validate } from '../lib/http';
+import { streakFrom } from '../lib/streak';
 
 // ---------- Microservices ----------
 export const microserviceRoutes = new Hono<AppEnv>();
@@ -82,18 +84,50 @@ async function replaceFiles(c: Ctx, codeChangeId: string, files: z.infer<typeof 
 
 export const codeChangeRoutes = new Hono<AppEnv>();
 
+const SPRINT_DAYS = 14;
+
 codeChangeRoutes.get('/stats', async (c) => {
   const userId = c.get('userId');
+  const tz = c.get('tz');
+  const today = todayIn(tz);
+  const weekStart = startOfWeek(today, c.get('weekStart'));
+  const sprintStart = addDays(today, -(SPRINT_DAYS - 1));
+  const windowStart = weekStart < sprintStart ? weekStart : sprintStart;
+  const [padFrom, padTo] = paddedEpochRange(windowStart, today);
   const DB = c.env.DB;
-  const [byService, byEnv, byStatus] = await DB.batch([
+  const [byService, byEnv, byStatus, recent] = await DB.batch([
     DB.prepare(
       `SELECT ms.name, COUNT(*) AS n FROM code_changes cc JOIN microservices ms ON ms.id = cc.microservice_id
        WHERE cc.user_id = ? GROUP BY ms.id ORDER BY n DESC`,
     ).bind(userId),
     DB.prepare('SELECT environment, COUNT(*) AS n FROM code_changes WHERE user_id = ? GROUP BY environment').bind(userId),
     DB.prepare('SELECT status, COUNT(*) AS n FROM code_changes WHERE user_id = ? GROUP BY status').bind(userId),
+    DB.prepare(
+      `SELECT cc.changed_at AS at, cc.microservice_id AS ms,
+              (SELECT COUNT(*) FROM code_change_files f WHERE f.code_change_id = cc.id) AS files
+       FROM code_changes cc WHERE cc.user_id = ? AND cc.changed_at BETWEEN ? AND ?`,
+    ).bind(userId, padFrom, padTo),
   ]);
-  return c.json({ byService: byService.results, byEnvironment: byEnv.results, byStatus: byStatus.results });
+  const window = (from: string) => {
+    const rows = (recent.results as { at: number; ms: string; files: number }[]).filter((r) => {
+      const d = localParts(r.at, tz).date;
+      return d >= from && d <= today;
+    });
+    return {
+      changes: rows.length,
+      files: rows.reduce((s, r) => s + r.files, 0),
+      microservices: new Set(rows.map((r) => r.ms)).size,
+    };
+  };
+  const total = (byStatus.results as { n: number }[]).reduce((s, r) => s + r.n, 0);
+  return c.json({
+    total,
+    thisWeek: window(weekStart),
+    sprint: { ...window(sprintStart), days: SPRINT_DAYS },
+    byService: byService.results,
+    byEnvironment: byEnv.results,
+    byStatus: byStatus.results,
+  });
 });
 
 registerCrud(codeChangeRoutes, {
@@ -184,6 +218,44 @@ journalRoutes.get('/stats', async (c) => {
   return c.json({ daily: daily.results, byCategory: byCategory.results });
 });
 
+journalRoutes.get('/summary', async (c) => {
+  const userId = c.get('userId');
+  const today = todayIn(c.get('tz'));
+  const weekStart = startOfWeek(today, c.get('weekStart'));
+  const monthStart = startOfMonth(today);
+  const DB = c.env.DB;
+  const [counts, days, moods, categories] = await DB.batch([
+    DB.prepare(
+      `SELECT COUNT(*) AS total,
+              SUM(CASE WHEN entry_date >= ?2 AND entry_date <= ?4 THEN 1 ELSE 0 END) AS thisWeek,
+              SUM(CASE WHEN entry_date >= ?3 AND entry_date <= ?4 THEN 1 ELSE 0 END) AS thisMonth
+       FROM journal_entries WHERE user_id = ?1`,
+    ).bind(userId, weekStart, monthStart, today),
+    DB.prepare('SELECT DISTINCT entry_date AS date FROM journal_entries WHERE user_id = ? AND entry_date BETWEEN ? AND ?').bind(
+      userId,
+      addDays(today, -365),
+      today,
+    ),
+    DB.prepare(
+      'SELECT mood, COUNT(*) AS n FROM journal_entries WHERE user_id = ? AND mood IS NOT NULL AND entry_date BETWEEN ? AND ? GROUP BY mood',
+    ).bind(userId, addDays(today, -29), today),
+    DB.prepare('SELECT category, COUNT(*) AS n FROM journal_entries WHERE user_id = ? AND entry_date BETWEEN ? AND ? GROUP BY category').bind(
+      userId,
+      monthStart,
+      today,
+    ),
+  ]);
+  const n = (counts.results[0] ?? {}) as Row;
+  return c.json({
+    total: n.total ?? 0,
+    thisWeek: n.thisWeek ?? 0,
+    thisMonth: n.thisMonth ?? 0,
+    streak: streakFrom((days.results as { date: string }[]).map((r) => r.date), today),
+    moods30d: moods.results,
+    categoriesThisMonth: categories.results,
+  });
+});
+
 journalRoutes.patch(
   '/items/:iid',
   validate('json', z.object({ done: z.boolean().optional(), text: z.string().trim().min(1).max(500).optional() })),
@@ -233,6 +305,39 @@ registerCrud(journalRoutes, {
 
 // ---------- Weak points ----------
 export const weakPointRoutes = new Hono<AppEnv>();
+const IMPROVEMENT_WINDOW_MS = 30 * 86_400_000;
+
+weakPointRoutes.get('/stats', async (c) => {
+  const userId = c.get('userId');
+  const today = todayIn(c.get('tz'));
+  const DB = c.env.DB;
+  const [totals, gained] = await DB.batch([
+    DB.prepare(
+      `SELECT COUNT(*) AS total,
+              SUM(CASE WHEN status = 'resolved' THEN 1 ELSE 0 END) AS resolved,
+              SUM(CASE WHEN status IN ('in_progress','improving') THEN 1 ELSE 0 END) AS inProgress,
+              SUM(CASE WHEN status != 'resolved' AND target_date IS NOT NULL AND target_date < ?2 THEN 1 ELSE 0 END) AS overdue,
+              ROUND(AVG(progress)) AS avgProgress,
+              MAX(last_practiced_at) AS lastPracticedAt
+       FROM weak_points WHERE user_id = ?1`,
+    ).bind(userId, today),
+    DB.prepare('SELECT COUNT(*) AS updates FROM weak_point_logs WHERE user_id = ? AND created_at >= ? AND note IS NULL').bind(
+      userId,
+      Date.now() - IMPROVEMENT_WINDOW_MS,
+    ),
+  ]);
+  const t = (totals.results[0] ?? {}) as Row;
+  return c.json({
+    total: t.total ?? 0,
+    resolved: t.resolved ?? 0,
+    inProgress: t.inProgress ?? 0,
+    overdue: t.overdue ?? 0,
+    avgProgress: t.total ? (t.avgProgress ?? 0) : null,
+    lastPracticedAt: t.lastPracticedAt ?? null,
+    updates30d: (gained.results[0] as Row | undefined)?.updates ?? 0,
+  });
+});
+
 registerCrud(weakPointRoutes, {
   table: weakPoints,
   entityType: 'weak_point',
@@ -241,8 +346,66 @@ registerCrud(weakPointRoutes, {
   updateSchema: weakPointUpdateSchema,
   filters: { status: weakPoints.status },
   searchColumns: [weakPoints.title, weakPoints.description],
-  sorts: { created: weakPoints.createdAt, progress: weakPoints.progress },
+  sorts: { created: weakPoints.createdAt, progress: weakPoints.progress, target: weakPoints.targetDate },
   defaultSort: 'created',
   defaultDir: 'asc',
   titleOf: (r) => r.title,
+  prepare(_c, data, existing) {
+    const progress = (data as Row).progress;
+    if (progress !== undefined && progress !== null && (!existing || progress !== existing.progress)) {
+      return { ...data, lastPracticedAt: Date.now() };
+    }
+    return data;
+  },
+  async afterCreate(c, row) {
+    await logWeakPointProgress(c, row, 'Created');
+  },
+  async afterUpdate(c, row, existing) {
+    if (row.progress !== existing.progress) await logWeakPointProgress(c, row, null);
+  },
+  enrich: withImprovement,
 });
+
+weakPointRoutes.get('/:id/history', async (c) => {
+  const point = await getOwned(c, weakPoints, c.req.param('id'), 'weak point');
+  const rows = await c
+    .get('db')
+    .select({ progress: weakPointLogs.progress, note: weakPointLogs.note, createdAt: weakPointLogs.createdAt })
+    .from(weakPointLogs)
+    .where(eq(weakPointLogs.weakPointId, point.id))
+    .orderBy(asc(weakPointLogs.createdAt))
+    .limit(200);
+  return c.json(rows);
+});
+
+async function logWeakPointProgress(c: Ctx, row: Row, note: string | null) {
+  await c
+    .get('db')
+    .insert(weakPointLogs)
+    .values({ id: newId(), userId: c.get('userId'), weakPointId: row.id, progress: row.progress, note, createdAt: Date.now() });
+}
+
+
+/** Progress gained since 30 days ago: current progress minus the last logged value before the window (or the first value inside it). */
+async function withImprovement(c: Ctx, rows: Row[]): Promise<Row[]> {
+  const baseline = new Map<string, number>();
+  const since = Date.now() - IMPROVEMENT_WINDOW_MS;
+  for (const part of chunk(rows.map((r) => r.id))) {
+    if (!part.length) continue;
+    const placeholders = part.map(() => '?').join(',');
+    const res = await c.env.DB.prepare(
+      `SELECT weak_point_id AS id,
+              COALESCE(
+                (SELECT l2.progress FROM weak_point_logs l2 WHERE l2.weak_point_id = l.weak_point_id AND l2.created_at < ?1
+                 ORDER BY l2.created_at DESC LIMIT 1),
+                (SELECT l3.progress FROM weak_point_logs l3 WHERE l3.weak_point_id = l.weak_point_id
+                 ORDER BY l3.created_at ASC LIMIT 1)
+              ) AS base
+       FROM weak_point_logs l WHERE l.user_id = ?2 AND l.weak_point_id IN (${placeholders}) GROUP BY l.weak_point_id`,
+    )
+      .bind(since, c.get('userId'), ...part)
+      .all<{ id: string; base: number | null }>();
+    for (const r of res.results) if (r.base !== null) baseline.set(r.id, r.base);
+  }
+  return rows.map((r) => ({ ...r, improvement30d: baseline.has(r.id) ? r.progress - baseline.get(r.id)! : null }));
+}

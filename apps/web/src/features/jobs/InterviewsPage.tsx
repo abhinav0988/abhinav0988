@@ -1,16 +1,16 @@
 import { useState } from 'react';
 import { useSearchParams } from 'react-router';
 import { useQuery } from '@tanstack/react-query';
-import { Briefcase, CalendarDays, CheckCircle2, Clock, ExternalLink, Link2, MapPin, Pencil, Plus, Search, Trash2, Trophy, User, Users, Video, XCircle } from 'lucide-react';
+import { ArrowUpDown, Briefcase, CalendarDays, CheckCircle2, Clock, ExternalLink, Filter, Link2, MapPin, Pencil, Plus, Search, Trash2, Trophy, User, Users, Video, XCircle } from 'lucide-react';
 import { INTERVIEW_MODES, INTERVIEW_ROUNDS, INTERVIEW_STATUSES, interviewSchema, labelOf, type Interview } from '@progressstack/shared';
 import { api } from '@/lib/api';
 import { fmtDateTime, fmtMinutes } from '@/lib/format';
 import { applicationsApi, interviewsApi } from '@/lib/resources';
 import { useUrlDrawer } from '@/lib/useUrlState';
 import { Button } from '@/components/ui/button';
-import { Input, Textarea, toOptions } from '@/components/ui/form';
+import { Checkbox, Input, Textarea, toOptions } from '@/components/ui/form';
 import { Card, CardHeader, EmptyState, PillTabs, Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/misc';
-import { Sheet } from '@/components/ui/overlay';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger, Sheet } from '@/components/ui/overlay';
 import { Badge, CompanyLogo, StatusBadge, TagList } from '@/components/shared/badges';
 import { DonutChart } from '@/components/shared/charts';
 import { useConfirm } from '@/components/shared/confirm';
@@ -136,6 +136,7 @@ function InterviewDrawer({ id, onClose, onEdit }: { id: string | null; onClose: 
       open={Boolean(id)}
       onOpenChange={(o) => !o && onClose()}
       title={it ? `${it.companyName} interview` : 'Interview'}
+      className="sm:max-w-[380px]"
       header={
         it && (
           <div className="flex items-start gap-3 pr-8">
@@ -232,8 +233,10 @@ export function InterviewsPage() {
   const [tab, setTab] = useState('');
   const [q, setQ] = useState('');
   const [page, setPage] = useState(1);
+  const [sort, setSort] = useState('scheduled');
   const [editing, setEditing] = useState<Interview | null>(null);
-  const { data, isLoading } = interviewsApi.useList({ status: tab, q, page, limit: 10, sort: 'scheduled' });
+  const [selectedRows, setSelectedRows] = useState<string[]>([]);
+  const { data, isLoading } = interviewsApi.useList({ status: tab, q, page, limit: 10, sort });
   const [upcomingFrom] = useState(() => Date.now() - 3_600_000);
   const { data: upcoming } = interviewsApi.useList({ status: 'upcoming', from: upcomingFrom, sort: 'scheduled', dir: 'asc', limit: 4 });
   const { data: stats } = useInterviewStats();
@@ -245,6 +248,26 @@ export function InterviewsPage() {
   const successRate = done ? Math.round((((sc.completed ?? 0) + (sc.selected ?? 0)) / done) * 100) : 0;
 
   const columns: Column<Interview>[] = [
+    {
+      key: 'select',
+      header: (
+        <Checkbox
+          checked={(data?.items.length ?? 0) > 0 && data!.items.every((i) => selectedRows.includes(i.id))}
+          onChange={(e) => setSelectedRows(e.target.checked ? (data?.items ?? []).map((i) => i.id) : [])}
+          aria-label="Select all interviews"
+        />
+      ),
+      className: 'w-10 !px-3',
+      headerClassName: 'w-10 !px-3',
+      cell: (i) => (
+        <Checkbox
+          checked={selectedRows.includes(i.id)}
+          onClick={(e) => e.stopPropagation()}
+          onChange={(e) => setSelectedRows((ids) => (e.target.checked ? [...ids, i.id] : ids.filter((id) => id !== i.id)))}
+          aria-label={`Select ${i.companyName}`}
+        />
+      ),
+    },
     {
       key: 'company',
       header: 'Company',
@@ -298,8 +321,28 @@ export function InterviewsPage() {
       <Card className="mb-5">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b px-4 py-3">
           <PillTabs value={tab} onChange={(v) => { setTab(v); setPage(1); }} items={TABS.map((t) => ({ ...t, count: t.value ? (sc[t.value] ?? 0) : stats?.total }))} />
+          <div className="flex items-center gap-2">
           <div className="w-60">
             <Input icon={<Search />} placeholder="Search interviews..." value={q} onChange={(e) => { setQ(e.target.value); setPage(1); }} />
+          </div>
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="outline" size="sm" className="h-10"><Filter /> Filter</Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end">
+                {TABS.map((item) => <DropdownMenuItem key={item.value || 'all'} onSelect={() => { setTab(item.value); setPage(1); }}>{item.label}</DropdownMenuItem>)}
+              </DropdownMenuContent>
+            </DropdownMenu>
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="outline" size="sm" className="h-10"><ArrowUpDown /> Sort</Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end">
+                <DropdownMenuItem onSelect={() => setSort('scheduled')}>Date &amp; time</DropdownMenuItem>
+                <DropdownMenuItem onSelect={() => setSort('round')}>Interview round</DropdownMenuItem>
+                <DropdownMenuItem onSelect={() => setSort('status')}>Status</DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
           </div>
         </div>
         <DataTable

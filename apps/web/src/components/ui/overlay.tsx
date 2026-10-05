@@ -71,6 +71,7 @@ export function Sheet({
   footer,
   className,
   header,
+  overlay = true,
 }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
@@ -81,11 +82,13 @@ export function Sheet({
   footer?: ReactNode;
   className?: string;
   header?: ReactNode;
+  /** A persistent inspector can remain visible without dimming the workspace. */
+  overlay?: boolean;
 }) {
   return (
-    <DialogPrimitive.Root open={open} onOpenChange={onOpenChange}>
+    <DialogPrimitive.Root open={open} onOpenChange={onOpenChange} modal={overlay}>
       <DialogPrimitive.Portal>
-        <DialogPrimitive.Overlay className="fixed inset-0 z-40 bg-slate-950/30 backdrop-blur-[1px]" />
+        {overlay && <DialogPrimitive.Overlay className="fixed inset-0 z-40 bg-slate-950/30 backdrop-blur-[1px]" />}
         <DialogPrimitive.Content
           className={cn(
             'fixed inset-y-0 right-0 z-50 flex w-full max-w-lg flex-col border-l bg-card shadow-2xl outline-none sm:inset-y-3 sm:right-3 sm:rounded-2xl sm:border',

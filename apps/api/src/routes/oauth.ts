@@ -5,13 +5,14 @@ import { oauthAccounts, users } from '../db/schema';
 import type { AppEnv, Bindings } from '../env';
 import { randomToken, sha256Hex } from '../lib/crypto';
 import { badRequest, notFound, now } from '../lib/http';
-import { SESSION_COOKIE, createSession } from '../lib/session';
+import { SESSION_COOKIE, createSession, destroySession } from '../lib/session';
 import { createUser } from '../lib/users';
 
 type Provider = 'google' | 'github';
 type Profile = { id: string; email: string | null; name: string };
 
 const STATE_COOKIE = 'ps_oauth_state';
+const REAUTH_TABS = new Set(['account', 'data']);
 
 const providers: Record<
   Provider,
@@ -95,8 +96,9 @@ oauthRoutes.get('/providers', (c) =>
 oauthRoutes.get('/:provider', (c) => {
   const { name, provider, creds } = getProvider(c);
   const state = randomToken(16);
-  const mode = c.req.query('link') === '1' ? 'link' : 'login';
-  setCookie(c, STATE_COOKIE, `${state}:${mode}`, {
+  const mode = c.req.query('link') === '1' ? 'link' : c.req.query('reauth') === '1' ? 'reauth' : 'login';
+  const tab = REAUTH_TABS.has(c.req.query('tab') ?? '') ? c.req.query('tab') : 'account';
+  setCookie(c, STATE_COOKIE, `${state}:${mode}:${tab}`, {
     httpOnly: true,
     secure: new URL(c.req.url).protocol === 'https:',
     sameSite: 'Lax',
@@ -114,7 +116,7 @@ oauthRoutes.get('/:provider', (c) => {
 
 oauthRoutes.get('/:provider/callback', async (c) => {
   const { name, provider, creds } = getProvider(c);
-  const [expectedState, mode] = (getCookie(c, STATE_COOKIE) ?? '').split(':');
+  const [expectedState, mode, tab] = (getCookie(c, STATE_COOKIE) ?? '').split(':');
   deleteCookie(c, STATE_COOKIE, { path: '/api/auth/oauth' });
   const code = c.req.query('code');
   if (!code || !expectedState || c.req.query('state') !== expectedState) throw badRequest('Invalid OAuth state');
@@ -142,6 +144,15 @@ oauthRoutes.get('/:provider/callback', async (c) => {
 
   let found: string | null = linked?.userId ?? null;
   if (!found && mode === 'link') found = await currentUserId(c);
+  // Re-authentication only refreshes the session of the account the provider is already linked to.
+  if (mode === 'reauth') {
+    const current = await currentUserId(c);
+    if (!current || linked?.userId !== current) throw badRequest('Sign in with an account connected to this profile');
+    await destroySession(c, db);
+    await createSession(c, db, current);
+    return c.redirect(`${appUrl(c)}/settings?tab=${REAUTH_TABS.has(tab) ? tab : 'account'}&reauth=1`);
+  }
+
   if (!found && profile.email) {
     const [byEmail] = await db.select({ id: users.id }).from(users).where(eq(users.email, profile.email.toLowerCase()));
     found = byEmail?.id ?? null;

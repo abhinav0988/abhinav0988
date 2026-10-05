@@ -3,7 +3,7 @@ import { companySchema } from '@progressstack/shared';
 import { companies } from '../db/schema';
 import type { AppEnv } from '../env';
 import { registerCrud } from '../lib/crud';
-import { parsePaging } from '../lib/http';
+import { assertOwnFileKey, parsePaging } from '../lib/http';
 
 export const companyRoutes = new Hono<AppEnv>();
 
@@ -79,4 +79,8 @@ registerCrud(companyRoutes, {
   list: false,
   titleOf: (r) => r.name,
   searchBody: (r) => [r.industry, r.website, r.notes].filter(Boolean).join(' '),
+  prepare(c, data) {
+    assertOwnFileKey(c.get('userId'), data.logoKey, 'logoKey');
+    return data;
+  },
 });

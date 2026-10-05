@@ -50,6 +50,10 @@ fileRoutes.get('/*', async (c) => {
   obj.writeHttpMetadata(headers);
   headers.set('etag', obj.httpEtag);
   headers.set('Cache-Control', 'private, max-age=3600');
+  // SVGs can carry script; opened directly they would run on this origin without a sandbox.
+  if (headers.get('content-type')?.includes('svg')) {
+    headers.set('Content-Security-Policy', "default-src 'none'; style-src 'unsafe-inline'; sandbox");
+  }
   const fileName = obj.customMetadata?.fileName;
   if (fileName && c.req.query('download') === '1') {
     headers.set('Content-Disposition', `attachment; filename="${safeName(fileName)}"`);

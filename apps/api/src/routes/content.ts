@@ -14,7 +14,7 @@ import { applications, calendarEvents, companies, notes, resources, studyTopics,
 import type { AppEnv } from '../env';
 import { logActivity } from '../lib/activity';
 import { getOwned, registerCrud, type Row } from '../lib/crud';
-import { conflict, newId, notFound, now, validate } from '../lib/http';
+import { assertOrdered, assertOwnFileKey, conflict, newId, notFound, now, validate } from '../lib/http';
 
 // ---------- Calendar events (personal / custom) ----------
 export const calendarEventRoutes = new Hono<AppEnv>();
@@ -31,6 +31,10 @@ registerCrud(calendarEventRoutes, {
   defaultSort: 'start',
   defaultDir: 'asc',
   titleOf: (r) => r.title,
+  prepare(_c, data, existing) {
+    assertOrdered({ ...existing, ...data }, 'startsAt', 'endsAt', 'End must be on or after the start');
+    return data;
+  },
 });
 
 // ---------- Notes ----------
@@ -162,6 +166,12 @@ registerCrud(resourceRoutes, {
   taggable: true,
   titleOf: (r) => r.title,
   searchBody: (r) => [r.description, r.notes, r.url].filter(Boolean).join(' '),
+  async prepare(c, data) {
+    const d = data as Row;
+    if (d.topicId) await getOwned(c, studyTopics, d.topicId, 'study topic');
+    assertOwnFileKey(c.get('userId'), d.r2Key, 'r2Key');
+    return d;
+  },
 });
 
 // ---------- Tags ----------

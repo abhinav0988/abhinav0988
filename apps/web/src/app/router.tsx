@@ -48,6 +48,7 @@ export const router = createBrowserRouter([
       { path: 'code-changes', element: page(() => import('@/features/dev/CodeChangesPage'), 'CodeChangesPage') },
       { path: 'journal', element: page(() => import('@/features/dev/JournalPage'), 'JournalPage') },
       { path: 'weak-points', element: page(() => import('@/features/dev/WeakPointsPage'), 'WeakPointsPage') },
+      { path: 'communication', element: page(() => import('@/features/dev/CommunicationPage'), 'CommunicationPage') },
       { path: '*', element: <NotFound /> },
     ],
   },

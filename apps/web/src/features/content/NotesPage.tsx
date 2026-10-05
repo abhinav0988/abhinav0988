@@ -196,7 +196,7 @@ export function NotesPage() {
     <>
       <PageHeader
         title="Notes"
-        subtitle="Capture learnings, interview notes and ideas."
+        subtitle="Capture ideas, interview notes, study notes and important information."
         actions={
           <Button variant="gradient" onClick={() => setCreating(true)}>
             <Plus /> New Note
@@ -223,7 +223,7 @@ export function NotesPage() {
         </div>
       </div>
 
-      <div className={cn('grid gap-4', panelOpen && 'xl:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]')}>
+      <div className={cn('grid gap-4', panelOpen && 'xl:grid-cols-[minmax(0,1.8fr)_minmax(0,1.15fr)]')}>
         <div className={cn(panelOpen && 'hidden xl:block')}>
           {isLoading ? (
             <div className="grid gap-3 sm:grid-cols-2">
@@ -232,7 +232,7 @@ export function NotesPage() {
               ))}
             </div>
           ) : items.length ? (
-            <div className={cn('grid gap-3 sm:grid-cols-2', !panelOpen && 'lg:grid-cols-3 2xl:grid-cols-4')}>
+            <div className={cn('grid gap-3 sm:grid-cols-2', panelOpen ? 'xl:grid-cols-3' : 'lg:grid-cols-3 2xl:grid-cols-4')}>
               {items.map((n) => (
                 <NoteCard
                   key={n.id}

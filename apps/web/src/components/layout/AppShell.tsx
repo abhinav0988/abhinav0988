@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, NavLink, Navigate, Outlet, useLocation, useNavigate } from 'react-router';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { format } from 'date-fns';
-import { Bell, CalendarDays, ChevronDown, ChevronRight, LogOut, Menu, Moon, Search, Settings, Sun, Target, X } from 'lucide-react';
+import { Bell, CalendarDays, ChevronDown, ChevronRight, LogOut, Menu, Search, Settings, Terminal, X } from 'lucide-react';
 import type { Notification } from '@progressstack/shared';
 import { api } from '@/lib/api';
 import { cn } from '@/lib/utils';
@@ -14,70 +14,103 @@ import { Button } from '@/components/ui/button';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/misc';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/overlay';
 import { CommandMenu } from './CommandMenu';
-import { NAV_DEV, NAV_MAIN, NAV_SETTINGS, type NavItem } from './nav';
+import { NAV_DEV, NAV_MAIN, type NavItem } from './nav';
 
-function NavEntry({ item, onNavigate }: { item: NavItem; onNavigate?: () => void }) {
+function NavEntry({ item, onNavigate, collapsed }: { item: NavItem; onNavigate?: () => void; collapsed?: boolean }) {
   return (
     <NavLink
       to={item.to}
       end={item.to === '/'}
       onClick={onNavigate}
+      title={collapsed ? item.label : undefined}
       className={({ isActive }) =>
         cn(
-          'flex items-center gap-3 rounded-xl px-3 py-2 text-[13.5px] font-medium transition',
+          'flex items-center rounded-xl py-2 text-[13.5px] font-medium transition',
+          collapsed ? 'justify-center px-2' : 'gap-3 px-3',
           isActive ? 'nav-active text-white' : 'text-sidebar-foreground/80 hover:bg-white/8 hover:text-white',
         )
       }
     >
-      <item.icon className="size-[18px]" />
-      {item.label}
+      <item.icon className="size-[18px] shrink-0" />
+      {!collapsed && item.label}
     </NavLink>
   );
 }
 
+const SIDEBAR_HIDDEN = new Set(['/tasks']);
+
 function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
-  const { user } = useAuth();
+  const { user, preferences } = useAuth();
+  const { pathname } = useLocation();
+  const collapsed = preferences?.sidebarStyle === 'collapsed';
+  const inDev = NAV_DEV.some((i) => pathname.startsWith(i.to));
+  const [devOpen, setDevOpen] = useState(inDev);
   return (
-    <aside className="sidebar-bg flex h-full w-60 flex-col text-white">
-      <div className="px-5 pt-5 pb-4">
-        <Link to="/" onClick={onNavigate}>
-          <BrandMark light />
+    <aside className={cn('sidebar-bg relative flex h-full flex-col overflow-hidden text-white transition-[width]', collapsed ? 'w-[72px]' : 'w-60')}>
+      {!collapsed && (
+        <svg className="pointer-events-none absolute inset-x-0 bottom-24 h-72 w-full opacity-30" viewBox="0 0 240 280" preserveAspectRatio="none" aria-hidden>
+          <path d="M0 120 C60 80 120 180 240 110 L240 280 L0 280Z" fill="url(#sb-wave)" />
+          <path d="M0 170 C80 130 150 230 240 160" stroke="rgb(167 139 250 / 0.5)" strokeWidth="1" fill="none" />
+          <defs>
+            <linearGradient id="sb-wave" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stopColor="#6d5dfc" stopOpacity="0.55" />
+              <stop offset="1" stopColor="#6d5dfc" stopOpacity="0" />
+            </linearGradient>
+          </defs>
+        </svg>
+      )}
+      <div className={cn('relative pb-5 pt-5', collapsed ? 'px-2' : 'px-5')}>
+        <Link to="/" onClick={onNavigate} className={cn(collapsed && 'flex justify-center')} title={collapsed ? 'ProgressStack' : undefined}>
+          <BrandMark light compact={collapsed} />
         </Link>
       </div>
-      <nav className="scrollbar-thin flex-1 space-y-0.5 overflow-y-auto px-3 pb-3">
-        {NAV_MAIN.map((item) => (
-          <NavEntry key={item.to} item={item} onNavigate={onNavigate} />
+      <nav className={cn('scrollbar-thin relative flex-1 space-y-1 overflow-y-auto pb-3', collapsed ? 'px-2' : 'px-3')}>
+        {NAV_MAIN.filter((i) => !SIDEBAR_HIDDEN.has(i.to) || pathname === i.to).map((item) => (
+          <NavEntry key={item.to} item={item} onNavigate={onNavigate} collapsed={collapsed} />
         ))}
-        <p className="px-3 pt-4 pb-1 text-[11px] font-semibold tracking-wider text-sidebar-foreground/50 uppercase">Dev Journal</p>
-        {NAV_DEV.map((item) => (
-          <NavEntry key={item.to} item={item} onNavigate={onNavigate} />
-        ))}
-        <div className="pt-2">
-          <NavEntry item={NAV_SETTINGS} onNavigate={onNavigate} />
-        </div>
-      </nav>
-      <div className="space-y-3 px-3 pb-4">
-        <Link
-          to="/targets"
-          onClick={onNavigate}
-          className="flex items-center gap-3 rounded-2xl border border-white/10 bg-gradient-to-r from-blue-600/40 to-violet-600/40 p-3 text-xs"
+        <button
+          onClick={() => setDevOpen(!devOpen)}
+          title={collapsed ? 'Dev Journal' : undefined}
+          className={cn(
+            'mt-3 flex w-full items-center rounded-xl py-2 text-[13.5px] font-medium text-sidebar-foreground/60 hover:bg-white/8 hover:text-white',
+            collapsed ? 'justify-center px-2' : 'gap-3 px-3',
+          )}
+          aria-expanded={devOpen}
         >
-          <Target className="size-6 text-violet-200" />
-          <span className="flex-1 leading-tight">
-            Stay Consistent
-            <br />
-            Achieve More
-          </span>
-          <ChevronRight className="size-4" />
-        </Link>
+          <Terminal className="size-[18px] shrink-0" />
+          {!collapsed && (
+            <>
+              <span className="flex-1 text-left">Dev Journal</span>
+              <ChevronDown className={cn('size-4 transition', devOpen && 'rotate-180')} />
+            </>
+          )}
+        </button>
+        {devOpen && (
+          <div className={cn('space-y-1', !collapsed && 'ml-4 border-l border-white/10 pl-2')}>
+            {NAV_DEV.map((item) => (
+              <NavEntry key={item.to} item={item} onNavigate={onNavigate} collapsed={collapsed} />
+            ))}
+          </div>
+        )}
+      </nav>
+      <div className={cn('pb-4', collapsed ? 'px-2' : 'px-3')}>
         {user && (
-          <Link to="/settings" onClick={onNavigate} className="flex items-center gap-3 rounded-2xl bg-white/8 p-2.5">
+          <Link
+            to="/settings"
+            onClick={onNavigate}
+            title={collapsed ? user.fullName : undefined}
+            className={cn('flex items-center rounded-2xl bg-white/8', collapsed ? 'justify-center p-2' : 'gap-3 p-2.5')}
+          >
             <UserAvatar name={user.fullName} avatarKey={user.avatarKey} size={34} />
-            <div className="min-w-0 flex-1">
-              <p className="truncate text-sm font-medium">{user.fullName}</p>
-              <p className="truncate text-xs text-sidebar-foreground/70">{user.email}</p>
-            </div>
-            <ChevronRight className="size-4 text-sidebar-foreground/70" />
+            {!collapsed && (
+              <>
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-sm font-medium">{user.fullName}</p>
+                  <p className="truncate text-xs text-sidebar-foreground/70">{user.email}</p>
+                </div>
+                <ChevronRight className="size-4 text-sidebar-foreground/70" />
+              </>
+            )}
           </Link>
         )}
       </div>
@@ -139,33 +172,24 @@ function Notifications() {
 }
 
 function Topbar({ onMenu, onSearch }: { onMenu: () => void; onSearch: () => void }) {
-  const { user, preferences, updatePreferences, logout } = useAuth();
+  const { user, logout } = useAuth();
   const navigate = useNavigate();
-  const isDark = document.documentElement.classList.contains('dark');
   return (
-    <header className="sticky top-0 z-30 flex h-16 items-center gap-3 border-b bg-background/85 px-4 backdrop-blur md:px-6">
+    <header className="sticky top-0 z-30 flex h-16 items-center gap-3 px-4 md:px-6">
       <button className="rounded-lg p-2 hover:bg-muted lg:hidden" onClick={onMenu} aria-label="Open menu">
         <Menu className="size-5" />
       </button>
       <button
         onClick={onSearch}
-        className="flex h-10 w-full max-w-md items-center gap-2 rounded-xl border bg-card px-3 text-sm text-muted-foreground shadow-sm hover:border-ring/50"
+        className="flex h-10 w-full max-w-sm items-center gap-2 rounded-xl border bg-card/90 px-3 text-sm text-muted-foreground shadow-sm hover:border-ring/50"
       >
         <Search className="size-4" />
-        <span className="flex-1 truncate text-left">Search companies, applications, study topics, notes...</span>
-        <kbd className="hidden rounded-md border bg-muted px-1.5 text-[10px] sm:inline">Ctrl K</kbd>
+        <span className="flex-1 truncate text-left">Search companies, topics, notes...</span>
       </button>
       <div className="ml-auto flex items-center gap-1 sm:gap-2">
-        <span className="hidden items-center gap-2 text-sm text-muted-foreground md:flex">
-          <CalendarDays className="size-4 text-primary" /> {format(new Date(), 'EEE, dd MMM yyyy')}
+        <span className="mr-2 hidden items-center gap-2 text-sm font-medium md:flex">
+          <CalendarDays className="size-4" /> {format(new Date(), 'EEE, dd MMM yyyy')}
         </span>
-        <button
-          className="rounded-xl p-2 hover:bg-muted"
-          aria-label="Toggle theme"
-          onClick={() => updatePreferences({ theme: isDark ? 'light' : 'dark', primaryColor: preferences?.primaryColor as never })}
-        >
-          {isDark ? <Sun className="size-5" /> : <Moon className="size-5" />}
-        </button>
         <Notifications />
         {user && (
           <DropdownMenu>
@@ -228,9 +252,9 @@ export function AppShell() {
           </button>
         </div>
       )}
-      <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
+      <div className="relative flex min-w-0 flex-1 flex-col overflow-hidden bg-gradient-to-br from-[#f3f4ff] via-background to-[#f4efff] dark:from-background dark:via-background dark:to-background">
         <Topbar onMenu={() => setMobileOpen(true)} onSearch={() => setSearchOpen(true)} />
-        <main className="scrollbar-thin flex-1 overflow-y-auto px-4 py-6 md:px-6">
+        <main className="scrollbar-thin flex-1 overflow-y-auto px-4 pt-2 pb-6 md:px-6">
           <div className="mx-auto max-w-[1500px]">
             <Outlet />
           </div>

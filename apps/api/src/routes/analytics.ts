@@ -1,6 +1,6 @@
 import { Hono } from 'hono';
 import { and, eq, gte, lte } from 'drizzle-orm';
-import { APPLICATION_STATUSES, labelOf } from '@progressstack/shared';
+import { APPLICATION_STATUSES, isValidDate, labelOf } from '@progressstack/shared';
 import { targets } from '../db/schema';
 import type { AppEnv } from '../env';
 import type { Ctx } from '../lib/crud';
@@ -13,7 +13,6 @@ export const analyticsRoutes = new Hono<AppEnv>();
 type R = Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
 type Range = { from: string; to: string; prevFrom: string; prevTo: string };
 
-const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 const FUNNEL = ['applied', 'oa', 'technical', 'hr', 'offer'] as const;
 const stageRank = (s: string) => {
   if (s === 'selected') return FUNNEL.length; // selected counts as reaching every stage
@@ -24,7 +23,7 @@ function getRange(c: Ctx): Range {
   const today = todayIn(c.get('tz'));
   const to = c.req.query('to') ?? today;
   const from = c.req.query('from') ?? addDays(to, -29);
-  if (!DATE_RE.test(from) || !DATE_RE.test(to) || from > to) throw badRequest('Invalid date range');
+  if (!isValidDate(from) || !isValidDate(to) || from > to) throw badRequest('Invalid date range');
   const span = daysBetween(from, to) + 1;
   return { from, to, prevTo: addDays(from, -1), prevFrom: addDays(from, -span) };
 }
@@ -162,7 +161,7 @@ async function studySection(c: Ctx, r: Range) {
   }
   const weeks = new Map<string, number>();
   for (const d of daily) {
-    const w = startOfWeek(d.date);
+    const w = startOfWeek(d.date, c.get('weekStart'));
     weeks.set(w, (weeks.get(w) ?? 0) + d.minutes);
   }
   return {
@@ -265,7 +264,8 @@ async function interviewsSection(c: Ctx, r: Range) {
     return m;
   };
   const weeks = new Map<string, number>();
-  for (const i of rows) weeks.set(startOfWeek(i.date), (weeks.get(startOfWeek(i.date)) ?? 0) + 1);
+  const ws = c.get('weekStart');
+  for (const i of rows) weeks.set(startOfWeek(i.date, ws), (weeks.get(startOfWeek(i.date, ws)) ?? 0) + 1);
   const decided = rows.filter((i) => ['selected', 'rejected'].includes(i.status));
   return {
     range: r,
@@ -356,6 +356,44 @@ async function timeSection(c: Ctx, r: Range) {
   return { range: r, hours, weekdays, byCategory, totalMinutes: rows.reduce((s, x) => s + x.minutes, 0) };
 }
 
+/** Communication practice, journal entries and code changes per local day. */
+async function personalSection(c: Ctx, r: Range) {
+  const userId = c.get('userId');
+  const tz = c.get('tz');
+  const [padFrom, padTo] = paddedEpochRange(r.from, r.to);
+  const [comm, journal, code, commKinds, moods] = await Promise.all([
+    all(c, `SELECT entry_date AS date, COUNT(*) AS n FROM communication_entries WHERE user_id = ? AND entry_date BETWEEN ? AND ? GROUP BY entry_date`, userId, r.from, r.to),
+    all(c, `SELECT entry_date AS date, COUNT(*) AS n FROM journal_entries WHERE user_id = ? AND entry_date BETWEEN ? AND ? GROUP BY entry_date`, userId, r.from, r.to),
+    all(c, `SELECT changed_at AS at, environment FROM code_changes WHERE user_id = ? AND changed_at BETWEEN ? AND ?`, userId, padFrom, padTo),
+    all(c, `SELECT kind, COUNT(*) AS n FROM communication_entries WHERE user_id = ? AND entry_date BETWEEN ? AND ? GROUP BY kind`, userId, r.from, r.to),
+    all(c, `SELECT mood, COUNT(*) AS n FROM journal_entries WHERE user_id = ? AND mood IS NOT NULL AND entry_date BETWEEN ? AND ? GROUP BY mood`, userId, r.from, r.to),
+  ]);
+  const days = new Map<string, { communication: number; journal: number; codeChanges: number }>();
+  const day = (d: string) => days.get(d) ?? (days.set(d, { communication: 0, journal: 0, codeChanges: 0 }), days.get(d)!);
+  for (const x of comm) day(x.date).communication = x.n;
+  for (const x of journal) day(x.date).journal = x.n;
+  const byEnvironment: Record<string, number> = {};
+  for (const x of code) {
+    const d = localParts(x.at, tz).date;
+    if (d < r.from || d > r.to) continue;
+    day(d).codeChanges++;
+    byEnvironment[x.environment] = (byEnvironment[x.environment] ?? 0) + 1;
+  }
+  const daily = [...days.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([date, v]) => ({ date, ...v }));
+  return {
+    range: r,
+    daily,
+    totals: {
+      communication: daily.reduce((s, d) => s + d.communication, 0),
+      journal: daily.reduce((s, d) => s + d.journal, 0),
+      codeChanges: daily.reduce((s, d) => s + d.codeChanges, 0),
+    },
+    communicationByKind: Object.fromEntries(commKinds.map((x) => [x.kind, x.n])),
+    journalMoods: Object.fromEntries(moods.map((x) => [x.mood, x.n])),
+    codeByEnvironment: byEnvironment,
+  };
+}
+
 const SECTIONS: Record<string, (c: Ctx, r: Range) => Promise<unknown>> = {
   overview,
   applications: applicationsSection,
@@ -364,6 +402,7 @@ const SECTIONS: Record<string, (c: Ctx, r: Range) => Promise<unknown>> = {
   activity: activitySection,
   targets: targetsSection,
   time: timeSection,
+  personal: personalSection,
 };
 
 analyticsRoutes.get('/:section', async (c) => {

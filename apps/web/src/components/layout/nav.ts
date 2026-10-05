@@ -7,6 +7,7 @@ import {
   Calendar,
   ClipboardCheck,
   Code2,
+  MessageSquare,
   FileText,
   FolderOpen,
   GraduationCap,
@@ -42,6 +43,7 @@ export const NAV_DEV: NavItem[] = [
   { to: '/code-changes', label: 'Code Change Log', icon: Code2 },
   { to: '/journal', label: 'Daily Journal', icon: NotebookPen },
   { to: '/weak-points', label: 'Weak Points', icon: AlertTriangle },
+  { to: '/communication', label: 'Communication', icon: MessageSquare },
 ];
 
 export const NAV_SETTINGS: NavItem = { to: '/settings', label: 'Settings', icon: Settings };

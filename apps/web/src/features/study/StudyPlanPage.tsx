@@ -1,11 +1,12 @@
 import { useState } from 'react';
+import { useNavigate } from 'react-router';
 import { useQueryClient } from '@tanstack/react-query';
-import { BookOpen, CalendarDays, CheckCircle2, Clock, Flag, Layers, Pencil, Plus, Search, Trash2, X } from 'lucide-react';
+import { BarChart3, BookOpen, CalendarDays, CheckCircle2, Clock, Flag, Flame, Layers, Pencil, Plus, Search, Target, Trash2, X } from 'lucide-react';
 import { PRIORITIES, STUDY_CATEGORIES, STUDY_STATUSES, labelOf, studyTopicSchema, type StudyMilestone, type StudyTopic } from '@progressstack/shared';
 import { api } from '@/lib/api';
-import { fmtDate, fmtHours, fmtMinutes, pct } from '@/lib/format';
+import { fmtDate, fmtHours, fmtMinutes, pct, todayStr } from '@/lib/format';
 import { useApiQuery, useInvalidate } from '@/lib/queries';
-import { studyTopicsApi } from '@/lib/resources';
+import { studyTopicsApi, tasksApi } from '@/lib/resources';
 import { useUrlDrawer } from '@/lib/useUrlState';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
@@ -13,7 +14,7 @@ import { Checkbox, Input, Select, toOptions } from '@/components/ui/form';
 import { Card, CardHeader, EmptyState, PillTabs, Progress, Skeleton } from '@/components/ui/misc';
 import { Sheet } from '@/components/ui/overlay';
 import { StatusBadge, TagList, colorFor } from '@/components/shared/badges';
-import { BarChart, HBarList } from '@/components/shared/charts';
+import { BarChart, DonutChart } from '@/components/shared/charts';
 import { useConfirm } from '@/components/shared/confirm';
 import { FormSheet, formDefaults, type FieldDef } from '@/components/shared/FormSheet';
 import { PageHeader, StatCard } from '@/components/shared/StatCard';
@@ -22,21 +23,29 @@ type StudyStats = {
   daily: { date: string; minutes: number }[];
   byTopic: { name: string; minutes: number }[];
   totals: { topics: number; completed: number; inProgress: number; plannedHours: number; completedMinutes: number };
+  todayMinutes: number;
+  monthMinutes: number;
+  goalMin: number;
+  goalPct: number | null;
+  streak: number;
+  week: { date: string; day: string; minutes: number }[];
+  weekMinutes: number;
+  upcomingTasks: { id: string; title: string; dueDate: string | null; durationMin: number | null }[];
 };
 
 const topicPct = (t: StudyTopic) => (t.status === 'completed' ? 100 : t.estimatedHours ? Math.min(100, pct(t.completedMinutes, t.estimatedHours * 60)) : 0);
 
 const FIELDS: FieldDef[] = [
-  { name: 'name', label: 'Topic Name', required: true, placeholder: 'e.g. Spring Boot Microservices' },
+  { name: 'name', label: 'Topic / Goal Name', required: true, placeholder: 'e.g. Node.js & TypeScript', span: 1 },
   { name: 'category', label: 'Category', type: 'select', required: true, options: toOptions(STUDY_CATEGORIES), span: 1 },
   { name: 'priority', label: 'Priority', type: 'select', options: toOptions(PRIORITIES), span: 1 },
   { name: 'status', label: 'Status', type: 'select', required: true, options: toOptions(STUDY_STATUSES), span: 1 },
-  { name: 'estimatedHours', label: 'Estimated Hours', type: 'number', span: 1, step: '0.5', placeholder: 'e.g. 40' },
+  { name: 'description', label: 'Description', type: 'textarea', optional: true, placeholder: 'What will you learn?', rows: 3 },
+  { name: 'estimatedHours', label: 'Estimated Hours', type: 'number', span: 1, step: '0.5', placeholder: 'e.g. 20' },
   { name: 'startDate', label: 'Start Date', type: 'date', span: 1 },
   { name: 'targetDate', label: 'Target Date', type: 'date', span: 1 },
   { name: 'dailyGoalHours', label: 'Daily Goal (hours)', type: 'number', span: 1, step: '0.5' },
   { name: 'daysPerWeek', label: 'Days per Week', type: 'number', span: 1, step: '1' },
-  { name: 'description', label: 'Description', type: 'textarea', optional: true, placeholder: 'What will you learn?' },
   { name: 'tags', label: 'Tags', type: 'tags', optional: true },
   { name: 'notes', label: 'Notes', type: 'textarea', optional: true },
 ];
@@ -61,13 +70,15 @@ function TopicFormSheet({ open, onOpenChange, topic }: { open: boolean; onOpenCh
     <FormSheet
       open={open}
       onOpenChange={onOpenChange}
-      title={topic ? 'Edit Topic' : 'Add Study Topic'}
+      title={topic ? 'Edit Study Goal' : 'Add Study Goal'}
+      description={topic ? 'Update your learning goal.' : 'Create a new topic/goal to track your learning progress'}
       icon={<BookOpen />}
       schema={studyTopicSchema}
       fields={FIELDS}
       defaultValues={defaults}
       loading={save.isPending}
-      submitLabel={topic ? 'Save Changes' : 'Add Topic'}
+      submitLabel={topic ? 'Save Changes' : 'Add Study Goal'}
+      className="sm:max-w-[500px]"
       onSubmit={async (data) => {
         await save.mutateAsync({ id: topic?.id, data });
         onOpenChange(false);
@@ -249,7 +260,31 @@ function TopicCard({ t, onOpen, onEdit, onDelete }: { t: StudyTopic; onOpen: () 
   );
 }
 
+function TopicListRow({ t, onOpen, onEdit, onDelete }: { t: StudyTopic; onOpen: () => void; onEdit: () => void; onDelete: () => void }) {
+  const p = topicPct(t);
+  const color = colorFor(t.category, STUDY_CATEGORIES.indexOf(t.category as (typeof STUDY_CATEGORIES)[number]));
+  return (
+    <div role="button" tabIndex={0} onClick={onOpen} onKeyDown={(e) => e.key === 'Enter' && onOpen()} className="group grid w-full grid-cols-[3rem_minmax(0,1fr)_9rem_6.5rem_2rem] items-center gap-3 border-b px-5 py-3 text-left last:border-0 hover:bg-muted/50">
+      <span className="flex size-10 items-center justify-center rounded-xl text-white" style={{ background: color }}><Layers className="size-5" /></span>
+      <span className="min-w-0">
+        <span className="block truncate text-sm font-semibold">{t.name}</span>
+        <span className="block truncate text-xs text-muted-foreground">{t.description || labelOf(t.category)}</span>
+      </span>
+      <span className="flex items-center gap-2">
+        <span className="w-8 text-right text-xs font-medium">{p}%</span>
+        <Progress value={p} className="h-2 flex-1" barClassName={p === 100 ? 'bg-emerald-500' : undefined} />
+      </span>
+      <span className="text-xs text-muted-foreground tabular-nums">{fmtHours(t.completedMinutes)} / {t.estimatedHours ?? 0} hrs</span>
+      <span onClick={(e) => e.stopPropagation()} className="flex justify-end">
+        <Button variant="ghost" size="icon-sm" onClick={(e) => { e.stopPropagation(); onEdit(); }} aria-label={`Edit ${t.name}`}><Pencil /></Button>
+      </span>
+      <span className="sr-only"><Button variant="ghost" size="icon-sm" onClick={(e) => { e.stopPropagation(); onDelete(); }}><Trash2 /></Button></span>
+    </div>
+  );
+}
+
 export function StudyPlanPage() {
+  const navigate = useNavigate();
   const confirm = useConfirm();
   const { selectedId, select, creating, setCreating } = useUrlDrawer();
   const [status, setStatus] = useState('');
@@ -258,9 +293,18 @@ export function StudyPlanPage() {
   const [days, setDays] = useState(30);
   const [editing, setEditing] = useState<StudyTopic | null>(null);
   const { data, isLoading } = studyTopicsApi.useList({ status, category, q, limit: 200 });
+  const { data: todayTasks } = tasksApi.useList({ dueDate: todayStr(), sort: 'time', dir: 'asc', limit: 6 });
+  const saveTask = tasksApi.useSave({ silent: true });
   const { data: stats } = useApiQuery<StudyStats>(['stats', 'study'], '/study-topics/stats', { days });
   const remove = studyTopicsApi.useRemove();
   const tot = stats?.totals;
+  const todayMin = stats?.todayMinutes ?? 0;
+  const goalMin = stats?.goalMin ?? 0;
+  const goalPct = stats?.goalPct ?? (goalMin > 0 ? Math.min(100, pct(todayMin, goalMin)) : 0);
+  const streak = stats?.streak ?? 0;
+  const week = stats?.week ?? [];
+  const upcoming = stats?.upcomingTasks?.length ? stats.upcomingTasks : (todayTasks?.items ?? []);
+  const today = todayStr();
 
   const chartData = (stats?.daily ?? []).map((d) => ({ date: d.date, hours: Math.round((d.minutes / 60) * 10) / 10 }));
 
@@ -271,24 +315,39 @@ export function StudyPlanPage() {
         subtitle="Plan your learning, track progress and stay consistent."
         actions={
           <Button variant="gradient" onClick={() => setCreating(true)}>
-            <Plus /> Add Topic
+            <Plus /> Add Study Goal
           </Button>
         }
       />
-      <div className="mb-5 grid grid-cols-2 gap-3 xl:grid-cols-4">
+      <div className="mb-5 grid grid-cols-2 gap-3 xl:grid-cols-5">
         <StatCard icon={<Layers />} label="Total Topics" value={tot?.topics ?? 0} tone="blue" />
-        <StatCard icon={<Flag />} label="In Progress" value={tot?.inProgress ?? 0} tone="amber" />
-        <StatCard icon={<CheckCircle2 />} label="Completed" value={tot?.completed ?? 0} sub={`${pct(tot?.completed ?? 0, tot?.topics ?? 0)}% of topics`} tone="green" />
+        <StatCard icon={<CheckCircle2 />} label="Completed" value={tot?.completed ?? 0} sub={`${pct(tot?.completed ?? 0, tot?.topics ?? 0)}% completed`} tone="green" />
         <StatCard
           icon={<Clock />}
-          label="Hours Studied"
-          value={fmtHours(tot?.completedMinutes ?? 0)}
-          sub={tot?.plannedHours ? `of ${tot.plannedHours}h planned` : undefined}
+          label="Total Planned Hours"
+          value={`${tot?.plannedHours ?? 0} hrs`}
+          sub={`${fmtHours(tot?.completedMinutes ?? 0)} completed`}
           tone="violet"
+        />
+        <StatCard
+          icon={<Flame />}
+          label="Current Streak"
+          value={`${streak} ${streak === 1 ? 'day' : 'days'}`}
+          sub={streak > 0 ? 'Keep it up!' : 'Log study time to start'}
+          subTone={streak > 0 ? 'up' : undefined}
+          tone="blue"
+        />
+        <StatCard
+          icon={<Target />}
+          label="This Month"
+          value={fmtHours(stats?.monthMinutes ?? 0)}
+          sub={goalMin > 0 ? `Daily goal ${fmtHours(goalMin)}` : 'Set a daily study goal in Settings'}
+          tone="red"
         />
       </div>
 
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+      <Card className="mb-4 overflow-hidden">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b px-4 py-2">
         <PillTabs value={status} onChange={setStatus} items={[{ value: '', label: 'All' }, ...toOptions(STUDY_STATUSES)]} />
         <div className="flex gap-2">
           <div className="w-44">
@@ -301,15 +360,12 @@ export function StudyPlanPage() {
       </div>
 
       {isLoading ? (
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-          {Array.from({ length: 6 }).map((_, i) => (
-            <Skeleton key={i} className="h-40" />
-          ))}
-        </div>
+        <Skeleton className="m-5 h-[420px]" />
       ) : data?.items.length ? (
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-          {data.items.map((t) => (
-            <TopicCard
+        <div className="grid xl:grid-cols-[minmax(0,1fr)_31%]">
+          <div>
+            {data.items.map((t) => (
+            <TopicListRow
               key={t.id}
               t={t}
               onOpen={() => select(t.id)}
@@ -317,6 +373,58 @@ export function StudyPlanPage() {
               onDelete={async () => (await confirm({ message: `Delete "${t.name}" and its milestones?` })) && remove.mutate(t.id)}
             />
           ))}
+          </div>
+          <aside className="border-t p-4 xl:border-t-0 xl:border-l">
+            <h2 className="mb-4 text-lg font-semibold">Today's Plan</h2>
+            <div className="mb-4 flex items-center gap-4">
+              <div
+                className="relative grid size-28 place-items-center rounded-full"
+                style={{ background: `conic-gradient(var(--primary) ${goalPct}%, var(--muted) 0)` }}
+              >
+                <div className="grid size-20 place-items-center rounded-full bg-card text-lg font-bold">{goalPct}%</div>
+              </div>
+              <div>
+                <p className="text-sm text-muted-foreground">Today's Progress</p>
+                <p className="text-lg font-bold">
+                  {fmtHours(todayMin)}
+                  {goalMin > 0 ? ` / ${fmtHours(goalMin)}` : ''}
+                </p>
+                {goalMin <= 0 && <p className="text-xs text-muted-foreground">No daily goal set</p>}
+              </div>
+            </div>
+            <ul className="space-y-2">
+              {(todayTasks?.items ?? []).slice(0, 4).map((task) => (
+                <li key={task.id} className="flex items-center gap-2 text-sm">
+                  <Checkbox
+                    checked={task.done}
+                    onChange={(e) => saveTask.mutate({ id: task.id, data: { done: e.target.checked } })}
+                    aria-label={`Mark ${task.title} done`}
+                  />
+                  <span className={cn('flex-1 truncate', task.done && 'line-through text-muted-foreground')}>{task.title}</span>
+                  <span className="text-xs text-muted-foreground">{task.durationMin ? fmtMinutes(task.durationMin) : ''}</span>
+                </li>
+              ))}
+              {!todayTasks?.items.length && <p className="text-sm text-muted-foreground">No tasks due today.</p>}
+            </ul>
+            <Button variant="soft" className="mt-4 w-full" onClick={() => navigate('/tasks?new=1')}>
+              <Plus /> Add Task
+            </Button>
+            <div className="mt-6 border-t pt-4">
+              <h3 className="mb-3 text-lg font-semibold">This Week</h3>
+              <div className="grid grid-cols-7 gap-1.5">
+                {week.map((d) => (
+                  <div
+                    key={d.date}
+                    className={cn('rounded-lg border px-1 py-2 text-center text-xs', d.date === today && 'border-primary bg-primary-soft')}
+                  >
+                    <p>{d.day}</p>
+                    <strong className="block text-base">{Number(d.date.slice(8))}</strong>
+                    <span className="text-primary">{d.minutes ? `${Math.round((d.minutes / 60) * 10) / 10}h` : '—'}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </aside>
         </div>
       ) : (
         <Card>
@@ -332,9 +440,10 @@ export function StudyPlanPage() {
           />
         </Card>
       )}
+      </Card>
 
-      <div className="mt-5 grid gap-4 lg:grid-cols-3">
-        <Card className="lg:col-span-2">
+      <div className="mt-5 grid gap-4 xl:grid-cols-[1.3fr_1fr_1fr]">
+        <Card>
           <CardHeader
             title="Study Time"
             subtitle={`Hours per day, last ${days} days`}
@@ -349,14 +458,27 @@ export function StudyPlanPage() {
           </div>
         </Card>
         <Card>
-          <CardHeader title="Time by Topic" />
+          <CardHeader title="Time Distribution" />
           <div className="px-5 pb-5">
             {stats?.byTopic.length ? (
-              <HBarList items={stats.byTopic.slice(0, 8).map((r) => ({ key: r.name, label: r.name, value: r.minutes }))} formatValue={fmtMinutes} />
+              <DonutChart data={stats.byTopic.slice(0, 6).map((r) => ({ key: r.name, value: r.minutes }))} centerValue={fmtHours(tot?.completedMinutes ?? 0)} centerLabel="Hours" size={150} formatValue={fmtMinutes} />
             ) : (
               <p className="py-8 text-center text-sm text-muted-foreground">Log study sessions to see a breakdown.</p>
             )}
           </div>
+        </Card>
+        <Card>
+          <CardHeader title="Upcoming Tasks" />
+          <ul className="px-4 pb-4">
+            {upcoming.slice(0, 5).map((task) => (
+              <li key={task.id} className="flex items-center gap-2 border-b py-2.5 last:border-0">
+                <BookOpen className="size-4 text-primary" />
+                <span className="min-w-0 flex-1 truncate text-sm">{task.title}</span>
+                <span className="text-xs text-muted-foreground">{task.dueDate ? fmtDate(task.dueDate, 'MMM dd') : 'No date'}</span>
+              </li>
+            ))}
+            {!upcoming.length && <p className="py-6 text-center text-sm text-muted-foreground">No upcoming study tasks.</p>}
+          </ul>
         </Card>
       </div>
 

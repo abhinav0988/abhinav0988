@@ -38,7 +38,7 @@ Open http://localhost:5173 during development. You can also use http://127.0.0.1
 | --- | --- |
 | `pnpm dev` | Runs `wrangler dev` and Vite in parallel |
 | `pnpm typecheck` | Type-checks every package |
-| `pnpm test` | Vitest unit tests (`apps/api/test`) |
+| `pnpm test` | Vitest unit and API integration tests (`apps/api/test`), run inside workerd with a local D1 |
 | `pnpm build` | Builds the web app |
 | `pnpm db:generate` | Generates a new migration after editing `apps/api/src/db/schema.ts` |
 | `pnpm db:migrate:local` / `db:migrate:remote` | Applies migrations to local or production D1 |
@@ -61,6 +61,6 @@ Add the repository secrets `CLOUDFLARE_API_TOKEN` (the token needs Workers Scrip
 
 ## Notes
 
-- Auth uses email and password (PBKDF2-SHA256) with D1-backed sessions in an httpOnly cookie. Google and GitHub OAuth are optional.
+- Auth uses email and password (PBKDF2-SHA256) with D1-backed sessions in an httpOnly cookie. Google and GitHub OAuth are optional. Login and signup are rate limited; see [docs/SECURITY.md](docs/SECURITY.md) for the auth, validation and security-header policies.
 - Global search (Ctrl K) uses a D1 FTS5 table that is kept in sync by the API on every create, update and delete.
 - An hourly cron creates in-app notifications for upcoming interviews, follow-ups, due tasks and targets at risk. Each kind can be switched off in Settings under Notifications.

@@ -3,6 +3,7 @@ import { check, index, integer, primaryKey, real, sqliteTable, text, uniqueIndex
 import {
   APPLICATION_STATUSES,
   CODE_CHANGE_STATUSES,
+  COMMUNICATION_KINDS,
   ENVIRONMENTS,
   INTERVIEW_MODES,
   INTERVIEW_STATUSES,
@@ -32,6 +33,14 @@ export const users = sqliteTable('users', {
   email: text('email').notNull().unique(),
   passwordHash: text('password_hash').notNull(),
   avatarKey: text('avatar_key'),
+  headline: text('headline'),
+  location: text('location'),
+  currentRole: text('current_role'),
+  targetRole: text('target_role'),
+  experience: text('experience'),
+  careerGoal: text('career_goal'),
+  bio: text('bio'),
+  socialLinks: text('social_links', { mode: 'json' }).$type<Record<string, string>>(),
   createdAt: createdAt(),
   updatedAt: updatedAt(),
 });
@@ -47,6 +56,17 @@ export const sessions = sqliteTable(
     createdAt: createdAt(),
   },
   (t) => [index('idx_sessions_user').on(t.userId)],
+);
+
+/** Fixed-window counters for auth throttling; `key` is `<bucket>:<sha256(subject)>`, never a raw email/IP. */
+export const rateLimits = sqliteTable(
+  'rate_limits',
+  {
+    key: text('key').primaryKey(),
+    count: integer('count').notNull(),
+    resetAt: integer('reset_at').notNull(),
+  },
+  (t) => [index('idx_rate_limits_reset').on(t.resetAt)],
 );
 
 export const oauthAccounts = sqliteTable(
@@ -74,6 +94,12 @@ export const userPreferences = sqliteTable('user_preferences', {
   dashboardWidgets: text('dashboard_widgets', { mode: 'json' }).$type<Record<string, boolean>>(),
   applicationDefaults: text('application_defaults', { mode: 'json' }).$type<Record<string, string>>(),
   notificationSettings: text('notification_settings', { mode: 'json' }).$type<Record<string, boolean>>(),
+  timeFormat: text('time_format').notNull().default('12h'),
+  density: text('density').notNull().default('comfortable'),
+  fontSize: text('font_size').notNull().default('medium'),
+  sidebarStyle: text('sidebar_style').notNull().default('expanded'),
+  reduceMotion: bool('reduce_motion'),
+  highContrast: bool('high_contrast'),
   updatedAt: updatedAt(),
 });
 
@@ -527,7 +553,55 @@ export const weakPoints = sqliteTable(
     description: text('description'),
     progress: integer('progress').notNull().default(0),
     status: text('status').notNull().default('not_started'),
+    priority: text('priority'),
+    targetDate: text('target_date'),
+    lastPracticedAt: integer('last_practiced_at'),
     createdAt: createdAt(),
   },
   (t) => [index('idx_weak_user').on(t.userId)],
+);
+
+/** Progress history for weak points; improvement rate is derived from these snapshots. */
+export const weakPointLogs = sqliteTable(
+  'weak_point_logs',
+  {
+    id: id(),
+    userId: userId(),
+    weakPointId: text('weak_point_id')
+      .notNull()
+      .references(() => weakPoints.id, { onDelete: 'cascade' }),
+    progress: integer('progress').notNull(),
+    note: text('note'),
+    createdAt: createdAt(),
+  },
+  (t) => [index('idx_wpl_point_time').on(t.weakPointId, t.createdAt), index('idx_wpl_user_time').on(t.userId, t.createdAt)],
+);
+
+// ---------- Communication practice ----------
+/**
+ * `title` holds the sentence / thought title / word / speaking topic / grammar topic, `body` the
+ * thought text / meaning / session notes / grammar notes. `done` means practiced, learned or completed.
+ */
+export const communicationEntries = sqliteTable(
+  'communication_entries',
+  {
+    id: id(),
+    userId: userId(),
+    kind: text('kind', { enum: COMMUNICATION_KINDS }).notNull(),
+    title: text('title').notNull(),
+    body: text('body'),
+    example: text('example'),
+    category: text('category'),
+    favorite: bool('favorite'),
+    done: bool('done'),
+    durationMin: integer('duration_min'),
+    entryDate: text('entry_date').notNull(),
+    createdAt: createdAt(),
+    updatedAt: updatedAt(),
+  },
+  (t) => [
+    index('idx_comm_user_kind').on(t.userId, t.kind, t.createdAt),
+    index('idx_comm_user_date').on(t.userId, t.entryDate),
+    check('chk_comm_kind', sql`${t.kind} IN (${inList(COMMUNICATION_KINDS)})`),
+  ],
 );

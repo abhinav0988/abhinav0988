@@ -1,12 +1,22 @@
 import { Hono } from 'hono';
 import { and, eq } from 'drizzle-orm';
-import { passwordChangeSchema, preferencesSchema, profileSchema } from '@progressstack/shared';
+import {
+  accountDeleteSchema,
+  emailChangeSchema,
+  passwordChangeSchema,
+  preferencesSchema,
+  profileSchema,
+} from '@progressstack/shared';
 import { oauthAccounts, userPreferences, users } from '../db/schema';
 import type { AppEnv } from '../env';
+import type { Ctx } from '../lib/crud';
 import { hashPassword, verifyPassword } from '../lib/crypto';
-import { badRequest, conflict, defined, notFound, now, validate } from '../lib/http';
-import { destroySession } from '../lib/session';
-import { publicUser } from '../lib/users';
+import { addDays, startOfMonth, todayIn } from '../lib/dates';
+import { streakFrom } from '../lib/streak';
+import { assertOwnFileKey, badRequest, defined, fieldError, notFound, now, reauthRequired, validate } from '../lib/http';
+import { AUTH_LIMITS, consume, enforceNotBlocked, resetLimit } from '../lib/rateLimit';
+import { FRESH_AUTH_MS, destroySession, rotateSessions } from '../lib/session';
+import { hasPasswordHash, publicUser } from '../lib/users';
 
 export const meRoutes = new Hono<AppEnv>();
 
@@ -27,36 +37,160 @@ meRoutes.patch('/preferences', validate('json', preferencesSchema), async (c) =>
   return c.json(prefs);
 });
 
+async function currentUser(c: Ctx) {
+  const [user] = await c.get('db').select().from(users).where(eq(users.id, c.get('userId')));
+  if (!user) throw notFound('User');
+  return user;
+}
+
+/**
+ * Gate for credential-sensitive actions. Password accounts must supply the current password
+ * (throttled per user); OAuth-only accounts must have signed in within FRESH_AUTH_MS.
+ */
+async function confirmIdentity(c: Ctx, user: typeof users.$inferSelect, currentPassword: string | undefined) {
+  if (!hasPasswordHash(user.passwordHash)) {
+    if (Date.now() - c.get('sessionCreatedAt') > FRESH_AUTH_MS) throw reauthRequired();
+    return;
+  }
+  if (!currentPassword) throw fieldError('currentPassword', 'Current password is required');
+  await enforceNotBlocked(c.env.DB, AUTH_LIMITS.reauthUser, user.id);
+  if (!(await verifyPassword(currentPassword, user.passwordHash))) {
+    await consume(c.env.DB, AUTH_LIMITS.reauthUser, user.id);
+    throw fieldError('currentPassword', 'Current password is incorrect');
+  }
+  await resetLimit(c.env.DB, AUTH_LIMITS.reauthUser, user.id);
+}
+
 meRoutes.patch('/profile', validate('json', profileSchema), async (c) => {
   const db = c.get('db');
   const userId = c.get('userId');
-  const data = defined(c.req.valid('json'));
-  if (data.email) {
-    const [taken] = await db.select({ id: users.id }).from(users).where(eq(users.email, data.email));
-    if (taken && taken.id !== userId) throw conflict('Email is already in use');
-  }
+  const { socialLinks, ...data } = defined(c.req.valid('json'));
+  assertOwnFileKey(userId, data.avatarKey, 'avatarKey');
+  const links = socialLinks && Object.fromEntries(Object.entries(socialLinks).filter((e): e is [string, string] => Boolean(e[1])));
   const [user] = await db
     .update(users)
-    .set({ ...data, updatedAt: now() })
+    .set({ ...data, ...(links !== undefined ? { socialLinks: Object.keys(links).length ? links : null } : {}), updatedAt: now() })
     .where(eq(users.id, userId))
     .returning();
   return c.json({ user: publicUser(user) });
 });
 
+/** Every stat on the profile page, aggregated server-side for the session user in one batch. */
+meRoutes.get('/profile-summary', async (c) => {
+  const userId = c.get('userId');
+  const today = todayIn(c.get('tz'));
+  const monthStart = startOfMonth(today);
+  const yearAgo = addDays(today, -365);
+  const DB = c.env.DB;
+  const [career, interviews, study, studyDays, topics, tasks, targetsRes, journal, weak, comm, commDays, code, focus, active] = await DB.batch([
+    DB.prepare(
+      `SELECT COUNT(*) AS total,
+              SUM(CASE WHEN status IN ('offer','selected') THEN 1 ELSE 0 END) AS offers,
+              SUM(CASE WHEN status = 'rejected' THEN 1 ELSE 0 END) AS rejected
+       FROM applications WHERE user_id = ? AND status != 'wishlist'`,
+    ).bind(userId),
+    DB.prepare('SELECT COUNT(*) AS n FROM interviews WHERE user_id = ?').bind(userId),
+    DB.prepare(
+      `SELECT COALESCE(SUM(duration_min), 0) AS total, COALESCE(SUM(CASE WHEN log_date >= ?2 THEN duration_min END), 0) AS month
+       FROM daily_logs WHERE user_id = ?1 AND category = 'study'`,
+    ).bind(userId, monthStart),
+    DB.prepare(`SELECT DISTINCT log_date AS date FROM daily_logs WHERE user_id = ? AND category = 'study' AND log_date BETWEEN ? AND ?`).bind(
+      userId,
+      yearAgo,
+      today,
+    ),
+    DB.prepare(`SELECT COUNT(*) AS total, SUM(CASE WHEN status = 'completed' THEN 1 ELSE 0 END) AS completed FROM study_topics WHERE user_id = ?`).bind(
+      userId,
+    ),
+    DB.prepare('SELECT COUNT(*) AS done FROM tasks WHERE user_id = ? AND done = 1').bind(userId),
+    DB.prepare(
+      `SELECT SUM(CASE WHEN current_value >= target_value THEN 1 ELSE 0 END) AS completed,
+              SUM(CASE WHEN current_value < target_value AND target_date >= ?2 THEN 1 ELSE 0 END) AS active
+       FROM targets WHERE user_id = ?1`,
+    ).bind(userId, today),
+    DB.prepare('SELECT COUNT(*) AS n FROM journal_entries WHERE user_id = ?').bind(userId),
+    DB.prepare(
+      `SELECT COUNT(*) AS total, SUM(CASE WHEN status = 'resolved' THEN 1 ELSE 0 END) AS resolved, ROUND(AVG(progress)) AS avg
+       FROM weak_points WHERE user_id = ?`,
+    ).bind(userId),
+    DB.prepare('SELECT COUNT(*) AS n FROM communication_entries WHERE user_id = ?').bind(userId),
+    DB.prepare('SELECT DISTINCT entry_date AS date FROM communication_entries WHERE user_id = ? AND entry_date BETWEEN ? AND ?').bind(
+      userId,
+      yearAgo,
+      today,
+    ),
+    DB.prepare('SELECT COUNT(*) AS n, COUNT(DISTINCT microservice_id) AS services FROM code_changes WHERE user_id = ?').bind(userId),
+    DB.prepare(
+      `SELECT name FROM study_topics WHERE user_id = ? AND status = 'in_progress' ORDER BY updated_at DESC LIMIT 8`,
+    ).bind(userId),
+    DB.prepare(
+      `SELECT id, title, current_value AS currentValue, target_value AS targetValue, target_date AS targetDate FROM targets
+       WHERE user_id = ? AND target_date >= ? AND current_value < target_value ORDER BY target_date LIMIT 3`,
+    ).bind(userId, today),
+  ]);
+  const one = (r: D1Result) => (r.results[0] ?? {}) as Record<string, number | null>;
+  const dates = (r: D1Result) => (r.results as { date: string }[]).map((x) => x.date);
+  const weakTotal = one(weak).total ?? 0;
+  return c.json({
+    career: {
+      totalApplications: one(career).total ?? 0,
+      interviews: one(interviews).n ?? 0,
+      offers: one(career).offers ?? 0,
+      rejected: one(career).rejected ?? 0,
+    },
+    learning: {
+      studyMinutes: one(study).total ?? 0,
+      studyMinutesThisMonth: one(study).month ?? 0,
+      topics: one(topics).total ?? 0,
+      completedTopics: one(topics).completed ?? 0,
+      studyStreak: streakFrom(dates(studyDays), today),
+    },
+    productivity: {
+      completedTasks: one(tasks).done ?? 0,
+      activeTargets: one(targetsRes).active ?? 0,
+      completedTargets: one(targetsRes).completed ?? 0,
+    },
+    personalDevelopment: {
+      journalEntries: one(journal).n ?? 0,
+      weakPoints: weakTotal,
+      weakPointsResolved: one(weak).resolved ?? 0,
+      weakPointAvgProgress: weakTotal ? (one(weak).avg ?? 0) : null,
+      communicationEntries: one(comm).n ?? 0,
+      communicationStreak: streakFrom(dates(commDays), today),
+    },
+    development: { codeChanges: one(code).n ?? 0, microservicesTouched: one(code).services ?? 0 },
+    focus: (focus.results as { name: string }[]).map((r) => r.name),
+    activeTargets: active.results,
+  });
+});
+
+// Email is the password-login identifier, so changing it needs the same confirmation as a
+// password change. A verification step for the new address would slot in before the update.
+meRoutes.patch('/email', validate('json', emailChangeSchema), async (c) => {
+  const db = c.get('db');
+  const user = await currentUser(c);
+  const { email, currentPassword } = c.req.valid('json');
+  await confirmIdentity(c, user, currentPassword);
+  if (email === user.email) return c.json({ user: publicUser(user) });
+  const [taken] = await db.select({ id: users.id }).from(users).where(eq(users.email, email));
+  if (taken) throw fieldError('email', 'Email is already in use', 409);
+  const [updated] = await db.update(users).set({ email, updatedAt: now() }).where(eq(users.id, user.id)).returning();
+  await rotateSessions(c, db, user.id);
+  return c.json({ user: publicUser(updated) });
+});
+
 meRoutes.patch('/password', validate('json', passwordChangeSchema), async (c) => {
   const db = c.get('db');
-  const userId = c.get('userId');
+  const user = await currentUser(c);
   const { currentPassword, newPassword } = c.req.valid('json');
-  const [user] = await db.select().from(users).where(eq(users.id, userId));
-  const hasPassword = user.passwordHash.startsWith('pbkdf2$');
-  if (hasPassword && !(await verifyPassword(currentPassword, user.passwordHash))) {
-    throw badRequest('Current password is incorrect');
-  }
-  await db
+  await confirmIdentity(c, user, currentPassword);
+  const [updated] = await db
     .update(users)
     .set({ passwordHash: await hashPassword(newPassword), updatedAt: now() })
-    .where(eq(users.id, userId));
-  return c.json({ ok: true });
+    .where(eq(users.id, user.id))
+    .returning();
+  await rotateSessions(c, db, user.id);
+  return c.json({ user: publicUser(updated) });
 });
 
 meRoutes.get('/connections', async (c) => {
@@ -69,10 +203,25 @@ meRoutes.get('/connections', async (c) => {
 });
 
 meRoutes.delete('/connections/:provider', async (c) => {
-  await c
+  const userId = c.get('userId');
+  const provider = c.req.param('provider');
+  const [existing] = await c
     .get('db')
-    .delete(oauthAccounts)
-    .where(and(eq(oauthAccounts.userId, c.get('userId')), eq(oauthAccounts.provider, c.req.param('provider'))));
+    .select({ provider: oauthAccounts.provider })
+    .from(oauthAccounts)
+    .where(and(eq(oauthAccounts.userId, userId), eq(oauthAccounts.provider, provider)));
+  if (!existing) throw notFound('Connection');
+  // Single conditional statement so two concurrent disconnects can't remove the last login method.
+  const result = await c.env.DB.prepare(
+    `DELETE FROM oauth_accounts WHERE user_id = ?1 AND provider = ?2 AND (
+       EXISTS (SELECT 1 FROM users WHERE id = ?1 AND password_hash LIKE 'pbkdf2$%')
+       OR (SELECT COUNT(*) FROM oauth_accounts WHERE user_id = ?1) > 1)`,
+  )
+    .bind(userId, provider)
+    .run();
+  if (!result.meta.changes) {
+    throw badRequest('This is your only way to sign in. Set a password or connect another account before disconnecting it.');
+  }
   return c.json({ ok: true });
 });
 
@@ -129,9 +278,11 @@ meRoutes.get('/export', async (c) => {
   });
 });
 
-meRoutes.delete('/', async (c) => {
+meRoutes.delete('/', validate('json', accountDeleteSchema), async (c) => {
   const db = c.get('db');
-  const userId = c.get('userId');
+  const user = await currentUser(c);
+  await confirmIdentity(c, user, c.req.valid('json').currentPassword);
+  const userId = user.id;
   let cursor: string | undefined;
   do {
     const listed = await c.env.FILES.list({ prefix: `${userId}/`, cursor });

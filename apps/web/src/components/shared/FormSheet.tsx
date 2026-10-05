@@ -154,6 +154,7 @@ export function FormSheet({
   submitLabel = 'Save',
   loading,
   extraFooter,
+  className,
 }: {
   open: boolean;
   onOpenChange: (o: boolean) => void;
@@ -167,6 +168,8 @@ export function FormSheet({
   submitLabel?: string;
   loading?: boolean;
   extraFooter?: ReactNode;
+  /** Optional width/layout override for a context-specific drawer. */
+  className?: string;
 }) {
   const id = useId();
   return (
@@ -187,6 +190,7 @@ export function FormSheet({
           </Button>
         </>
       }
+      className={className}
     >
       {open && <EntityForm id={id} schema={schema} fields={fields} defaultValues={defaultValues} onSubmit={onSubmit} />}
     </Sheet>

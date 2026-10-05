@@ -5,7 +5,7 @@ import { fmtDate, pct, todayStr } from '@/lib/format';
 import { targetsApi } from '@/lib/resources';
 import { useUrlDrawer } from '@/lib/useUrlState';
 import { Button } from '@/components/ui/button';
-import { Input, Select, toOptions } from '@/components/ui/form';
+import { Checkbox, Input, Select, toOptions } from '@/components/ui/form';
 import { Card, CardHeader, EmptyState, PillTabs, Progress } from '@/components/ui/misc';
 import { Badge, StatusBadge, TagList } from '@/components/shared/badges';
 import { BarChart, DonutChart } from '@/components/shared/charts';
@@ -56,7 +56,7 @@ function TargetFormSheet({ open, onOpenChange, target }: { open: boolean; onOpen
     <FormSheet
       open={open}
       onOpenChange={onOpenChange}
-      title={target ? 'Edit Target' : 'Add Target'}
+      title="Add / Edit Target"
       description="Auto-tracked targets count job-search applications, interviews, and study hours/sessions in the date range."
       icon={<TargetIcon />}
       schema={targetSchema}
@@ -64,6 +64,7 @@ function TargetFormSheet({ open, onOpenChange, target }: { open: boolean; onOpen
       defaultValues={defaults}
       loading={save.isPending}
       submitLabel={target ? 'Save Changes' : 'Add Target'}
+      className="sm:max-w-[380px]"
       onSubmit={async (data) => {
         await save.mutateAsync({ id: target?.id, data });
         onOpenChange(false);
@@ -79,6 +80,7 @@ export function TargetsPage() {
   const [category, setCategory] = useState('');
   const [q, setQ] = useState('');
   const [editing, setEditing] = useState<TargetRow | null>(null);
+  const [selectedRows, setSelectedRows] = useState<string[]>([]);
   const { data, isLoading } = targetsApi.useList({ category, q, limit: 500 });
   const save = targetsApi.useSave({ silent: true });
   const remove = targetsApi.useRemove();
@@ -100,10 +102,18 @@ export function TargetsPage() {
     return [...m.values()].sort((a, b) => a.month.localeCompare(b.month)).slice(-6);
   }, [all]);
   const deadlines = all.filter((t) => t.status !== 'completed' && t.targetDate >= today).sort((a, b) => a.targetDate.localeCompare(b.targetDate)).slice(0, 5);
+  const totalHours = all.filter((t) => t.type === 'hours').reduce((sum, t) => sum + t.targetValue, 0);
 
   const bump = (t: TargetRow, delta: number) => save.mutate({ id: t.id, data: { currentValue: Math.max(0, t.currentValue + delta) } });
 
   const columns: Column<TargetRow>[] = [
+    {
+      key: 'select',
+      header: <Checkbox checked={rows.length > 0 && rows.every((t) => selectedRows.includes(t.id))} onChange={(e) => setSelectedRows(e.target.checked ? rows.map((t) => t.id) : [])} aria-label="Select all targets" />,
+      className: 'w-10 !px-3',
+      headerClassName: 'w-10 !px-3',
+      cell: (t) => <Checkbox checked={selectedRows.includes(t.id)} onClick={(e) => e.stopPropagation()} onChange={(e) => setSelectedRows((ids) => e.target.checked ? [...ids, t.id] : ids.filter((id) => id !== t.id))} aria-label={`Select ${t.title}`} />,
+    },
     {
       key: 'title',
       header: 'Target',
@@ -145,8 +155,8 @@ export function TargetsPage() {
         </div>
       ),
     },
-    { key: 'period', header: 'Period', cell: (t) => <span className="text-muted-foreground">{labelOf(t.period) || '-'}</span> },
-    { key: 'deadline', header: 'Deadline', cell: (t) => <span className="text-xs whitespace-nowrap">{fmtDate(t.targetDate)}</span> },
+    { key: 'start', header: 'Start Date', cell: (t) => <span className="text-xs whitespace-nowrap">{fmtDate(t.startDate)}</span> },
+    { key: 'deadline', header: 'Target Date', cell: (t) => <span className="text-xs whitespace-nowrap">{fmtDate(t.targetDate)}</span> },
     { key: 'status', header: 'Status', cell: (t) => <StatusBadge value={t.status} /> },
     {
       key: 'actions',
@@ -174,11 +184,12 @@ export function TargetsPage() {
           </Button>
         }
       />
-      <div className="mb-5 grid grid-cols-2 gap-3 xl:grid-cols-4">
+      <div className="mb-5 grid grid-cols-2 gap-3 xl:grid-cols-5">
         <StatCard icon={<TargetIcon />} label="Total Targets" value={all.length} tone="blue" />
-        <StatCard icon={<Clock />} label="In Progress" value={count('in_progress')} tone="violet" />
         <StatCard icon={<CheckCircle2 />} label="Completed" value={count('completed')} sub={`${pct(count('completed'), all.length)}% success`} subTone="up" tone="green" />
+        <StatCard icon={<Clock />} label="In Progress" value={count('in_progress')} sub="On track" tone="amber" />
         <StatCard icon={<AlertTriangle />} label="Behind / Overdue" value={count('behind') + count('overdue')} tone="red" />
+        <StatCard icon={<Flag />} label="Total Target Hours" value={`${totalHours} hrs`} tone="violet" />
       </div>
 
       <Card className="mb-5">

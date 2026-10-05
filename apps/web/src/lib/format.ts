@@ -8,6 +8,12 @@ export const setDefaultDateFormat = (pattern: string | null | undefined) => {
   defaultDatePattern = pattern || 'dd MMM yyyy';
 };
 
+let timePattern = 'h:mm a';
+/** Set from the user's `timeFormat` preference. */
+export const setTimeFormat = (f: string | null | undefined) => {
+  timePattern = f === '24h' ? 'HH:mm' : 'h:mm a';
+};
+
 export function fmtDate(d: string | number | null | undefined, pattern = defaultDatePattern): string {
   if (d === null || d === undefined || d === '') return '-';
   const date = typeof d === 'number' ? new Date(d) : parseISO(d);
@@ -16,15 +22,18 @@ export function fmtDate(d: string | number | null | undefined, pattern = default
 
 export function fmtDateTime(ms: number | null | undefined): string {
   if (!ms) return '-';
-  return format(new Date(ms), 'dd MMM yyyy, h:mm a');
+  return format(new Date(ms), `${defaultDatePattern}, ${timePattern}`);
 }
+
+/** Clock time of an epoch ms in the user's time format. */
+export const fmtClock = (ms: number) => format(new Date(ms), timePattern);
 
 export function fmtTime(hhmm: string | null | undefined): string {
   if (!hhmm) return '';
   const [h, m] = hhmm.split(':').map(Number);
   const d = new Date();
   d.setHours(h, m, 0, 0);
-  return format(d, 'h:mm a');
+  return format(d, timePattern);
 }
 
 export function relativeDay(d: string | number): string {

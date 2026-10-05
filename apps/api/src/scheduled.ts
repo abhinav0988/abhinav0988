@@ -50,6 +50,7 @@ export async function runScheduled(env: Bindings, nowMs = Date.now()) {
        FROM tasks k WHERE k.due_date = ?2 AND k.done = 0 AND ${enabled('k.user_id', 'taskReminders')}`,
     ).bind(nowMs, today),
     DB.prepare('DELETE FROM sessions WHERE expires_at < ?').bind(nowMs),
+    DB.prepare('DELETE FROM rate_limits WHERE reset_at < ?').bind(nowMs),
     DB.prepare('DELETE FROM notifications WHERE read_at IS NOT NULL AND read_at < ?').bind(nowMs - 30 * 86_400_000),
   ]);
 }

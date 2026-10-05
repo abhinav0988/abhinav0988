@@ -13,7 +13,7 @@ import type { AppEnv } from '../env';
 import { logActivity } from '../lib/activity';
 import { getOwned, registerCrud, type Ctx, type Row } from '../lib/crud';
 import { addDays, startOfMonth, todayIn } from '../lib/dates';
-import { badRequest, chunk, newId, now, validate } from '../lib/http';
+import { assertOrdered, assertOwnFileKey, badRequest, chunk, newId, now, validate } from '../lib/http';
 
 export const applicationRoutes = new Hono<AppEnv>();
 
@@ -197,6 +197,8 @@ registerCrud(applicationRoutes, {
   searchBody: (r) => [r.location, r.notes, r.nextStep, r.source].filter(Boolean).join(' '),
   async prepare(c, data, existing) {
     const { companyId, companyName, companyWebsite, companyLogoKey, ...rest } = data as Row;
+    assertOwnFileKey(c.get('userId'), companyLogoKey, 'companyLogoKey');
+    assertOrdered({ ...existing, ...rest }, 'appliedDate', 'nextStepDate', 'Next step date cannot be before the applied date');
     const out: Record<string, unknown> = { ...rest };
     if (!existing || companyId || companyName) {
       if (companyId || companyName) {

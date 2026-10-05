@@ -4,6 +4,7 @@ import { targets } from '../db/schema';
 import type { AppEnv } from '../env';
 import { registerCrud, type Ctx, type Row } from '../lib/crud';
 import { daysBetween, paddedEpochRange, todayIn } from '../lib/dates';
+import { assertOrdered } from '../lib/http';
 
 export const targetRoutes = new Hono<AppEnv>();
 
@@ -91,5 +92,9 @@ registerCrud(targetRoutes, {
   titleOf: (r) => r.title,
   createdSummary: (r) => `Set target - ${r.title}`,
   searchBody: (r) => [r.description, r.notes].filter(Boolean).join(' '),
+  prepare(_c, data, existing) {
+    assertOrdered({ ...existing, ...data }, 'startDate', 'targetDate', 'Target date must be on or after the start date');
+    return data;
+  },
   enrich: withTargetProgress,
 });

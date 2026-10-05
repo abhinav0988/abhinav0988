@@ -2,6 +2,7 @@ import type {
   Application,
   CalendarEventRow,
   CodeChange,
+  CommunicationEntry,
   Company,
   DailyLog,
   Interview,
@@ -30,3 +31,4 @@ export const microservicesApi = createResource<Microservice>('/microservices', [
 export const codeChangesApi = createResource<CodeChange>('/code-changes', ['microservices', 'journal']);
 export const journalApi = createResource<JournalEntry>('/journal');
 export const weakPointsApi = createResource<WeakPoint>('/weak-points');
+export const communicationApi = createResource<CommunicationEntry>('/communication', ['profile-summary']);

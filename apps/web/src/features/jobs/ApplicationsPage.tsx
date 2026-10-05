@@ -1,12 +1,12 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router';
+import { useNavigate, useSearchParams } from 'react-router';
 import { Briefcase, CalendarClock, CheckCircle2, ClipboardList, Eye, MapPin, Pencil, Plus, Search, Send, Trash2, Trophy, Users, XCircle } from 'lucide-react';
 import { APPLICATION_SOURCES, WORK_MODES, labelOf, type Application } from '@progressstack/shared';
 import { fmtDate } from '@/lib/format';
 import { applicationsApi } from '@/lib/resources';
 import { useUrlDrawer } from '@/lib/useUrlState';
 import { Button } from '@/components/ui/button';
-import { Input, Select, toOptions } from '@/components/ui/form';
+import { Checkbox, Input, Select, toOptions } from '@/components/ui/form';
 import { Card, EmptyState, PillTabs, Progress } from '@/components/ui/misc';
 import { CompanyLogo, StatusBadge } from '@/components/shared/badges';
 import { useConfirm } from '@/components/shared/confirm';
@@ -29,13 +29,15 @@ export function ApplicationsPage() {
   const navigate = useNavigate();
   const confirm = useConfirm();
   const { selectedId, select, creating, setCreating } = useUrlDrawer();
-  const [tab, setTab] = useState('');
+  const [searchParams] = useSearchParams();
+  const [tab, setTab] = useState(() => searchParams.get('status') ?? '');
   const [q, setQ] = useState('');
   const [workMode, setWorkMode] = useState('');
   const [source, setSource] = useState('');
   const [sort, setSort] = useState('applied');
   const [page, setPage] = useState(1);
   const [editing, setEditing] = useState<Application | null>(null);
+  const [selectedRows, setSelectedRows] = useState<string[]>([]);
 
   const { data, isLoading } = applicationsApi.useList({ status: tab, q, workMode, source, sort, page, limit: 10 });
   const { data: stats } = useApplicationStats();
@@ -45,6 +47,26 @@ export function ApplicationsPage() {
   const countFor = (v: string) => (v ? v.split(',').reduce((s, k) => s + (sc[k] ?? 0), 0) : (stats?.total ?? 0));
 
   const columns: Column<Application>[] = [
+    {
+      key: 'select',
+      header: (
+        <Checkbox
+          checked={(data?.items.length ?? 0) > 0 && data!.items.every((a) => selectedRows.includes(a.id))}
+          onChange={(e) => setSelectedRows(e.target.checked ? (data?.items ?? []).map((a) => a.id) : [])}
+          aria-label="Select all applications"
+        />
+      ),
+      className: 'w-10 !px-3',
+      headerClassName: 'w-10 !px-3',
+      cell: (a) => (
+        <Checkbox
+          checked={selectedRows.includes(a.id)}
+          onClick={(e) => e.stopPropagation()}
+          onChange={(e) => setSelectedRows((ids) => (e.target.checked ? [...ids, a.id] : ids.filter((id) => id !== a.id)))}
+          aria-label={`Select ${a.companyName}`}
+        />
+      ),
+    },
     {
       key: 'company',
       header: 'Company',

@@ -22,6 +22,20 @@
       "when": 1790792533114,
       "tag": "0002_session_remember",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1790869205686,
+      "tag": "0003_auth_rate_limits",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1790870215680,
+      "tag": "0004_dynamic_data",
+      "breakpoints": true
     }
   ]
 }

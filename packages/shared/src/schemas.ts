@@ -5,7 +5,13 @@ import {
   CALENDAR_EVENT_TYPES,
   CODE_CHANGE_STATUSES,
   CODE_CHANGE_TYPES,
+  COMMUNICATION_KINDS,
+  DENSITIES,
   ENVIRONMENTS,
+  EXPERIENCE_LEVELS,
+  FONT_SIZES,
+  SIDEBAR_STYLES,
+  TIME_FORMATS,
   INTERVIEW_MODES,
   INTERVIEW_ROUNDS,
   INTERVIEW_STATUSES,
@@ -40,17 +46,53 @@ const toNumberOrNull = (v: unknown) => {
 export const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 export const TIME_RE = /^\d{2}:\d{2}$/;
 
+/** True for real calendar dates in YYYY-MM-DD form (rejects e.g. 2026-02-31). */
+export function isValidDate(value: string): boolean {
+  if (!DATE_RE.test(value)) return false;
+  const [y, m, d] = value.split('-').map(Number);
+  const date = new Date(Date.UTC(y, m - 1, d));
+  return date.getUTCFullYear() === y && date.getUTCMonth() === m - 1 && date.getUTCDate() === d;
+}
+
+/** True for 24-hour HH:MM times (00:00 – 23:59). */
+export function isValidTime(value: string): boolean {
+  if (!TIME_RE.test(value)) return false;
+  const [h, min] = value.split(':').map(Number);
+  return h < 24 && min < 60;
+}
+
+/** Scheme check for http(s) URLs; blocks javascript:, data:, file: and other schemes. */
+export const isHttpUrl = (value: string) => /^https?:\/\/[^\s/?#]+/i.test(value);
+
+const dateStr = () => z.string().refine(isValidDate, 'Enter a valid date (YYYY-MM-DD)');
+const timeStr = () => z.string().refine(isValidTime, 'Enter a valid time (HH:MM)');
+export const httpUrl = (max = 1000) =>
+  z.string().trim().max(max).url('Enter a valid URL').refine(isHttpUrl, 'Only http(s) links are allowed');
+
 export const optStr = (max = 500) => z.preprocess(emptyToNull, z.string().trim().max(max).nullable()).optional();
-export const optUrl = () => z.preprocess(emptyToNull, z.string().trim().url().max(1000).nullable()).optional();
-export const optDate = () => z.preprocess(emptyToNull, z.string().regex(DATE_RE, 'Use YYYY-MM-DD').nullable()).optional();
-export const optTime = () => z.preprocess(emptyToNull, z.string().regex(TIME_RE, 'Use HH:MM').nullable()).optional();
+export const optUrl = () => z.preprocess(emptyToNull, httpUrl().nullable()).optional();
+export const optDate = () => z.preprocess(emptyToNull, dateStr().nullable()).optional();
+export const optTime = () => z.preprocess(emptyToNull, timeStr().nullable()).optional();
 export const optNum = (min = -1e12, max = 1e12) =>
   z.preprocess(toNumberOrNull, z.number().min(min).max(max).nullable()).optional();
 export const optEnum = <T extends readonly [string, ...string[]]>(values: T) =>
   z.preprocess(emptyToNull, z.enum(values).nullable()).optional();
 export const optId = () => z.preprocess(emptyToNull, z.string().min(1).max(64).nullable()).optional();
-export const reqDate = () => z.string().regex(DATE_RE, 'Use YYYY-MM-DD');
+export const reqDate = () => dateStr();
 export const tagsField = () => z.array(z.string().trim().min(1).max(40)).max(20).optional();
+
+/**
+ * Refinement for "start must not be after end" pairs. Only checks when both values are
+ * present, so it also works on partial update payloads (the API re-checks merged rows).
+ */
+export const orderedRange =
+  <K extends string>(startKey: K, endKey: K, message: string) =>
+  (v: Partial<Record<K, unknown>>, ctx: z.RefinementCtx) => {
+    const start = v[startKey];
+    const end = v[endKey];
+    if (start == null || end == null || start === '' || end === '') return;
+    if (start > end) ctx.addIssue({ code: z.ZodIssueCode.custom, message, path: [endKey] });
+  };
 
 // ---------- Auth & account ----------
 export const passwordSchema = z
@@ -70,14 +112,35 @@ export const loginSchema = z.object({
   password: z.string().min(1).max(128),
   remember: z.boolean().default(true),
 });
-export const profileSchema = z.object({
-  fullName: z.string().trim().min(1).max(100).optional(),
-  email: z.string().trim().toLowerCase().email().optional(),
-  avatarKey: optStr(300),
+export const SOCIAL_LINK_KEYS = ['linkedin', 'github', 'portfolio', 'twitter'] as const;
+export const profileSchema = z
+  .object({
+    fullName: z.string().trim().min(1).max(100).optional(),
+    avatarKey: optStr(300),
+    headline: optStr(160),
+    location: optStr(100),
+    currentRole: optStr(100),
+    targetRole: optStr(100),
+    experience: optEnum(EXPERIENCE_LEVELS),
+    careerGoal: optStr(300),
+    bio: optStr(2000),
+    socialLinks: z
+      .record(z.enum(SOCIAL_LINK_KEYS), z.preprocess(emptyToNull, httpUrl(300).nullable()))
+      .optional(),
+  })
+  .strict();
+/** Accounts without a password confirm sensitive changes by signing in again with their provider instead. */
+const currentPasswordField = () => z.string().max(128).optional();
+export const emailChangeSchema = z.object({
+  email: z.string().trim().toLowerCase().email().max(254),
+  currentPassword: currentPasswordField(),
 });
 export const passwordChangeSchema = z.object({
-  currentPassword: z.string().min(1),
+  currentPassword: currentPasswordField(),
   newPassword: passwordSchema,
+});
+export const accountDeleteSchema = z.object({
+  currentPassword: currentPasswordField(),
 });
 export const preferencesSchema = z.object({
   theme: z.enum(['light', 'dark', 'system']).optional(),
@@ -97,6 +160,12 @@ export const preferencesSchema = z.object({
     })
     .optional(),
   notificationSettings: z.record(z.boolean()).optional(),
+  timeFormat: z.enum(TIME_FORMATS).optional(),
+  density: z.enum(DENSITIES).optional(),
+  fontSize: z.enum(FONT_SIZES).optional(),
+  sidebarStyle: z.enum(SIDEBAR_STYLES).optional(),
+  reduceMotion: z.boolean().optional(),
+  highContrast: z.boolean().optional(),
 });
 
 // ---------- Job search ----------
@@ -109,7 +178,7 @@ export const companySchema = z.object({
   notes: optStr(5000),
 });
 
-export const applicationSchema = z
+const applicationFields = z
   .object({
     companyId: optId(),
     companyName: optStr(120),
@@ -130,9 +199,12 @@ export const applicationSchema = z
     progress: optNum(0, 100),
     notes: optStr(5000),
     tags: tagsField(),
-  })
-  .refine((v) => v.companyId || v.companyName, { message: 'Company is required', path: ['companyName'] });
-export const applicationUpdateSchema = applicationSchema.innerType().partial();
+  });
+const applicationRange = orderedRange('appliedDate', 'nextStepDate', 'Next step date cannot be before the applied date');
+export const applicationSchema = applicationFields
+  .refine((v) => v.companyId || v.companyName, { message: 'Company is required', path: ['companyName'] })
+  .superRefine(applicationRange);
+export const applicationUpdateSchema = applicationFields.partial().superRefine(applicationRange);
 
 export const applicationStatusSchema = z.object({
   status: z.enum(APPLICATION_STATUSES),
@@ -147,7 +219,7 @@ export const interviewSchema = z
     round: z.enum(INTERVIEW_ROUNDS),
     mode: z.enum(INTERVIEW_MODES).default('online'),
     scheduledAt: z.coerce.number().int().positive(),
-    durationMin: optNum(0, 1440),
+    durationMin: optNum(1, 1440),
     interviewer: optStr(120),
     meetingLink: optUrl(),
     prepTopics: optStr(500),
@@ -164,7 +236,7 @@ export const interviewSchema = z
 export const interviewUpdateSchema = interviewSchema.innerType().partial();
 
 // ---------- Learning & productivity ----------
-export const studyTopicSchema = z.object({
+const studyTopicFields = z.object({
   name: z.string().trim().min(1, 'Topic name is required').max(120),
   category: z.enum(STUDY_CATEGORIES),
   description: optStr(2000),
@@ -176,11 +248,13 @@ export const studyTopicSchema = z.object({
   estimatedHours: optNum(0, 10000),
   dailyGoalHours: optNum(0, 24),
   daysPerWeek: optNum(0, 7),
-  resourceLinks: z.array(z.string().url()).max(20).optional(),
+  resourceLinks: z.array(httpUrl()).max(20).optional(),
   notes: optStr(5000),
   tags: tagsField(),
 });
-export const studyTopicUpdateSchema = studyTopicSchema.partial();
+const topicRange = orderedRange('startDate', 'targetDate', 'Target date must be on or after the start date');
+export const studyTopicSchema = studyTopicFields.superRefine(topicRange);
+export const studyTopicUpdateSchema = studyTopicFields.partial().superRefine(topicRange);
 
 export const milestoneSchema = z.object({
   title: z.string().trim().min(1).max(200),
@@ -193,8 +267,8 @@ export const milestoneUpdateSchema = milestoneSchema.partial();
 export const dailyLogSchema = z
   .object({
     logDate: reqDate(),
-    startTime: z.string().regex(TIME_RE),
-    endTime: z.string().regex(TIME_RE),
+    startTime: timeStr(),
+    endTime: timeStr(),
     category: z.enum(LOG_CATEGORIES),
     topicId: optId(),
     companyId: optId(),
@@ -206,7 +280,7 @@ export const dailyLogSchema = z
   .refine((v) => v.endTime > v.startTime, { message: 'End time must be after start time', path: ['endTime'] });
 export const dailyLogUpdateSchema = dailyLogSchema.innerType().partial();
 
-export const targetSchema = z.object({
+const targetFields = z.object({
   title: z.string().trim().min(1, 'Title is required').max(200),
   description: optStr(2000),
   category: z.enum(TARGET_CATEGORIES),
@@ -222,7 +296,9 @@ export const targetSchema = z.object({
   notes: optStr(5000),
   tags: tagsField(),
 });
-export const targetUpdateSchema = targetSchema.partial();
+const targetRange = orderedRange('startDate', 'targetDate', 'Target date must be on or after the start date');
+export const targetSchema = targetFields.superRefine(targetRange);
+export const targetUpdateSchema = targetFields.partial().superRefine(targetRange);
 
 export const taskSchema = z.object({
   title: z.string().trim().min(1, 'Title is required').max(200),
@@ -236,14 +312,16 @@ export const taskSchema = z.object({
 });
 export const taskUpdateSchema = taskSchema.partial();
 
-export const calendarEventSchema = z.object({
+const calendarEventFields = z.object({
   title: z.string().trim().min(1).max(200),
   type: z.enum(CALENDAR_EVENT_TYPES).default('personal'),
   startsAt: z.coerce.number().int().positive(),
   endsAt: optNum(0),
   description: optStr(2000),
 });
-export const calendarEventUpdateSchema = calendarEventSchema.partial();
+const eventRange = orderedRange('startsAt', 'endsAt', 'End must be on or after the start');
+export const calendarEventSchema = calendarEventFields.superRefine(eventRange);
+export const calendarEventUpdateSchema = calendarEventFields.partial().superRefine(eventRange);
 
 export const noteSchema = z.object({
   title: z.string().trim().min(1, 'Title is required').max(200),
@@ -332,8 +410,24 @@ export const weakPointSchema = z.object({
   description: optStr(2000),
   progress: optNum(0, 100),
   status: z.enum(WEAK_POINT_STATUSES).default('not_started'),
+  priority: optEnum(PRIORITIES),
+  targetDate: optDate(),
 });
 export const weakPointUpdateSchema = weakPointSchema.partial();
+
+// ---------- Communication ----------
+export const communicationEntrySchema = z.object({
+  kind: z.enum(COMMUNICATION_KINDS),
+  title: z.string().trim().min(1, 'Required').max(500),
+  body: optStr(5000),
+  example: optStr(1000),
+  category: optStr(60),
+  favorite: z.boolean().optional(),
+  done: z.boolean().optional(),
+  durationMin: optNum(0, 600),
+  entryDate: optDate(),
+});
+export const communicationEntryUpdateSchema = communicationEntrySchema.omit({ kind: true }).partial();
 
 export type SignupInput = z.infer<typeof signupSchema>;
 export type LoginInput = z.infer<typeof loginSchema>;

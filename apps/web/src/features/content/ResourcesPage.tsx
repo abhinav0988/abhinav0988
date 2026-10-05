@@ -134,6 +134,7 @@ function ResourceFormSheet({ open, onOpenChange, resource }: { open: boolean; on
       defaultValues={defaults}
       loading={save.isPending}
       submitLabel={resource ? 'Save Changes' : 'Add Resource'}
+      className="sm:max-w-[380px]"
       onSubmit={async (data) => {
         await save.mutateAsync({ id: resource?.id, data });
         onOpenChange(false);
@@ -174,6 +175,8 @@ function ResourceDrawer({ id, onClose, onEdit }: { id: string | null; onClose: (
       onOpenChange={(o) => !o && onClose()}
       title={r?.title ?? 'Resource'}
       icon={<Icon />}
+      className="sm:max-w-[380px]"
+      overlay={false}
       description={r ? `${labelOf(r.type)}${r.category ? ` · ${labelOf(r.category)}` : ''}` : undefined}
       footer={
         r && (
@@ -322,14 +325,21 @@ export function ResourcesPage() {
     <>
       <PageHeader
         title="Resources"
-        subtitle="Your library of videos, articles, PDFs and links."
+        subtitle="Organize all your learning resources – notes, videos, articles, docs, and useful links."
         actions={
           <Button variant="gradient" onClick={() => setCreating(true)}>
             <Plus /> Add Resource
           </Button>
         }
       />
-      <div className="mb-5 grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
+      <div className="mb-5 grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-7">
+        <button
+          onClick={() => setCategory('')}
+          className={cn('card-surface flex items-center gap-3 p-3.5 text-left transition hover:shadow-md', !category && 'ring-2 ring-primary')}
+        >
+          <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-violet-100 text-violet-600 dark:bg-violet-500/15 dark:text-violet-300"><BookOpen className="size-5" /></span>
+          <span className="min-w-0"><span className="block truncate text-sm font-medium">All Resources</span><span className="text-xs text-muted-foreground">{stats?.total ?? 0} items</span></span>
+        </button>
         {RESOURCE_CATEGORIES.map((c) => {
           const meta = CATEGORY_META[c];
           const active = category === c;
@@ -344,7 +354,7 @@ export function ResourcesPage() {
               </span>
               <span className="min-w-0">
                 <span className="block truncate text-sm font-medium">{labelOf(c)}</span>
-                <span className="text-xs text-muted-foreground">{stats?.byCategory[c] ?? 0} resources</span>
+                <span className="text-xs text-muted-foreground">{stats?.byCategory[c] ?? 0} items</span>
               </span>
             </button>
           );

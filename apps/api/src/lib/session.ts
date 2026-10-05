@@ -10,6 +10,10 @@ export const SESSION_COOKIE = 'ps_session';
 
 /** Server-side lifetime of sessions created without "Remember me"; their cookie also ends with the browser session. */
 const SHORT_SESSION_MS = 86_400_000;
+/** Absolute cap on any session, however often it is refreshed. */
+export const SESSION_MAX_AGE_MS = 90 * 86_400_000;
+/** Accounts without a password confirm sensitive changes with a session created this recently. */
+export const FRESH_AUTH_MS = 10 * 60_000;
 
 export function sessionTtlMs(c: Context<AppEnv>): number {
   return (Number(c.env.SESSION_TTL_DAYS) || 30) * 86_400_000;
@@ -43,6 +47,15 @@ export async function destroySession(c: Context<AppEnv>, db: DB) {
   const token = getCookie(c, SESSION_COOKIE);
   if (token) await db.delete(sessions).where(eq(sessions.id, await sha256Hex(token)));
   deleteCookie(c, SESSION_COOKIE, { path: '/', secure: isSecure(c) });
+}
+
+/**
+ * Revokes every session of the user (including the current one) and issues a fresh session
+ * on this request, keeping its "Remember me" choice. Used after credential changes.
+ */
+export async function rotateSessions(c: Context<AppEnv>, db: DB, userId: string) {
+  await db.delete(sessions).where(eq(sessions.userId, userId));
+  await createSession(c, db, userId, c.get('sessionRemember') ?? true);
 }
 
 export async function refreshCookie(c: Context<AppEnv>, token: string) {

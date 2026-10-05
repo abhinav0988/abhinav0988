@@ -7,6 +7,7 @@ import { authMiddleware } from './middleware/auth';
 import { analyticsRoutes } from './routes/analytics';
 import { applicationRoutes } from './routes/applications';
 import { authRoutes } from './routes/auth';
+import { communicationRoutes } from './routes/communication';
 import { companyRoutes } from './routes/companies';
 import { calendarEventRoutes, noteRoutes, resourceRoutes, tagRoutes } from './routes/content';
 import { dailyLogRoutes } from './routes/dailyLogs';
@@ -30,8 +31,13 @@ app.use('/api/*', async (c, next) => {
 });
 
 app.onError((err, c) => {
-  if (err instanceof HTTPException) return c.json({ error: err.message }, err.status);
-  const message = err instanceof Error ? err.message : String(err);
+  if (err instanceof HTTPException) return err.res ? err.getResponse() : c.json({ error: err.message }, err.status);
+  // Drizzle wraps D1 errors; walk the cause chain so UNIQUE/FK still map to 409/400.
+  const parts: string[] = [];
+  for (let cur: unknown = err; cur && typeof cur === 'object'; cur = 'cause' in cur ? (cur as { cause: unknown }).cause : null) {
+    if ('message' in cur && typeof (cur as Error).message === 'string') parts.push((cur as Error).message);
+  }
+  const message = parts.join(' ') || String(err);
   if (/UNIQUE constraint failed/i.test(message)) return c.json({ error: 'Duplicate value' }, 409);
   if (/FOREIGN KEY constraint failed/i.test(message)) return c.json({ error: 'Related record not found' }, 400);
   console.error(err);
@@ -68,6 +74,7 @@ api.route('/microservices', microserviceRoutes);
 api.route('/code-changes', codeChangeRoutes);
 api.route('/journal', journalRoutes);
 api.route('/weak-points', weakPointRoutes);
+api.route('/communication', communicationRoutes);
 app.route('/api', api);
 
 app.all('/api/*', (c) => c.json({ error: 'Not found' }, 404));

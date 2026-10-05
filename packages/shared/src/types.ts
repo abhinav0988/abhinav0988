@@ -1,4 +1,4 @@
-import type { ApplicationStatus, CalendarEventType } from './enums';
+import type { ApplicationStatus, CalendarEventType, CalendarItemType } from './enums';
 
 export interface ListResponse<T> {
   items: T[];
@@ -12,6 +12,16 @@ export interface User {
   fullName: string;
   email: string;
   avatarKey: string | null;
+  /** False for accounts created through Google/GitHub that never set a password. */
+  hasPassword: boolean;
+  headline: string | null;
+  location: string | null;
+  currentRole: string | null;
+  targetRole: string | null;
+  experience: string | null;
+  careerGoal: string | null;
+  bio: string | null;
+  socialLinks: Record<string, string | null> | null;
   createdAt: number;
 }
 
@@ -26,6 +36,12 @@ export interface Preferences {
   dashboardWidgets: Record<string, boolean> | null;
   applicationDefaults: Record<string, string> | null;
   notificationSettings: Record<string, boolean> | null;
+  timeFormat: '12h' | '24h';
+  density: 'compact' | 'comfortable' | 'spacious';
+  fontSize: 'small' | 'medium' | 'large';
+  sidebarStyle: 'expanded' | 'collapsed';
+  reduceMotion: boolean;
+  highContrast: boolean;
 }
 
 interface Owned {
@@ -199,9 +215,9 @@ export interface CalendarEventRow extends Owned {
 /** Unified calendar item returned by GET /api/calendar. */
 export interface CalendarItem {
   id: string;
-  source: 'interview' | 'application' | 'task' | 'study' | 'event';
+  source: 'interview' | 'application' | 'task' | 'study' | 'event' | 'target' | 'study_topic';
   sourceId: string;
-  type: CalendarEventType;
+  type: CalendarItemType;
   title: string;
   subtitle?: string | null;
   date: string;
@@ -330,4 +346,61 @@ export interface WeakPoint extends Owned {
   description: string | null;
   progress: number;
   status: string;
+  priority: string | null;
+  targetDate: string | null;
+  lastPracticedAt: number | null;
+  /** Progress points gained over the last 30 days, from the history log; null without history. */
+  improvement30d: number | null;
+}
+
+export interface CommunicationEntry extends Owned {
+  kind: 'sentence' | 'thought' | 'vocabulary' | 'speaking' | 'grammar';
+  title: string;
+  body: string | null;
+  example: string | null;
+  category: string | null;
+  favorite: boolean;
+  done: boolean;
+  durationMin: number | null;
+  entryDate: string;
+  updatedAt: number;
+}
+
+export interface CommunicationStats {
+  sentences: number;
+  practicedSentences: number;
+  favoriteSentences: number;
+  thoughts: number;
+  vocabulary: number;
+  vocabularyLearned: number;
+  speakingSessions: number;
+  speakingMinutes: number;
+  grammarTopics: number;
+  grammarCompleted: number;
+  streak: number;
+  activeDays30: number;
+}
+
+/** One day of a backend-computed series, already aligned to the user's timezone and week start. */
+export interface DaySeries {
+  date: string;
+  day: string;
+  minutes: number;
+}
+
+export interface ProfileSummary {
+  career: { totalApplications: number; interviews: number; offers: number; rejected: number };
+  learning: { studyMinutes: number; studyMinutesThisMonth: number; topics: number; completedTopics: number; studyStreak: number };
+  productivity: { completedTasks: number; activeTargets: number; completedTargets: number };
+  personalDevelopment: {
+    journalEntries: number;
+    weakPoints: number;
+    weakPointsResolved: number;
+    weakPointAvgProgress: number | null;
+    communicationEntries: number;
+    communicationStreak: number;
+  };
+  development: { codeChanges: number; microservicesTouched: number };
+  focus: string[];
+  activeTargets: { id: string; title: string; currentValue: number; targetValue: number; targetDate: string }[];
 }

@@ -68,6 +68,37 @@
   --sidebar-to: #1a1150;
 }
 
+html[data-density='compact'] {
+  --spacing: 0.22rem;
+}
+html[data-density='spacious'] {
+  --spacing: 0.28rem;
+}
+html[data-font-size='small'] {
+  font-size: 15px;
+}
+html[data-font-size='large'] {
+  font-size: 17.5px;
+}
+html[data-contrast='high'] {
+  --muted-foreground: #334155;
+  --border: #94a3b8;
+  --input: #64748b;
+}
+html[data-contrast='high'].dark {
+  --muted-foreground: #e2e8f0;
+  --border: #64748b;
+  --input: #94a3b8;
+}
+html[data-motion='reduce'] *,
+html[data-motion='reduce'] *::before,
+html[data-motion='reduce'] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);

@@ -1,5 +1,5 @@
 import { Hono } from 'hono';
-import { and, eq, gte } from 'drizzle-orm';
+import { and, eq, gte, sql } from 'drizzle-orm';
 import { targets } from '../db/schema';
 import type { AppEnv } from '../env';
 import { addDays, startOfMonth, startOfWeek, todayIn } from '../lib/dates';
@@ -13,7 +13,7 @@ const first = (res: D1Result) => (res.results[0] ?? {}) as R;
 dashboardRoutes.get('/', async (c) => {
   const userId = c.get('userId');
   const today = todayIn(c.get('tz'));
-  const weekStart = startOfWeek(today);
+  const weekStart = startOfWeek(today, c.get('weekStart'));
   const monthStart = startOfMonth(today);
   const monthStartMs = Date.parse(`${monthStart}T00:00:00Z`);
   const DB = c.env.DB;
@@ -54,7 +54,9 @@ dashboardRoutes.get('/', async (c) => {
     ).bind(userId),
     DB.prepare(
       `SELECT t.id, t.name, t.category, t.status, t.estimated_hours AS estimatedHours,
-              COALESCE((SELECT SUM(l.duration_min) FROM daily_logs l WHERE l.topic_id = t.id), 0) AS completedMinutes
+              COALESCE((SELECT SUM(l.duration_min) FROM daily_logs l WHERE l.topic_id = t.id), 0) AS completedMinutes,
+              (SELECT COUNT(*) FROM study_milestones m WHERE m.topic_id = t.id) AS milestonesTotal,
+              (SELECT COUNT(*) FROM study_milestones m WHERE m.topic_id = t.id AND m.done = 1) AS milestonesDone
        FROM study_topics t WHERE t.user_id = ? AND t.status != 'completed'
        ORDER BY CASE t.status WHEN 'in_progress' THEN 0 ELSE 1 END, t.updated_at DESC LIMIT 6`,
     ).bind(userId),
@@ -81,7 +83,7 @@ dashboardRoutes.get('/', async (c) => {
     .select()
     .from(targets)
     .where(and(eq(targets.userId, userId), gte(targets.targetDate, today)))
-    .orderBy(targets.targetDate)
+    .orderBy(sql`CASE WHEN ${targets.period} = 'weekly' THEN 0 ELSE 1 END`, targets.targetDate)
     .limit(4);
 
   const statusCounts: Record<string, number> = {};
@@ -117,7 +119,7 @@ dashboardRoutes.get('/', async (c) => {
 dashboardRoutes.get('/dev', async (c) => {
   const userId = c.get('userId');
   const today = todayIn(c.get('tz'));
-  const weekStart = startOfWeek(today);
+  const weekStart = startOfWeek(today, c.get('weekStart'));
   const weekStartMs = Date.parse(`${weekStart}T00:00:00Z`) - 86_400_000;
   const DB = c.env.DB;
 

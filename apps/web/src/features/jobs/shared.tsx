@@ -142,6 +142,7 @@ export function ApplicationFormSheet({
   const { preferences } = useAuth();
   const { data: companies } = companiesApi.useList({ limit: 500 });
   const companyNames = (companies?.items ?? []).map((c) => c.name);
+  const isCompany = mode === 'company';
 
   const fields: FieldDef[] = [
     {
@@ -214,7 +215,6 @@ export function ApplicationFormSheet({
     notes: '',
   });
 
-  const isCompany = mode === 'company';
   return (
     <FormSheet
       open={open}
@@ -227,6 +227,7 @@ export function ApplicationFormSheet({
       defaultValues={defaults}
       submitLabel={application ? 'Save Changes' : isCompany ? 'Add Company' : 'Add Application'}
       loading={save.isPending}
+      className={isCompany ? 'sm:max-w-[370px]' : undefined}
       onSubmit={async (data) => {
         const payload = { ...data };
         if (application) delete payload.companyId;
@@ -351,6 +352,7 @@ export function ApplicationDrawer({ id, onClose, onEdit }: { id: string | null; 
       open={Boolean(id)}
       onOpenChange={(o) => !o && onClose()}
       title={app ? `${app.companyName} - ${app.role}` : 'Application'}
+      className="sm:max-w-[380px]"
       header={
         app && (
           <div className="flex items-start gap-3 pr-8">

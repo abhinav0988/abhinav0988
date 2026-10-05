@@ -19,6 +19,11 @@ export type Variables = {
   db: DB;
   userId: string;
   tz: string;
+  weekStart: 'monday' | 'sunday';
+  /** SHA-256 of the session token (the `sessions.id`), never the raw token. */
+  sessionId: string;
+  sessionCreatedAt: number;
+  sessionRemember: boolean;
 };
 
 export type AppEnv = { Bindings: Bindings; Variables: Variables };

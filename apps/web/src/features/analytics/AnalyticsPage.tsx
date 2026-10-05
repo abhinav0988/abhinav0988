@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
+import { useSearchParams } from 'react-router';
 import { addDays, eachDayOfInterval, format, parseISO } from 'date-fns';
-import { ArrowDownRight, ArrowUpRight, Briefcase, Building2, Clock, Download, Lightbulb, Sparkles, Target, Trophy, Users, XCircle, type LucideIcon } from 'lucide-react';
+import { ArrowDownRight, ArrowUpRight, Briefcase, Building2, CalendarDays, Clock, Lightbulb, Sparkles, Target, Trophy, Users, XCircle, type LucideIcon } from 'lucide-react';
 import { APPLICATION_STATUSES, LOG_CATEGORIES, labelOf } from '@progressstack/shared';
 import { fmtDate, fmtHours, fmtMinutes, todayStr } from '@/lib/format';
 import { useApiQuery } from '@/lib/queries';
@@ -56,6 +57,9 @@ function useSection<T>(section: string, range: Range) {
 }
 
 function ChangeLabel({ change, invert = false }: { change: number; invert?: boolean }) {
+  if (change === 0) return <span className="text-muted-foreground">No change</span>;
+  // Previous period was empty — a percent is misleading.
+  if (!Number.isFinite(change)) return <span className="text-muted-foreground">New</span>;
   const good = invert ? change <= 0 : change >= 0;
   const Icon = change >= 0 ? ArrowUpRight : ArrowDownRight;
   return (
@@ -76,6 +80,17 @@ function SectionSkeleton() {
   );
 }
 
+function SectionError({ message, onRetry }: { message?: string; onRetry: () => void }) {
+  return (
+    <div className="flex flex-col items-center justify-center gap-3 py-16 text-center">
+      <p className="text-sm text-muted-foreground">{message || 'Could not load this section.'}</p>
+      <Button variant="outline" size="sm" onClick={onRetry}>
+        Retry
+      </Button>
+    </div>
+  );
+}
+
 const KPI_META: { key: string; label: string; icon: LucideIcon; tone: IconTone; format?: (v: number) => string; invert?: boolean }[] = [
   { key: 'companiesApplied', label: 'Companies Applied', icon: Building2, tone: 'blue' },
   { key: 'interviews', label: 'Interviews', icon: Users, tone: 'violet' },
@@ -91,8 +106,9 @@ function StatusTimeline({ data }: { data: Record<string, number | string>[] }) {
 }
 
 function OverviewSection({ range }: { range: Range }) {
-  const { data } = useSection<Overview>('overview', range);
-  if (!data) return <SectionSkeleton />;
+  const { data, isLoading, isError, error, refetch } = useSection<Overview>('overview', range);
+  if (isLoading) return <SectionSkeleton />;
+  if (isError || !data) return <SectionError message={(error as Error)?.message} onRetry={() => refetch()} />;
   const totalApps = Object.values(data.statusCounts).reduce((s, n) => s + n, 0);
   return (
     <div className="space-y-4">
@@ -113,13 +129,13 @@ function OverviewSection({ range }: { range: Range }) {
       </div>
       <div className="grid gap-4 lg:grid-cols-3">
         <Card>
-          <CardHeader title="Application Status" />
+          <CardHeader title="Application Status Overview" />
           <div className="px-5 pb-5">
             <DonutChart data={slices(data.statusCounts).filter((s) => s.value > 0)} centerValue={totalApps} centerLabel="Applications" size={140} />
           </div>
         </Card>
         <Card className="lg:col-span-2">
-          <CardHeader title="Applications Over Time" />
+          <CardHeader title="Applications Timeline" />
           <div className="px-3 pb-4">
             <StatusTimeline data={data.timeline} />
           </div>
@@ -131,13 +147,13 @@ function OverviewSection({ range }: { range: Range }) {
           </div>
         </Card>
         <Card>
-          <CardHeader title="Study Hours by Week" subtitle={fmtHours(data.study.totalMinutes)} />
+          <CardHeader title="Monthly Study Hours" subtitle={fmtHours(data.study.totalMinutes)} />
           <div className="px-3 pb-4">
             <BarChart data={data.study.weekly.map((w) => ({ week: w.week, hours: toHours(w.minutes) }))} xKey="week" series={[{ key: 'hours', color: '#10b981' }]} formatX={shortDate} />
           </div>
         </Card>
         <Card>
-          <CardHeader title="Insights" icon={<Sparkles />} />
+          <CardHeader title="Productivity Insights" icon={<Sparkles />} />
           <ul className="space-y-2.5 px-5 pb-5">
             {data.insights.map((i, idx) => (
               <li key={idx} className="flex gap-2.5 text-sm">
@@ -214,8 +230,9 @@ function GroupTable({ rows }: { rows: Group[] }) {
 }
 
 function ApplicationsSection({ range }: { range: Range }) {
-  const { data } = useSection<ApplicationsData>('applications', range);
-  if (!data) return <SectionSkeleton />;
+  const { data, isLoading, isError, error, refetch } = useSection<ApplicationsData>('applications', range);
+  if (isLoading) return <SectionSkeleton />;
+  if (isError || !data) return <SectionError message={(error as Error)?.message} onRetry={() => refetch()} />;
   return (
     <div className="grid gap-4 lg:grid-cols-3">
       <Card>
@@ -253,8 +270,9 @@ function ApplicationsSection({ range }: { range: Range }) {
 }
 
 function InterviewsSection({ range }: { range: Range }) {
-  const { data } = useSection<InterviewsData>('interviews', range);
-  if (!data) return <SectionSkeleton />;
+  const { data, isLoading, isError, error, refetch } = useSection<InterviewsData>('interviews', range);
+  if (isLoading) return <SectionSkeleton />;
+  if (isError || !data) return <SectionError message={(error as Error)?.message} onRetry={() => refetch()} />;
   return (
     <div className="space-y-4">
       <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
@@ -288,8 +306,9 @@ function InterviewsSection({ range }: { range: Range }) {
 }
 
 function StudySection({ range }: { range: Range }) {
-  const { data } = useSection<StudyData>('study', range);
-  if (!data) return <SectionSkeleton />;
+  const { data, isLoading, isError, error, refetch } = useSection<StudyData>('study', range);
+  if (isLoading) return <SectionSkeleton />;
+  if (isError || !data) return <SectionError message={(error as Error)?.message} onRetry={() => refetch()} />;
   return (
     <div className="space-y-4">
       <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
@@ -353,8 +372,9 @@ function Heatmap({ daily, range }: { daily: Record<string, number | string>[]; r
 }
 
 function ActivitySection({ range }: { range: Range }) {
-  const { data } = useSection<ActivityData>('activity', range);
-  if (!data) return <SectionSkeleton />;
+  const { data, isLoading, isError, error, refetch } = useSection<ActivityData>('activity', range);
+  if (isLoading) return <SectionSkeleton />;
+  if (isError || !data) return <SectionError message={(error as Error)?.message} onRetry={() => refetch()} />;
   const hoursDaily = data.daily.map((d) => ({ ...Object.fromEntries(LOG_CATEGORIES.map((c) => [c, toHours(Number(d[c] ?? 0))])), date: d.date }));
   return (
     <div className="space-y-4">
@@ -380,8 +400,9 @@ function ActivitySection({ range }: { range: Range }) {
 }
 
 function TargetsSection({ range }: { range: Range }) {
-  const { data } = useSection<TargetsData>('targets', range);
-  if (!data) return <SectionSkeleton />;
+  const { data, isLoading, isError, error, refetch } = useSection<TargetsData>('targets', range);
+  if (isLoading) return <SectionSkeleton />;
+  if (isError || !data) return <SectionError message={(error as Error)?.message} onRetry={() => refetch()} />;
   return (
     <div className="grid gap-4 lg:grid-cols-3">
       <Card>
@@ -411,8 +432,9 @@ function TargetsSection({ range }: { range: Range }) {
 }
 
 function TimeSection({ range }: { range: Range }) {
-  const { data } = useSection<TimeData>('time', range);
-  if (!data) return <SectionSkeleton />;
+  const { data, isLoading, isError, error, refetch } = useSection<TimeData>('time', range);
+  if (isLoading) return <SectionSkeleton />;
+  if (isError || !data) return <SectionError message={(error as Error)?.message} onRetry={() => refetch()} />;
   const hours = data.hours.filter((h) => h.hour >= 6 || h.minutes > 0);
   return (
     <div className="grid gap-4 lg:grid-cols-3">
@@ -443,7 +465,11 @@ function TimeSection({ range }: { range: Range }) {
 }
 
 export function AnalyticsPage() {
-  const [section, setSection] = useState<(typeof SECTIONS)[number]>('overview');
+  const [searchParams] = useSearchParams();
+  const [section, setSection] = useState<(typeof SECTIONS)[number]>(() => {
+    const s = searchParams.get('section');
+    return SECTIONS.find((x) => x === s) ?? 'overview';
+  });
   const [days, setDays] = useState('30');
   const range = useMemo(() => {
     const to = todayStr();
@@ -454,15 +480,15 @@ export function AnalyticsPage() {
     <>
       <PageHeader
         title="Analytics"
-        subtitle={`${fmtDate(range.from)} - ${fmtDate(range.to)}`}
+        subtitle="Get insights into your applications, interviews, study progress, and productivity."
         actions={
           <>
+            <div className="hidden h-10 items-center gap-2 rounded-xl border bg-card px-3 text-sm font-medium lg:flex">
+              <CalendarDays className="size-4 text-primary" /> {fmtDate(range.from)} - {fmtDate(range.to)}
+            </div>
             <div className="w-40">
               <Select options={RANGES} value={days} onChange={(e) => setDays(e.target.value)} />
             </div>
-            <Button variant="outline" onClick={() => window.open('/api/me/export?entity=applications', '_blank')}>
-              <Download /> Export CSV
-            </Button>
           </>
         }
       />
