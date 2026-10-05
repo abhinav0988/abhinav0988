@@ -15,6 +15,7 @@ import { useConfirm } from '@/components/shared/confirm';
 import { useCalendarRange } from '@/components/shared/MiniCalendar';
 import { MiniCalendar } from '@/components/shared/MiniCalendar';
 import { FormSheet, formDefaults, type FieldDef } from '@/components/shared/FormSheet';
+import { QueryError } from '@/components/shared/QueryState';
 import { PageHeader } from '@/components/shared/StatCard';
 import { useAuth } from '@/features/auth/AuthProvider';
 
@@ -135,7 +136,7 @@ export function CalendarPage() {
   const from = format(days[0], 'yyyy-MM-dd');
   const to = format(days[days.length - 1], 'yyyy-MM-dd');
   const typeParam = types.length === CALENDAR_FILTER_TYPES.length ? undefined : types.join(',') || 'none';
-  const { data } = useCalendarRange(from, to, typeParam);
+  const { data, isError, error, refetch } = useCalendarRange(from, to, typeParam);
   const today = todayStr();
   const upcomingTo = format(addDays(parseISO(today), 14), 'yyyy-MM-dd');
   const { data: upcoming } = useCalendarRange(today, upcomingTo, typeParam);
@@ -163,7 +164,7 @@ export function CalendarPage() {
       case 'application':
         return navigate(`/applications?id=${it.sourceId}`);
       case 'task':
-        return navigate('/tasks');
+        return navigate(it.sourceId ? `/tasks?id=${encodeURIComponent(it.sourceId)}` : '/tasks');
       case 'study':
         return navigate(`/daily-log?date=${it.date}`);
       case 'target':
@@ -199,6 +200,7 @@ export function CalendarPage() {
           </label>
         ))}
       </div>
+      {isError && <QueryError error={error} onRetry={() => refetch()} className="mb-4" />}
       <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_320px]">
         <Card className="overflow-hidden">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b px-4 py-3">

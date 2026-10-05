@@ -29,17 +29,23 @@ export function setUnauthorizedHandler(fn: () => void) {
 
 async function request<T>(method: string, path: string, body?: unknown): Promise<T> {
   const isForm = body instanceof FormData;
-  const res = await fetch(`/api${path}`, {
-    method,
-    credentials: 'same-origin',
-    headers: body && !isForm ? { 'Content-Type': 'application/json' } : undefined,
-    body: body === undefined ? undefined : isForm ? body : JSON.stringify(body),
-  });
+  let res: Response;
+  try {
+    res = await fetch(`/api${path}`, {
+      method,
+      credentials: 'same-origin',
+      headers: body && !isForm ? { 'Content-Type': 'application/json' } : undefined,
+      body: body === undefined ? undefined : isForm ? body : JSON.stringify(body),
+    });
+  } catch {
+    const offline = typeof navigator !== 'undefined' && !navigator.onLine;
+    throw new ApiError(0, offline ? 'You appear to be offline. Check your connection and try again.' : 'Network error. Check your connection and try again.');
+  }
   if (res.status === 401 && !path.startsWith('/auth/')) onUnauthorized?.();
   const text = await res.text();
   const data = text ? (() => { try { return JSON.parse(text); } catch { return text; } })() : null;
   if (!res.ok) {
-    const message = (data && typeof data === 'object' && 'error' in data && String(data.error)) || res.statusText;
+    const message = (data && typeof data === 'object' && 'error' in data && String(data.error)) || res.statusText || `Request failed (${res.status})`;
     throw new ApiError(res.status, message, data?.fields, data?.code);
   }
   return data as T;

@@ -38,6 +38,7 @@ import {
 import { api, fileUrl } from '@/lib/api';
 import { fmtDate, fmtDateTime, timeAgo, todayStr } from '@/lib/format';
 import { useInvalidate } from '@/lib/queries';
+import { QueryError } from '@/components/shared/QueryState';
 import { applicationsApi, companiesApi, notesApi } from '@/lib/resources';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
@@ -337,13 +338,13 @@ function LinkedNotes({ applicationId, companyId }: { applicationId: string; comp
 }
 
 export function ApplicationDrawer({ id, onClose, onEdit }: { id: string | null; onClose: () => void; onEdit: (a: Application) => void }) {
-  const { data: app } = applicationsApi.useItem(id);
+  const { data: app, isError, isLoading, error, refetch } = applicationsApi.useItem(id);
   const updateStatus = useUpdateStatus();
   const save = applicationsApi.useSave({ silent: true });
   const { data: timeline } = useQuery({
     queryKey: ['applications', 'timeline', id],
     queryFn: () => api.get<{ items: ApplicationEvent[] }>(`/applications/${id}/timeline`),
-    enabled: Boolean(id),
+    enabled: Boolean(id) && Boolean(app),
   });
   const [notesDraft, setNotesDraft] = useState<string | null>(null);
 
@@ -351,7 +352,7 @@ export function ApplicationDrawer({ id, onClose, onEdit }: { id: string | null; 
     <Sheet
       open={Boolean(id)}
       onOpenChange={(o) => !o && onClose()}
-      title={app ? `${app.companyName} - ${app.role}` : 'Application'}
+      title={app ? `${app.companyName} - ${app.role}` : isError ? 'Not found' : 'Application'}
       className="sm:max-w-[380px]"
       header={
         app && (
@@ -384,7 +385,9 @@ export function ApplicationDrawer({ id, onClose, onEdit }: { id: string | null; 
         )
       }
     >
-      {!app ? (
+      {isError ? (
+        <QueryError error={error} onRetry={() => refetch()} title="Application not found" />
+      ) : !app || isLoading ? (
         <p className="text-sm text-muted-foreground">Loading...</p>
       ) : (
         <Tabs defaultValue="overview">

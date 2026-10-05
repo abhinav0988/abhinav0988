@@ -4,6 +4,7 @@ import { Check, FileText, Loader2, Pin, PinOff, Plus, Search, StickyNote, Trash2
 import { NOTE_CATEGORIES, labelOf, type Note } from '@progressstack/shared';
 import { timeAgo } from '@/lib/format';
 import { companiesApi, notesApi, studyTopicsApi } from '@/lib/resources';
+import { useDebounced } from '@/lib/useDebounced';
 import { useUrlDrawer } from '@/lib/useUrlState';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
@@ -12,6 +13,7 @@ import { Card, EmptyState, Skeleton } from '@/components/ui/misc';
 import { StatusBadge, TagList } from '@/components/shared/badges';
 import { useConfirm } from '@/components/shared/confirm';
 import { TagInput } from '@/components/shared/TagInput';
+import { QueryError } from '@/components/shared/QueryState';
 import { PageHeader } from '@/components/shared/StatCard';
 import { NoteEditor, noteText } from './NoteEditor';
 
@@ -176,9 +178,10 @@ export function NotesPage() {
   const { selectedId, select, creating, setCreating } = useUrlDrawer();
   const [category, setCategory] = useState('');
   const [q, setQ] = useState('');
+  const debouncedQ = useDebounced(q);
   const companyFilter = params.get('companyId') ?? '';
-  const { data, isLoading } = notesApi.useList({ category, q, companyId: companyFilter, limit: 200 });
-  const { data: selected } = notesApi.useItem(selectedId);
+  const { data, isLoading, isError, error, refetch } = notesApi.useList({ category, q: debouncedQ, companyId: companyFilter, limit: 200 });
+  const { data: selected, isError: selectedMissing } = notesApi.useItem(selectedId);
   const items = useMemo(() => {
     const list = data?.items ?? [];
     return [...list.filter((n) => n.pinned), ...list.filter((n) => !n.pinned)];
@@ -225,7 +228,9 @@ export function NotesPage() {
 
       <div className={cn('grid gap-4', panelOpen && 'xl:grid-cols-[minmax(0,1.8fr)_minmax(0,1.15fr)]')}>
         <div className={cn(panelOpen && 'hidden xl:block')}>
-          {isLoading ? (
+          {isError ? (
+            <QueryError error={error} onRetry={() => refetch()} />
+          ) : isLoading ? (
             <div className="grid gap-3 sm:grid-cols-2">
               {Array.from({ length: 6 }).map((_, i) => (
                 <Skeleton key={i} className="h-36" />
@@ -259,6 +264,10 @@ export function NotesPage() {
               />
             ) : selected ? (
               <NotePanel key={selected.id} note={selected} preset={preset} onCreated={() => {}} onClose={() => select(null)} />
+            ) : selectedMissing ? (
+              <Card>
+                <QueryError title="Note not found" onRetry={() => select(null)} />
+              </Card>
             ) : (
               <Card className="flex h-64 items-center justify-center text-sm text-muted-foreground">
                 <FileText className="mr-2 size-4" /> Loading note...

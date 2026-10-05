@@ -405,6 +405,27 @@ const SECTIONS: Record<string, (c: Ctx, r: Range) => Promise<unknown>> = {
   personal: personalSection,
 };
 
+function csvEscape(v: unknown): string {
+  const s = v == null ? '' : String(v);
+  return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+}
+
+analyticsRoutes.get('/export.csv', async (c) => {
+  const r = getRange(c);
+  const [ov, apps] = await Promise.all([overview(c, r), applicationsInRange(c, r)]);
+  const lines = [
+    ['section', 'metric', 'value'].map(csvEscape).join(','),
+    ...Object.entries(ov.kpis).map(([k, v]) => ['kpi', k, (v as { value: number }).value].map(csvEscape).join(',')),
+    ...apps.map((a) => ['application', a.company, a.status].map(csvEscape).join(',')),
+  ];
+  return new Response(lines.join('\n') + '\n', {
+    headers: {
+      'Content-Type': 'text/csv; charset=utf-8',
+      'Content-Disposition': `attachment; filename="analytics-${r.from}_${r.to}.csv"`,
+    },
+  });
+});
+
 analyticsRoutes.get('/:section', async (c) => {
   const fn = SECTIONS[c.req.param('section')];
   if (!fn) throw notFound('Analytics section');

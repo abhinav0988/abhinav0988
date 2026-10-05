@@ -4,6 +4,7 @@ import { Briefcase, CalendarClock, CheckCircle2, ClipboardList, Eye, MapPin, Pen
 import { APPLICATION_SOURCES, WORK_MODES, labelOf, type Application } from '@progressstack/shared';
 import { fmtDate } from '@/lib/format';
 import { applicationsApi } from '@/lib/resources';
+import { useDebounced } from '@/lib/useDebounced';
 import { useUrlDrawer } from '@/lib/useUrlState';
 import { Button } from '@/components/ui/button';
 import { Checkbox, Input, Select, toOptions } from '@/components/ui/form';
@@ -32,6 +33,7 @@ export function ApplicationsPage() {
   const [searchParams] = useSearchParams();
   const [tab, setTab] = useState(() => searchParams.get('status') ?? '');
   const [q, setQ] = useState('');
+  const debouncedQ = useDebounced(q);
   const [workMode, setWorkMode] = useState('');
   const [source, setSource] = useState('');
   const [sort, setSort] = useState('applied');
@@ -39,7 +41,7 @@ export function ApplicationsPage() {
   const [editing, setEditing] = useState<Application | null>(null);
   const [selectedRows, setSelectedRows] = useState<string[]>([]);
 
-  const { data, isLoading } = applicationsApi.useList({ status: tab, q, workMode, source, sort, page, limit: 10 });
+  const { data, isLoading, isError, error, refetch } = applicationsApi.useList({ status: tab, q: debouncedQ, workMode, source, sort, page, limit: 10 });
   const { data: stats } = useApplicationStats();
   const remove = applicationsApi.useRemove();
   const sc = stats?.statusCounts ?? {};
@@ -190,6 +192,8 @@ export function ApplicationsPage() {
           columns={columns}
           rows={data?.items ?? []}
           loading={isLoading}
+          error={isError ? error : undefined}
+          onRetry={() => refetch()}
           onRowClick={(a) => select(a.id)}
           selectedId={selectedId}
           empty={

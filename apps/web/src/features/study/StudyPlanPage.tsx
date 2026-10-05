@@ -17,6 +17,7 @@ import { StatusBadge, TagList, colorFor } from '@/components/shared/badges';
 import { BarChart, DonutChart } from '@/components/shared/charts';
 import { useConfirm } from '@/components/shared/confirm';
 import { FormSheet, formDefaults, type FieldDef } from '@/components/shared/FormSheet';
+import { QueryError } from '@/components/shared/QueryState';
 import { PageHeader, StatCard } from '@/components/shared/StatCard';
 
 type StudyStats = {
@@ -278,7 +279,7 @@ function TopicListRow({ t, onOpen, onEdit, onDelete }: { t: StudyTopic; onOpen: 
       <span onClick={(e) => e.stopPropagation()} className="flex justify-end">
         <Button variant="ghost" size="icon-sm" onClick={(e) => { e.stopPropagation(); onEdit(); }} aria-label={`Edit ${t.name}`}><Pencil /></Button>
       </span>
-      <span className="sr-only"><Button variant="ghost" size="icon-sm" onClick={(e) => { e.stopPropagation(); onDelete(); }}><Trash2 /></Button></span>
+      <Button variant="ghost" size="icon-sm" className="opacity-0 group-hover:opacity-100 focus:opacity-100" onClick={(e) => { e.stopPropagation(); onDelete(); }} aria-label={`Delete ${t.name}`}><Trash2 /></Button>
     </div>
   );
 }
@@ -292,7 +293,7 @@ export function StudyPlanPage() {
   const [q, setQ] = useState('');
   const [days, setDays] = useState(30);
   const [editing, setEditing] = useState<StudyTopic | null>(null);
-  const { data, isLoading } = studyTopicsApi.useList({ status, category, q, limit: 200 });
+  const { data, isLoading, isError, error, refetch } = studyTopicsApi.useList({ status, category, q, limit: 200 });
   const { data: todayTasks } = tasksApi.useList({ dueDate: todayStr(), sort: 'time', dir: 'asc', limit: 6 });
   const saveTask = tasksApi.useSave({ silent: true });
   const { data: stats } = useApiQuery<StudyStats>(['stats', 'study'], '/study-topics/stats', { days });
@@ -359,7 +360,9 @@ export function StudyPlanPage() {
         </div>
       </div>
 
-      {isLoading ? (
+      {isError ? (
+        <QueryError error={error} onRetry={() => refetch()} />
+      ) : isLoading ? (
         <Skeleton className="m-5 h-[420px]" />
       ) : data?.items.length ? (
         <div className="grid xl:grid-cols-[minmax(0,1fr)_31%]">

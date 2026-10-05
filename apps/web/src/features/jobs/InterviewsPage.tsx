@@ -16,6 +16,7 @@ import { DonutChart } from '@/components/shared/charts';
 import { useConfirm } from '@/components/shared/confirm';
 import { DataTable, Pagination, RowMenu, type Column } from '@/components/shared/DataTable';
 import { FormSheet, formDefaults, type FieldDef } from '@/components/shared/FormSheet';
+import { QueryError } from '@/components/shared/QueryState';
 import { PageHeader, StatCard } from '@/components/shared/StatCard';
 import { DocumentsPanel } from './shared';
 
@@ -112,7 +113,7 @@ export function InterviewFormSheet({ open, onOpenChange, interview, presetApplic
 }
 
 function InterviewDrawer({ id, onClose, onEdit }: { id: string | null; onClose: () => void; onEdit: (i: Interview) => void }) {
-  const { data: it } = interviewsApi.useItem(id);
+  const { data: it, isError, error, refetch } = interviewsApi.useItem(id);
   const save = interviewsApi.useSave();
   const [prep, setPrep] = useState<string | null>(null);
   const [notes, setNotes] = useState<string | null>(null);
@@ -135,7 +136,7 @@ function InterviewDrawer({ id, onClose, onEdit }: { id: string | null; onClose: 
     <Sheet
       open={Boolean(id)}
       onOpenChange={(o) => !o && onClose()}
-      title={it ? `${it.companyName} interview` : 'Interview'}
+      title={it ? `${it.companyName} interview` : isError ? 'Not found' : 'Interview'}
       className="sm:max-w-[380px]"
       header={
         it && (
@@ -164,7 +165,9 @@ function InterviewDrawer({ id, onClose, onEdit }: { id: string | null; onClose: 
         )
       }
     >
-      {it && (
+      {isError ? (
+        <QueryError error={error} onRetry={() => refetch()} title="Interview not found" />
+      ) : it ? (
         <Tabs defaultValue="details">
           <TabsList className="mb-4">
             <TabsTrigger value="details">Details</TabsTrigger>
@@ -221,6 +224,8 @@ function InterviewDrawer({ id, onClose, onEdit }: { id: string | null; onClose: 
             <DocumentsPanel interviewId={it.id} />
           </TabsContent>
         </Tabs>
+      ) : (
+        <p className="text-sm text-muted-foreground">Loading...</p>
       )}
     </Sheet>
   );
@@ -236,7 +241,7 @@ export function InterviewsPage() {
   const [sort, setSort] = useState('scheduled');
   const [editing, setEditing] = useState<Interview | null>(null);
   const [selectedRows, setSelectedRows] = useState<string[]>([]);
-  const { data, isLoading } = interviewsApi.useList({ status: tab, q, page, limit: 10, sort });
+  const { data, isLoading, isError, error, refetch } = interviewsApi.useList({ status: tab, q, page, limit: 10, sort });
   const [upcomingFrom] = useState(() => Date.now() - 3_600_000);
   const { data: upcoming } = interviewsApi.useList({ status: 'upcoming', from: upcomingFrom, sort: 'scheduled', dir: 'asc', limit: 4 });
   const { data: stats } = useInterviewStats();
@@ -349,6 +354,8 @@ export function InterviewsPage() {
           columns={columns}
           rows={data?.items ?? []}
           loading={isLoading}
+          error={isError ? error : undefined}
+          onRetry={() => refetch()}
           onRowClick={(i) => select(i.id)}
           selectedId={selectedId}
           empty={<EmptyState icon={<Users />} title="No interviews" description="Schedule interviews to prepare and track outcomes." />}

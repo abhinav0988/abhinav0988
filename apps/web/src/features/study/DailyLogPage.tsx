@@ -15,6 +15,7 @@ import { BarChart, DonutChart } from '@/components/shared/charts';
 import { useConfirm } from '@/components/shared/confirm';
 import { FormSheet, formDefaults, type FieldDef } from '@/components/shared/FormSheet';
 import { MiniCalendar } from '@/components/shared/MiniCalendar';
+import { QueryError } from '@/components/shared/QueryState';
 import { PageHeader, StatCard } from '@/components/shared/StatCard';
 
 const CATEGORY_ICON: Record<string, React.ReactNode> = {
@@ -187,7 +188,7 @@ export function DailyLogPage() {
   const shift = (n: number) => setDate(format(addDays(parseISO(date), n), 'yyyy-MM-dd'));
   const { creating, setCreating } = useUrlDrawer();
   const [editing, setEditing] = useState<DailyLog | null>(null);
-  const { data, isLoading } = dailyLogsApi.useList({ logDate: date, sort: 'start', dir: 'asc', limit: 200 });
+  const { data, isLoading, isError, error, refetch } = dailyLogsApi.useList({ logDate: date, sort: 'start', dir: 'asc', limit: 200 });
   const { data: tasks } = tasksApi.useList({ dueDate: date, sort: 'time', dir: 'asc', limit: 50 });
   const { data: goals } = targetsApi.useList({ from: date, sort: 'deadline', dir: 'asc', limit: 5 });
   const remove = dailyLogsApi.useRemove();
@@ -242,7 +243,9 @@ export function DailyLogPage() {
           <Card>
             <CardHeader title={`Logs for ${fmtDate(date, 'EEEE, dd MMM yyyy')}`} icon={<CalendarDays />} />
             <div className="px-5 pb-5">
-              {isLoading ? (
+              {isError ? (
+                <QueryError error={error} onRetry={() => refetch()} />
+              ) : isLoading ? (
                 <Skeleton className="h-40" />
               ) : logs.length ? (
                 <ul>

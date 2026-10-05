@@ -5,6 +5,7 @@ import {
   CODE_CHANGE_STATUSES,
   CODE_CHANGE_TYPES,
   ENVIRONMENTS,
+  FILE_CHANGE_KINDS,
   codeChangeSchema,
   labelOf,
   type CodeChange,
@@ -25,7 +26,7 @@ import { DataTable, Pagination, RowMenu, type Column } from '@/components/shared
 import { FormSheet, formDefaults, type FieldDef } from '@/components/shared/FormSheet';
 import { PageHeader, StatCard } from '@/components/shared/StatCard';
 
-type FileDraft = { path: string; additions: string | number; deletions: string | number; note: string };
+type FileDraft = { path: string; additions: string | number; deletions: string | number; note: string; changeKind: string };
 type Stats = { byService: { name: string; n: number }[]; byEnvironment: { environment: string; n: number }[]; byStatus: { status: string; n: number }[] };
 
 function Diff({ add, del }: { add: number | null; del: number | null }) {
@@ -45,13 +46,14 @@ function FilesEditor({ form }: { form: UseFormReturn<any> }) {
     <div className="flex flex-col gap-2">
       <div className="flex items-center justify-between">
         <span className="text-xs font-medium text-foreground/80">Files Changed</span>
-        <Button type="button" variant="ghost" size="sm" onClick={() => set([...files, { path: '', additions: '', deletions: '', note: '' }])}>
+        <Button type="button" variant="ghost" size="sm" onClick={() => set([...files, { path: '', additions: '', deletions: '', note: '', changeKind: 'modified' }])}>
           <Plus /> Add file
         </Button>
       </div>
       {files.map((f, i) => (
-        <div key={i} className="grid grid-cols-[minmax(0,1fr)_4.5rem_4.5rem_auto] gap-2">
+        <div key={i} className="grid grid-cols-[minmax(0,1fr)_6.5rem_4.5rem_4.5rem_auto] gap-2">
           <Input placeholder="src/main/java/.../OrderService.java" value={f.path} onChange={(e) => update(i, { path: e.target.value })} className="font-mono text-xs" />
+          <Select options={toOptions(FILE_CHANGE_KINDS)} value={f.changeKind} onChange={(e) => update(i, { changeKind: e.target.value })} placeholder="Kind" />
           <Input type="number" placeholder="+" value={f.additions} onChange={(e) => update(i, { additions: e.target.value })} />
           <Input type="number" placeholder="-" value={f.deletions} onChange={(e) => update(i, { deletions: e.target.value })} />
           <Button type="button" variant="ghost" size="icon" onClick={() => set(files.filter((_, idx) => idx !== i))} aria-label="Remove file">
@@ -146,7 +148,18 @@ function CodeChangeFormSheet({ open, onOpenChange, change }: { open: boolean; on
     { name: 'files', type: 'custom', render: (form) => <FilesEditor form={form} /> },
   ];
   const defaults = formDefaults(
-    change ? { ...change, files: change.files.map((f: CodeChangeFile) => ({ path: f.path, additions: f.additions ?? '', deletions: f.deletions ?? '', note: f.note ?? '' })) } : null,
+    change
+      ? {
+          ...change,
+          files: change.files.map((f: CodeChangeFile) => ({
+            path: f.path,
+            additions: f.additions ?? '',
+            deletions: f.deletions ?? '',
+            note: f.note ?? '',
+            changeKind: f.changeKind ?? 'modified',
+          })),
+        }
+      : null,
     {
       microserviceId: services?.items[0]?.id ?? '',
       environment: 'dev',
@@ -240,6 +253,7 @@ function CodeChangeDrawer({ id, onClose, onEdit }: { id: string | null; onClose:
                   <span className="min-w-0 flex-1 truncate font-mono text-xs" title={f.path}>
                     {f.path}
                   </span>
+                  {f.changeKind && <StatusBadge value={f.changeKind} />}
                   <Diff add={f.additions} del={f.deletions} />
                 </li>
               ))}
@@ -261,7 +275,7 @@ export function CodeChangesPage() {
   const [page, setPage] = useState(1);
   const [editing, setEditing] = useState<CodeChange | null>(null);
   const [manage, setManage] = useState(false);
-  const { data, isLoading } = codeChangesApi.useList({ microserviceId, environment, status, q, page, limit: 15 });
+  const { data, isLoading, isError, error, refetch } = codeChangesApi.useList({ microserviceId, environment, status, q, page, limit: 15 });
   const { data: services } = microservicesApi.useList({ limit: 200 });
   const { data: stats } = useApiQuery<Stats>(['stats', 'code-changes'], '/code-changes/stats');
   const remove = codeChangesApi.useRemove();
@@ -356,6 +370,8 @@ export function CodeChangesPage() {
           columns={columns}
           rows={data?.items ?? []}
           loading={isLoading}
+          error={isError ? error : undefined}
+          onRetry={() => refetch()}
           onRowClick={(c) => select(c.id)}
           selectedId={selectedId}
           empty={<EmptyState icon={<Code2 />} title="No code changes" description="Add a microservice, then log what you changed." />}

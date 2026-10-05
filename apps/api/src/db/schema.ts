@@ -5,6 +5,7 @@ import {
   CODE_CHANGE_STATUSES,
   COMMUNICATION_KINDS,
   ENVIRONMENTS,
+  FILE_CHANGE_KINDS,
   INTERVIEW_MODES,
   INTERVIEW_STATUSES,
   JOURNAL_ITEM_KINDS,
@@ -338,6 +339,21 @@ export const targets = sqliteTable(
   ],
 );
 
+export const targetMilestones = sqliteTable(
+  'target_milestones',
+  {
+    id: id(),
+    targetId: text('target_id')
+      .notNull()
+      .references(() => targets.id, { onDelete: 'cascade' }),
+    title: text('title').notNull(),
+    done: bool('done'),
+    sortOrder: integer('sort_order').notNull().default(0),
+    createdAt: createdAt(),
+  },
+  (t) => [index('idx_tm_target').on(t.targetId)],
+);
+
 export const tasks = sqliteTable(
   'tasks',
   {
@@ -528,8 +544,12 @@ export const codeChangeFiles = sqliteTable(
     additions: integer('additions'),
     deletions: integer('deletions'),
     note: text('note'),
+    changeKind: text('change_kind', { enum: FILE_CHANGE_KINDS }),
   },
-  (t) => [index('idx_ccf_change').on(t.codeChangeId)],
+  (t) => [
+    index('idx_ccf_change').on(t.codeChangeId),
+    check('chk_ccf_kind', sql`${t.changeKind} IS NULL OR ${t.changeKind} IN (${inList(FILE_CHANGE_KINDS)})`),
+  ],
 );
 
 export const journalEntries = sqliteTable(
@@ -573,11 +593,15 @@ export const weakPoints = sqliteTable(
     userId: userId(),
     title: text('title').notNull(),
     description: text('description'),
+    actionPlan: text('action_plan'),
     progress: integer('progress').notNull().default(0),
     status: text('status').notNull().default('not_started'),
     priority: text('priority'),
     targetDate: text('target_date'),
     lastPracticedAt: integer('last_practiced_at'),
+    journalEntryId: text('journal_entry_id').references(() => journalEntries.id, { onDelete: 'set null' }),
+    resourceId: text('resource_id').references(() => resources.id, { onDelete: 'set null' }),
+    taskId: text('task_id').references(() => tasks.id, { onDelete: 'set null' }),
     createdAt: createdAt(),
   },
   (t) => [index('idx_weak_user').on(t.userId)],

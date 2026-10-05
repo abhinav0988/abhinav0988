@@ -1,9 +1,14 @@
 import { useMemo, useState } from 'react';
-import { AlertTriangle, CheckCircle2, Clock, Flag, Minus, Pencil, Plus, Search, Target as TargetIcon, Trash2, Zap } from 'lucide-react';
-import { PRIORITIES, TARGET_CATEGORIES, TARGET_PERIODS, TARGET_STATUSES, TARGET_TYPES, labelOf, targetSchema, type Target } from '@progressstack/shared';
+import { useQueryClient } from '@tanstack/react-query';
+import { AlertTriangle, CheckCircle2, Clock, Flag, Minus, Pencil, Plus, Search, Target as TargetIcon, Trash2, X, Zap } from 'lucide-react';
+import { PRIORITIES, TARGET_CATEGORIES, TARGET_PERIODS, TARGET_STATUSES, TARGET_TYPES, labelOf, targetSchema, type Target, type TargetMilestone } from '@progressstack/shared';
+import { api } from '@/lib/api';
 import { fmtDate, pct, todayStr } from '@/lib/format';
+import { useInvalidate } from '@/lib/queries';
 import { targetsApi } from '@/lib/resources';
+import { useDebounced } from '@/lib/useDebounced';
 import { useUrlDrawer } from '@/lib/useUrlState';
+import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { Checkbox, Input, Select, toOptions } from '@/components/ui/form';
 import { Card, CardHeader, EmptyState, PillTabs, Progress } from '@/components/ui/misc';
@@ -15,6 +20,69 @@ import { FormSheet, formDefaults, type FieldDef } from '@/components/shared/Form
 import { PageHeader, StatCard } from '@/components/shared/StatCard';
 
 type TargetRow = Target & { storedStatus?: string };
+
+function TargetMilestones({ target }: { target: TargetRow }) {
+  const [title, setTitle] = useState('');
+  const qc = useQueryClient();
+  const invalidate = useInvalidate();
+  const refresh = () => {
+    qc.invalidateQueries({ queryKey: ['targets'] });
+    invalidate('targets');
+  };
+  const add = async () => {
+    if (!title.trim()) return;
+    await api.post(`/targets/${target.id}/milestones`, { title: title.trim(), sortOrder: target.milestones?.length ?? 0 });
+    setTitle('');
+    refresh();
+  };
+  const toggle = async (m: TargetMilestone) => {
+    await api.patch(`/targets/milestones/${m.id}`, { done: !m.done });
+    refresh();
+  };
+  const remove = async (m: TargetMilestone) => {
+    await api.del(`/targets/milestones/${m.id}`);
+    refresh();
+  };
+  const ms = target.milestones ?? [];
+  const done = ms.filter((m) => m.done).length;
+  return (
+    <div className="space-y-3 border-t pt-4">
+      <div className="flex items-center justify-between text-sm">
+        <span className="font-medium">Milestones</span>
+        <span className="text-muted-foreground">
+          {done}/{ms.length} done
+        </span>
+      </div>
+      <ul className="space-y-1">
+        {ms.map((m) => (
+          <li key={m.id} className="group flex items-center gap-3 rounded-lg px-2 py-1.5 hover:bg-muted/60">
+            <Checkbox checked={m.done} onChange={() => toggle(m)} />
+            <span className={cn('flex-1 text-sm', m.done && 'text-muted-foreground line-through')}>{m.title}</span>
+            <button type="button" onClick={() => remove(m)} className="text-muted-foreground opacity-0 group-hover:opacity-100 hover:text-destructive" aria-label="Remove milestone">
+              <X className="size-4" />
+            </button>
+          </li>
+        ))}
+      </ul>
+      <div className="flex gap-2">
+        <Input
+          placeholder="Add a milestone..."
+          value={title}
+          onChange={(e) => setTitle(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter') {
+              e.preventDefault();
+              void add();
+            }
+          }}
+        />
+        <Button type="button" variant="soft" size="icon" onClick={add} aria-label="Add milestone">
+          <Plus />
+        </Button>
+      </div>
+    </div>
+  );
+}
 
 const FIELDS: FieldDef[] = [
   { name: 'title', label: 'Target Title', required: true, placeholder: 'e.g. Apply to 30 companies' },
@@ -69,7 +137,9 @@ function TargetFormSheet({ open, onOpenChange, target }: { open: boolean; onOpen
         await save.mutateAsync({ id: target?.id, data });
         onOpenChange(false);
       }}
-    />
+    >
+      {target?.id ? <TargetMilestones target={target} /> : null}
+    </FormSheet>
   );
 }
 
@@ -79,12 +149,14 @@ export function TargetsPage() {
   const [tab, setTab] = useState('');
   const [category, setCategory] = useState('');
   const [q, setQ] = useState('');
+  const debouncedQ = useDebounced(q);
   const [editing, setEditing] = useState<TargetRow | null>(null);
   const [selectedRows, setSelectedRows] = useState<string[]>([]);
-  const { data, isLoading } = targetsApi.useList({ category, q, limit: 500 });
+  const { data, isLoading, isError, error, refetch } = targetsApi.useList({ category, q: debouncedQ, limit: 500 });
   const save = targetsApi.useSave({ silent: true });
   const remove = targetsApi.useRemove();
   const all = useMemo(() => (data?.items ?? []) as TargetRow[], [data]);
+  const editingLive = editing ? (all.find((t) => t.id === editing.id) ?? editing) : null;
   const rows = tab ? all.filter((t) => t.status === tab) : all;
   const count = (s: string) => all.filter((t) => t.status === s).length;
   const today = todayStr();
@@ -212,6 +284,8 @@ export function TargetsPage() {
           columns={columns}
           rows={rows}
           loading={isLoading}
+          error={isError ? error : undefined}
+          onRetry={() => refetch()}
           onRowClick={setEditing}
           empty={<EmptyState icon={<Flag />} title="No targets" description="Create a target like 'Apply to 30 companies this month'." />}
         />
@@ -263,7 +337,7 @@ export function TargetsPage() {
 
       <TargetFormSheet
         open={creating || Boolean(editing)}
-        target={editing}
+        target={editingLive}
         onOpenChange={(o) => {
           if (!o) {
             setCreating(false);

@@ -11,3 +11,9 @@ dist
 .DS_Store
 coverage
 .pnpm-store
+test-results
+**/test-results/
+**/e2e-report/
+**/playwright-report/
+**/blob-report/
+apps/web/e2e/.auth/

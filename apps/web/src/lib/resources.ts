@@ -17,7 +17,7 @@ import type {
 } from '@progressstack/shared';
 import { createResource } from './queries';
 
-export const companiesApi = createResource<Company>('/companies', ['applications']);
+export const companiesApi = createResource<Company>('/companies', ['applications', 'interviews']);
 export const applicationsApi = createResource<Application>('/applications', ['companies', 'interviews', 'targets']);
 export const interviewsApi = createResource<Interview>('/interviews', ['applications', 'companies', 'targets']);
 export const studyTopicsApi = createResource<StudyTopic>('/study-topics', ['resources']);

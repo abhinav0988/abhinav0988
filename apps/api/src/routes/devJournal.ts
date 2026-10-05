@@ -11,7 +11,7 @@ import {
   weakPointSchema,
   weakPointUpdateSchema,
 } from '@progressstack/shared';
-import { codeChangeFiles, codeChanges, journalEntries, journalItems, microservices, weakPointLogs, weakPoints } from '../db/schema';
+import { codeChangeFiles, codeChanges, journalEntries, journalItems, microservices, resources, tasks, weakPointLogs, weakPoints } from '../db/schema';
 import type { AppEnv } from '../env';
 import { getOwned, registerCrud, type Ctx, type Row } from '../lib/crud';
 import { addDays, localParts, paddedEpochRange, startOfMonth, startOfWeek, todayIn } from '../lib/dates';
@@ -77,6 +77,7 @@ async function replaceFiles(c: Ctx, codeChangeId: string, files: z.infer<typeof 
         additions: f.additions ?? null,
         deletions: f.deletions ?? null,
         note: f.note ?? null,
+        changeKind: f.changeKind ?? null,
       })),
     );
   }
@@ -350,12 +351,16 @@ registerCrud(weakPointRoutes, {
   defaultSort: 'created',
   defaultDir: 'asc',
   titleOf: (r) => r.title,
-  prepare(_c, data, existing) {
-    const progress = (data as Row).progress;
+  async prepare(c, data, existing) {
+    const out = { ...data } as Row;
+    if (out.journalEntryId) await getOwned(c, journalEntries, out.journalEntryId, 'journal entry');
+    if (out.resourceId) await getOwned(c, resources, out.resourceId, 'resource');
+    if (out.taskId) await getOwned(c, tasks, out.taskId, 'task');
+    const progress = out.progress;
     if (progress !== undefined && progress !== null && (!existing || progress !== existing.progress)) {
-      return { ...data, lastPracticedAt: Date.now() };
+      out.lastPracticedAt = Date.now();
     }
-    return data;
+    return out;
   },
   async afterCreate(c, row) {
     await logWeakPointProgress(c, row, 'Created');

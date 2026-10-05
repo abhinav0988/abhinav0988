@@ -63,6 +63,22 @@ describe('dates', () => {
     expect(localParts(ms, 'Not/AZone').date).toBe('2026-09-30');
   });
 
+  it('CAL-007: near-midnight events land on the correct local calendar day', () => {
+    // 2026-10-01 00:30 IST == 2026-09-30 19:00 UTC
+    const istMidnight = Date.parse('2026-09-30T19:00:00Z');
+    expect(localParts(istMidnight, 'Asia/Kolkata')).toEqual({ date: '2026-10-01', time: '00:30' });
+    expect(localParts(istMidnight, 'UTC')).toEqual({ date: '2026-09-30', time: '19:00' });
+    // 2026-10-01 00:30 EDT == 2026-10-01 04:30 UTC
+    const edtMidnight = Date.parse('2026-10-01T04:30:00Z');
+    expect(localParts(edtMidnight, 'America/New_York')).toEqual({ date: '2026-10-01', time: '00:30' });
+    expect(localParts(edtMidnight, 'UTC')).toEqual({ date: '2026-10-01', time: '04:30' });
+    const [from, to] = paddedEpochRange('2026-10-01', '2026-10-01');
+    expect(istMidnight).toBeGreaterThanOrEqual(from);
+    expect(istMidnight).toBeLessThan(to);
+    expect(edtMidnight).toBeGreaterThanOrEqual(from);
+    expect(edtMidnight).toBeLessThan(to);
+  });
+
   it('pads epoch ranges by a day on each side', () => {
     const [from, to] = paddedEpochRange('2026-09-10', '2026-09-12');
     expect(new Date(from).toISOString()).toBe('2026-09-09T00:00:00.000Z');

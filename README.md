@@ -3,6 +3,8 @@
 Track job applications, interviews, study plans, daily logs, targets, notes and a developer journal in one place.
 It runs as a single Cloudflare Worker: the API is written with Hono and stores data in D1 (SQLite) and uploaded files in R2. The same Worker serves the React SPA as static assets.
 
+**Full feature list:** [docs/FEATURES.md](docs/FEATURES.md) · **Technical map:** [docs/COMPLETE_FEATURE_ANALYSIS.md](docs/COMPLETE_FEATURE_ANALYSIS.md)
+
 ## Stack
 
 | Layer | Tech |
@@ -39,6 +41,7 @@ Open http://localhost:5173 during development. You can also use http://127.0.0.1
 | `pnpm dev` | Runs `wrangler dev` and Vite in parallel |
 | `pnpm typecheck` | Type-checks every package |
 | `pnpm test` | Vitest unit and API integration tests (`apps/api/test`), run inside workerd with a local D1 |
+| `pnpm test:e2e` | Playwright browser E2E (Chromium; starts local API + Vite). Requires Node 22. |
 | `pnpm build` | Builds the web app |
 | `pnpm db:generate` | Generates a new migration after editing `apps/api/src/db/schema.ts` |
 | `pnpm db:migrate:local` / `db:migrate:remote` | Applies migrations to local or production D1 |

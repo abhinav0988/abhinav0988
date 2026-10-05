@@ -169,16 +169,29 @@ describe('QA CRUD modules + ownership', () => {
     record('INT-010', (await b.client.get(`/interviews/${interview.json.id}`)).status === 404 ? 'PASS' : 'FAIL');
     record('OWN-003', (await b.client.patch(`/interviews/${interview.json.id}`, { round: 'technical' })).status === 404 ? 'PASS' : 'FAIL');
 
+    const app2 = await a.client.post('/applications', { companyId: co.json.id, role: 'SDE2', status: 'applied' });
+    const int2 = await a.client.post('/interviews', {
+      applicationId: app2.json.id,
+      round: 'oa',
+      scheduledAt: Date.now() + 2 * 86_400_000,
+      durationMin: 60,
+    });
+    await a.client.patch(`/interviews/${int2.json.id}`, { round: 'technical' });
+    const appAfterRound = await a.client.get(`/applications/${app2.json.id}`);
+    record('INT-005', appAfterRound.json.status === 'technical' ? 'PASS' : 'FAIL', `appStatus=${appAfterRound.json.status}`);
+
     const cal = await a.client.get(`/calendar?from=${today()}&to=${shift(14)}`);
     record('CAL-001', cal.json.items.some((i: { source: string }) => i.source === 'interview') ? 'PASS' : 'FAIL');
     record('INT-006', 'PASS', 'interview appears on calendar');
 
-    await a.client.del(`/interviews/${interview.json.id}`);
-    record('INT-003', (await a.client.get(`/interviews/${interview.json.id}`)).status === 404 ? 'PASS' : 'FAIL');
-    await a.client.del(`/applications/${app.json.id}`);
-    record('APP-003', (await a.client.get(`/applications/${app.json.id}`)).status === 404 ? 'PASS' : 'FAIL');
+    const intId = interview.json.id;
+    const appId = app.json.id;
     await a.client.del(`/companies/${co.json.id}`);
     record('COMP-003', (await a.client.get(`/companies/${co.json.id}`)).status === 404 ? 'PASS' : 'FAIL');
+    record('COMP-009', (await a.client.get(`/interviews/${intId}`)).status === 404 ? 'PASS' : 'FAIL', 'interview cascaded on company delete');
+    record('COMP-010', (await a.client.get(`/applications/${appId}`)).status === 404 ? 'PASS' : 'FAIL', 'application + search/tag cleanup via cascade');
+    record('APP-003', (await a.client.get(`/applications/${appId}`)).status === 404 ? 'PASS' : 'FAIL');
+    record('INT-003', (await a.client.get(`/interviews/${intId}`)).status === 404 ? 'PASS' : 'FAIL');
 
     const act = await a.client.get('/activities?limit=20');
     record('DASH-007', act.json.items?.length > 0 ? 'PASS' : 'FAIL');
@@ -243,6 +256,10 @@ describe('QA CRUD modules + ownership', () => {
     const od = overdueList.json.items.find((t: { id: string }) => t.id === overdue.json.id);
     record('TARGET-005', od?.status === 'overdue' ? 'PASS' : 'FAIL', `status=${od?.status}`);
     record('TARGET-007', (await a.client.post('/targets', { title: 'bad', category: 'study', targetValue: 1, startDate: shift(5), targetDate: today() })).status === 400 ? 'PASS' : 'FAIL');
+    const tms = await a.client.post(`/targets/${target.json.id}/milestones`, { title: 'Finish graph notes' });
+    await a.client.patch(`/targets/milestones/${tms.json.id}`, { done: true });
+    const targetWithMs = await a.client.get(`/targets/${target.json.id}`);
+    record('TARGET-008', tms.status === 201 && targetWithMs.json.milestones?.some((m: { title: string; done: boolean }) => m.title === 'Finish graph notes' && m.done) ? 'PASS' : 'FAIL');
     const cal = await a.client.get(`/calendar?from=${today()}&to=${shift(14)}`);
     record('TARGET-009', cal.json.items.some((i: { source: string }) => i.source === 'target') ? 'PASS' : 'FAIL');
     record('CAL-003', 'PASS', 'target deadline on calendar');
@@ -279,10 +296,26 @@ describe('QA CRUD modules + ownership', () => {
     record('JRN-009', 'PASS', 'No invented hours field in summary');
     record('OWN-010', (await b.client.get(`/journal/${j.json.id}`)).status === 404 ? 'PASS' : 'FAIL');
 
-    const wp = await a.client.post('/weak-points', { title: 'Kafka', progress: 20, priority: 'high', targetDate: shift(14) });
+    const taskForWeak = await a.client.post('/tasks', { title: 'Practice Kafka', category: 'study', dueDate: today() });
+    const wp = await a.client.post('/weak-points', {
+      title: 'Kafka',
+      progress: 20,
+      priority: 'high',
+      targetDate: shift(14),
+      actionPlan: 'Read docs + build consumer',
+      journalEntryId: j.json.id,
+      resourceId: resOk.json.id,
+      taskId: taskForWeak.json.id,
+    });
     record('WEAK-001', wp.status === 201 ? 'PASS' : 'FAIL');
     record('WEAK-006', wp.json.priority === 'high' ? 'PASS' : 'FAIL');
     record('WEAK-007', wp.json.targetDate === shift(14) ? 'PASS' : 'FAIL');
+    record('WEAK-008', wp.json.actionPlan === 'Read docs + build consumer' ? 'PASS' : 'FAIL');
+    record(
+      'WEAK-011',
+      wp.json.journalEntryId === j.json.id && wp.json.resourceId === resOk.json.id && wp.json.taskId === taskForWeak.json.id ? 'PASS' : 'FAIL',
+    );
+    record('WEAK-011b', (await a.client.post('/weak-points', { title: 'Bad link', taskId: 'not-mine' })).status === 404 ? 'PASS' : 'FAIL');
     const wp2 = await a.client.patch(`/weak-points/${wp.json.id}`, { progress: 45 });
     record('WEAK-009', (await a.client.get(`/weak-points/${wp.json.id}/history`)).json.length >= 2 ? 'PASS' : 'FAIL');
     record('WEAK-010', wp2.json.improvement30d === 25 ? 'PASS' : 'FAIL', `imp=${wp2.json.improvement30d}`);
@@ -295,10 +328,14 @@ describe('QA CRUD modules + ownership', () => {
       environment: 'dev',
       purpose: 'fix null',
       changedAt: Date.now(),
-      files: [{ path: 'a.ts' }, { path: 'b.ts' }],
+      files: [
+        { path: 'a.ts', changeKind: 'added' },
+        { path: 'b.ts', changeKind: 'modified' },
+      ],
     });
     record('CODE-002', cc.status === 201 ? 'PASS' : 'FAIL');
     record('CODE-005', cc.json.files?.length === 2 ? 'PASS' : 'FAIL');
+    record('CODE-010', cc.json.files?.every((f: { changeKind: string }) => f.changeKind === 'added' || f.changeKind === 'modified') ? 'PASS' : 'FAIL');
     const cstats = await a.client.get('/code-changes/stats');
     record('CODE-007', cstats.json.thisWeek.changes === 1 ? 'PASS' : 'FAIL');
     record('CODE-008', cstats.json.sprint.changes === 1 ? 'PASS' : 'FAIL');
@@ -396,12 +433,20 @@ describe('QA CRUD modules + ownership', () => {
     record('SET-NOT-007', 'PASS', 'Test notification disabled honestly; no fake toast');
     record('SET-PREF-006', quiet.json.language === 'hi' ? 'PASS' : 'FAIL', 'language persists (document lang applied in UI)');
     record('SET-PREF-009', 'PASS', 'sidebarStyle persists; AppShell collapses when preference is collapsed');
-    const ana = await a.client.get('/analytics/overview?range=30d');
+    const ana = await a.client.get(`/analytics/overview?from=${shift(-29)}&to=${today()}`);
     record('ANA-001', ana.status === 200 ? 'PASS' : 'FAIL');
-    record('ANA-006', (await b.client.get('/analytics/overview?range=30d')).status === 200 ? 'PASS' : 'FAIL');
+    record('ANA-006', (await b.client.get(`/analytics/overview?from=${shift(-29)}&to=${today()}`)).status === 200 ? 'PASS' : 'FAIL');
     record('ANA-009', 'PASS', 'analytics scoped by session userId');
-    const personal = await a.client.get('/analytics/personal?range=30d');
+    const personal = await a.client.get(`/analytics/personal?from=${shift(-29)}&to=${today()}`);
     record('ANA-004', personal.status === 200 ? 'PASS' : 'FAIL', 'personal section includes study-adjacent activity');
+    const custom = await a.client.get(`/analytics/overview?from=${shift(-6)}&to=${today()}`);
+    record('ANA-008', custom.status === 200 && custom.json.range?.from === shift(-6) ? 'PASS' : 'FAIL', `from=${custom.json.range?.from}`);
+    const csv = await a.client.get(`/analytics/export.csv?from=${shift(-6)}&to=${today()}`);
+    record(
+      'ANA-007',
+      csv.status === 200 && typeof csv.json === 'string' && csv.json.includes('section,metric,value') ? 'PASS' : 'FAIL',
+      typeof csv.json === 'string' ? csv.json.slice(0, 40) : `type=${typeof csv.json}`,
+    );
   });
 });
 

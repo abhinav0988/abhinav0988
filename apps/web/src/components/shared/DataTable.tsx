@@ -4,6 +4,7 @@ import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/overlay';
 import { Skeleton } from '@/components/ui/misc';
+import { QueryError } from '@/components/shared/QueryState';
 
 export type Column<T> = {
   key: string;
@@ -17,6 +18,8 @@ export function DataTable<T extends { id: string }>({
   columns,
   rows,
   loading,
+  error,
+  onRetry,
   onRowClick,
   selectedId,
   empty,
@@ -24,10 +27,13 @@ export function DataTable<T extends { id: string }>({
   columns: Column<T>[];
   rows: T[];
   loading?: boolean;
+  error?: unknown;
+  onRetry?: () => void;
   onRowClick?: (row: T) => void;
   selectedId?: string | null;
   empty?: ReactNode;
 }) {
+  if (error) return <QueryError error={error} onRetry={onRetry} />;
   return (
     <div className="overflow-x-auto">
       <table className="w-full text-sm">
@@ -114,7 +120,7 @@ export function Pagination({ page, limit, total, onPage, label = 'items' }: { pa
         {Array.from({ length: Math.min(pages, 5) }, (_, i) => {
           const p = pages <= 5 ? i + 1 : Math.min(Math.max(1, page - 2), pages - 4) + i;
           return (
-            <Button key={p} variant={p === page ? 'default' : 'outline'} size="icon-sm" onClick={() => onPage(p)}>
+            <Button key={p} variant={p === page ? 'default' : 'outline'} size="icon-sm" onClick={() => onPage(p)} aria-label={`Page ${p}`} aria-current={p === page ? 'page' : undefined}>
               {p}
             </Button>
           );

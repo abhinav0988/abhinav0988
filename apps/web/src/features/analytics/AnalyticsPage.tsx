@@ -1,16 +1,18 @@
 import { useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router';
 import { addDays, eachDayOfInterval, format, parseISO } from 'date-fns';
-import { ArrowDownRight, ArrowUpRight, Briefcase, Building2, CalendarDays, Clock, Lightbulb, Sparkles, Target, Trophy, Users, XCircle, type LucideIcon } from 'lucide-react';
+import { ArrowDownRight, ArrowUpRight, Briefcase, Building2, CalendarDays, Clock, Download, Lightbulb, Sparkles, Target, Trophy, Users, XCircle, type LucideIcon } from 'lucide-react';
 import { APPLICATION_STATUSES, LOG_CATEGORIES, labelOf } from '@progressstack/shared';
+import { api } from '@/lib/api';
 import { fmtDate, fmtHours, fmtMinutes, todayStr } from '@/lib/format';
 import { useApiQuery } from '@/lib/queries';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
-import { Select } from '@/components/ui/form';
+import { Input, Select } from '@/components/ui/form';
 import { Card, CardHeader, PillTabs, Skeleton } from '@/components/ui/misc';
 import { StatusBadge } from '@/components/shared/badges';
 import { BarChart, DonutChart, Funnel, HBarList } from '@/components/shared/charts';
+import { QueryError } from '@/components/shared/QueryState';
 import { PageHeader, StatCard, type IconTone } from '@/components/shared/StatCard';
 
 type Range = { from: string; to: string };
@@ -46,6 +48,7 @@ const RANGES = [
   { value: '30', label: 'Last 30 days' },
   { value: '90', label: 'Last 90 days' },
   { value: '365', label: 'Last 12 months' },
+  { value: 'custom', label: 'Custom range' },
 ];
 
 const slices = (rec: Record<string, number>) => Object.entries(rec).map(([key, value]) => ({ key, value }));
@@ -80,15 +83,8 @@ function SectionSkeleton() {
   );
 }
 
-function SectionError({ message, onRetry }: { message?: string; onRetry: () => void }) {
-  return (
-    <div className="flex flex-col items-center justify-center gap-3 py-16 text-center">
-      <p className="text-sm text-muted-foreground">{message || 'Could not load this section.'}</p>
-      <Button variant="outline" size="sm" onClick={onRetry}>
-        Retry
-      </Button>
-    </div>
-  );
+function SectionError({ error, onRetry }: { error?: unknown; message?: string; onRetry: () => void }) {
+  return <QueryError error={error} onRetry={onRetry} />;
 }
 
 const KPI_META: { key: string; label: string; icon: LucideIcon; tone: IconTone; format?: (v: number) => string; invert?: boolean }[] = [
@@ -108,7 +104,7 @@ function StatusTimeline({ data }: { data: Record<string, number | string>[] }) {
 function OverviewSection({ range }: { range: Range }) {
   const { data, isLoading, isError, error, refetch } = useSection<Overview>('overview', range);
   if (isLoading) return <SectionSkeleton />;
-  if (isError || !data) return <SectionError message={(error as Error)?.message} onRetry={() => refetch()} />;
+  if (isError || !data) return <SectionError error={error} onRetry={() => refetch()} />;
   const totalApps = Object.values(data.statusCounts).reduce((s, n) => s + n, 0);
   return (
     <div className="space-y-4">
@@ -232,7 +228,7 @@ function GroupTable({ rows }: { rows: Group[] }) {
 function ApplicationsSection({ range }: { range: Range }) {
   const { data, isLoading, isError, error, refetch } = useSection<ApplicationsData>('applications', range);
   if (isLoading) return <SectionSkeleton />;
-  if (isError || !data) return <SectionError message={(error as Error)?.message} onRetry={() => refetch()} />;
+  if (isError || !data) return <SectionError error={error} onRetry={() => refetch()} />;
   return (
     <div className="grid gap-4 lg:grid-cols-3">
       <Card>
@@ -272,7 +268,7 @@ function ApplicationsSection({ range }: { range: Range }) {
 function InterviewsSection({ range }: { range: Range }) {
   const { data, isLoading, isError, error, refetch } = useSection<InterviewsData>('interviews', range);
   if (isLoading) return <SectionSkeleton />;
-  if (isError || !data) return <SectionError message={(error as Error)?.message} onRetry={() => refetch()} />;
+  if (isError || !data) return <SectionError error={error} onRetry={() => refetch()} />;
   return (
     <div className="space-y-4">
       <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
@@ -308,7 +304,7 @@ function InterviewsSection({ range }: { range: Range }) {
 function StudySection({ range }: { range: Range }) {
   const { data, isLoading, isError, error, refetch } = useSection<StudyData>('study', range);
   if (isLoading) return <SectionSkeleton />;
-  if (isError || !data) return <SectionError message={(error as Error)?.message} onRetry={() => refetch()} />;
+  if (isError || !data) return <SectionError error={error} onRetry={() => refetch()} />;
   return (
     <div className="space-y-4">
       <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
@@ -374,7 +370,7 @@ function Heatmap({ daily, range }: { daily: Record<string, number | string>[]; r
 function ActivitySection({ range }: { range: Range }) {
   const { data, isLoading, isError, error, refetch } = useSection<ActivityData>('activity', range);
   if (isLoading) return <SectionSkeleton />;
-  if (isError || !data) return <SectionError message={(error as Error)?.message} onRetry={() => refetch()} />;
+  if (isError || !data) return <SectionError error={error} onRetry={() => refetch()} />;
   const hoursDaily = data.daily.map((d) => ({ ...Object.fromEntries(LOG_CATEGORIES.map((c) => [c, toHours(Number(d[c] ?? 0))])), date: d.date }));
   return (
     <div className="space-y-4">
@@ -402,7 +398,7 @@ function ActivitySection({ range }: { range: Range }) {
 function TargetsSection({ range }: { range: Range }) {
   const { data, isLoading, isError, error, refetch } = useSection<TargetsData>('targets', range);
   if (isLoading) return <SectionSkeleton />;
-  if (isError || !data) return <SectionError message={(error as Error)?.message} onRetry={() => refetch()} />;
+  if (isError || !data) return <SectionError error={error} onRetry={() => refetch()} />;
   return (
     <div className="grid gap-4 lg:grid-cols-3">
       <Card>
@@ -434,7 +430,7 @@ function TargetsSection({ range }: { range: Range }) {
 function TimeSection({ range }: { range: Range }) {
   const { data, isLoading, isError, error, refetch } = useSection<TimeData>('time', range);
   if (isLoading) return <SectionSkeleton />;
-  if (isError || !data) return <SectionError message={(error as Error)?.message} onRetry={() => refetch()} />;
+  if (isError || !data) return <SectionError error={error} onRetry={() => refetch()} />;
   const hours = data.hours.filter((h) => h.hour >= 6 || h.minutes > 0);
   return (
     <div className="grid gap-4 lg:grid-cols-3">
@@ -471,10 +467,34 @@ export function AnalyticsPage() {
     return SECTIONS.find((x) => x === s) ?? 'overview';
   });
   const [days, setDays] = useState('30');
+  const today = todayStr();
+  const [customFrom, setCustomFrom] = useState(() => format(addDays(parseISO(today), -29), 'yyyy-MM-dd'));
+  const [customTo, setCustomTo] = useState(today);
+  const [exporting, setExporting] = useState(false);
   const range = useMemo(() => {
-    const to = todayStr();
-    return { from: format(addDays(parseISO(to), -(Number(days) - 1)), 'yyyy-MM-dd'), to };
-  }, [days]);
+    if (days === 'custom') {
+      const from = customFrom <= customTo ? customFrom : customTo;
+      const to = customFrom <= customTo ? customTo : customFrom;
+      return { from, to };
+    }
+    return { from: format(addDays(parseISO(today), -(Number(days) - 1)), 'yyyy-MM-dd'), to: today };
+  }, [days, customFrom, customTo, today]);
+
+  const exportCsv = async () => {
+    setExporting(true);
+    try {
+      const text = await api.get<string>('/analytics/export.csv', range);
+      const blob = new Blob([text], { type: 'text/csv;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `analytics-${range.from}_${range.to}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    } finally {
+      setExporting(false);
+    }
+  };
 
   return (
     <>
@@ -489,6 +509,19 @@ export function AnalyticsPage() {
             <div className="w-40">
               <Select options={RANGES} value={days} onChange={(e) => setDays(e.target.value)} />
             </div>
+            {days === 'custom' && (
+              <>
+                <div className="w-36">
+                  <Input type="date" value={customFrom} onChange={(e) => setCustomFrom(e.target.value)} aria-label="From date" />
+                </div>
+                <div className="w-36">
+                  <Input type="date" value={customTo} onChange={(e) => setCustomTo(e.target.value)} aria-label="To date" />
+                </div>
+              </>
+            )}
+            <Button variant="outline" size="sm" onClick={exportCsv} disabled={exporting}>
+              <Download /> CSV
+            </Button>
           </>
         }
       />

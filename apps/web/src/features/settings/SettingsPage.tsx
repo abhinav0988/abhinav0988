@@ -503,7 +503,7 @@ function PreferencesSection() {
                   onClick={() => save({ primaryColor: c.value })}
                   className="flex size-9 items-center justify-center rounded-full ring-offset-2 ring-offset-card transition hover:scale-110"
                   style={{ background: c.hex, boxShadow: preferences.primaryColor === c.value ? `0 0 0 2px var(--card), 0 0 0 4px ${c.hex}` : undefined }}
-                  aria-label={c.value}
+                  aria-label={`Primary color ${c.value}`}
                 >
                   {preferences.primaryColor === c.value && <Check className="size-4 text-white" />}
                 </button>
@@ -676,7 +676,7 @@ function AppearanceSection() {
               {COLORS.map((c) => (
                 <button
                   key={c.value}
-                  aria-label={c.value}
+                  aria-label={`Primary color ${c.value}`}
                   onClick={() => save({ primaryColor: c.value })}
                   className="grid size-10 place-items-center rounded-full"
                   style={{ background: c.hex }}

@@ -6,6 +6,7 @@ import {
   CODE_CHANGE_STATUSES,
   CODE_CHANGE_TYPES,
   COMMUNICATION_KINDS,
+  FILE_CHANGE_KINDS,
   DENSITIES,
   ENVIRONMENTS,
   EXPERIENCE_LEVELS,
@@ -385,6 +386,7 @@ export const codeChangeFileSchema = z.object({
   additions: optNum(0, 1e6),
   deletions: optNum(0, 1e6),
   note: optStr(300),
+  changeKind: optEnum(FILE_CHANGE_KINDS),
 });
 export const codeChangeSchema = z.object({
   microserviceId: z.string().min(1),
@@ -422,12 +424,23 @@ export const journalEntryUpdateSchema = journalEntrySchema.partial();
 export const weakPointSchema = z.object({
   title: z.string().trim().min(1).max(200),
   description: optStr(2000),
+  actionPlan: optStr(5000),
   progress: optNum(0, 100),
   status: z.enum(WEAK_POINT_STATUSES).default('not_started'),
   priority: optEnum(PRIORITIES),
   targetDate: optDate(),
+  journalEntryId: optId(),
+  resourceId: optId(),
+  taskId: optId(),
 });
 export const weakPointUpdateSchema = weakPointSchema.partial();
+
+export const targetMilestoneSchema = z.object({
+  title: z.string().trim().min(1).max(200),
+  done: z.boolean().optional(),
+  sortOrder: optNum(0, 10000),
+});
+export const targetMilestoneUpdateSchema = targetMilestoneSchema.partial();
 
 // ---------- Communication ----------
 export const communicationEntrySchema = z.object({

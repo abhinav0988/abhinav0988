@@ -1,8 +1,9 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { AlertTriangle, CalendarDays, CheckCircle2, ListTodo, Pencil, Plus, Search, Trash2 } from 'lucide-react';
 import { PRIORITIES, TASK_CATEGORIES, taskSchema, type Task } from '@progressstack/shared';
 import { fmtMinutes, fmtTime, relativeDay, todayStr } from '@/lib/format';
 import { targetsApi, tasksApi } from '@/lib/resources';
+import { useDebounced } from '@/lib/useDebounced';
 import { useUrlDrawer } from '@/lib/useUrlState';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
@@ -11,6 +12,7 @@ import { Card, EmptyState, Skeleton } from '@/components/ui/misc';
 import { StatusBadge } from '@/components/shared/badges';
 import { useConfirm } from '@/components/shared/confirm';
 import { FormSheet, formDefaults, type FieldDef } from '@/components/shared/FormSheet';
+import { QueryError } from '@/components/shared/QueryState';
 import { PageHeader, StatCard } from '@/components/shared/StatCard';
 
 function TaskFormSheet({ open, onOpenChange, task }: { open: boolean; onOpenChange: (o: boolean) => void; task?: Task | null }) {
@@ -80,17 +82,24 @@ function TaskRow({ task, onEdit, onDelete }: { task: Task; onEdit: () => void; o
 
 export function TasksPage() {
   const confirm = useConfirm();
-  const { creating, setCreating } = useUrlDrawer();
+  const { selectedId, select, creating, setCreating } = useUrlDrawer();
   const [category, setCategory] = useState('');
   const [priority, setPriority] = useState('');
   const [q, setQ] = useState('');
+  const debouncedQ = useDebounced(q);
   const [quick, setQuick] = useState('');
   const [showDone, setShowDone] = useState(false);
   const [editing, setEditing] = useState<Task | null>(null);
-  const { data, isLoading } = tasksApi.useList({ category, priority, q, limit: 500, sort: 'due', dir: 'asc' });
+  const { data, isLoading, isError, error, refetch } = tasksApi.useList({ category, priority, q: debouncedQ, limit: 500, sort: 'due', dir: 'asc' });
   const save = tasksApi.useSave({ silent: true });
   const remove = tasksApi.useRemove();
   const today = todayStr();
+
+  useEffect(() => {
+    if (!selectedId || !data?.items) return;
+    const hit = data.items.find((t) => t.id === selectedId);
+    if (hit) setEditing(hit);
+  }, [selectedId, data]);
 
   const groups = useMemo(() => {
     const items = data?.items ?? [];
@@ -144,7 +153,9 @@ export function TasksPage() {
             <Input icon={<Search />} placeholder="Search..." value={q} onChange={(e) => setQ(e.target.value)} />
           </div>
         </div>
-        {isLoading ? (
+        {isError ? (
+          <QueryError error={error} onRetry={() => refetch()} />
+        ) : isLoading ? (
           <div className="space-y-2 p-4">
             {Array.from({ length: 5 }).map((_, i) => (
               <Skeleton key={i} className="h-10" />
@@ -184,6 +195,7 @@ export function TasksPage() {
           if (!o) {
             setCreating(false);
             setEditing(null);
+            select(null);
           }
         }}
       />

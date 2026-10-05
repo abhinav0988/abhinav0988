@@ -40,6 +40,7 @@ import { DonutChart } from '@/components/shared/charts';
 import { useConfirm } from '@/components/shared/confirm';
 import { RowMenu } from '@/components/shared/DataTable';
 import { MiniCalendar } from '@/components/shared/MiniCalendar';
+import { QueryError } from '@/components/shared/QueryState';
 import { StatCard } from '@/components/shared/StatCard';
 import { ENTITY_ICONS, ENTITY_ROUTES } from '@/components/layout/nav';
 import { useAuth } from '@/features/auth/AuthProvider';
@@ -304,14 +305,7 @@ export function DashboardPage() {
 
   if (isLoading) return <DashboardSkeleton />;
   if (isError || !data) {
-    return (
-      <div className="flex flex-col items-center justify-center gap-3 py-20 text-center">
-        <p className="text-sm text-muted-foreground">{(error as Error)?.message || 'Could not load the dashboard.'}</p>
-        <Button variant="outline" onClick={() => refetch()}>
-          Retry
-        </Button>
-      </div>
-    );
+    return <QueryError error={error} onRetry={() => refetch()} title="Dashboard unavailable" />;
   }
   const k = data.kpis;
   const studyPct = pct(k.studyTodayMin, k.studyGoalMin);
@@ -345,9 +339,23 @@ export function DashboardPage() {
 
       {show('kpis') && (
         <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6 xl:[&>div]:gap-2.5 xl:[&>div]:px-3 [&>div>div:first-child]:rounded-full xl:[&>div>div:first-child]:size-11 xl:[&>div>div:first-child_svg]:size-5">
-          <StatCard icon={<Building2 />} label="Companies Applied" value={k.companiesApplied} sub={`↑ +${k.companiesThisWeek} this week`} subTone="up" tone="blue" />
+          <StatCard
+            icon={<Building2 />}
+            label="Companies Applied"
+            value={k.companiesApplied}
+            sub={k.companiesThisWeek > 0 ? `↑ +${k.companiesThisWeek} this week` : 'No change this week'}
+            subTone={k.companiesThisWeek > 0 ? 'up' : 'muted'}
+            tone="blue"
+          />
           <StatCard icon={<Briefcase />} label="Interviews" value={k.interviews} sub={`${k.upcomingInterviews} upcoming`} subTone="primary" tone="violet" />
-          <StatCard icon={<Trophy />} label="Offers / Selected" value={k.offers} sub={`↑ +${k.offersThisMonth} this month`} subTone="up" tone="amber" />
+          <StatCard
+            icon={<Trophy />}
+            label="Offers / Selected"
+            value={k.offers}
+            sub={k.offersThisMonth > 0 ? `↑ +${k.offersThisMonth} this month` : 'No new offers this month'}
+            subTone={k.offersThisMonth > 0 ? 'up' : 'muted'}
+            tone="amber"
+          />
           <StatCard
             icon={<XCircle />}
             label="Rejected"

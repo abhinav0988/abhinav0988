@@ -280,6 +280,8 @@ export function CompaniesPage() {
           columns={columns}
           rows={rows}
           loading={list.isLoading}
+          error={list.isError ? list.error : undefined}
+          onRetry={() => list.refetch()}
           onRowClick={(c) => c.latestApplicationId && setDrawerAppId(c.latestApplicationId)}
           empty={
             <EmptyState

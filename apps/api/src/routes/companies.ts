@@ -1,9 +1,12 @@
 import { Hono } from 'hono';
 import { companySchema } from '@progressstack/shared';
-import { companies } from '../db/schema';
+import { applications, companies, interviews } from '../db/schema';
 import type { AppEnv } from '../env';
-import { registerCrud } from '../lib/crud';
+import { registerCrud, type Ctx, type Row } from '../lib/crud';
 import { assertOwnFileKey, parsePaging } from '../lib/http';
+import { removeFromIndex } from '../lib/search';
+import { clearTags } from '../lib/tags';
+import { eq, inArray } from 'drizzle-orm';
 
 export const companyRoutes = new Hono<AppEnv>();
 
@@ -67,6 +70,33 @@ companyRoutes.get('/', async (c) => {
   return c.json({ items: rows.results, total: totalRow?.total ?? 0, page, limit });
 });
 
+/** Cleans FTS/taggings for cascaded apps/interviews and deletes the company logo from R2. */
+async function cleanupCompanyCascade(c: Ctx, company: Row) {
+  const db = c.get('db');
+  const apps = await db.select({ id: applications.id }).from(applications).where(eq(applications.companyId, company.id));
+  const appIds = apps.map((a) => a.id);
+  let interviewIds: string[] = [];
+  if (appIds.length) {
+    const ints = await db.select({ id: interviews.id }).from(interviews).where(inArray(interviews.applicationId, appIds));
+    interviewIds = ints.map((i) => i.id);
+  }
+  for (const id of appIds) {
+    await clearTags(db, 'application', id);
+    await removeFromIndex(c.env.DB, 'application', id);
+  }
+  for (const id of interviewIds) {
+    await clearTags(db, 'interview', id);
+    await removeFromIndex(c.env.DB, 'interview', id);
+  }
+  if (company.logoKey) {
+    try {
+      await c.env.FILES.delete(company.logoKey);
+    } catch {
+      /* best-effort */
+    }
+  }
+}
+
 registerCrud(companyRoutes, {
   table: companies,
   entityType: 'company',
@@ -83,4 +113,5 @@ registerCrud(companyRoutes, {
     assertOwnFileKey(c.get('userId'), data.logoKey, 'logoKey');
     return data;
   },
+  beforeDelete: cleanupCompanyCascade,
 });

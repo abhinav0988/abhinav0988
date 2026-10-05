@@ -90,11 +90,13 @@ export function PillTabs<T extends string>({
   className?: string;
 }) {
   return (
-    <div className={cn('flex flex-wrap items-center gap-1', className)}>
+    <div className={cn('flex flex-wrap items-center gap-1', className)} role="tablist" aria-label="Filters">
       {items.map((it) => (
         <button
           key={it.value}
           type="button"
+          role="tab"
+          aria-selected={value === it.value}
           onClick={() => onChange(it.value)}
           className={cn(
             'rounded-lg px-3 py-1.5 text-sm transition',

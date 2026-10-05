@@ -1,10 +1,11 @@
 import { Hono } from 'hono';
-import { targetSchema, targetUpdateSchema } from '@progressstack/shared';
-import { targets } from '../db/schema';
+import { and, asc, eq, inArray } from 'drizzle-orm';
+import { targetMilestoneSchema, targetMilestoneUpdateSchema, targetSchema, targetUpdateSchema } from '@progressstack/shared';
+import { targetMilestones, targets } from '../db/schema';
 import type { AppEnv } from '../env';
-import { registerCrud, type Ctx, type Row } from '../lib/crud';
+import { getOwned, registerCrud, type Ctx, type Row } from '../lib/crud';
 import { daysBetween, paddedEpochRange, todayIn } from '../lib/dates';
-import { assertOrdered } from '../lib/http';
+import { assertOrdered, chunk, defined, newId, notFound, now, validate } from '../lib/http';
 
 export const targetRoutes = new Hono<AppEnv>();
 
@@ -64,16 +65,83 @@ export function deriveTargetStatus(t: Row, current: number, today: string): stri
   return current / t.targetValue < elapsed - 0.25 ? 'behind' : 'in_progress';
 }
 
-export async function withTargetProgress(c: Ctx, rows: Row[]): Promise<Row[]> {
+export async function withTargetProgress(c: Ctx, rows: Row[], includeMilestones = false): Promise<Row[]> {
   const today = todayIn(c.get('tz'));
+  const milestoneMap = new Map<string, Row[]>();
+  if (includeMilestones) {
+    for (const part of chunk(rows.map((r) => r.id))) {
+      if (!part.length) continue;
+      const ms = await c
+        .get('db')
+        .select()
+        .from(targetMilestones)
+        .where(inArray(targetMilestones.targetId, part))
+        .orderBy(asc(targetMilestones.sortOrder), asc(targetMilestones.title));
+      for (const m of ms) milestoneMap.set(m.targetId, [...(milestoneMap.get(m.targetId) ?? []), m]);
+    }
+  }
   return Promise.all(
     rows.map(async (t) => {
       const auto = t.autoTrack ? await autoValue(c, t) : null;
       const current = auto ?? t.currentValue ?? 0;
-      return { ...t, currentValue: current, storedStatus: t.status, status: deriveTargetStatus(t, current, today) };
+      return {
+        ...t,
+        currentValue: current,
+        storedStatus: t.status,
+        status: deriveTargetStatus(t, current, today),
+        ...(includeMilestones ? { milestones: milestoneMap.get(t.id) ?? [] } : {}),
+      };
     }),
   );
 }
+
+async function ownedMilestone(c: Ctx, id: string) {
+  const [row] = await c
+    .get('db')
+    .select({ milestone: targetMilestones })
+    .from(targetMilestones)
+    .innerJoin(targets, eq(targets.id, targetMilestones.targetId))
+    .where(and(eq(targetMilestones.id, id), eq(targets.userId, c.get('userId'))));
+  if (!row) throw notFound('Milestone');
+  return row.milestone;
+}
+
+targetRoutes.post('/:id/milestones', validate('json', targetMilestoneSchema), async (c) => {
+  const target = await getOwned(c, targets, c.req.param('id'), 'target');
+  const data = c.req.valid('json');
+  const [row] = await c
+    .get('db')
+    .insert(targetMilestones)
+    .values({
+      id: newId(),
+      targetId: target.id,
+      title: data.title,
+      done: data.done ?? false,
+      sortOrder: data.sortOrder ?? 0,
+      createdAt: now(),
+    })
+    .returning();
+  return c.json(row, 201);
+});
+
+targetRoutes.patch('/milestones/:mid', validate('json', targetMilestoneUpdateSchema), async (c) => {
+  const m = await ownedMilestone(c, c.req.param('mid'));
+  const raw = defined(c.req.valid('json'));
+  const data = Object.fromEntries(Object.entries(raw).filter(([, v]) => v !== null)) as {
+    title?: string;
+    done?: boolean;
+    sortOrder?: number;
+  };
+  if (!Object.keys(data).length) return c.json(m);
+  const [row] = await c.get('db').update(targetMilestones).set(data).where(eq(targetMilestones.id, m.id)).returning();
+  return c.json(row);
+});
+
+targetRoutes.delete('/milestones/:mid', async (c) => {
+  const m = await ownedMilestone(c, c.req.param('mid'));
+  await c.get('db').delete(targetMilestones).where(eq(targetMilestones.id, m.id));
+  return c.json({ ok: true });
+});
 
 registerCrud(targetRoutes, {
   table: targets,
@@ -96,5 +164,5 @@ registerCrud(targetRoutes, {
     assertOrdered({ ...existing, ...data }, 'startDate', 'targetDate', 'Target date must be on or after the start date');
     return data;
   },
-  enrich: withTargetProgress,
+  enrich: (c, rows) => withTargetProgress(c, rows, true),
 });

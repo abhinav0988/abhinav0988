@@ -181,6 +181,15 @@ export interface DailyLog extends Owned, Tagged {
   important: boolean;
 }
 
+export interface TargetMilestone {
+  id: string;
+  targetId: string;
+  title: string;
+  done: boolean;
+  sortOrder: number;
+  createdAt: number;
+}
+
 export interface Target extends Owned, Tagged {
   title: string;
   description: string | null;
@@ -195,6 +204,7 @@ export interface Target extends Owned, Tagged {
   status: string;
   autoTrack: boolean;
   notes: string | null;
+  milestones?: TargetMilestone[];
 }
 
 export interface Task extends Owned {
@@ -305,6 +315,7 @@ export interface CodeChangeFile {
   additions: number | null;
   deletions: number | null;
   note: string | null;
+  changeKind: 'added' | 'modified' | 'deleted' | null;
 }
 
 export interface CodeChange {
@@ -348,11 +359,15 @@ export interface JournalEntry extends Owned, Tagged {
 export interface WeakPoint extends Owned {
   title: string;
   description: string | null;
+  actionPlan: string | null;
   progress: number;
   status: string;
   priority: string | null;
   targetDate: string | null;
   lastPracticedAt: number | null;
+  journalEntryId: string | null;
+  resourceId: string | null;
+  taskId: string | null;
   /** Progress points gained over the last 30 days, from the history log; null without history. */
   improvement30d: number | null;
 }

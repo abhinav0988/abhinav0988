@@ -76,6 +76,7 @@ export type CalendarItemType = (typeof CALENDAR_FILTER_TYPES)[number];
 export const ENVIRONMENTS = ['dev', 'uat', 'prod'] as const;
 export const CODE_CHANGE_TYPES = ['feature', 'bug', 'chore', 'refactor'] as const;
 export const CODE_CHANGE_STATUSES = ['in_progress', 'in_review', 'completed', 'deployed'] as const;
+export const FILE_CHANGE_KINDS = ['added', 'modified', 'deleted'] as const;
 
 export const JOURNAL_CATEGORIES = [
   'work',

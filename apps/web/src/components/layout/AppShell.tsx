@@ -10,6 +10,7 @@ import { timeAgo } from '@/lib/format';
 import { useAuth } from '@/features/auth/AuthProvider';
 import { BrandMark } from '@/features/auth/AuthPages';
 import { UserAvatar } from '@/components/shared/badges';
+import { OfflineBanner } from '@/components/shared/QueryState';
 import { Button } from '@/components/ui/button';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/misc';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/overlay';
@@ -147,7 +148,7 @@ function Notifications() {
           )}
         </button>
       </PopoverTrigger>
-      <PopoverContent className="w-96 p-0">
+            <PopoverContent className="w-[min(24rem,calc(100vw-1.5rem))] p-0">
         <div className="flex items-center justify-between border-b px-4 py-3">
           <span className="font-semibold">Notifications</span>
           <Button variant="link" size="sm" onClick={() => markAll.mutate()}>
@@ -254,6 +255,7 @@ export function AppShell() {
       )}
       <div className="relative flex min-w-0 flex-1 flex-col overflow-hidden bg-gradient-to-br from-[#f3f4ff] via-background to-[#f4efff] dark:from-background dark:via-background dark:to-background">
         <Topbar onMenu={() => setMobileOpen(true)} onSearch={() => setSearchOpen(true)} />
+        <OfflineBanner />
         <main className="scrollbar-thin flex-1 overflow-y-auto px-4 pt-2 pb-6 md:px-6">
           <div className="mx-auto max-w-[1500px]">
             <Outlet />

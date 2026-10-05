@@ -42,6 +42,8 @@ export interface CrudOptions {
   enrich?: (c: Ctx, rows: Row[]) => Promise<Row[]>;
   afterCreate?: (c: Ctx, row: Row, input: Record<string, unknown>) => Promise<void>;
   afterUpdate?: (c: Ctx, row: Row, existing: Row, input: Record<string, unknown>) => Promise<void>;
+  /** Runs before the row is deleted (cascades have not run yet). */
+  beforeDelete?: (c: Ctx, existing: Row) => Promise<void>;
 }
 
 const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -168,6 +170,7 @@ export function registerCrud(router: Hono<AppEnv>, o: CrudOptions) {
     const userId = c.get('userId');
     const existing = await getOwned(c, t, c.req.param('id'), o.noun);
     const [full] = o.enrich ? await o.enrich(c, [existing]) : [existing];
+    if (o.beforeDelete) await o.beforeDelete(c, existing);
     await db.delete(t).where(and(eq(t.id, existing.id), eq(t.userId, userId)));
     if (o.taggable) await clearTags(db, o.entityType, existing.id);
     if (o.searchBody) await removeFromIndex(c.env.DB, o.entityType, existing.id);

@@ -9,13 +9,18 @@ import { Card, EmptyState, PillTabs, Progress, Skeleton } from '@/components/ui/
 import { StatusBadge } from '@/components/shared/badges';
 import { useConfirm } from '@/components/shared/confirm';
 import { FormSheet, formDefaults, type FieldDef } from '@/components/shared/FormSheet';
+import { QueryError } from '@/components/shared/QueryState';
 import { PageHeader, StatCard } from '@/components/shared/StatCard';
 
 const FIELDS: FieldDef[] = [
   { name: 'title', label: 'Weak Point', required: true, placeholder: 'e.g. Kafka consumer group rebalancing' },
   { name: 'status', label: 'Status', type: 'select', required: true, options: toOptions(WEAK_POINT_STATUSES), span: 1 },
   { name: 'progress', label: 'Progress %', type: 'number', step: '5', span: 1 },
-  { name: 'description', label: 'Plan / Notes', type: 'textarea', rows: 4, placeholder: 'Why is this weak and how will you improve it?', optional: true },
+  { name: 'description', label: 'Notes', type: 'textarea', rows: 3, placeholder: 'Why is this weak?', optional: true },
+  { name: 'actionPlan', label: 'Action Plan', type: 'textarea', rows: 3, placeholder: 'Concrete steps to close this gap', optional: true },
+  { name: 'journalEntryId', label: 'Linked Journal Entry ID', optional: true, placeholder: 'Optional journal entry id' },
+  { name: 'resourceId', label: 'Linked Resource ID', optional: true, placeholder: 'Optional resource id' },
+  { name: 'taskId', label: 'Linked Task ID', optional: true, placeholder: 'Optional task id' },
 ];
 
 const barColor = (p: number) => (p >= 70 ? 'bg-emerald-500' : p >= 40 ? 'bg-amber-500' : 'bg-red-500');
@@ -32,7 +37,7 @@ export function WeakPointsPage() {
   const { creating, setCreating } = useUrlDrawer();
   const [tab, setTab] = useState('');
   const [editing, setEditing] = useState<WeakPoint | null>(null);
-  const { data, isLoading } = weakPointsApi.useList({ limit: 200 });
+  const { data, isLoading, isError, error, refetch } = weakPointsApi.useList({ limit: 200 });
   const save = weakPointsApi.useSave({ silent: true });
   const saveForm = weakPointsApi.useSave();
   const remove = weakPointsApi.useRemove();
@@ -71,7 +76,9 @@ export function WeakPointsPage() {
         items={[{ value: '', label: 'All', count: all.length }, ...WEAK_POINT_STATUSES.map((s) => ({ value: s, label: labelOf(s), count: count(s) }))]}
       />
 
-      {isLoading ? (
+      {isError ? (
+        <QueryError error={error} onRetry={() => refetch()} />
+      ) : isLoading ? (
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           {Array.from({ length: 3 }).map((_, i) => (
             <Skeleton key={i} className="h-40" />
@@ -92,7 +99,8 @@ export function WeakPointsPage() {
                   </Button>
                 </div>
               </div>
-              {w.description && <p className="line-clamp-3 text-sm whitespace-pre-wrap text-muted-foreground">{w.description}</p>}
+              {w.description && <p className="line-clamp-2 text-sm whitespace-pre-wrap text-muted-foreground">{w.description}</p>}
+              {w.actionPlan && <p className="line-clamp-2 text-sm whitespace-pre-wrap text-muted-foreground">Plan: {w.actionPlan}</p>}
               <div className="mt-auto">
                 <div className="mb-1.5 flex items-center justify-between text-sm">
                   <StatusBadge value={w.status} />
@@ -138,7 +146,16 @@ export function WeakPointsPage() {
         icon={<TriangleAlert />}
         schema={weakPointSchema}
         fields={FIELDS}
-        defaultValues={formDefaults(editing, { title: '', status: 'not_started', progress: 0, description: '' })}
+        defaultValues={formDefaults(editing, {
+          title: '',
+          status: 'not_started',
+          progress: 0,
+          description: '',
+          actionPlan: '',
+          journalEntryId: '',
+          resourceId: '',
+          taskId: '',
+        })}
         loading={saveForm.isPending}
         submitLabel={editing ? 'Save Changes' : 'Add Weak Point'}
         onSubmit={async (data) => {

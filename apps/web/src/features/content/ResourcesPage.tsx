@@ -38,6 +38,7 @@ import { Sheet } from '@/components/ui/overlay';
 import { StatusBadge, TagList } from '@/components/shared/badges';
 import { useConfirm } from '@/components/shared/confirm';
 import { FormSheet, formDefaults, type FieldDef } from '@/components/shared/FormSheet';
+import { QueryError } from '@/components/shared/QueryState';
 import { PageHeader } from '@/components/shared/StatCard';
 
 const CATEGORY_META: Record<string, { icon: LucideIcon; tone: string }> = {
@@ -311,7 +312,7 @@ export function ResourcesPage() {
   const [view, setView] = useState('');
   const [q, setQ] = useState('');
   const [editing, setEditing] = useState<Resource | null>(null);
-  const { data, isLoading } = resourcesApi.useList({
+  const { data, isLoading, isError, error, refetch } = resourcesApi.useList({
     type,
     category,
     q,
@@ -382,7 +383,9 @@ export function ResourcesPage() {
         </div>
       </div>
 
-      {isLoading ? (
+      {isError ? (
+        <QueryError error={error} onRetry={() => refetch()} />
+      ) : isLoading ? (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
           {Array.from({ length: 8 }).map((_, i) => (
             <Skeleton key={i} className="h-56" />

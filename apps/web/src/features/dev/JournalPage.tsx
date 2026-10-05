@@ -18,6 +18,7 @@ import { DonutChart } from '@/components/shared/charts';
 import { useConfirm } from '@/components/shared/confirm';
 import { FormSheet, formDefaults, type FieldDef } from '@/components/shared/FormSheet';
 import { MiniCalendar } from '@/components/shared/MiniCalendar';
+import { QueryError } from '@/components/shared/QueryState';
 import { PageHeader } from '@/components/shared/StatCard';
 
 const MOOD_EMOJI: Record<string, string> = { great: '🤩', good: '🙂', okay: '😐', low: '😕', bad: '😞' };
@@ -212,7 +213,7 @@ export function JournalPage() {
   const [q, setQ] = useState('');
   const [editing, setEditing] = useState<JournalEntry | null>(null);
   const searching = q.trim().length > 0;
-  const { data, isLoading } = journalApi.useList({ entryDate: searching ? undefined : date, category, q, limit: 100 });
+  const { data, isLoading, isError, error, refetch } = journalApi.useList({ entryDate: searching ? undefined : date, category, q, limit: 100 });
   const remove = journalApi.useRemove();
 
   const monthFrom = format(startOfMonth(parseISO(date)), 'yyyy-MM-dd');
@@ -283,7 +284,9 @@ export function JournalPage() {
           </div>
 
           {searching && <p className="text-sm text-muted-foreground">Showing search results across all dates.</p>}
-          {isLoading ? (
+          {isError ? (
+            <QueryError error={error} onRetry={() => refetch()} />
+          ) : isLoading ? (
             <Skeleton className="h-48" />
           ) : data?.items.length ? (
             data.items.map((e) => (

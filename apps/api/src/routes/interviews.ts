@@ -142,4 +142,9 @@ registerCrud(interviewRoutes, {
   async afterCreate(c, row) {
     await advanceApplication(c, row);
   },
+  async afterUpdate(c, row, existing) {
+    if (row.round !== existing.round || row.applicationId !== existing.applicationId) {
+      await advanceApplication(c, row);
+    }
+  },
 });

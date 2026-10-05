@@ -154,6 +154,7 @@ export function FormSheet({
   submitLabel = 'Save',
   loading,
   extraFooter,
+  children,
   className,
 }: {
   open: boolean;
@@ -168,6 +169,7 @@ export function FormSheet({
   submitLabel?: string;
   loading?: boolean;
   extraFooter?: ReactNode;
+  children?: ReactNode;
   /** Optional width/layout override for a context-specific drawer. */
   className?: string;
 }) {
@@ -192,7 +194,11 @@ export function FormSheet({
       }
       className={className}
     >
-      {open && <EntityForm id={id} schema={schema} fields={fields} defaultValues={defaultValues} onSubmit={onSubmit} />}
+      {open && (
+        <EntityForm id={id} schema={schema} fields={fields} defaultValues={defaultValues} onSubmit={onSubmit}>
+          {children}
+        </EntityForm>
+      )}
     </Sheet>
   );
 }
