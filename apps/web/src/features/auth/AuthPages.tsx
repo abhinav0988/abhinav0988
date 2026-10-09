@@ -1,8 +1,8 @@
 import { useState, type ReactNode } from 'react';
-import { Link, Navigate, useNavigate, useSearchParams } from 'react-router';
+import { Link, Navigate, useNavigate } from 'react-router';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { useQuery } from '@tanstack/react-query';
 import { z } from 'zod';
 import {
   ArrowRight,
@@ -21,7 +21,7 @@ import {
   Target,
   User,
 } from 'lucide-react';
-import { forgotPasswordSchema, loginSchema, resetPasswordSchema, signupSchema } from '@progressstack/shared';
+import { forgotPasswordSchema, loginSchema, signupSchema } from '@progressstack/shared';
 import { ApiError, api } from '@/lib/api';
 import { toast } from 'sonner';
 import '@fontsource/caveat/latin-600.css';
@@ -196,7 +196,7 @@ function AuthInput({
   );
 }
 
-type AuthCapabilities = { google: boolean; github: boolean; passwordReset: boolean };
+type AuthCapabilities = { google: boolean; github: boolean };
 
 function useAuthCapabilities() {
   return useQuery({
@@ -364,111 +364,48 @@ export function LoginPage() {
   );
 }
 
-export function ForgotPasswordPage() {
-  const { data: caps } = useAuthCapabilities();
-  const [serverError, setServerError] = useState<string | null>(null);
-  const [done, setDone] = useState(false);
-  const [devUrl, setDevUrl] = useState<string | null>(null);
-  const { register, handleSubmit, formState } = useForm<z.infer<typeof forgotPasswordSchema>>({
-    resolver: zodResolver(forgotPasswordSchema),
-    defaultValues: { email: '' },
-  });
-
-  const onSubmit = handleSubmit(async (values) => {
-    setServerError(null);
-    try {
-      const res = await api.post<{ ok: boolean; message: string; resetUrl?: string }>('/auth/forgot-password', values);
-      setDone(true);
-      setDevUrl(res.resetUrl ?? null);
-      toast.success(res.message);
-    } catch (e) {
-      setServerError(e instanceof ApiError ? e.message : 'Something went wrong');
-    }
-  });
-
-  return (
-    <AuthLayout footer={{ prompt: 'Remembered it?', to: '/login', action: 'Back to login' }}>
-      <CardTitle title="Forgot password" subtitle="We'll send a reset link if password reset is enabled for this account" />
-      {caps && !caps.passwordReset ? (
-        <div className="space-y-3 text-sm text-muted-foreground">
-          <p>Password reset by email is not configured on this server.</p>
-          <p>Sign in with Google or GitHub if linked, or ask the admin to set <code className="text-xs">RESEND_API_KEY</code>.</p>
-          <Link to="/login" className="inline-flex h-10 w-full items-center justify-center rounded-xl border text-sm font-medium hover:bg-muted">
-            Back to login
-          </Link>
-        </div>
-      ) : done ? (
-        <div className="space-y-3 text-sm">
-          <p className="text-muted-foreground">If an account with that email can reset its password, instructions were sent.</p>
-          {devUrl && (
-            <p className="rounded-xl border bg-muted/40 p-3 text-xs break-all">
-              Dev reset link:{' '}
-              <Link className="text-primary underline" to={devUrl.replace(/^https?:\/\/[^/]+/, '')}>
-                {devUrl}
-              </Link>
-            </p>
-          )}
-          <Link to="/login" className="inline-flex h-10 w-full items-center justify-center rounded-xl bg-primary text-sm font-medium text-primary-foreground hover:opacity-90">
-            Back to login
-          </Link>
-        </div>
-      ) : (
-        <form onSubmit={onSubmit} className="space-y-4">
-          <AuthInput icon={<Mail />} label="Email Address" type="email" placeholder="Enter your email address" error={formState.errors.email?.message} {...register('email')} />
-          {serverError && <p className="text-sm text-destructive">{serverError}</p>}
-          <Button type="submit" variant="gradient" size="lg" className="w-full" loading={formState.isSubmitting}>
-            Send reset link <ArrowRight />
-          </Button>
-        </form>
-      )}
-    </AuthLayout>
-  );
-}
-
-const resetFormSchema = resetPasswordSchema
-  .omit({ token: true })
+const forgotFormSchema = forgotPasswordSchema
   .extend({ confirm: z.string() })
   .refine((v) => v.newPassword === v.confirm, { message: 'Passwords do not match', path: ['confirm'] });
 
-export function ResetPasswordPage() {
-  const [params] = useSearchParams();
-  const token = params.get('token') ?? '';
+export function ForgotPasswordPage() {
   const navigate = useNavigate();
-  const qc = useQueryClient();
   const [serverError, setServerError] = useState<string | null>(null);
-  const { register, handleSubmit, formState } = useForm<z.infer<typeof resetFormSchema>>({
-    resolver: zodResolver(resetFormSchema),
-    defaultValues: { newPassword: '', confirm: '' },
+  const { register, handleSubmit, watch, formState } = useForm<z.infer<typeof forgotFormSchema>>({
+    resolver: zodResolver(forgotFormSchema),
+    defaultValues: { email: '', newPassword: '', confirm: '' },
   });
+  const password = watch('newPassword') ?? '';
+  const rules = [
+    { ok: password.length >= 6, label: 'At least 6 characters' },
+    { ok: /\d/.test(password), label: 'Include a number' },
+    { ok: /[^A-Za-z0-9]/.test(password), label: 'Include a special character (e.g. @, #, $)' },
+  ];
 
-  if (!token) {
-    return (
-      <AuthLayout footer={{ prompt: 'Need a new link?', to: '/forgot-password', action: 'Request reset' }}>
-        <CardTitle title="Invalid link" subtitle="This password reset link is missing a token" />
-        <Link to="/forgot-password" className="inline-flex h-10 w-full items-center justify-center rounded-xl border text-sm font-medium hover:bg-muted">
-          Request a new link
-        </Link>
-      </AuthLayout>
-    );
-  }
-
-  const onSubmit = handleSubmit(async (values) => {
+  const onSubmit = handleSubmit(async ({ email, newPassword }) => {
     setServerError(null);
     try {
-      await api.post('/auth/reset-password', { token, newPassword: values.newPassword });
-      await qc.invalidateQueries({ queryKey: ['me'] });
-      toast.success('Password updated. You are signed in.');
-      navigate('/');
+      const res = await api.post<{ ok: boolean; message: string }>('/auth/forgot-password', { email, newPassword });
+      toast.success(res.message);
+      navigate('/login');
     } catch (e) {
-      setServerError(e instanceof ApiError ? e.message : 'Something went wrong');
+      setServerError(e instanceof ApiError ? (e.status === 404 ? 'No account found with this email.' : e.message) : 'Something went wrong');
     }
   });
 
   return (
     <AuthLayout footer={{ prompt: 'Remembered it?', to: '/login', action: 'Back to login' }}>
-      <CardTitle title="Choose a new password" subtitle="This link expires one hour after it was created" />
-      <form onSubmit={onSubmit} className="space-y-4">
-        <AuthInput icon={<Lock />} label="New Password" type="password" placeholder="Create a new password" error={formState.errors.newPassword?.message} {...register('newPassword')} />
+      <CardTitle title="Reset password" subtitle="Enter your account email and choose a new password" />
+      <form onSubmit={onSubmit} className="space-y-3">
+        <AuthInput icon={<Mail />} label="Email Address" type="email" placeholder="Enter your email address" error={formState.errors.email?.message} {...register('email')} />
+        <AuthInput icon={<Lock />} label="New Password" type="password" placeholder="Create a new password" {...register('newPassword')} />
+        <ul className="space-y-0.5 pl-1 text-xs">
+          {rules.map((r) => (
+            <li key={r.label} className={cn('flex items-center gap-1.5', r.ok ? 'text-emerald-600 dark:text-emerald-400' : 'text-muted-foreground')}>
+              <Check className="size-3.5" /> {r.label}
+            </li>
+          ))}
+        </ul>
         <AuthInput icon={<Lock />} label="Confirm Password" type="password" placeholder="Confirm your new password" error={formState.errors.confirm?.message} {...register('confirm')} />
         {serverError && <p className="text-sm text-destructive">{serverError}</p>}
         <Button type="submit" variant="gradient" size="lg" className="w-full" loading={formState.isSubmitting}>

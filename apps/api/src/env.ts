@@ -13,12 +13,6 @@ export type Bindings = {
   GOOGLE_CLIENT_SECRET?: string;
   GITHUB_CLIENT_ID?: string;
   GITHUB_CLIENT_SECRET?: string;
-  /** When "1", forgot-password responses include `resetUrl` (tests / trusted self-host only). */
-  RETURN_RESET_TOKEN?: string;
-  /** Resend API key for password-reset email delivery. */
-  RESEND_API_KEY?: string;
-  /** From address for Resend, e.g. `ProgressStack <noreply@yourdomain.com>`. */
-  EMAIL_FROM?: string;
 };
 
 export type Variables = {

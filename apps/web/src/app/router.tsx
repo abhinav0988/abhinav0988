@@ -29,7 +29,6 @@ export const router = createBrowserRouter([
   { path: '/login', element: auth('LoginPage') },
   { path: '/signup', element: auth('SignupPage') },
   { path: '/forgot-password', element: auth('ForgotPasswordPage') },
-  { path: '/reset-password', element: auth('ResetPasswordPage') },
   {
     path: '/',
     element: <AppShell />,

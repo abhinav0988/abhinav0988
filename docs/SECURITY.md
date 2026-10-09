@@ -30,7 +30,7 @@ To reuse the limiter, add a rule to `AUTH_LIMITS` (or pass any `{ name, limit, w
 - The `ps_session` cookie holds a random 256-bit token. D1 stores only its SHA-256 hash. The cookie is `HttpOnly` and `SameSite=Lax`, and also `Secure` on https.
 - "Remember me" sessions slide toward a 30-day expiry (`SESSION_TTL_DAYS`). Other sessions end with the browser and, at the latest, after 24 hours on the server.
 - No session lives longer than 90 days from creation (`SESSION_MAX_AGE_MS`), however often it slides. Expired sessions are deleted when they're presented and by the hourly cron.
-- After a password change or an email change, every session of the user is revoked and the current device gets a new session (`rotateSessions`). Password **reset** via `/api/auth/reset-password` deletes all sessions for that user and creates a new one on the resetting client.
+- After a password change or an email change, every session of the user is revoked and the current device gets a new session (`rotateSessions`). Password **reset** via `/api/auth/forgot-password` (email + new password, no email verification by owner's choice, so anyone who knows an account email can reset it) deletes all sessions for that user; the user then logs in with the new password.
 - Session tokens are never logged.
 
 ## Credential changes

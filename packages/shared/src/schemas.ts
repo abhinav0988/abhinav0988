@@ -130,9 +130,6 @@ export const loginSchema = z.object({
 });
 export const forgotPasswordSchema = z.object({
   email: z.string().trim().toLowerCase().email().max(254),
-});
-export const resetPasswordSchema = z.object({
-  token: z.string().min(20).max(200),
   newPassword: passwordSchema,
 });
 export const SOCIAL_LINK_KEYS = ['linkedin', 'github', 'portfolio', 'twitter'] as const;
@@ -734,5 +731,4 @@ export const assessmentSchema = z.object({
 export type SignupInput = z.infer<typeof signupSchema>;
 export type LoginInput = z.infer<typeof loginSchema>;
 export type ForgotPasswordInput = z.infer<typeof forgotPasswordSchema>;
-export type ResetPasswordInput = z.infer<typeof resetPasswordSchema>;
 export type PreferencesInput = z.infer<typeof preferencesSchema>;

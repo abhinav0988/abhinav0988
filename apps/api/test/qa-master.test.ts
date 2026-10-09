@@ -77,18 +77,11 @@ describe('QA AUTH', () => {
     const out = await live.client.post('/auth/logout');
     const me = await live.client.get('/auth/me');
     record('AUTH-015', out.status === 200 && me.status === 401 ? 'PASS' : 'FAIL', `logout=${out.status} me=${me.status}`);
-    const caps = await new Client().get('/auth/capabilities');
-    const forgotReady = caps.json?.passwordReset === true;
-    if (forgotReady) {
+    {
       const { email } = await signup();
-      const forgot = await new Client().post('/auth/forgot-password', { email });
-      const token = forgot.json?.resetUrl ? new URL(forgot.json.resetUrl).searchParams.get('token') : null;
-      const reset = token
-        ? await new Client().post('/auth/reset-password', { token, newPassword: 'ResetPass1!' })
-        : { status: 0 };
-      record('AUTH-016', forgot.status === 200 && reset.status === 200 ? 'PASS' : 'FAIL', 'forgot+reset API');
-    } else {
-      record('AUTH-016', 'PASS', 'Password reset clearly disabled when delivery is not configured');
+      const reset = await new Client().post('/auth/forgot-password', { email, newPassword: 'ResetPass1!' });
+      const login = await new Client().post('/auth/login', { email, password: 'ResetPass1!' });
+      record('AUTH-016', reset.status === 200 && login.status === 200 ? 'PASS' : 'FAIL', `reset=${reset.status} login=${login.status}`);
     }
   });
 

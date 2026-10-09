@@ -21,7 +21,6 @@ export default defineWorkersConfig(async () => {
             bindings: {
               TEST_MIGRATIONS: migrations,
               SESSION_TTL_DAYS: '30',
-              RETURN_RESET_TOKEN: '1',
               APP_URL: 'http://localhost',
             },
           },

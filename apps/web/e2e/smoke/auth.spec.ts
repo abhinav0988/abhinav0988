@@ -29,13 +29,20 @@ test.describe('SMOKE-001 Authentication', () => {
     await page.getByRole('button', { name: /^login$/i }).click();
     await expect(page.getByText(/invalid email or password/i)).toBeVisible();
 
-    await page.goto('/forgot-password');
-    // Page is available either as reset form (when Resend configured) or honest "not configured" state
-    const formOrConfig = page
-      .getByPlaceholder('Enter your email address')
-      .or(page.getByText(/password reset by email is not configured/i))
-      .or(page.getByRole('button', { name: /send reset link/i }));
-    await expect(formOrConfig.first()).toBeVisible();
+    await page.getByRole('link', { name: /forgot password/i }).click();
+    await expect(page).toHaveURL(/\/forgot-password/);
+    await expect(page.getByText('Enter your account email and choose a new password')).toBeVisible();
+    const newPassword = 'Reset@123';
+    await page.getByPlaceholder('Enter your email address').fill(email);
+    await page.getByPlaceholder('Create a new password').fill(newPassword);
+    await page.getByPlaceholder('Confirm your new password').fill('Mismatch@1');
+    await page.getByRole('button', { name: /update password/i }).click();
+    await expect(page.getByText('Passwords do not match')).toBeVisible();
+    await page.getByPlaceholder('Confirm your new password').fill(newPassword);
+    await page.getByRole('button', { name: /update password/i }).click();
+    await expect(page).toHaveURL(/\/login/);
+    await loginViaUi(page, email, newPassword);
+    await expect(page.getByRole('heading').first()).toBeVisible();
 
     runtime.assertClean();
   });
