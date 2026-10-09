@@ -371,6 +371,16 @@ export const tasks = sqliteTable(
     done: bool('done'),
     targetId: text('target_id').references(() => targets.id, { onDelete: 'set null' }),
     studyTopicId: text('study_topic_id').references(() => studyTopics.id, { onDelete: 'set null' }),
+    /** Start of the currently running timer segment; null when not running. */
+    startedAt: integer('started_at'),
+    actualMin: integer('actual_min').notNull().default(0),
+    completedAt: integer('completed_at'),
+    /** Set only for explicit skips (status `cancel`); a plain cancel leaves it null. */
+    skipReason: text('skip_reason'),
+    missCount: integer('miss_count').notNull().default(0),
+    notes: text('notes'),
+    originalDueDate: text('original_due_date'),
+    recurrenceId: text('recurrence_id').references(() => scheduleRecurrences.id, { onDelete: 'set null' }),
     createdAt: createdAt(),
   },
   (t) => [
@@ -810,6 +820,42 @@ export const communicationEntries = sqliteTable(
   ],
 );
 
+/** A repeating schedule. Occurrences are tasks generated up to `generatedUntil`, so deleted ones are not recreated. */
+export const scheduleRecurrences = sqliteTable(
+  'schedule_recurrences',
+  {
+    id: id(),
+    userId: userId(),
+    title: text('title').notNull(),
+    category: text('category').notNull(),
+    priority: text('priority'),
+    daysOfWeek: text('days_of_week').notNull(),
+    startTime: text('start_time').notNull(),
+    durationMin: integer('duration_min').notNull(),
+    startDate: text('start_date').notNull(),
+    endDate: text('end_date'),
+    targetId: text('target_id').references(() => targets.id, { onDelete: 'set null' }),
+    studyTopicId: text('study_topic_id').references(() => studyTopics.id, { onDelete: 'set null' }),
+    notes: text('notes'),
+    active: integer('active', { mode: 'boolean' }).notNull().default(true),
+    generatedUntil: text('generated_until'),
+    createdAt: createdAt(),
+    updatedAt: updatedAt(),
+  },
+  (t) => [index('idx_recur_user').on(t.userId, t.active)],
+);
+
+export const scheduleSettings = sqliteTable('schedule_settings', {
+  userId: text('user_id')
+    .primaryKey()
+    .references(() => users.id, { onDelete: 'cascade' }),
+  autoRecover: bool('auto_recover'),
+  templates: text('templates', { mode: 'json' }).notNull(),
+  dayMap: text('day_map', { mode: 'json' }).notNull(),
+  overrides: text('overrides', { mode: 'json' }).notNull(),
+  updatedAt: updatedAt(),
+});
+
 /** A scored interview or communication attempt. Drives weak points and revision tasks. */
 export const assessmentAttempts = sqliteTable(
   'assessment_attempts',
@@ -836,4 +882,179 @@ export const assessmentAttempts = sqliteTable(
     index('idx_assessment_weak').on(t.weakPointId, t.createdAt),
     uniqueIndex('uq_assessment_dedupe').on(t.userId, t.dedupeKey),
   ],
+);
+
+// ---------- Salary Intelligence (owner-only; amounts are annual rupees) ----------
+export const salaryProfiles = sqliteTable('salary_profiles', {
+  userId: text('user_id')
+    .primaryKey()
+    .references(() => users.id, { onDelete: 'cascade' }),
+  currentCompany: text('current_company'),
+  currentTitle: text('current_title'),
+  experienceYears: real('experience_years'),
+  currentCtc: integer('current_ctc'),
+  fixedAnnual: integer('fixed_annual'),
+  variableAnnual: integer('variable_annual'),
+  annualBonus: integer('annual_bonus'),
+  otherBenefits: text('other_benefits'),
+  noticePeriodDays: integer('notice_period_days'),
+  currentLocation: text('current_location'),
+  preferredLocations: text('preferred_locations', { mode: 'json' }).$type<string[]>(),
+  preferredRoles: text('preferred_roles', { mode: 'json' }).$type<string[]>(),
+  minAcceptable: integer('min_acceptable'),
+  targetCtc: integer('target_ctc'),
+  aspirationalCtc: integer('aspirational_ctc'),
+  lastIncrementPct: real('last_increment_pct'),
+  lastIncrementDate: text('last_increment_date'),
+  expectedJoiningDate: text('expected_joining_date'),
+  monthlyDeductions: integer('monthly_deductions'),
+  /** False until the owner confirms the values; unconfirmed figures are shown as assumptions. */
+  confirmed: bool('confirmed'),
+  confirmedAt: integer('confirmed_at'),
+  updatedAt: updatedAt(),
+});
+
+/** Dated market snapshots. Never merged across salary types; stale rows are excluded from estimates. */
+export const salaryBenchmarks = sqliteTable(
+  'salary_benchmarks',
+  {
+    id: id(),
+    userId: userId(),
+    source: text('source').notNull(),
+    sourceUrl: text('source_url'),
+    retrievedDate: text('retrieved_date').notNull(),
+    periodLabel: text('period_label'),
+    salaryType: text('salary_type').notNull(),
+    role: text('role').notNull(),
+    company: text('company'),
+    companyType: text('company_type'),
+    location: text('location').notNull(),
+    experienceMin: real('experience_min'),
+    experienceMax: real('experience_max'),
+    level: text('level'),
+    specialization: text('specialization'),
+    minAnnual: integer('min_annual'),
+    medianAnnual: integer('median_annual'),
+    maxAnnual: integer('max_annual'),
+    sampleSize: integer('sample_size'),
+    confidence: text('confidence').notNull().default('low'),
+    limitations: text('limitations'),
+    notes: text('notes'),
+    createdAt: createdAt(),
+    updatedAt: updatedAt(),
+  },
+  (t) => [index('idx_bench_user').on(t.userId, t.retrievedDate)],
+);
+
+export const salaryOffers = sqliteTable(
+  'salary_offers',
+  {
+    id: id(),
+    userId: userId(),
+    applicationId: text('application_id').references(() => applications.id, { onDelete: 'set null' }),
+    company: text('company').notNull(),
+    role: text('role').notNull(),
+    location: text('location'),
+    workMode: text('work_mode'),
+    fixedAnnual: integer('fixed_annual').notNull(),
+    variableAnnual: integer('variable_annual'),
+    joiningBonus: integer('joining_bonus'),
+    joiningBonusClawback: text('joining_bonus_clawback'),
+    retentionBonus: integer('retention_bonus'),
+    retentionAfterMonths: integer('retention_after_months'),
+    equityAnnualValue: integer('equity_annual_value'),
+    equityNotes: text('equity_notes'),
+    vestingSchedule: text('vesting_schedule'),
+    benefits: text('benefits'),
+    joiningConstraints: text('joining_constraints'),
+    wlbNotes: text('wlb_notes'),
+    expiryDate: text('expiry_date'),
+    status: text('status').notNull().default('received'),
+    pros: text('pros', { mode: 'json' }).$type<string[]>(),
+    cons: text('cons', { mode: 'json' }).$type<string[]>(),
+    notes: text('notes'),
+    createdAt: createdAt(),
+    updatedAt: updatedAt(),
+  },
+  (t) => [index('idx_offers_user').on(t.userId, t.status)],
+);
+
+export const salaryNegotiations = sqliteTable(
+  'salary_negotiations',
+  {
+    id: id(),
+    userId: userId(),
+    company: text('company').notNull(),
+    applicationId: text('application_id').references(() => applications.id, { onDelete: 'set null' }),
+    offerId: text('offer_id').references(() => salaryOffers.id, { onDelete: 'set null' }),
+    recruiterName: text('recruiter_name'),
+    discussionDate: text('discussion_date').notNull(),
+    initialExpectation: integer('initial_expectation'),
+    companyBudget: integer('company_budget'),
+    firstOffer: integer('first_offer'),
+    counterOffer: integer('counter_offer'),
+    finalOffer: integer('final_offer'),
+    nextFollowUp: text('next_follow_up'),
+    followUpTaskId: text('follow_up_task_id').references(() => tasks.id, { onDelete: 'set null' }),
+    outcome: text('outcome').notNull().default('open'),
+    notes: text('notes'),
+    createdAt: createdAt(),
+    updatedAt: updatedAt(),
+  },
+  (t) => [index('idx_negotiations_user').on(t.userId, t.discussionDate)],
+);
+
+export const salaryJobPosts = sqliteTable(
+  'salary_job_posts',
+  {
+    id: id(),
+    userId: userId(),
+    company: text('company'),
+    role: text('role').notNull(),
+    url: text('url'),
+    location: text('location'),
+    retrievedDate: text('retrieved_date').notNull(),
+    salaryMin: integer('salary_min'),
+    salaryMax: integer('salary_max'),
+    salaryType: text('salary_type'),
+    description: text('description').notNull(),
+    applicationId: text('application_id').references(() => applications.id, { onDelete: 'set null' }),
+    createdAt: createdAt(),
+  },
+  (t) => [index('idx_job_posts_user').on(t.userId, t.retrievedDate)],
+);
+
+export const salaryResumes = sqliteTable(
+  'salary_resumes',
+  {
+    id: id(),
+    userId: userId(),
+    fileKey: text('file_key'),
+    fileName: text('file_name'),
+    fileSize: integer('file_size'),
+    text: text('text').notNull(),
+    analysis: text('analysis', { mode: 'json' }).notNull(),
+    createdAt: createdAt(),
+  },
+  (t) => [index('idx_resumes_user').on(t.userId, t.createdAt)],
+);
+
+export const salaryPracticeAttempts = sqliteTable(
+  'salary_practice_attempts',
+  {
+    id: id(),
+    userId: userId(),
+    scenario: text('scenario').notNull(),
+    turn: integer('turn').notNull().default(0),
+    question: text('question').notNull(),
+    answer: text('answer').notNull(),
+    clarity: integer('clarity').notNull(),
+    professionalism: integer('professionalism').notNull(),
+    strategy: integer('strategy').notNull(),
+    overall: integer('overall').notNull(),
+    feedback: text('feedback', { mode: 'json' }).notNull(),
+    assessmentId: text('assessment_id').references(() => assessmentAttempts.id, { onDelete: 'set null' }),
+    createdAt: createdAt(),
+  },
+  (t) => [index('idx_practice_user').on(t.userId, t.createdAt)],
 );

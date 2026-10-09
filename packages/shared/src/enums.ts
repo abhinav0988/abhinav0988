@@ -53,9 +53,79 @@ export const TARGET_TYPES = ['count', 'hours'] as const;
 export const TARGET_PERIODS = ['daily', 'weekly', 'monthly', 'custom'] as const;
 export const TARGET_STATUSES = ['in_progress', 'completed', 'behind', 'overdue'] as const;
 
-export const TASK_CATEGORIES = ['application', 'study', 'career', 'interview', 'personal'] as const;
+export const TASK_CATEGORIES = [
+  'application',
+  'study',
+  'career',
+  'interview',
+  'personal',
+  'dsa',
+  'system_design',
+  'communication',
+  'revision',
+  'project',
+  'exercise',
+  'office',
+] as const;
 export const TASK_STATUSES = ['pending', 'complete', 'cancel'] as const;
 export type TaskStatus = (typeof TASK_STATUSES)[number];
+
+/** Display categories on My Schedule. Derived from a task's category, or its title prefix for older tasks. */
+export const SCHEDULE_KINDS = [
+  'office',
+  'study',
+  'dsa',
+  'system_design',
+  'interview',
+  'communication',
+  'application',
+  'project',
+  'exercise',
+  'personal',
+  'revision',
+] as const;
+export type ScheduleKind = (typeof SCHEDULE_KINDS)[number];
+
+/**
+ * pending: not started and its window is still open; in_progress: timer running; paused: timer stopped with time logged;
+ * missed: window passed without start, completion, or skip. Overdue is a separate flag for open tasks dated before today.
+ */
+export const SCHEDULE_STATES = ['pending', 'in_progress', 'paused', 'completed', 'missed', 'skipped', 'cancelled'] as const;
+export type ScheduleState = (typeof SCHEDULE_STATES)[number];
+
+/** Kinds that count toward study hours and study-plan progress. */
+export const STUDY_KINDS: readonly ScheduleKind[] = ['study', 'dsa', 'system_design', 'revision', 'project', 'interview', 'communication'];
+
+const TITLE_KINDS: [RegExp, ScheduleKind][] = [
+  [/^\[dsa\b/i, 'dsa'],
+  [/^\[english\b|^\[speaking\b/i, 'communication'],
+  [/^\[mock\b/i, 'interview'],
+  [/^\[review\b|^(revise|practice|review):/i, 'revision'],
+  [/^\[build\b/i, 'project'],
+  [/^\[jobs\b/i, 'application'],
+  [/^\[life\b/i, 'personal'],
+  [/^\[study\b/i, 'study'],
+  [/system design/i, 'system_design'],
+];
+
+const CATEGORY_KINDS: Record<string, ScheduleKind> = {
+  application: 'application',
+  career: 'application',
+  study: 'study',
+  interview: 'interview',
+  personal: 'personal',
+};
+
+export function scheduleKindOf(title: string, category: string | null | undefined): ScheduleKind {
+  if (category && (SCHEDULE_KINDS as readonly string[]).includes(category) && !(category in CATEGORY_KINDS)) {
+    return category as ScheduleKind;
+  }
+  for (const [re, kind] of TITLE_KINDS) if (re.test(title)) return kind;
+  return CATEGORY_KINDS[category ?? ''] ?? 'personal';
+}
+
+export const SCHEDULE_TEMPLATE_KEYS = ['weekday', 'saturday', 'sunday', 'leave', 'interview', 'busy'] as const;
+export type ScheduleTemplateKey = (typeof SCHEDULE_TEMPLATE_KEYS)[number];
 
 export const NOTE_CATEGORIES = ['study', 'interview', 'company', 'personal', 'ideas'] as const;
 
@@ -206,6 +276,12 @@ const LABEL_OVERRIDES: Record<string, string> = {
   fr: 'French',
   de: 'German',
   pt: 'Portuguese',
+  system_design: 'System Design',
+  weekday: 'Working day',
+  saturday: 'Saturday',
+  sunday: 'Sunday',
+  leave: 'Leave / Holiday',
+  busy: 'Busy office day',
   hourly: 'Every hour',
   daily: 'Once a day',
   weekly: 'Once a week',

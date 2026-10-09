@@ -20,6 +20,8 @@ import { meRoutes } from './routes/me';
 import { studyTopicRoutes } from './routes/studyTopics';
 import { targetRoutes } from './routes/targets';
 import { assessmentRoutes } from './routes/assessments';
+import { salaryRoutes } from './routes/salary';
+import { scheduleRoutes } from './routes/schedule';
 import { taskRoutes } from './routes/tasks';
 import { runScheduled } from './scheduled';
 
@@ -62,6 +64,8 @@ api.route('/daily-logs', dailyLogRoutes);
 api.route('/targets', targetRoutes);
 api.route('/tasks', taskRoutes);
 api.route('/assessments', assessmentRoutes);
+api.route('/schedule', scheduleRoutes);
+api.route('/salary', salaryRoutes);
 api.route('/calendar-events', calendarEventRoutes);
 api.route('/calendar', calendarRoutes);
 api.route('/notes', noteRoutes);

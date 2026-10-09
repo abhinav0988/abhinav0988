@@ -5,6 +5,7 @@ import type { Ctx, Row } from './crud';
 import { getOwned } from './crud';
 import { addDays, localParts, paddedEpochRange } from './dates';
 import { newId } from './http';
+import { applyReschedule, getSettings, localNow, proposeRecovery, recoverableMissed } from './schedule';
 
 export const WEEKDAY_TASK_CAP = 6;
 export const WEEKEND_TASK_CAP = 8;
@@ -13,8 +14,6 @@ export const WEEKEND_MINUTE_CAP = 360;
 export const INTERVIEW_DAY_TASK_CAP = 2;
 export const INTERVIEW_DAY_MINUTE_CAP = 60;
 export const LOOKAHEAD_DAYS = 14;
-
-const MOVABLE = ['study', 'interview', 'application', 'career'] as const;
 
 export type ScoreBand = 'high' | 'guided' | 'standard' | 'advance';
 export type Slot = { count: number; minutes: number };
@@ -59,9 +58,15 @@ export function followUpTitle(score: number, concept: string): string {
   return `${prefix}: ${concept}`.slice(0, 200);
 }
 
-export function completionUnits(status: string | null | undefined, type: string, durationMin: number | null | undefined): number {
+/** Hours goals use timer-tracked minutes when present, otherwise the planned duration. */
+export function completionUnits(
+  status: string | null | undefined,
+  type: string,
+  durationMin: number | null | undefined,
+  actualMin?: number | null,
+): number {
   if (status !== 'complete') return 0;
-  if (type === 'hours') return Math.round(((durationMin ?? 0) / 60) * 10) / 10;
+  if (type === 'hours') return Math.round((((actualMin ?? 0) > 0 ? actualMin! : (durationMin ?? 0)) / 60) * 10) / 10;
   return 1;
 }
 
@@ -143,12 +148,12 @@ export async function syncTaskGoalProgress(c: Ctx, row: Row, existing?: Row | nu
       .all<{ id: string; type: string }>();
     for (const r of found.results) types.set(r.id, r.type);
   }
-  const units = (targetId: string | null | undefined, status?: string | null, durationMin?: number | null) =>
-    targetId && types.has(targetId) ? completionUnits(status, types.get(targetId)!, durationMin) : 0;
+  const units = (targetId: string | null | undefined, r?: Row | null) =>
+    targetId && r && types.has(targetId) ? completionUnits(r.status, types.get(targetId)!, r.durationMin, r.actualMin) : 0;
   const beforeId = existing?.targetId ?? null;
   const afterId = row.targetId ?? null;
-  const before = units(beforeId, existing?.status, existing?.durationMin);
-  const after = units(afterId, row.status, row.durationMin);
+  const before = units(beforeId, existing);
+  const after = units(afterId, row);
   if (beforeId && beforeId === afterId) {
     await applyGoalDelta(db, userId, afterId, after - before);
     return;
@@ -475,44 +480,28 @@ async function englishGoalId(db: D1Database, userId: string, kind: 'interview' |
   return rows.results.length === 1 ? rows.results[0].id : null;
 }
 
-type MissedTask = {
-  id: string;
-  priority: string | null;
-  dueDate: string;
-  durationMin: number | null;
-};
-
-/** Moves overdue study, interview, application, and career tasks onto the next day that still has room. */
+/**
+ * Moves missed study, interview, communication, and application tasks into free study-window slots.
+ * Runs only for users who turned on automatic recovery; everyone else approves proposals on My Schedule.
+ */
 export async function rescheduleMissedTasks(db: D1Database, nowMs = Date.now()) {
   const users = await db
     .prepare(
-      `SELECT u.id AS userId, COALESCE(p.timezone, 'Asia/Kolkata') AS timezone
-       FROM users u LEFT JOIN user_preferences p ON p.user_id = u.id`,
+      `SELECT s.user_id AS userId, COALESCE(p.timezone, 'Asia/Kolkata') AS timezone
+       FROM schedule_settings s LEFT JOIN user_preferences p ON p.user_id = s.user_id
+       WHERE s.auto_recover = 1`,
     )
     .all<{ userId: string; timezone: string }>();
 
   for (const user of users.results) {
     const tz = user.timezone || 'Asia/Kolkata';
-    const today = localParts(nowMs, tz).date;
-    const horizon = addDays(today, LOOKAHEAD_DAYS);
-    const missed = await db
-      .prepare(
-        `SELECT id, priority, due_date AS dueDate, duration_min AS durationMin
-         FROM tasks
-         WHERE user_id = ? AND status = 'pending' AND due_date < ? AND category IN (${MOVABLE.map(() => '?').join(',')})
-         ORDER BY CASE priority WHEN 'high' THEN 0 WHEN 'medium' THEN 1 WHEN 'low' THEN 2 ELSE 3 END, due_date`,
-      )
-      .bind(user.userId, today, ...MOVABLE)
-      .all<MissedTask>();
-    if (!missed.results.length) continue;
-
-    const slots = await loadSlots(db, user.userId, today, horizon);
-    const busy = await interviewDates(db, user.userId, tz, today, horizon);
-    for (const task of missed.results) {
-      const duration = task.durationMin ?? 30;
-      const date = place(slots, busy, today, duration);
-      if (!date || date === task.dueDate) continue;
-      await db.prepare(`UPDATE tasks SET due_date = ? WHERE id = ? AND user_id = ? AND status = 'pending'`).bind(date, task.id, user.userId).run();
+    const now = localNow(tz, nowMs);
+    const missed = await recoverableMissed(db, user.userId, now);
+    if (!missed.length) continue;
+    const settings = await getSettings(db, user.userId);
+    const proposals = await proposeRecovery(db, user.userId, tz, settings, missed, { nowMs });
+    for (const p of proposals) {
+      if (p.date) await applyReschedule(db, user.userId, p.taskId, p.date, p.time, true);
     }
   }
 }

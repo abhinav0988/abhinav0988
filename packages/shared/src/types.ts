@@ -218,6 +218,14 @@ export interface Task extends Owned {
   done: boolean;
   targetId: string | null;
   studyTopicId: string | null;
+  startedAt?: number | null;
+  actualMin?: number;
+  completedAt?: number | null;
+  skipReason?: string | null;
+  missCount?: number;
+  notes?: string | null;
+  recurrenceId?: string | null;
+  originalDueDate?: string | null;
 }
 
 export interface CalendarEventRow extends Owned {

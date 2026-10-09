@@ -5,6 +5,7 @@ import type { AppEnv } from '../env';
 import { logActivity } from '../lib/activity';
 import { getOwned, registerCrud, type Row } from '../lib/crud';
 import { syncTaskGoalProgress } from '../lib/learningLoop';
+import { elapsedMin } from '../lib/schedule';
 
 function syncTaskStatus(data: Row, isCreate: boolean, existing?: Row): Row {
   const d = { ...data };
@@ -45,6 +46,21 @@ registerCrud(taskRoutes, {
   titleOf: (r) => r.title,
   async prepare(c, data, existing) {
     const d = syncTaskStatus(data as Row, !existing, existing);
+    const wasComplete = existing?.status === 'complete';
+    if (d.status === 'complete' && !wasComplete) {
+      d.completedAt = Date.now();
+      if (existing?.startedAt) {
+        d.actualMin = (existing.actualMin ?? 0) + elapsedMin(existing.startedAt);
+        d.startedAt = null;
+      }
+    } else if (d.status && d.status !== 'complete' && wasComplete) {
+      d.completedAt = null;
+    }
+    if (d.status === 'pending' && existing?.skipReason) d.skipReason = null;
+    if (d.status === 'cancel' && existing?.startedAt) {
+      d.actualMin = (existing.actualMin ?? 0) + elapsedMin(existing.startedAt);
+      d.startedAt = null;
+    }
     if (d.targetId) await getOwned(c, targets, d.targetId, 'target');
     if (d.studyTopicId) await getOwned(c, studyTopics, d.studyTopicId, 'study topic');
     return d;

@@ -17,6 +17,7 @@ export const ROUTES = [
   '/companies',
   '/applications',
   '/interviews',
+  '/salary-intelligence',
   '/study-plan',
   '/daily-log',
   '/targets',

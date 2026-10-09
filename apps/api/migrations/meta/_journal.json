@@ -78,6 +78,20 @@
       "when": 1791300000000,
       "tag": "0010_learning_loop",
       "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "6",
+      "when": 1791400000000,
+      "tag": "0011_my_schedule",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "6",
+      "when": 1791500000000,
+      "tag": "0012_salary_intelligence",
+      "breakpoints": true
     }
   ]
 }

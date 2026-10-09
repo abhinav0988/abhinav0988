@@ -28,7 +28,7 @@ export function ConfirmProvider({ children }: { children: ReactNode }) {
       <Dialog open={Boolean(opts)} onOpenChange={(o) => !o && close(false)}>
         {opts && (
           <DialogContent title={opts.title ?? 'Are you sure?'} icon={<AlertTriangle />} className="max-w-md">
-            <p className="text-sm text-muted-foreground">{opts.message}</p>
+            <p className="text-sm whitespace-pre-line text-muted-foreground">{opts.message}</p>
             <div className="mt-6 flex justify-end gap-2">
               <Button variant="outline" onClick={() => close(false)}>
                 Cancel

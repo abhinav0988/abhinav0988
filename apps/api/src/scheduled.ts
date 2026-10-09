@@ -2,6 +2,7 @@ import type { Bindings } from './env';
 import { addDays } from './lib/dates';
 import { rescheduleMissedTasks } from './lib/learningLoop';
 import { allowsByFrequency, inQuietHours } from './lib/quietHours';
+import { extendRecurrences, scheduleReminders } from './lib/scheduleJobs';
 
 /** Keys of `user_preferences.notification_settings`; a missing key means enabled. */
 export const NOTIFICATION_KINDS = ['interviewReminders', 'followUpReminders', 'targetAlerts', 'taskReminders'] as const;
@@ -29,7 +30,9 @@ type PrefRow = {
  */
 export async function runScheduled(env: Bindings, nowMs = Date.now()) {
   const DB = env.DB;
+  await extendRecurrences(DB, nowMs);
   await rescheduleMissedTasks(DB, nowMs);
+  await scheduleReminders(DB, nowMs);
   const today = new Date(nowMs).toISOString().slice(0, 10);
   const tomorrow = addDays(today, 1);
   const insert = `INSERT OR IGNORE INTO notifications (id, user_id, kind, title, link, dedupe_key, created_at)`;

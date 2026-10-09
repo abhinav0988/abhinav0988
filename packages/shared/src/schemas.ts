@@ -21,6 +21,7 @@ import {
   PARTS_OF_SPEECH,
   PRACTICE_METHODS,
   REVIEW_FREQUENCIES,
+  SCHEDULE_TEMPLATE_KEYS,
   SIDEBAR_STYLES,
   SKILL_LEVELS,
   TIME_FORMATS,
@@ -339,8 +340,95 @@ export const taskSchema = z.object({
   done: z.boolean().optional(),
   targetId: optId(),
   studyTopicId: optId(),
+  notes: optStr(2000),
 });
 export const taskUpdateSchema = taskSchema.partial();
+
+// ---------- My Schedule ----------
+export const SCHEDULE_ACTIONS = ['start', 'pause', 'resume', 'complete', 'skip', 'cancel', 'reopen', 'reschedule', 'notes'] as const;
+export const scheduleActionSchema = z
+  .object({
+    action: z.enum(SCHEDULE_ACTIONS),
+    date: optDate(),
+    time: optTime(),
+    reason: optStr(500),
+    notes: optStr(2000),
+  })
+  .superRefine((v, ctx) => {
+    if (v.action === 'reschedule' && !v.date) ctx.addIssue({ code: z.ZodIssueCode.custom, message: 'Pick a new date', path: ['date'] });
+    if (v.action === 'skip' && !v.reason) ctx.addIssue({ code: z.ZodIssueCode.custom, message: 'Give a reason for skipping', path: ['reason'] });
+  });
+
+export const recoveryApplySchema = z.object({
+  items: z
+    .array(z.object({ taskId: z.string().min(1).max(64), date: dateStr(), time: optTime() }))
+    .min(1)
+    .max(100),
+});
+
+export const recoveryQuerySchema = z.object({ weekendOnly: z.enum(['0', '1']).optional() });
+
+export const conflictCheckSchema = z.object({
+  date: dateStr(),
+  time: timeStr(),
+  durationMin: z.coerce.number().int().min(1).max(1440).default(30),
+  excludeTaskId: optId(),
+});
+
+const daysOfWeek = z.array(z.number().int().min(0).max(6)).min(1).max(7);
+const recurrenceFields = z.object({
+  title: z.string().trim().min(1, 'Title is required').max(200),
+  category: z.enum(TASK_CATEGORIES),
+  priority: optEnum(PRIORITIES),
+  daysOfWeek,
+  startTime: timeStr(),
+  durationMin: z.coerce.number().int().min(5).max(720),
+  startDate: dateStr(),
+  endDate: optDate(),
+  targetId: optId(),
+  studyTopicId: optId(),
+  notes: optStr(2000),
+  active: z.boolean().optional(),
+});
+const recurrenceRange = orderedRange('startDate', 'endDate', 'End date must be on or after the start date');
+export const recurrenceSchema = recurrenceFields.superRefine(recurrenceRange);
+export const recurrenceUpdateSchema = recurrenceFields.partial().superRefine(recurrenceRange);
+
+const optClock = () => z.preprocess(emptyToNull, timeStr().nullable());
+export const scheduleTemplateSchema = z
+  .object({
+    workStart: optClock(),
+    workEnd: optClock(),
+    commuteMin: z.coerce.number().int().min(0).max(240),
+    studyStart: timeStr(),
+    studyEnd: timeStr(),
+    maxTasks: z.coerce.number().int().min(1).max(30),
+    studyTargetMin: z.coerce.number().int().min(0).max(1440),
+    blocks: z.array(z.object({ start: timeStr(), end: timeStr(), label: z.string().trim().min(1).max(60) })).max(10),
+  })
+  .superRefine((v, ctx) => {
+    if (v.studyStart >= v.studyEnd) ctx.addIssue({ code: z.ZodIssueCode.custom, message: 'Study window must end after it starts', path: ['studyEnd'] });
+    if ((v.workStart == null) !== (v.workEnd == null)) {
+      ctx.addIssue({ code: z.ZodIssueCode.custom, message: 'Set both work start and end, or neither', path: ['workEnd'] });
+    }
+    if (v.workStart && v.workEnd && v.workStart >= v.workEnd) {
+      ctx.addIssue({ code: z.ZodIssueCode.custom, message: 'Work must end after it starts', path: ['workEnd'] });
+    }
+  });
+
+const templateKey = z.enum(SCHEDULE_TEMPLATE_KEYS);
+export const scheduleSettingsSchema = z.object({
+  autoRecover: z.boolean(),
+  templates: z.object(
+    Object.fromEntries(SCHEDULE_TEMPLATE_KEYS.map((k) => [k, scheduleTemplateSchema])) as Record<
+      (typeof SCHEDULE_TEMPLATE_KEYS)[number],
+      typeof scheduleTemplateSchema
+    >,
+  ),
+  /** Index 0 = Sunday … 6 = Saturday. */
+  dayMap: z.array(templateKey).length(7),
+  overrides: z.record(z.string().refine(isValidDate), templateKey).refine((o) => Object.keys(o).length <= 120, 'Too many overrides'),
+});
 
 const calendarEventFields = z.object({
   title: z.string().trim().min(1).max(200),

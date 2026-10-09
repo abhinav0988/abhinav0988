@@ -202,6 +202,8 @@ describe('learning loop', () => {
 
   it('moves missed work to the next open day and leaves personal tasks in place', async () => {
     const { client, user } = await signup();
+    const settings = await client.get('/schedule/settings');
+    expect((await client.put('/schedule/settings', { ...settings.json, autoRecover: true })).status).toBe(200);
     const monday = '2026-10-12';
     for (let i = 0; i < 6; i++) {
       const created = await client.post('/tasks', {
