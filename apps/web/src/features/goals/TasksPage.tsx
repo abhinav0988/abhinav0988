@@ -4,7 +4,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { AlertTriangle, CalendarDays, CheckCircle2, ListTodo, Pencil, Plus, Search, Trash2 } from 'lucide-react';
 import { PRIORITIES, TASK_CATEGORIES, TASK_STATUSES, taskSchema, type Task } from '@progressstack/shared';
 import { fmtMinutes, fmtTime, relativeDay, todayStr } from '@/lib/format';
-import { targetsApi, tasksApi } from '@/lib/resources';
+import { studyTopicsApi, targetsApi, tasksApi } from '@/lib/resources';
 import { useDebounced } from '@/lib/useDebounced';
 import { useUrlDrawer } from '@/lib/useUrlState';
 import { cn } from '@/lib/utils';
@@ -25,6 +25,7 @@ function taskStatus(task: Task): Task['status'] {
 function TaskFormSheet({ open, onOpenChange, task }: { open: boolean; onOpenChange: (o: boolean) => void; task?: Task | null }) {
   const save = tasksApi.useSave();
   const { data: targets } = targetsApi.useList({ limit: 200 });
+  const { data: topics } = studyTopicsApi.useList({ limit: 200 });
   const formId = useId();
   const defaults = formDefaults(task, {
     title: '',
@@ -34,6 +35,7 @@ function TaskFormSheet({ open, onOpenChange, task }: { open: boolean; onOpenChan
     dueTime: '',
     durationMin: '',
     targetId: '',
+    studyTopicId: '',
     status: 'pending',
   });
   if (task) defaults.status = taskStatus(task);
@@ -104,6 +106,13 @@ function TaskFormSheet({ open, onOpenChange, task }: { open: boolean; onOpenChan
                   options={(targets?.items ?? []).map((t) => ({ value: t.id, label: t.title }))}
                   placeholder="None"
                   {...register('targetId')}
+                />
+              </Field>
+              <Field label="Study topic">
+                <Select
+                  options={(topics?.items ?? []).map((t) => ({ value: t.id, label: t.name }))}
+                  placeholder="None"
+                  {...register('studyTopicId')}
                 />
               </Field>
             </div>

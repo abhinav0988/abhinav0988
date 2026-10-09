@@ -370,11 +370,13 @@ export const tasks = sqliteTable(
     status: text('status', { enum: TASK_STATUSES }).notNull().default('pending'),
     done: bool('done'),
     targetId: text('target_id').references(() => targets.id, { onDelete: 'set null' }),
+    studyTopicId: text('study_topic_id').references(() => studyTopics.id, { onDelete: 'set null' }),
     createdAt: createdAt(),
   },
   (t) => [
     index('idx_tasks_user_due').on(t.userId, t.dueDate),
     index('idx_tasks_user_status').on(t.userId, t.status),
+    index('idx_tasks_topic').on(t.userId, t.studyTopicId),
     check('chk_task_status', sql`${t.status} IN (${inList(TASK_STATUSES)})`),
   ],
 );
@@ -635,12 +637,16 @@ export const weakPoints = sqliteTable(
     resourceId: text('resource_id').references(() => resources.id, { onDelete: 'set null' }),
     taskId: text('task_id').references(() => tasks.id, { onDelete: 'set null' }),
     studyTopicId: text('study_topic_id').references(() => studyTopics.id, { onDelete: 'set null' }),
+    targetId: text('target_id').references(() => targets.id, { onDelete: 'set null' }),
+    conceptKey: text('concept_key'),
     createdAt: createdAt(),
     updatedAt: updatedAt(),
   },
   (t) => [
     index('idx_weak_user').on(t.userId),
     index('idx_weak_next_review').on(t.userId, t.nextReviewDate),
+    index('idx_weak_target').on(t.userId, t.targetId),
+    uniqueIndex('uq_weak_concept').on(t.userId, t.conceptKey),
   ],
 );
 
@@ -801,5 +807,33 @@ export const communicationEntries = sqliteTable(
     index('idx_comm_user_date').on(t.userId, t.entryDate),
     index('idx_comm_next_review').on(t.userId, t.nextReviewDate),
     check('chk_comm_kind', sql`${t.kind} IN (${inList(COMMUNICATION_KINDS)})`),
+  ],
+);
+
+/** A scored interview or communication attempt. Drives weak points and revision tasks. */
+export const assessmentAttempts = sqliteTable(
+  'assessment_attempts',
+  {
+    id: id(),
+    userId: userId(),
+    kind: text('kind').notNull(),
+    question: text('question').notNull(),
+    category: text('category'),
+    difficulty: text('difficulty'),
+    myAnswer: text('my_answer'),
+    expectedAnswer: text('expected_answer'),
+    score: integer('score').notNull(),
+    concept: text('concept').notNull(),
+    weakPointId: text('weak_point_id').references(() => weakPoints.id, { onDelete: 'set null' }),
+    targetId: text('target_id').references(() => targets.id, { onDelete: 'set null' }),
+    studyTopicId: text('study_topic_id').references(() => studyTopics.id, { onDelete: 'set null' }),
+    revisionTaskId: text('revision_task_id').references(() => tasks.id, { onDelete: 'set null' }),
+    dedupeKey: text('dedupe_key'),
+    createdAt: createdAt(),
+  },
+  (t) => [
+    index('idx_assessment_user').on(t.userId, t.createdAt),
+    index('idx_assessment_weak').on(t.weakPointId, t.createdAt),
+    uniqueIndex('uq_assessment_dedupe').on(t.userId, t.dedupeKey),
   ],
 );

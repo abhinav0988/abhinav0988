@@ -9,7 +9,8 @@ import {
   weakPoints,
 } from '../db/schema';
 import type { AppEnv } from '../env';
-import { getOwned, registerCrud, type Row } from '../lib/crud';
+import { getOwned, registerCrud, type Ctx, type Row } from '../lib/crud';
+import { recordAssessment } from '../lib/learningLoop';
 import { addDays, todayIn } from '../lib/dates';
 import { assertOwnFileKey } from '../lib/http';
 import { streakFrom } from '../lib/streak';
@@ -131,4 +132,31 @@ registerCrud(communicationRoutes, {
     assertOwnFileKey(c.get('userId'), out.audioKey, 'audioKey');
     return out;
   },
+  async afterUpdate(c, row, _existing, input) {
+    await recordCommunicationScore(c, row, input);
+  },
 });
+
+/** A submitted fluency or grammar score becomes an assessment. Notes-only edits do not. */
+async function recordCommunicationScore(c: Ctx, row: Row, input: Record<string, unknown>) {
+  const scored = 'fluencyScore' in input || 'grammarScore' in input;
+  if (!scored) return;
+  const fluency = typeof input.fluencyScore === 'number' ? input.fluencyScore : null;
+  const grammar = typeof input.grammarScore === 'number' ? input.grammarScore : null;
+  const scores = [fluency, grammar].filter((n): n is number => n !== null);
+  if (!scores.length) return;
+  const score = Math.min(...scores);
+  const concept = String(row.grammarTopic || row.speakingTopic || row.topic || 'Professional English').slice(0, 200);
+  await recordAssessment(c, {
+    kind: 'communication',
+    question: String(row.speakingPrompt || row.title || concept),
+    concept,
+    category: 'communication',
+    score,
+    myAnswer: typeof row.whatToImprove === 'string' ? row.whatToImprove : null,
+    weakPointId: typeof row.weakPointId === 'string' ? row.weakPointId : null,
+    studyTopicId: typeof row.studyTopicId === 'string' ? row.studyTopicId : null,
+    targetId: null,
+    dedupeKey: `communication:${row.id}:${score}`,
+  });
+}

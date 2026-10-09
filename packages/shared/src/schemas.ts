@@ -338,6 +338,7 @@ export const taskSchema = z.object({
   /** Kept in sync with status (`complete` ↔ true) for dashboard aggregations. */
   done: z.boolean().optional(),
   targetId: optId(),
+  studyTopicId: optId(),
 });
 export const taskUpdateSchema = taskSchema.partial();
 
@@ -505,6 +506,7 @@ export const weakPointSchema = z
     resourceId: optId(),
     taskId: optId(),
     studyTopicId: optId(),
+    targetId: optId(),
     tags: tagsField(),
     actions: z.array(weakPointActionSchema).max(50).optional(),
     milestones: z.array(weakPointMilestoneSchema).max(20).optional(),
@@ -620,6 +622,26 @@ export const communicationEntrySchema = z
     }
   });
 export const communicationEntryUpdateSchema = communicationEntrySchema.innerType().omit({ kind: true }).partial();
+
+export const ASSESSMENT_KINDS = ['interview', 'communication'] as const;
+export const ASSESSMENT_DIFFICULTIES = ['easy', 'medium', 'hard'] as const;
+
+/** A real scored attempt. Nothing is marked mastered from this record alone. */
+export const assessmentSchema = z.object({
+  kind: z.enum(ASSESSMENT_KINDS),
+  question: z.string().trim().min(1).max(2000),
+  concept: z.string().trim().min(1).max(200),
+  category: optStr(40),
+  difficulty: z.enum(ASSESSMENT_DIFFICULTIES).optional(),
+  myAnswer: optStr(5000),
+  expectedAnswer: optStr(5000),
+  score: z.coerce.number().int().min(0).max(100),
+  weakPointId: optId(),
+  targetId: optId(),
+  studyTopicId: optId(),
+  /** Retries with the same key return the original attempt and do not create another weak point. */
+  dedupeKey: optStr(120),
+});
 
 export type SignupInput = z.infer<typeof signupSchema>;
 export type LoginInput = z.infer<typeof loginSchema>;

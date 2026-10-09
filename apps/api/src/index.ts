@@ -19,6 +19,7 @@ import { interviewRoutes } from './routes/interviews';
 import { meRoutes } from './routes/me';
 import { studyTopicRoutes } from './routes/studyTopics';
 import { targetRoutes } from './routes/targets';
+import { assessmentRoutes } from './routes/assessments';
 import { taskRoutes } from './routes/tasks';
 import { runScheduled } from './scheduled';
 
@@ -60,6 +61,7 @@ api.route('/study-topics', studyTopicRoutes);
 api.route('/daily-logs', dailyLogRoutes);
 api.route('/targets', targetRoutes);
 api.route('/tasks', taskRoutes);
+api.route('/assessments', assessmentRoutes);
 api.route('/calendar-events', calendarEventRoutes);
 api.route('/calendar', calendarRoutes);
 api.route('/notes', noteRoutes);

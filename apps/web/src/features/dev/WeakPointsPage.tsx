@@ -1,4 +1,6 @@
 import { useEffect, useId, useState, type ReactNode } from 'react';
+import { useMutation } from '@tanstack/react-query';
+import { toast } from 'sonner';
 import { Controller, useForm, type UseFormReturn } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Check, CheckCircle2, ChevronLeft, ChevronRight, Minus, Pencil, Plus, Target, Trash2, TrendingUp, TriangleAlert, X } from 'lucide-react';
@@ -16,8 +18,9 @@ import {
   weakPointSchema,
   type WeakPoint,
 } from '@progressstack/shared';
-import { ApiError } from '@/lib/api';
-import { journalApi, resourcesApi, studyTopicsApi, tasksApi, weakPointsApi } from '@/lib/resources';
+import { ApiError, api } from '@/lib/api';
+import { useInvalidate } from '@/lib/queries';
+import { journalApi, resourcesApi, studyTopicsApi, targetsApi, tasksApi, weakPointsApi } from '@/lib/resources';
 import { useUrlDrawer } from '@/lib/useUrlState';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
@@ -507,11 +510,121 @@ function WeakPointFormDialog({ open, onOpenChange, point }: { open: boolean; onO
   );
 }
 
+function RecordAssessment({ open, onOpenChange }: { open: boolean; onOpenChange: (o: boolean) => void }) {
+  const invalidate = useInvalidate();
+  const { data: points } = weakPointsApi.useList({ limit: 200 }, { enabled: open });
+  const { data: targets } = targetsApi.useList({ limit: 200 }, { enabled: open });
+  const { data: topics } = studyTopicsApi.useList({ limit: 200 }, { enabled: open });
+  const [kind, setKind] = useState<'interview' | 'communication'>('interview');
+  const [concept, setConcept] = useState('');
+  const [question, setQuestion] = useState('');
+  const [score, setScore] = useState('');
+  const [myAnswer, setMyAnswer] = useState('');
+  const [targetId, setTargetId] = useState('');
+  const [studyTopicId, setStudyTopicId] = useState('');
+  const [weakPointId, setWeakPointId] = useState('');
+  const save = useMutation({
+    mutationFn: () =>
+      api.post<{ revisionDueDate: string | null; status: string; created: boolean }>('/assessments', {
+        kind,
+        question,
+        concept,
+        score: Number(score),
+        myAnswer,
+        category: kind === 'communication' ? 'communication' : 'backend',
+        ...(targetId ? { targetId } : {}),
+        ...(studyTopicId ? { studyTopicId } : {}),
+        ...(weakPointId ? { weakPointId } : {}),
+      }),
+    onSuccess: (row) => {
+      invalidate('weak-points', 'tasks', 'targets', 'assessments');
+      toast.success(row.revisionDueDate ? `Saved. Follow-up on ${row.revisionDueDate}.` : `Saved. Status is ${row.status}.`);
+      onOpenChange(false);
+    },
+    onError: (e: Error) => toast.error(e.message),
+  });
+
+  return (
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      <DialogContent title="Record assessment" description="Scores update the matching weak point. A follow-up task is added only when a day still has room.">
+        <form
+          className="space-y-3"
+          onSubmit={(e) => {
+            e.preventDefault();
+            save.mutate();
+          }}
+        >
+          <Field label="Kind">
+            <Select
+              value={kind}
+              onChange={(e) => setKind(e.target.value as 'interview' | 'communication')}
+              options={[
+                { value: 'interview', label: 'Interview' },
+                { value: 'communication', label: 'Communication' },
+              ]}
+            />
+          </Field>
+          <Field label="Existing weak point">
+            <Select
+              value={weakPointId}
+              onChange={(e) => {
+                const id = e.target.value;
+                setWeakPointId(id);
+                const match = points?.items.find((p) => p.id === id);
+                if (match) setConcept(match.title);
+              }}
+              options={(points?.items ?? []).map((p) => ({ value: p.id, label: p.title }))}
+              placeholder="Create or match by concept"
+            />
+          </Field>
+          <Field label="Concept" required>
+            <Input value={concept} onChange={(e) => setConcept(e.target.value)} placeholder="e.g. JavaScript Closures" />
+          </Field>
+          <Field label="Question" required>
+            <Textarea value={question} onChange={(e) => setQuestion(e.target.value)} placeholder="The question you answered" />
+          </Field>
+          <Field label="Your answer">
+            <Textarea value={myAnswer} onChange={(e) => setMyAnswer(e.target.value)} />
+          </Field>
+          <Field label="Score (0-100)" required>
+            <Input type="number" min={0} max={100} value={score} onChange={(e) => setScore(e.target.value)} />
+          </Field>
+          <Field label="Goal">
+            <Select
+              value={targetId}
+              onChange={(e) => setTargetId(e.target.value)}
+              options={(targets?.items ?? []).map((t) => ({ value: t.id, label: t.title }))}
+              placeholder="None"
+            />
+          </Field>
+          <Field label="Study topic">
+            <Select
+              value={studyTopicId}
+              onChange={(e) => setStudyTopicId(e.target.value)}
+              options={(topics?.items ?? []).map((t) => ({ value: t.id, label: t.name }))}
+              placeholder="None"
+            />
+          </Field>
+          <div className="flex justify-end gap-2">
+            <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
+              Cancel
+            </Button>
+            <Button type="submit" variant="gradient" loading={save.isPending} disabled={!concept.trim() || !question.trim() || score === ''}>
+              Save score
+            </Button>
+          </div>
+        </form>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
 export function WeakPointsPage() {
   const confirm = useConfirm();
   const { creating, setCreating, close } = useUrlDrawer();
   const [tab, setTab] = useState('');
   const [editing, setEditing] = useState<WeakPoint | null>(null);
+  const [assessing, setAssessing] = useState(false);
   const { data, isLoading, isError, error, refetch } = weakPointsApi.useList({ limit: 200 });
   const save = weakPointsApi.useSave({ silent: true });
   const remove = weakPointsApi.useRemove();
@@ -531,9 +644,14 @@ export function WeakPointsPage() {
         title="Weak Points"
         subtitle="Identify gaps in your skills and track how you close them."
         actions={
-          <Button variant="gradient" onClick={() => setCreating(true)}>
-            <Plus /> Add Weak Point
-          </Button>
+          <>
+            <Button variant="outline" onClick={() => setAssessing(true)}>
+              Record assessment
+            </Button>
+            <Button variant="gradient" onClick={() => setCreating(true)}>
+              <Plus /> Add Weak Point
+            </Button>
+          </>
         }
       />
       <div className="mb-5 grid grid-cols-2 gap-3 xl:grid-cols-4">
@@ -623,6 +741,7 @@ export function WeakPointsPage() {
           }
         }}
       />
+      <RecordAssessment open={assessing} onOpenChange={setAssessing} />
     </>
   );
 }

@@ -21,6 +21,7 @@ import {
   microservices,
   resources,
   studyTopics,
+  targets,
   tasks,
   weakPointActions,
   weakPointLinks,
@@ -493,6 +494,7 @@ registerCrud(weakPointRoutes, {
     if (out.resourceId) await getOwned(c, resources, out.resourceId, 'resource');
     if (out.taskId) await getOwned(c, tasks, out.taskId, 'task');
     if (out.studyTopicId) await getOwned(c, studyTopics, out.studyTopicId, 'study topic');
+    if (out.targetId) await getOwned(c, targets, out.targetId, 'target');
     if (links !== undefined) await assertWeakLinkTargets(c, links);
     const progress = out.progress;
     if (progress !== undefined && progress !== null && (!existing || progress !== existing.progress)) {

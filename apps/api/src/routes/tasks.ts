@@ -1,9 +1,10 @@
 import { Hono } from 'hono';
 import { taskSchema, taskUpdateSchema, type TaskStatus } from '@progressstack/shared';
-import { targets, tasks } from '../db/schema';
+import { studyTopics, targets, tasks } from '../db/schema';
 import type { AppEnv } from '../env';
 import { logActivity } from '../lib/activity';
 import { getOwned, registerCrud, type Row } from '../lib/crud';
+import { syncTaskGoalProgress } from '../lib/learningLoop';
 
 function syncTaskStatus(data: Row, isCreate: boolean, existing?: Row): Row {
   const d = { ...data };
@@ -45,11 +46,19 @@ registerCrud(taskRoutes, {
   async prepare(c, data, existing) {
     const d = syncTaskStatus(data as Row, !existing, existing);
     if (d.targetId) await getOwned(c, targets, d.targetId, 'target');
+    if (d.studyTopicId) await getOwned(c, studyTopics, d.studyTopicId, 'study topic');
     return d;
   },
+  async afterCreate(c, row) {
+    await syncTaskGoalProgress(c, row, null);
+  },
   async afterUpdate(c, row, existing) {
+    await syncTaskGoalProgress(c, row, existing);
     if ((row.status === 'complete' || row.done) && !(existing.status === 'complete' || existing.done)) {
       await logActivity(c.get('db'), c.get('userId'), 'completed', `Completed task - ${row.title}`, 'task', row.id);
     }
+  },
+  async beforeDelete(c, existing) {
+    await syncTaskGoalProgress(c, { ...existing, status: 'pending' }, existing);
   },
 });

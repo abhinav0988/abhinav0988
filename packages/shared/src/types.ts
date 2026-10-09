@@ -217,6 +217,7 @@ export interface Task extends Owned {
   status: TaskStatus;
   done: boolean;
   targetId: string | null;
+  studyTopicId: string | null;
 }
 
 export interface CalendarEventRow extends Owned {
@@ -424,6 +425,8 @@ export interface WeakPoint extends Owned, Tagged {
   resourceId: string | null;
   taskId: string | null;
   studyTopicId: string | null;
+  targetId: string | null;
+  conceptKey: string | null;
   updatedAt: number;
   actions?: WeakPointAction[];
   milestones?: WeakPointMilestone[];

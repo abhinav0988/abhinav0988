@@ -1,5 +1,6 @@
 import type { Bindings } from './env';
 import { addDays } from './lib/dates';
+import { rescheduleMissedTasks } from './lib/learningLoop';
 import { allowsByFrequency, inQuietHours } from './lib/quietHours';
 
 /** Keys of `user_preferences.notification_settings`; a missing key means enabled. */
@@ -28,6 +29,7 @@ type PrefRow = {
  */
 export async function runScheduled(env: Bindings, nowMs = Date.now()) {
   const DB = env.DB;
+  await rescheduleMissedTasks(DB, nowMs);
   const today = new Date(nowMs).toISOString().slice(0, 10);
   const tomorrow = addDays(today, 1);
   const insert = `INSERT OR IGNORE INTO notifications (id, user_id, kind, title, link, dedupe_key, created_at)`;
