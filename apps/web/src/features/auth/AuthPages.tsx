@@ -208,13 +208,7 @@ function useAuthCapabilities() {
 
 function OAuthButtons() {
   const { data } = useAuthCapabilities();
-  if (!data?.google && !data?.github) {
-    return (
-      <p className="mt-5 text-center text-xs text-muted-foreground">
-        Google / GitHub sign-in is not configured on this server yet.
-      </p>
-    );
-  }
+  if (!data?.google && !data?.github) return null;
   return (
     <div className="mt-5 space-y-2">
       <div className="flex items-center gap-3 text-xs text-muted-foreground">
