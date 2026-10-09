@@ -51,7 +51,7 @@ export function SalaryPage() {
   const base = ownTarget ? (s?.profile?.currentCtc ?? null) : (e?.current ?? null);
   const increase = target != null && base ? target - base : null;
 
-  const cards: { key: string; label: string; value: string; sub: string; tone: IconTone; icon: React.ReactNode; tab: Tab }[] = s
+  const cards: { key: string; label: string; value: React.ReactNode; sub: string; tone: IconTone; icon: React.ReactNode; tab: Tab }[] = s
     ? [
         {
           key: 'current',
@@ -83,7 +83,12 @@ export function SalaryPage() {
         {
           key: 'market',
           label: 'Market benchmark range',
-          value: e?.market ? `${fmtLpa(e.market.low)} – ${fmtLpa(e.market.high)}` : 'Insufficient data',
+          // Long text: smaller on phones so it wraps inside a half-width card.
+          value: (
+            <span className="block text-xl leading-tight break-words md:text-2xl">
+              {e?.market ? `${fmtLpa(e.market.low)} – ${fmtLpa(e.market.high)}` : 'Insufficient data'}
+            </span>
+          ),
           sub: e?.market ? `${e.market.count} comparable · ${salaryLabel(type)}` : `${s.benchmarkCount} benchmarks recorded`,
           tone: 'amber',
           icon: <BarChart3 />,

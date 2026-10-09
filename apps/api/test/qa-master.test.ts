@@ -4,6 +4,7 @@
  */
 import { env } from 'cloudflare:test';
 import { afterAll, describe, expect, it } from 'vitest';
+import { addDays, todayIn } from '../src/lib/dates';
 import { Client, PASSWORD, freshEmail, freshIp, signup } from './helpers';
 
 type Status = 'PASS' | 'FAIL' | 'PARTIAL' | 'BLOCKED' | 'NOT TESTED';
@@ -20,8 +21,9 @@ const mustPass = (id: string, ok: boolean, notes = '') => {
   expect(ok, `${id}: ${notes}`).toBe(true);
 };
 
-const today = () => new Date().toISOString().slice(0, 10);
-const shift = (days: number) => new Date(Date.now() + days * 86_400_000).toISOString().slice(0, 10);
+// The API resolves "today" in the user's timezone (Asia/Kolkata by default), not UTC.
+const today = () => todayIn('Asia/Kolkata');
+const shift = (days: number) => addDays(today(), days);
 
 afterAll(() => {
   // workerd cannot write the workspace; emit a parseable marker for the QA report script.

@@ -45,7 +45,12 @@ async function request<T>(method: string, path: string, body?: unknown): Promise
   const text = await res.text();
   const data = text ? (() => { try { return JSON.parse(text); } catch { return text; } })() : null;
   if (!res.ok) {
-    const message = (data && typeof data === 'object' && 'error' in data && String(data.error)) || res.statusText || `Request failed (${res.status})`;
+    const raw = data && typeof data === 'object' && 'error' in data ? data.error : null;
+    const message =
+      (typeof raw === 'string' && raw) ||
+      (raw && typeof raw === 'object' && typeof raw.message === 'string' && raw.message) ||
+      res.statusText ||
+      `Request failed (${res.status})`;
     throw new ApiError(res.status, message, data?.fields, data?.code);
   }
   return data as T;

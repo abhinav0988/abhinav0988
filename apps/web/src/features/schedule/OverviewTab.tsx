@@ -115,7 +115,7 @@ export function OverviewTab({ today, onEdit, onDelete }: { today: string; onEdit
           <p className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">Right now</p>
           {running ? (
             <div className="mt-2 space-y-2">
-              <p className="font-semibold">{running.title}</p>
+              <p className="font-semibold break-words">{running.title}</p>
               <p className="flex items-center gap-1.5 text-sm text-muted-foreground">
                 <Clock className="size-4" /> {fmtMinutes(running.liveMin)} tracked of {fmtMinutes(plannedMin(running))}
               </p>
@@ -125,7 +125,7 @@ export function OverviewTab({ today, onEdit, onDelete }: { today: string; onEdit
           ) : nextUp ? (
             <div className="mt-2 space-y-2">
               <p className="text-sm text-muted-foreground">Next up</p>
-              <p className="font-semibold">{nextUp.title}</p>
+              <p className="font-semibold break-words">{nextUp.title}</p>
               <p className="text-sm text-muted-foreground">{timeRange(nextUp)}</p>
               <TaskActions item={nextUp} compact />
             </div>

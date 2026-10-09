@@ -1,12 +1,10 @@
 import { describe, expect, it } from 'vitest';
+import { addDays, todayIn } from '../src/lib/dates';
 import { signup } from './helpers';
 
-const today = () => new Date().toISOString().slice(0, 10);
-const shift = (days: number) => {
-  const d = new Date();
-  d.setUTCDate(d.getUTCDate() + days);
-  return d.toISOString().slice(0, 10);
-};
+// The API resolves "today" in the user's timezone (Asia/Kolkata by default), not UTC.
+const today = () => todayIn('Asia/Kolkata');
+const shift = (days: number) => addDays(today(), days);
 
 describe('mockup fidelity expansions', () => {
   it('code change full payload with files, tags, and ownership', async () => {

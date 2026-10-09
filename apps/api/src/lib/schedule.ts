@@ -197,12 +197,14 @@ export function elapsedMin(startedAt: number, nowMs = Date.now()): number {
 export function deriveState(t: TaskRow, now: LocalNow): { state: ScheduleState; overdue: boolean } {
   if (t.status === 'complete') return { state: 'completed', overdue: false };
   if (t.status === 'cancel') return { state: t.skipReason ? 'skipped' : 'cancelled', overdue: false };
-  const overdue = Boolean(t.dueDate && t.dueDate < now.date);
+  const end = windowEnd(t);
+  // A block that runs past midnight (e.g. 23:30 for 60 min) is still open early the next day.
+  const runningOvernight = Boolean(t.dueDate) && t.dueDate === addDays(now.date, -1) && end - 1440 > now.minutes;
+  const overdue = Boolean(t.dueDate && t.dueDate < now.date) && !runningOvernight;
   if (t.startedAt) return { state: 'in_progress', overdue };
   if ((t.actualMin ?? 0) > 0) return { state: 'paused', overdue };
   if (!t.dueDate) return { state: 'pending', overdue: false };
-  const end = windowEnd(t);
-  const passed = t.dueDate < now.date || (t.dueDate === now.date && end <= now.minutes);
+  const passed = !runningOvernight && (t.dueDate < now.date || (t.dueDate === now.date && end <= now.minutes));
   return { state: passed ? 'missed' : 'pending', overdue };
 }
 

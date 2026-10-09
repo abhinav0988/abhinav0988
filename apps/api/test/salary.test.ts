@@ -74,7 +74,7 @@ const coach = (over: Partial<CoachContext> = {}): CoachContext => ({
 
 describe('salary calculations', () => {
   it('computes percentage increments and rejects invalid bases', () => {
-    expect(pctIncrease(L(5.5), L(14))).toBe(154.5);
+    expect(pctIncrease(L(5.5), L(14))).toBe(154.55);
     expect(pctIncrease(L(10), L(10))).toBe(0);
     expect(pctIncrease(L(10), L(9))).toBe(-10);
     expect(pctIncrease(0, L(9))).toBeNull();
@@ -89,7 +89,7 @@ describe('salary calculations', () => {
     expect(m.variable).toBe(140_000);
     expect(m.monthlyGross).toBe(105_000);
     expect(m.annualDiff).toBe(850_000);
-    expect(m.pct).toBe(154.5);
+    expect(m.pct).toBe(154.55);
     expect(m.takeHome).toBeNull();
     expect(compensationMath({ current: L(5.5), expected: L(14), variablePct: 10, monthlyDeductions: 15_000 }).takeHome).toBe(90_000);
     expect(compensationMath({ current: null, expected: L(14) }).pct).toBeNull();
@@ -453,7 +453,7 @@ describe('salary API', () => {
     await profileFor(client);
     const scenarios = (await client.get('/salary/scenarios')).json;
     expect(scenarios.items).toHaveLength(10);
-    expect(scenarios.items.find((s: { key: string }) => s.key === 'increment_high').questions[0]).toBe('Your current salary is ₹5.5 LPA. Why are you expecting ₹14 LPA? That\'s a 154.5% hike.');
+    expect(scenarios.items.find((s: { key: string }) => s.key === 'increment_high').questions[0]).toBe('Your current salary is ₹5.5 LPA. Why are you expecting ₹14 LPA? That\'s a 154.55% hike.');
 
     const tracked = await client.post('/salary/practice', { scenario: 'other_offers', turn: 0, answer: 'Yes I have another offer of 16 LPA.' });
     expect(tracked.status).toBe(201);

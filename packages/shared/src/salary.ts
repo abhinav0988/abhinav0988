@@ -76,7 +76,7 @@ export function fmtInr(rupees: number | null | undefined): string {
 export function pctIncrease(current: number | null | undefined, expected: number | null | undefined): number | null {
   if (typeof current !== 'number' || typeof expected !== 'number') return null;
   if (!Number.isFinite(current) || !Number.isFinite(expected) || current <= 0 || expected < 0) return null;
-  return round1(((expected - current) / current) * 100);
+  return Math.round(((expected - current) / current) * 10000) / 100;
 }
 
 export type CompensationMath = {

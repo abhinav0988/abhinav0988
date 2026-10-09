@@ -83,11 +83,11 @@ test.describe('SMOKE-011 Salary Intelligence', () => {
     await expect(page.getByTestId('scenario-target')).toContainText('₹9.5 LPA');
     await expect(page.getByTestId('scenario-target')).toContainText('+90%');
     // The calculator uses CTC: (9 − 5.5) / 5.5.
-    await expect(page.getByTestId('calc-pct')).toContainText('+63.6%');
+    await expect(page.getByTestId('calc-pct')).toContainText('+63.64%');
 
     await page.getByRole('tab', { name: /hr negotiation practice/i }).click();
     await page.getByRole('button', { name: /your expected increment is too high/i }).click();
-    await expect(page.getByTestId('hr-question')).toHaveText('Your current salary is ₹5.5 LPA. Why are you expecting ₹9 LPA? That\'s a 63.6% hike.');
+    await expect(page.getByTestId('hr-question')).toHaveText('Your current salary is ₹5.5 LPA. Why are you expecting ₹9 LPA? That\'s a 63.64% hike.');
     await page.getByLabel('Track in Weak Points').click();
     await page.getByLabel('Your answer').fill(
       'Thank you for asking. Based on my three years building Node.js backend services and current market research for similar roles in Hyderabad, I am looking for a fixed salary in the range of 9 to 10 LPA. I am open to discussing the complete package.',

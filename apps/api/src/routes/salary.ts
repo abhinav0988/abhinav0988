@@ -207,6 +207,8 @@ salaryRoutes.post('/resume', async (c) => {
       file = form.file;
       if (file.type !== 'application/pdf') throw fieldError('file', 'Upload a PDF resume');
       if (file.size > MAX_PDF) throw fieldError('file', 'File is larger than 10 MB');
+      const magic = new TextDecoder().decode(await file.slice(0, 5).arrayBuffer());
+      if (magic !== '%PDF-') throw fieldError('file', 'This file is not a valid PDF');
       fileName = file.name;
     }
   } else {
