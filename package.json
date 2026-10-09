@@ -12,7 +12,13 @@
     "db:migrate:remote": "pnpm --filter api db:migrate:remote",
     "db:seed:local": "pnpm --filter api db:seed:local",
     "typecheck": "pnpm -r typecheck",
+    "lint": "eslint apps/web/src apps/web/e2e apps/api/src apps/api/test packages/shared/src",
     "test": "pnpm -r test",
     "test:e2e": "pnpm --filter web test:e2e"
+  },
+  "devDependencies": {
+    "eslint": "^9.39.5",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "typescript-eslint": "^8.71.1"
   }
 }

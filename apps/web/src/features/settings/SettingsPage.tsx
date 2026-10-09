@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router';
-import { useForm } from 'react-hook-form';
+import { useForm } from '@/lib/useSubmitOnce';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
@@ -57,22 +57,6 @@ const NOTIFICATION_OPTIONS = [
   { key: 'targetAlerts', label: 'Target Alerts', description: 'Targets that are due or overdue.', icon: Target, tone: 'text-violet-600 bg-violet-50' },
   { key: 'taskReminders', label: 'Task Reminders', description: 'Tasks due today that are still open.', icon: BookOpen, tone: 'text-emerald-600 bg-emerald-50' },
 ] as const;
-
-const EXPORT_ENTITIES = [
-  'companies',
-  'applications',
-  'interviews',
-  'study_topics',
-  'daily_logs',
-  'targets',
-  'tasks',
-  'notes',
-  'resources',
-  'calendar_events',
-  'code_changes',
-  'journal_entries',
-  'weak_points',
-];
 
 function timezones(): string[] {
   try {

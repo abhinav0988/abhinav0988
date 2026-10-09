@@ -103,7 +103,6 @@ export function assessmentOutcome(
   previousScore: number | null,
   currentPriority: string | null,
 ): Outcome {
-  const band = scoreBand(score);
   const repeated = score >= 85 && previousScore !== null && previousScore >= 85;
   if (repeated) {
     return { progress: Math.max(currentProgress, 90), status: 'resolved', priority: 'low', schedule: false, resolved: true };

@@ -27,7 +27,8 @@
     }
   ],
   "triggers": {
-    "crons": ["0 * * * *"]
+    // Every 5 minutes for task start reminders; hourly jobs run on the first tick of each hour.
+    "crons": ["*/5 * * * *"]
   },
   "vars": {
     "SESSION_TTL_DAYS": "30"

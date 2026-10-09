@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
-import { CheckCircle2, CircleAlert, Languages, MessageSquareText, RotateCcw, ShieldAlert, Sparkles, UserRound } from 'lucide-react';
-import type { NegotiationScenarioKey } from '@progressstack/shared';
+import { CheckCircle2, CircleAlert, Languages, MessageSquareText, RotateCcw, ShieldAlert, Sparkles, SpellCheck, UserRound } from 'lucide-react';
+import type { AttemptComparison, NegotiationScenarioKey, StructurePart } from '@progressstack/shared';
 import { timeAgo } from '@/lib/format';
 import { cn } from '@/lib/utils';
+import { useSubmitOnce } from '@/lib/useSubmitOnce';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/form';
 import { Card, CardHeader, Progress, Skeleton, Switch } from '@/components/ui/misc';
@@ -25,7 +26,108 @@ function ScoreBar({ label, value }: { label: string; value: number }) {
   );
 }
 
-function Feedback({ r }: { r: PracticeResult }) {
+const PART_LABEL: Record<StructurePart, string> = { acknowledge: 'Acknowledge', evidence: 'Evidence', ask: 'Ask', close: 'Close' };
+
+function LanguageCoach({ r, onRetry }: { r: PracticeResult; onRetry: (text: string) => void }) {
+  const l = r.language;
+  if (!l) return null;
+  return (
+    <section className="space-y-3 rounded-xl border p-3" data-testid="language-feedback" aria-labelledby="language-heading">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h3 id="language-heading" className="flex items-center gap-1.5 text-sm font-medium">
+          <SpellCheck className="size-4 text-primary" /> Language & delivery
+        </h3>
+        <span className="text-xs text-muted-foreground">Separate from the negotiation scores above</span>
+      </div>
+
+      {l.corrections.length ? (
+        <div>
+          <p className="mb-1 text-xs font-medium">Grammar & phrasing</p>
+          <ul className="space-y-1.5 text-xs">
+            {l.corrections.map((c) => (
+              <li key={c.rule}>
+                <span className="rounded bg-red-100 px-1 text-red-900 line-through dark:bg-red-500/20 dark:text-red-100">{c.original}</span>
+                {' → '}
+                <span className="rounded bg-emerald-100 px-1 text-emerald-900 dark:bg-emerald-500/20 dark:text-emerald-100">{c.corrected}</span>
+                <span className="block text-muted-foreground">{c.why}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : (
+        <p className="text-xs text-muted-foreground">No grammar problems detected.</p>
+      )}
+
+      {l.vocabulary.length > 0 && (
+        <div>
+          <p className="mb-1 text-xs font-medium">Professional vocabulary</p>
+          <ul className="space-y-1 text-xs">
+            {l.vocabulary.map((v) => (
+              <li key={v.instead}>
+                Instead of “{v.instead}”, try “{v.use}”. <span className="text-muted-foreground">{v.why}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      {[...l.clarity, ...l.confidence].length > 0 && (
+        <div>
+          <p className="mb-1 text-xs font-medium">Clarity & confidence</p>
+          <ul className="list-disc space-y-0.5 pl-4 text-xs">
+            {[...l.clarity, ...l.confidence].map((s) => (
+              <li key={s}>{s}</li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      <div>
+        <p className="mb-1 text-xs font-medium">Answer structure</p>
+        <div className="flex flex-wrap gap-1.5">
+          {(['acknowledge', 'evidence', 'ask', 'close'] as const).map((p) => (
+            <Badge key={p} tone={l.structure.present.includes(p) ? 'green' : 'slate'}>
+              {l.structure.present.includes(p) ? '✓' : '○'} {PART_LABEL[p]}
+            </Badge>
+          ))}
+        </div>
+        {l.structure.tip && <p className="mt-1 text-xs text-muted-foreground">{l.structure.tip}</p>}
+      </div>
+
+      <div className="rounded-lg bg-muted/60 p-2.5">
+        <p className="mb-1 text-xs font-medium">Your answer, polished</p>
+        <p className="text-sm leading-relaxed" data-testid="improved-answer">
+          {l.improved}
+        </p>
+        <p className="mt-1 text-[11px] text-muted-foreground">Built only from your own words and your saved profile. Replace anything in [brackets] with real details.</p>
+        <Button size="sm" variant="outline" className="mt-2" onClick={() => onRetry(l.improved)}>
+          <RotateCcw /> Retry with this version
+        </Button>
+      </div>
+    </section>
+  );
+}
+
+function Comparison({ c }: { c: AttemptComparison }) {
+  const sign = (n: number) => (n > 0 ? `+${n}` : `${n}`);
+  return (
+    <div className="rounded-xl border p-3 text-xs" data-testid="attempt-comparison">
+      <p className="mb-1 text-sm font-medium">Compared with your previous attempt ({timeAgo(c.previousAt)})</p>
+      <p>
+        Overall score {c.previousOverall} → {c.previousOverall + c.overallDelta} ({sign(c.overallDelta)})
+        {c.issuesDelta !== null && c.previousIssues !== null && (
+          <>
+            {' · '}language issues {c.previousIssues} → {c.previousIssues + c.issuesDelta}
+          </>
+        )}
+      </p>
+      {c.fixed.length > 0 && <p className="mt-1 text-emerald-700 dark:text-emerald-300">Fixed: {c.fixed.map((f) => `“${f}”`).join(', ')}</p>}
+      {c.repeated.length > 0 && <p className="mt-1 text-amber-700 dark:text-amber-300">Still to fix: {c.repeated.map((f) => `“${f}”`).join(', ')}</p>}
+    </div>
+  );
+}
+
+function Feedback({ r, onRetry }: { r: PracticeResult; onRetry: (text: string) => void }) {
   const [hindi, setHindi] = useState(false);
   return (
     <div className="space-y-4" aria-live="polite">
@@ -111,6 +213,8 @@ function Feedback({ r }: { r: PracticeResult }) {
           </p>
         )}
       </div>
+      <LanguageCoach r={r} onRetry={onRetry} />
+      {r.comparison && <Comparison c={r.comparison} />}
       {r.assessmentId && <p className="text-xs text-muted-foreground">Recorded as a communication assessment{r.scores.overall < 70 ? '; a weak point and revision were updated.' : '.'}</p>}
     </div>
   );
@@ -125,6 +229,7 @@ export function PracticeTab() {
   const [answer, setAnswer] = useState('');
   const [track, setTrack] = useState(true);
   const [result, setResult] = useState<PracticeResult | null>(null);
+  const once = useSubmitOnce();
 
   useEffect(() => {
     setTurn(0);
@@ -140,10 +245,10 @@ export function PracticeTab() {
   const stats = new Map((history.data?.stats ?? []).map((s) => [s.scenario, s]));
   const past = (history.data?.items ?? []).filter((i) => i.scenario === key).slice(0, 5);
 
-  const submit = async () => {
-    const r = await practice.mutateAsync({ scenario: key, turn, answer, track });
-    setResult(r);
-  };
+  const submit = once(async () => {
+    const r = await practice.mutateAsync({ scenario: key, turn, answer, track }).catch(() => null);
+    if (r) setResult(r);
+  });
 
   return (
     <div className="space-y-4">
@@ -256,7 +361,15 @@ export function PracticeTab() {
               </div>
             </div>
 
-            {result && <Feedback r={result} />}
+            {result && (
+              <Feedback
+                r={result}
+                onRetry={(text) => {
+                  setAnswer(text);
+                  setResult(null);
+                }}
+              />
+            )}
 
             {past.length > 0 && (
               <div className="border-t pt-3">

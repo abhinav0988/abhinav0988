@@ -2,7 +2,7 @@ import type { Bindings } from './env';
 import { addDays } from './lib/dates';
 import { rescheduleMissedTasks } from './lib/learningLoop';
 import { allowsByFrequency, inQuietHours } from './lib/quietHours';
-import { extendRecurrences, scheduleReminders } from './lib/scheduleJobs';
+import { clearStaleStartReminders, extendRecurrences, scheduleReminders, taskStartReminders } from './lib/scheduleJobs';
 
 /** Keys of `user_preferences.notification_settings`; a missing key means enabled. */
 export const NOTIFICATION_KINDS = ['interviewReminders', 'followUpReminders', 'targetAlerts', 'taskReminders'] as const;
@@ -21,15 +21,25 @@ type PrefRow = {
 };
 
 /**
- * Hourly job: creates reminder notifications. `dedupe_key` + the unique index make
+ * Cron job: creates reminder notifications. `dedupe_key` + the unique index make
  * reruns idempotent, so a reminder is only ever inserted once.
  *
  * Quiet hours and digest frequency are applied per user (timezone-aware) after the
  * candidate inserts — rows for users currently in quiet hours or outside their digest
  * window are deleted in the same batch.
  */
-export async function runScheduled(env: Bindings, nowMs = Date.now()) {
+export async function runScheduled(env: Bindings, nowMs = Date.now(), opts: { hourly?: boolean } = {}) {
   const DB = env.DB;
+  await clearStaleStartReminders(DB);
+  await taskStartReminders(DB, nowMs);
+  if (opts.hourly !== false) await hourlyJobs(DB, nowMs);
+  await applyDeliveryWindows(DB, nowMs);
+}
+
+/** The cron fires every 5 minutes for start reminders; everything else runs on the first tick of each hour. */
+export const isHourlyTick = (scheduledTime: number) => new Date(scheduledTime).getUTCMinutes() < 5;
+
+async function hourlyJobs(DB: D1Database, nowMs: number) {
   await extendRecurrences(DB, nowMs);
   await rescheduleMissedTasks(DB, nowMs);
   await scheduleReminders(DB, nowMs);
@@ -74,8 +84,10 @@ export async function runScheduled(env: Bindings, nowMs = Date.now()) {
     DB.prepare('DELETE FROM password_reset_tokens WHERE expires_at < ? OR used_at IS NOT NULL').bind(nowMs),
     DB.prepare('DELETE FROM notifications WHERE read_at IS NOT NULL AND read_at < ?').bind(nowMs - 30 * 86_400_000),
   ]);
+}
 
-  // Drop notifications created this tick for users in quiet hours or outside digest window.
+/** Drops notifications created this tick for users in quiet hours or outside their digest window. */
+async function applyDeliveryWindows(DB: D1Database, nowMs: number) {
   const prefs = await DB.prepare(
     `SELECT user_id AS userId, timezone, week_start AS weekStart,
             quiet_hours_enabled AS quietHoursEnabled, quiet_hours_start AS quietHoursStart,

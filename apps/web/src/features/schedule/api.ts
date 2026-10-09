@@ -68,6 +68,7 @@ export type Recurrence = {
   targetId: string | null;
   studyTopicId: string | null;
   notes: string | null;
+  reminderMin: number | null;
   active: boolean;
   generatedUntil: string | null;
 };

@@ -103,14 +103,11 @@ export function DevDashboardPage() {
   const { data, isError, error, refetch, isLoading } = useApiQuery<DevDashboard>(['dashboard', 'dev'], '/dashboard/dev');
 
   return (
-    <div
-      data-testid="dev-dashboard"
-      className="dark w-full min-w-0 max-w-full rounded-2xl bg-background p-3 text-foreground shadow-xl ring-1 ring-white/5 sm:rounded-3xl sm:p-6"
-    >
+    <div data-testid="dev-dashboard" className="w-full min-w-0 max-w-full">
       {/* Hero */}
       <div className="mb-5 flex min-w-0 flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between">
         <div className="min-w-0">
-          <p className="font-mono text-xs text-emerald-400">~/dev-dashboard $</p>
+          <p className="font-mono text-xs text-emerald-700 dark:text-emerald-400">~/dev-dashboard $</p>
           <h1 className="text-2xl leading-tight font-bold tracking-tight sm:text-[28px]">
             {greeting()}, {user?.fullName.split(' ')[0]}
           </h1>
@@ -214,7 +211,7 @@ export function DevDashboardPage() {
                 ] as const
               ).map(([label, value]) => (
                 <Card key={label} className="flex items-center gap-3 p-4">
-                  <div className="grid size-10 place-items-center rounded-xl bg-orange-500/15 text-orange-400">
+                  <div className="grid size-10 place-items-center rounded-xl bg-orange-500/15 text-orange-700 dark:text-orange-400">
                     <Flame className="size-5" />
                   </div>
                   <div>
@@ -258,7 +255,7 @@ export function DevDashboardPage() {
                             <StatusBadge value={c.environment} />
                           </td>
                           <td className="px-2 py-2.5 font-mono text-xs whitespace-nowrap sm:px-3">
-                            <span className="text-emerald-400">+{c.additions}</span> <span className="text-red-400">-{c.deletions}</span>
+                            <span className="text-emerald-700 dark:text-emerald-400">+{c.additions}</span> <span className="text-red-600 dark:text-red-400">-{c.deletions}</span>
                             <span className="ml-1 text-muted-foreground">({c.fileCount} files)</span>
                           </td>
                           <td className="px-2 py-2.5 text-xs whitespace-nowrap text-muted-foreground sm:px-3">{timeAgo(c.changedAt)}</td>

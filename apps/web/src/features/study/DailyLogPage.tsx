@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router';
 import { addDays, format, parseISO } from 'date-fns';
 import { BookOpen, Briefcase, CalendarDays, ChevronLeft, ChevronRight, Clock, NotebookPen, Pencil, Plus, Star, Trash2, Users } from 'lucide-react';
-import { LOG_CATEGORIES, dailyLogSchema, labelOf, type DailyLog } from '@progressstack/shared';
+import { LOG_CATEGORIES, dailyLogSchema, type DailyLog } from '@progressstack/shared';
 import { fmtDate, fmtMinutes, fmtTime, pct, relativeDay, todayStr } from '@/lib/format';
 import { companiesApi, dailyLogsApi, studyTopicsApi, targetsApi, tasksApi } from '@/lib/resources';
 import { useUrlDrawer } from '@/lib/useUrlState';
@@ -285,7 +285,7 @@ export function DailyLogPage() {
           <Card>
             <CardHeader title="Tasks" subtitle={`${tasks?.items.filter((t) => t.done).length ?? 0}/${tasks?.items.length ?? 0} done`} />
             <ul className="space-y-1 px-5 pb-4">
-              {!tasks?.items.length && <p className="py-4 text-center text-sm text-muted-foreground">No tasks due this day.</p>}
+              {!tasks?.items.length && <li className="py-4 text-center text-sm text-muted-foreground">No tasks due this day.</li>}
               {tasks?.items.map((t) => (
                 <li key={t.id} className="flex items-center gap-3 py-1">
                   <Checkbox
@@ -302,7 +302,7 @@ export function DailyLogPage() {
           <Card>
             <CardHeader title="Goals" />
             <ul className="space-y-3 px-5 pb-5">
-              {!goals?.items.length && <p className="py-4 text-center text-sm text-muted-foreground">No active goals.</p>}
+              {!goals?.items.length && <li className="py-4 text-center text-sm text-muted-foreground">No active goals.</li>}
               {goals?.items.map((g) => (
                 <li key={g.id}>
                   <div className="mb-1 flex justify-between gap-2 text-sm">

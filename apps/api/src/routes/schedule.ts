@@ -40,6 +40,7 @@ import {
   type ScheduleItem,
   type TaskRow,
 } from '../lib/schedule';
+import { clearStaleStartReminders } from '../lib/scheduleJobs';
 
 export const scheduleRoutes = new Hono<AppEnv>();
 
@@ -209,6 +210,7 @@ scheduleRoutes.post('/tasks/:id/action', validate('json', scheduleActionSchema),
     if (!res.meta.changes && body.action !== 'notes') throw conflict('The task changed in another tab. Refresh and try again.');
   }
   const row = await ownedTask(c, existing.id);
+  await clearStaleStartReminders(DB, userId);
   if (row.status !== existing.status || row.actualMin !== existing.actualMin) {
     await syncTaskGoalProgress(c, row as unknown as Row, existing as unknown as Row);
   }
@@ -222,12 +224,13 @@ scheduleRoutes.post('/check', validate('json', conflictCheckSchema), async (c) =
   const body = c.req.valid('json');
   const DB = c.env.DB;
   const userId = c.get('userId');
-  const [settings, dayTasks, busy] = await Promise.all([
+  const tz = tzOf(c);
+  const [settings, nearby, busy] = await Promise.all([
     getSettings(DB, userId),
-    loadTasks(DB, userId, body.date, body.date),
-    interviewDays(DB, userId, tzOf(c), body.date, body.date),
+    loadTasks(DB, userId, addDays(body.date, -1), addDays(body.date, 1)),
+    interviewDays(DB, userId, tz, body.date, addDays(body.date, 1)),
   ]);
-  return c.json(conflictsFor(settings, body.date, toMin(body.time), body.durationMin, busy.has(body.date), dayTasks, body.excludeTaskId));
+  return c.json(conflictsFor(settings, body.date, toMin(body.time), body.durationMin, busy, nearby, tz, body.excludeTaskId));
 });
 
 // ---------- Missed, overdue, and recovery ----------
@@ -287,13 +290,15 @@ scheduleRoutes.post('/recovery/apply', validate('json', recoveryApplySchema), as
       await logActivity(c.get('db'), userId, 'rescheduled', `Rescheduled task - ${task.title} to ${it.date}`, 'task', task.id);
     } else skipped.push(it.taskId);
   }
+  if (applied) await clearStaleStartReminders(DB, userId);
   return c.json({ applied, skipped });
 });
 
 // ---------- Recurring schedules ----------
 const RECURRENCE_SELECT = `SELECT id, user_id AS userId, title, category, priority, days_of_week AS daysOfWeek, start_time AS startTime,
   duration_min AS durationMin, start_date AS startDate, end_date AS endDate, target_id AS targetId, study_topic_id AS studyTopicId,
-  notes, active, generated_until AS generatedUntil, created_at AS createdAt, updated_at AS updatedAt FROM schedule_recurrences`;
+  notes, reminder_min AS reminderMin, active, generated_until AS generatedUntil, created_at AS createdAt, updated_at AS updatedAt
+  FROM schedule_recurrences`;
 
 const recurrenceOut = (r: RecurrenceRow) => ({ ...r, active: Boolean(r.active), daysOfWeek: r.daysOfWeek.split(',').map(Number) });
 
@@ -330,8 +335,8 @@ scheduleRoutes.post('/recurrences', validate('json', recurrenceSchema), async (c
   const today = localNow(tzOf(c)).date;
   await c.env.DB.prepare(
     `INSERT INTO schedule_recurrences (id, user_id, title, category, priority, days_of_week, start_time, duration_min, start_date, end_date,
-       target_id, study_topic_id, notes, active, created_at, updated_at)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+       target_id, study_topic_id, notes, reminder_min, active, created_at, updated_at)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
   )
     .bind(
       id,
@@ -347,6 +352,7 @@ scheduleRoutes.post('/recurrences', validate('json', recurrenceSchema), async (c
       data.targetId ?? null,
       data.studyTopicId ?? null,
       data.notes ?? null,
+      data.reminderMin ?? null,
       data.active === false ? 0 : 1,
       ts,
       ts,
@@ -367,7 +373,7 @@ scheduleRoutes.patch('/recurrences/:id', validate('json', recurrenceUpdateSchema
   await dropFutureOccurrences(c, existing.id, today);
   await c.env.DB.prepare(
     `UPDATE schedule_recurrences SET title = ?, category = ?, priority = ?, days_of_week = ?, start_time = ?, duration_min = ?,
-       start_date = ?, end_date = ?, target_id = ?, study_topic_id = ?, notes = ?, active = ?, generated_until = ?, updated_at = ?
+       start_date = ?, end_date = ?, target_id = ?, study_topic_id = ?, notes = ?, reminder_min = ?, active = ?, generated_until = ?, updated_at = ?
      WHERE id = ? AND user_id = ?`,
   )
     .bind(
@@ -382,6 +388,7 @@ scheduleRoutes.patch('/recurrences/:id', validate('json', recurrenceUpdateSchema
       merged.targetId ?? null,
       merged.studyTopicId ?? null,
       merged.notes ?? null,
+      merged.reminderMin ?? null,
       merged.active === false || merged.active === 0 ? 0 : 1,
       addDays(today, -1),
       Date.now(),

@@ -7,6 +7,7 @@ import {
   type BenchmarkLike,
   type CoachContext,
   type ResumeAnalysis,
+  type MarketRole,
   type SalaryType,
   type ScenarioResult,
 } from '@progressstack/shared';
@@ -146,7 +147,12 @@ export type SalaryContext = {
   coach: CoachContext;
 };
 
-export async function loadSalaryContext(c: Ctx, today: string, salaryType: SalaryType = SALARY_TYPE_DEFAULT): Promise<SalaryContext> {
+export async function loadSalaryContext(
+  c: Ctx,
+  today: string,
+  salaryType: SalaryType = SALARY_TYPE_DEFAULT,
+  roles: MarketRole[] = [],
+): Promise<SalaryContext> {
   const db = c.env.DB;
   const userId = c.get('userId');
   const since = Date.now() - 180 * 86_400_000;
@@ -179,6 +185,7 @@ export async function loadSalaryContext(c: Ctx, today: string, salaryType: Salar
     },
     salaryType,
     today,
+    roles,
   });
 
   const active = offers.filter((o) => (ACTIVE_OFFER_STATUSES as readonly string[]).includes(o.status));

@@ -103,11 +103,11 @@ const STATUS_GROUPS = [
 
 const QUICK_ACTIONS: { label: string; to: string; icon: LucideIcon; tone: string }[] = [
   { label: 'Add Company', to: '/companies?new=1', icon: Building2, tone: 'border-blue-200 bg-blue-50 text-blue-600 dark:border-blue-500/25 dark:bg-blue-500/10 dark:text-blue-300' },
-  { label: 'Log Application', to: '/applications?new=1', icon: FileText, tone: 'border-emerald-200 bg-emerald-50 text-emerald-600 dark:border-emerald-500/25 dark:bg-emerald-500/10 dark:text-emerald-300' },
+  { label: 'Log Application', to: '/applications?new=1', icon: FileText, tone: 'border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-500/25 dark:bg-emerald-500/10 dark:text-emerald-300' },
   { label: 'Add Interview', to: '/interviews?new=1', icon: Users, tone: 'border-violet-200 bg-violet-50 text-violet-600 dark:border-violet-500/25 dark:bg-violet-500/10 dark:text-violet-300' },
-  { label: 'Log Study Time', to: '/daily-log?new=1', icon: BookOpen, tone: 'border-green-200 bg-green-50 text-green-600 dark:border-green-500/25 dark:bg-green-500/10 dark:text-green-300' },
-  { label: 'Set Target', to: '/targets?new=1', icon: TargetIcon, tone: 'border-orange-200 bg-orange-50 text-orange-600 dark:border-orange-500/25 dark:bg-orange-500/10 dark:text-orange-300' },
-  { label: 'Add Note', to: '/notes?new=1', icon: NotebookPen, tone: 'border-pink-200 bg-pink-50 text-pink-600 dark:border-pink-500/25 dark:bg-pink-500/10 dark:text-pink-300' },
+  { label: 'Log Study Time', to: '/daily-log?new=1', icon: BookOpen, tone: 'border-green-200 bg-green-50 text-green-700 dark:border-green-500/25 dark:bg-green-500/10 dark:text-green-300' },
+  { label: 'Set Target', to: '/targets?new=1', icon: TargetIcon, tone: 'border-orange-200 bg-orange-50 text-orange-700 dark:border-orange-500/25 dark:bg-orange-500/10 dark:text-orange-300' },
+  { label: 'Add Note', to: '/notes?new=1', icon: NotebookPen, tone: 'border-pink-200 bg-pink-50 text-pink-700 dark:border-pink-500/25 dark:bg-pink-500/10 dark:text-pink-300' },
 ];
 
 const TASK_TONES: Record<string, { pill: string; badge: 'blue' | 'green' | 'red' | 'violet' | 'amber' | 'slate' }> = {
@@ -157,8 +157,9 @@ function WidgetLink({ to, children = 'View All' }: { to: string; children?: Reac
   );
 }
 
-function Empty({ children }: { children: ReactNode }) {
-  return <p className="px-1 py-8 text-center text-sm leading-relaxed text-muted-foreground">{children}</p>;
+function Empty({ children, item }: { children: ReactNode; item?: boolean }) {
+  const Tag = item ? 'li' : 'p';
+  return <Tag className="px-1 py-8 text-center text-sm leading-relaxed text-muted-foreground">{children}</Tag>;
 }
 
 function Banner() {
@@ -480,7 +481,7 @@ export function DashboardPage() {
           <Card className="min-w-0 max-w-full overflow-hidden xl:flex-1">
             <CardHeader title="Recent Applications" action={<WidgetLink to="/applications" />} />
             <ul className="min-w-0 space-y-1 px-3 pb-4">
-              {!data.recentApplications.length && <Empty>No applications yet.</Empty>}
+              {!data.recentApplications.length && <Empty item>No applications yet.</Empty>}
               {data.recentApplications.map((a) => (
                 <li key={a.id} className="flex min-w-0 items-center gap-2 rounded-xl px-2 py-1.5 hover:bg-muted/60 sm:gap-3">
                   <button className="flex min-w-0 flex-1 items-center gap-2 text-left sm:gap-3" onClick={() => navigate(`/applications?id=${a.id}`)}>
@@ -510,7 +511,7 @@ export function DashboardPage() {
           <Card className="min-w-0 max-w-full overflow-hidden xl:flex-1">
             <CardHeader title="Study Topics Progress" action={<WidgetLink to="/study-plan" />} />
             <ul className="min-w-0 space-y-3 px-4 pb-5 sm:px-5">
-              {!data.topics.length && <Empty>No active topics.</Empty>}
+              {!data.topics.length && <Empty item>No active topics.</Empty>}
               {data.topics.map((t) => {
                 const byMilestones = t.milestonesTotal > 0;
                 const p = byMilestones
@@ -549,7 +550,7 @@ export function DashboardPage() {
               <>
                 <CardHeader title={weeklyGoals ? 'Weekly Goals' : 'Active Goals'} action={<WidgetLink to="/targets">Edit</WidgetLink>} />
                 <ul className="min-w-0 space-y-3 px-4 pb-4 sm:px-5">
-                  {!data.targets.length && <Empty>No active goals.</Empty>}
+                  {!data.targets.length && <Empty item>No active goals.</Empty>}
                   {goals.map((t) => {
                     const p = pct(t.currentValue, t.targetValue);
                     const { icon: Icon, color } = TARGET_ICONS[t.category] ?? { icon: TargetIcon, color: 'text-primary' };
@@ -607,7 +608,7 @@ export function DashboardPage() {
           <Card className="min-w-0 max-w-full overflow-hidden xl:flex-1">
             <CardHeader title="Upcoming Interviews" action={<WidgetLink to="/interviews" />} />
             <ul className="min-w-0 space-y-1 px-3 pb-4">
-              {!data.upcomingInterviews.length && <Empty>No upcoming interviews.</Empty>}
+              {!data.upcomingInterviews.length && <Empty item>No upcoming interviews.</Empty>}
               {data.upcomingInterviews.map((i) => (
                 <li key={i.id} className="flex min-w-0 items-center gap-2 rounded-xl px-2 py-1.5 hover:bg-muted/60 sm:gap-2.5">
                   <button className="flex min-w-0 flex-1 items-center gap-2 text-left sm:gap-2.5" onClick={() => navigate(`/interviews?id=${i.id}`)}>
@@ -668,7 +669,7 @@ export function DashboardPage() {
           <Card className="min-w-0 max-w-full overflow-hidden xl:flex-1">
             <CardHeader title="Recent Activities" action={<WidgetLink to="/analytics?section=activity" />} />
             <ul className="min-w-0 px-3 pb-4">
-              {!data.recentActivities.length && <Empty>Your activity will show up here.</Empty>}
+              {!data.recentActivities.length && <Empty item>Your activity will show up here.</Empty>}
               {data.recentActivities.slice(0, 6).map((a) => (
                 <ActivityRow key={a.id} a={a} />
               ))}

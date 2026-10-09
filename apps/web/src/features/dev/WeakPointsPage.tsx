@@ -1,7 +1,8 @@
 import { useEffect, useId, useState, type ReactNode } from 'react';
 import { useMutation } from '@tanstack/react-query';
 import { toast } from 'sonner';
-import { Controller, useForm, type UseFormReturn } from 'react-hook-form';
+import { Controller, type UseFormReturn } from 'react-hook-form';
+import { useForm, useSubmitOnce } from '@/lib/useSubmitOnce';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Check, CheckCircle2, ChevronLeft, ChevronRight, Minus, Pencil, Plus, Target, Trash2, TrendingUp, TriangleAlert, X } from 'lucide-react';
 import {
@@ -271,6 +272,7 @@ function WeakPointFormDialog({ open, onOpenChange, point }: { open: boolean; onO
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const form = useForm<any>({
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     resolver: zodResolver(weakPointSchema as any),
     defaultValues: defaults,
   });
@@ -523,6 +525,7 @@ function RecordAssessment({ open, onOpenChange }: { open: boolean; onOpenChange:
   const [targetId, setTargetId] = useState('');
   const [studyTopicId, setStudyTopicId] = useState('');
   const [weakPointId, setWeakPointId] = useState('');
+  const once = useSubmitOnce();
   const save = useMutation({
     mutationFn: () =>
       api.post<{ revisionDueDate: string | null; status: string; created: boolean }>('/assessments', {
@@ -549,10 +552,10 @@ function RecordAssessment({ open, onOpenChange }: { open: boolean; onOpenChange:
       <DialogContent title="Record assessment" description="Scores update the matching weak point. A follow-up task is added only when a day still has room.">
         <form
           className="space-y-3"
-          onSubmit={(e) => {
+          onSubmit={once(async (e: React.FormEvent) => {
             e.preventDefault();
-            save.mutate();
-          }}
+            await save.mutateAsync().catch(() => undefined);
+          })}
         >
           <Field label="Kind">
             <Select

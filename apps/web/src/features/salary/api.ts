@@ -1,6 +1,6 @@
 import { keepPreviousData, useMutation, useQuery } from '@tanstack/react-query';
 import { toast } from 'sonner';
-import type { Evaluation, Exclusion, Freshness, MarketRange, NegotiationScenarioKey, OfferYearOne, ResumeAnalysis, SalaryType, Scenario } from '@progressstack/shared';
+import type { AttemptComparison, Evaluation, Exclusion, Freshness, MarketRange, MarketRole, NegotiationScenarioKey, OfferYearOne, ResumeAnalysis, SalaryType, Scenario } from '@progressstack/shared';
 import { api } from '@/lib/api';
 import { useInvalidate } from '@/lib/queries';
 
@@ -58,6 +58,7 @@ export type Engine = {
   status: 'ok' | 'insufficient';
   reasons: string[];
   salaryType: SalaryType;
+  roles: MarketRole[];
   current: number | null;
   currentLabel: string;
   market: MarketRange | null;
@@ -165,7 +166,7 @@ export type ScenariosResponse = {
   items: ScenarioInfo[];
   context: { hasProfile: boolean; confirmed: boolean; hasResume: boolean; activeOffers: number; benchmarkCount: number };
 };
-export type PracticeResult = Evaluation & { id: string; assessmentId: string | null; weakPointId: string | null };
+export type PracticeResult = Evaluation & { id: string; comparison: AttemptComparison | null; assessmentId: string | null; weakPointId: string | null };
 export type PracticeHistory = {
   items: { id: string; scenario: NegotiationScenarioKey; turn: number; question: string; answer: string; overall: number; createdAt: number; feedback: Omit<Evaluation, 'scores'> }[];
   stats: { scenario: NegotiationScenarioKey; attempts: number; best: number; avg: number; lastAt: number }[];
@@ -196,7 +197,12 @@ export type Roadmap = {
 type List<T> = { items: T[]; total: number };
 const opts = { placeholderData: keepPreviousData } as const;
 
-export const useSummary = (type: SalaryType) => useQuery({ queryKey: ['salary', 'summary', type], queryFn: () => api.get<Summary>('/salary/summary', { type }), ...opts });
+export const useSummary = (type: SalaryType, roles: MarketRole[] = []) =>
+  useQuery({
+    queryKey: ['salary', 'summary', type, roles.join(',')],
+    queryFn: () => api.get<Summary>('/salary/summary', roles.length ? { type, roles: roles.join(',') } : { type }),
+    ...opts,
+  });
 export const useProfile = () =>
   useQuery({
     queryKey: ['salary', 'profile'],

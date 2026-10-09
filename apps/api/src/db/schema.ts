@@ -381,6 +381,8 @@ export const tasks = sqliteTable(
     notes: text('notes'),
     originalDueDate: text('original_due_date'),
     recurrenceId: text('recurrence_id').references(() => scheduleRecurrences.id, { onDelete: 'set null' }),
+    /** Minutes before `due_time` to send a start reminder; null = no reminder. */
+    reminderMin: integer('reminder_min'),
     createdAt: createdAt(),
   },
   (t) => [
@@ -837,6 +839,8 @@ export const scheduleRecurrences = sqliteTable(
     targetId: text('target_id').references(() => targets.id, { onDelete: 'set null' }),
     studyTopicId: text('study_topic_id').references(() => studyTopics.id, { onDelete: 'set null' }),
     notes: text('notes'),
+    /** Copied to each generated occurrence as `tasks.reminder_min`. */
+    reminderMin: integer('reminder_min'),
     active: integer('active', { mode: 'boolean' }).notNull().default(true),
     generatedUntil: text('generated_until'),
     createdAt: createdAt(),

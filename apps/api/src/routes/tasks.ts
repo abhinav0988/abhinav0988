@@ -6,6 +6,7 @@ import { logActivity } from '../lib/activity';
 import { getOwned, registerCrud, type Row } from '../lib/crud';
 import { syncTaskGoalProgress } from '../lib/learningLoop';
 import { elapsedMin } from '../lib/schedule';
+import { clearStaleStartReminders } from '../lib/scheduleJobs';
 
 function syncTaskStatus(data: Row, isCreate: boolean, existing?: Row): Row {
   const d = { ...data };
@@ -70,11 +71,15 @@ registerCrud(taskRoutes, {
   },
   async afterUpdate(c, row, existing) {
     await syncTaskGoalProgress(c, row, existing);
+    await clearStaleStartReminders(c.env.DB, c.get('userId'));
     if ((row.status === 'complete' || row.done) && !(existing.status === 'complete' || existing.done)) {
       await logActivity(c.get('db'), c.get('userId'), 'completed', `Completed task - ${row.title}`, 'task', row.id);
     }
   },
   async beforeDelete(c, existing) {
     await syncTaskGoalProgress(c, { ...existing, status: 'pending' }, existing);
+    await c.env.DB.prepare(`DELETE FROM notifications WHERE user_id = ? AND kind = 'task_start' AND read_at IS NULL AND dedupe_key LIKE ?`)
+      .bind(c.get('userId'), `task-start:${existing.id}:%`)
+      .run();
   },
 });

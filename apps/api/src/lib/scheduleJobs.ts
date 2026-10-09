@@ -1,4 +1,4 @@
-import { addDays } from './dates';
+import { addDays, zonedTimeToUtc } from './dates';
 import { RECURRENCE_HORIZON, generateOccurrences, localNow, type RecurrenceRow } from './schedule';
 
 const DEFAULT_TZ = 'Asia/Kolkata';
@@ -11,7 +11,7 @@ export async function extendRecurrences(db: D1Database, nowMs: number) {
     .prepare(
       `SELECT r.id, r.user_id AS userId, r.title, r.category, r.priority, r.days_of_week AS daysOfWeek, r.start_time AS startTime,
               r.duration_min AS durationMin, r.start_date AS startDate, r.end_date AS endDate, r.target_id AS targetId,
-              r.study_topic_id AS studyTopicId, r.notes, r.active, r.generated_until AS generatedUntil,
+              r.study_topic_id AS studyTopicId, r.notes, r.reminder_min AS reminderMin, r.active, r.generated_until AS generatedUntil,
               COALESCE(p.timezone, ?) AS tz
        FROM schedule_recurrences r LEFT JOIN user_preferences p ON p.user_id = r.user_id
        WHERE r.active = 1 LIMIT 500`,
@@ -25,6 +25,64 @@ export async function extendRecurrences(db: D1Database, nowMs: number) {
     if (r.endDate && r.generatedUntil && r.generatedUntil >= r.endDate) continue;
     await generateOccurrences(db, r, today, until);
   }
+}
+
+/** A reminder that was due during a missed cron tick is still sent up to this long after the start time. */
+export const START_REMINDER_GRACE_MS = 10 * 60_000;
+
+const startKey = (sqlTask: string) =>
+  `'task-start:' || ${sqlTask}.id || ':' || ${sqlTask}.due_date || 'T' || ${sqlTask}.due_time || ':' || ${sqlTask}.reminder_min`;
+
+/**
+ * "Starts soon" reminders for timed tasks with `reminder_min` set. The dedupe key includes the task's current
+ * date, time and offset, so reruns never duplicate a reminder and a rescheduled task gets a fresh one.
+ */
+export async function taskStartReminders(db: D1Database, nowMs: number) {
+  const day = new Date(nowMs).toISOString().slice(0, 10);
+  const rows = await db
+    .prepare(
+      `SELECT k.id, k.user_id AS userId, k.title, k.due_date AS dueDate, k.due_time AS dueTime, k.reminder_min AS reminderMin,
+              COALESCE(p.timezone, ?) AS tz
+       FROM tasks k LEFT JOIN user_preferences p ON p.user_id = k.user_id
+       WHERE k.reminder_min IS NOT NULL AND k.status = 'pending' AND k.started_at IS NULL AND k.due_time IS NOT NULL
+         AND k.due_date BETWEEN ? AND ? AND ${reminderOn('k.user_id')}`,
+    )
+    .bind(DEFAULT_TZ, addDays(day, -1), addDays(day, 2))
+    .all<{ id: string; userId: string; title: string; dueDate: string; dueTime: string; reminderMin: number; tz: string }>();
+  const insert = `INSERT OR IGNORE INTO notifications (id, user_id, kind, title, link, dedupe_key, created_at)
+                  VALUES (lower(hex(randomblob(16))), ?, 'task_start', ?, ?, ?, ?)`;
+  const stmts: D1PreparedStatement[] = [];
+  for (const t of rows.results) {
+    const startMs = zonedTimeToUtc(t.dueDate, t.dueTime, t.tz);
+    if (nowMs < startMs - t.reminderMin * 60_000 || nowMs >= startMs + START_REMINDER_GRACE_MS) continue;
+    const mins = Math.round((startMs - nowMs) / 60_000);
+    const when = mins > 0 ? `in ${mins} min` : 'now';
+    stmts.push(
+      db
+        .prepare(insert)
+        .bind(t.userId, `Starts ${when} (${t.dueTime}): ${t.title}`, '/schedule', `task-start:${t.id}:${t.dueDate}T${t.dueTime}:${t.reminderMin}`, nowMs),
+    );
+  }
+  for (let i = 0; i < stmts.length; i += 50) await db.batch(stmts.slice(i, i + 50));
+}
+
+/**
+ * Removes unread start reminders that no longer match an open task at the same date, time and offset
+ * (completed, cancelled, started, rescheduled, deleted or reminder switched off).
+ */
+export async function clearStaleStartReminders(db: D1Database, userId?: string) {
+  await db
+    .prepare(
+      `DELETE FROM notifications
+       WHERE kind = 'task_start' AND read_at IS NULL ${userId ? 'AND user_id = ?' : ''}
+         AND NOT EXISTS (
+           SELECT 1 FROM tasks k
+           WHERE k.user_id = notifications.user_id AND k.status = 'pending' AND k.started_at IS NULL
+             AND k.reminder_min IS NOT NULL AND notifications.dedupe_key = ${startKey('k')}
+         )`,
+    )
+    .bind(...(userId ? [userId] : []))
+    .run();
 }
 
 const reminderOn = (userCol: string) =>

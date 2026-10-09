@@ -1,3 +1,4 @@
+import { languageFeedback, type LanguageFeedback } from './language';
 import { fmtLpa, LAKH, pctIncrease, SKILL_CATALOG, type NegotiationScenarioKey } from './salary';
 
 /** Facts the coach may use. Everything comes from the user's own records; nothing is invented. */
@@ -34,6 +35,8 @@ export type Evaluation = {
   suggested: string;
   why: string;
   hindi: string;
+  /** Grammar and delivery coaching; does not affect the scores above. */
+  language: LanguageFeedback;
 };
 
 type Check = { label: string; tip: string; weight: number; turns?: number[]; test: (a: string, ctx: CoachContext) => boolean };
@@ -477,5 +480,6 @@ export function evaluateNegotiation(key: NegotiationScenarioKey, turn: number, a
     suggested: def.suggest(ctx, turn),
     why: def.why,
     hindi: def.hindi,
+    language: languageFeedback(text, { experienceYears: ctx.experienceYears, targetCtc: ctx.targetCtc, needsFigure: def.needsFigure.includes(turn) }),
   };
 }

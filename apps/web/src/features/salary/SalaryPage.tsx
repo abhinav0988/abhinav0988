@@ -1,6 +1,6 @@
 import { useSearchParams } from 'react-router';
 import { BarChart3, Briefcase, CheckCircle2, Circle, IndianRupee, Target, TrendingUp, Trophy } from 'lucide-react';
-import { fmtLpa, pctIncrease, SALARY_TYPES, salaryLabel, type SalaryType } from '@progressstack/shared';
+import { fmtLpa, parseMarketRoles, pctIncrease, SALARY_TYPES, salaryLabel, type MarketRole, type SalaryType } from '@progressstack/shared';
 import { useAuth } from '@/features/auth/AuthProvider';
 import { Select } from '@/components/ui/form';
 import { Skeleton, Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/misc';
@@ -39,8 +39,15 @@ export function SalaryPage() {
     setParams(next, { replace: true });
   };
   const go = (t: string) => setParam('tab', t);
+  const roles = parseMarketRoles(params.get('roles'));
+  const setRoles = (next: MarketRole[]) => {
+    const p = new URLSearchParams(window.location.search);
+    if (next.length) p.set('roles', next.join(','));
+    else p.delete('roles');
+    setParams(p, { replace: true });
+  };
 
-  const q = useSummary(type);
+  const q = useSummary(type, roles);
   const s = q.data;
   const today = s?.today ?? todayIn(preferences?.timezone || 'Asia/Kolkata');
   const e = s?.engine;
@@ -191,7 +198,7 @@ export function SalaryPage() {
           <ProfileTab />
         </TabsContent>
         <TabsContent value="market">
-          <MarketTab engine={e} today={today} />
+          <MarketTab engine={e} today={today} roles={roles} onRolesChange={setRoles} />
         </TabsContent>
         <TabsContent value="practice">
           <PracticeTab />

@@ -20,6 +20,9 @@ import {
   roadmapPlanSchema,
   salaryProfileSchema,
   SALARY_TYPES,
+  parseMarketRoles,
+  compareAttempts,
+  type LanguageFeedback,
   SKILL_CATALOG,
   WEB_SALARY_SOURCES,
   type SalarySource,
@@ -107,7 +110,7 @@ salaryRoutes.put('/profile', validate('json', salaryProfileSchema), async (c) =>
 salaryRoutes.get('/summary', async (c) => {
   const userId = c.get('userId');
   const day = today(c);
-  const ctx = await loadSalaryContext(c, day, salaryTypeOf(c.req.query('type')));
+  const ctx = await loadSalaryContext(c, day, salaryTypeOf(c.req.query('type')), parseMarketRoles(c.req.query('roles')));
   const [negotiations, practice, demand] = await Promise.all([
     c.env.DB.prepare(
       `SELECT id, company, discussion_date AS discussionDate, initial_expectation AS initialExpectation, first_offer AS firstOffer,
@@ -263,6 +266,18 @@ salaryRoutes.post('/practice', validate('json', practiceSchema), async (c) => {
   const input = c.req.valid('json');
   const ctx = await loadSalaryContext(c, today(c));
   const evaluation = evaluateNegotiation(input.scenario, input.turn, input.answer, ctx.coach);
+  const prev = await c.env.DB.prepare(
+    `SELECT overall, feedback, created_at AS createdAt FROM salary_practice_attempts
+     WHERE user_id = ? AND scenario = ? AND turn = ? ORDER BY created_at DESC LIMIT 1`,
+  )
+    .bind(userId, input.scenario, input.turn)
+    .first<{ overall: number; feedback: string; createdAt: number }>();
+  const comparison = prev
+    ? compareAttempts(
+        { createdAt: prev.createdAt, overall: prev.overall, language: (JSON.parse(prev.feedback) as { language?: LanguageFeedback }).language ?? null },
+        { overall: evaluation.scores.overall, language: evaluation.language },
+      )
+    : null;
   const id = newId();
   let assessmentId: string | null = null;
   let weakPointId: string | null = null;
@@ -294,7 +309,7 @@ salaryRoutes.post('/practice', validate('json', practiceSchema), async (c) => {
     assessmentId,
     createdAt: now(),
   });
-  return c.json({ id, ...evaluation, assessmentId, weakPointId }, 201);
+  return c.json({ id, ...evaluation, comparison, assessmentId, weakPointId }, 201);
 });
 
 salaryRoutes.get('/practice', async (c) => {

@@ -325,6 +325,19 @@ const targetRange = orderedRange('startDate', 'targetDate', 'Target date must be
 export const targetSchema = targetFields.superRefine(targetRange);
 export const targetUpdateSchema = targetFields.partial().superRefine(targetRange);
 
+/** Allowed "remind me before start" offsets, in minutes. */
+export const REMINDER_OFFSETS = [5, 10, 15, 30, 60] as const;
+const optReminder = () =>
+  z
+    .preprocess(
+      toNumberOrNull,
+      z
+        .number()
+        .refine((n) => (REMINDER_OFFSETS as readonly number[]).includes(n), 'Choose 5, 10, 15, 30 or 60 minutes')
+        .nullable(),
+    )
+    .optional();
+
 export const taskSchema = z.object({
   title: z.string().trim().min(1, 'Title is required').max(200),
   category: optEnum(TASK_CATEGORIES),
@@ -338,6 +351,7 @@ export const taskSchema = z.object({
   targetId: optId(),
   studyTopicId: optId(),
   notes: optStr(2000),
+  reminderMin: optReminder(),
 });
 export const taskUpdateSchema = taskSchema.partial();
 
@@ -385,6 +399,7 @@ const recurrenceFields = z.object({
   targetId: optId(),
   studyTopicId: optId(),
   notes: optStr(2000),
+  reminderMin: optReminder(),
   active: z.boolean().optional(),
 });
 const recurrenceRange = orderedRange('startDate', 'endDate', 'End date must be on or after the start date');

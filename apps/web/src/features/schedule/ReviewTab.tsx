@@ -4,6 +4,7 @@ import { NotebookPen } from 'lucide-react';
 import { MOODS, labelOf } from '@progressstack/shared';
 import { fmtMinutes } from '@/lib/format';
 import { journalApi } from '@/lib/resources';
+import { useSubmitOnce } from '@/lib/useSubmitOnce';
 import { Button } from '@/components/ui/button';
 import { Field, Input, Select, Textarea, toOptions } from '@/components/ui/form';
 import { Card, CardHeader, Skeleton } from '@/components/ui/misc';
@@ -38,6 +39,7 @@ export function ReviewTab({ today }: { today: string }) {
   const { data, isLoading, isError, error, refetch } = useReview(date);
   const { data: existing, isLoading: loadingEntry } = journalApi.useItem(data?.entryId);
   const save = journalApi.useSave();
+  const once = useSubmitOnce();
   const [d, setD] = useState<Draft>({ wins: '', challenges: '', learned: '', tomorrow: '', mood: '' });
   const [savedId, setSavedId] = useState<string | null>(null);
   useEffect(() => setSavedId(null), [date]);
@@ -88,7 +90,7 @@ export function ReviewTab({ today }: { today: string }) {
         />
         <form
           className="space-y-4 px-3 pb-5 sm:px-5"
-          onSubmit={async (e) => {
+          onSubmit={once(async (e: React.FormEvent) => {
             e.preventDefault();
             const items = [
               ...lines(d.learned).map((text) => ({ kind: 'learned', text })),
@@ -109,7 +111,7 @@ export function ReviewTab({ today }: { today: string }) {
             });
             setSavedId(saved.id);
             refetch();
-          }}
+          })}
         >
           <Field label="What went well">
             <Textarea rows={3} value={d.wins} onChange={(e) => set('wins', e.target.value)} maxLength={2000} />

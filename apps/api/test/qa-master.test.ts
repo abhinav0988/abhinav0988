@@ -15,12 +15,6 @@ const record = (id: string, status: Status, notes = '') => {
   results.push({ id, status, notes });
 };
 
-/** Assert API case that must pass for the suite to be green. */
-const mustPass = (id: string, ok: boolean, notes = '') => {
-  record(id, ok ? 'PASS' : 'FAIL', notes);
-  expect(ok, `${id}: ${notes}`).toBe(true);
-};
-
 // The API resolves "today" in the user's timezone (Asia/Kolkata by default), not UTC.
 const today = () => todayIn('Asia/Kolkata');
 const shift = (days: number) => addDays(today(), days);

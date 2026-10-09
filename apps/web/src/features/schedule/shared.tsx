@@ -2,14 +2,17 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import { addDays, endOfMonth, format, parseISO, startOfMonth, startOfWeek } from 'date-fns';
 import { CalendarClock, CheckCircle2, ExternalLink, NotebookPen, Pause, Pencil, Play, RotateCcw, SkipForward, Trash2, XCircle } from 'lucide-react';
-import { labelOf, type ScheduleKind, type ScheduleState } from '@progressstack/shared';
+import { labelOf, REMINDER_OFFSETS, type ScheduleKind, type ScheduleState } from '@progressstack/shared';
 import { fmtMinutes, fmtTime } from '@/lib/format';
 import { cn } from '@/lib/utils';
+import { useSubmitOnce } from '@/lib/useSubmitOnce';
 import { Button } from '@/components/ui/button';
 import { Field, Input, Textarea } from '@/components/ui/form';
 import { Dialog, DialogContent } from '@/components/ui/overlay';
 import { Badge } from '@/components/shared/badges';
 import { checkConflicts, useTaskAction, type Conflicts, type ScheduleItem } from './api';
+
+export const REMINDER_OPTIONS = REMINDER_OFFSETS.map((m) => ({ value: String(m), label: m === 60 ? '1 hour before' : `${m} minutes before` }));
 
 export const KIND_META: Record<ScheduleKind, { label: string; color: string; dot: string; soft: string }> = {
   office: { label: 'Office', color: '#64748b', dot: 'bg-slate-500', soft: 'border-l-slate-400 bg-slate-50 dark:bg-slate-500/10' },
@@ -177,6 +180,7 @@ export function TaskActions({
 
 export function SkipDialog({ item, open, onClose, cancel = false }: { item: ScheduleItem; open: boolean; onClose: () => void; cancel?: boolean }) {
   const action = useTaskAction();
+  const once = useSubmitOnce();
   const [reason, setReason] = useState('');
   useEffect(() => {
     if (open) setReason('');
@@ -186,11 +190,11 @@ export function SkipDialog({ item, open, onClose, cancel = false }: { item: Sche
       <DialogContent title={cancel ? 'Cancel task' : 'Skip task'} description={item.title} icon={cancel ? <XCircle /> : <SkipForward />}>
         <form
           className="space-y-4"
-          onSubmit={async (e) => {
+          onSubmit={once(async (e: React.FormEvent) => {
             e.preventDefault();
             await action.mutateAsync({ id: item.id, action: cancel ? 'cancel' : 'skip', reason: cancel ? undefined : reason.trim() });
             onClose();
-          }}
+          })}
         >
           {!cancel && (
             <Field label="Reason" required>
@@ -252,6 +256,7 @@ export function useConflictCheck(date: string, time: string, durationMin: number
 
 export function RescheduleDialog({ item, open, onClose, initial }: { item: ScheduleItem; open: boolean; onClose: () => void; initial?: { date: string; time: string | null } }) {
   const action = useTaskAction();
+  const once = useSubmitOnce();
   const [date, setDate] = useState('');
   const [time, setTime] = useState('');
   useEffect(() => {
@@ -266,11 +271,11 @@ export function RescheduleDialog({ item, open, onClose, initial }: { item: Sched
       <DialogContent title="Reschedule" description={item.title} icon={<CalendarClock />}>
         <form
           className="space-y-4"
-          onSubmit={async (e) => {
+          onSubmit={once(async (e: React.FormEvent) => {
             e.preventDefault();
             await action.mutateAsync({ id: item.id, action: 'reschedule', date, time: time || null });
             onClose();
-          }}
+          })}
         >
           <div className="grid grid-cols-2 gap-3">
             <Field label="Date" required>
@@ -298,6 +303,7 @@ export function RescheduleDialog({ item, open, onClose, initial }: { item: Sched
 
 function NotesDialog({ item, open, onClose }: { item: ScheduleItem; open: boolean; onClose: () => void }) {
   const action = useTaskAction();
+  const once = useSubmitOnce();
   const [notes, setNotes] = useState('');
   useEffect(() => {
     if (open) setNotes(item.notes ?? '');
@@ -307,11 +313,11 @@ function NotesDialog({ item, open, onClose }: { item: ScheduleItem; open: boolea
       <DialogContent title="Task notes" description={item.title} icon={<NotebookPen />}>
         <form
           className="space-y-4"
-          onSubmit={async (e) => {
+          onSubmit={once(async (e: React.FormEvent) => {
             e.preventDefault();
             await action.mutateAsync({ id: item.id, action: 'notes', notes: notes.trim() || null });
             onClose();
-          }}
+          })}
         >
           <Textarea rows={6} value={notes} onChange={(e) => setNotes(e.target.value)} maxLength={2000} placeholder="What you covered, blockers, links..." />
           <div className="flex justify-end gap-2">

@@ -23,7 +23,7 @@ import { assessmentRoutes } from './routes/assessments';
 import { salaryRoutes } from './routes/salary';
 import { scheduleRoutes } from './routes/schedule';
 import { taskRoutes } from './routes/tasks';
-import { runScheduled } from './scheduled';
+import { isHourlyTick, runScheduled } from './scheduled';
 
 const app = new Hono<AppEnv>();
 
@@ -90,7 +90,7 @@ export { app };
 
 export default {
   fetch: app.fetch,
-  async scheduled(_event: ScheduledController, env: Bindings, ctx: ExecutionContext) {
-    ctx.waitUntil(runScheduled(env));
+  async scheduled(event: ScheduledController, env: Bindings, ctx: ExecutionContext) {
+    ctx.waitUntil(runScheduled(env, event.scheduledTime, { hourly: isHourlyTick(event.scheduledTime) }));
   },
 } satisfies ExportedHandler<Bindings>;

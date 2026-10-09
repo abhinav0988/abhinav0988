@@ -1,6 +1,7 @@
 import { useEffect, useId, useMemo, useState, type ReactNode } from 'react';
 import { Link, useSearchParams } from 'react-router';
-import { Controller, useForm, type UseFormReturn } from 'react-hook-form';
+import { Controller, type UseFormReturn } from 'react-hook-form';
+import { useForm } from '@/lib/useSubmitOnce';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { addDays, endOfMonth, format, parseISO, startOfMonth } from 'date-fns';
 import { Check, ChevronLeft, ChevronRight, Code2, Lightbulb, ListChecks, MountainSnow, NotebookPen, Pencil, Plus, Search, Trash2, X } from 'lucide-react';
@@ -130,6 +131,7 @@ function EntryFormDialog({ open, onOpenChange, entry, date }: { open: boolean; o
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const form = useForm<any>({
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     resolver: zodResolver(journalEntrySchema as any),
     defaultValues: defaults,
   });

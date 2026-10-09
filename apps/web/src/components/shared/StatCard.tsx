@@ -53,8 +53,8 @@ export function StatCard({
           <p
             className={cn(
               'mt-1 text-xs leading-snug md:line-clamp-2',
-              subTone === 'up' && 'text-emerald-600 dark:text-emerald-400',
-              subTone === 'down' && 'text-red-500',
+              subTone === 'up' && 'text-emerald-700 dark:text-emerald-400',
+              subTone === 'down' && 'text-red-600 dark:text-red-400',
               subTone === 'primary' && 'text-primary',
               subTone === 'muted' && 'text-muted-foreground',
             )}

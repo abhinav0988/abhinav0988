@@ -1,5 +1,6 @@
 import { useEffect, useId, useState, type ReactNode } from 'react';
-import { Controller, useForm, type UseFormReturn } from 'react-hook-form';
+import { Controller, type UseFormReturn } from 'react-hook-form';
+import { useForm } from '@/lib/useSubmitOnce';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Check, CheckCircle2, Code2, FileCode, GitBranch, GitPullRequest, Pencil, Plus, Rocket, Search, Server, Settings2, Ticket, Trash2 } from 'lucide-react';
 import {
@@ -266,6 +267,7 @@ function CodeChangeFormSheet({ open, onOpenChange, change }: { open: boolean; on
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const form = useForm<any>({
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     resolver: zodResolver(codeChangeSchema as any),
     defaultValues: defaults,
   });

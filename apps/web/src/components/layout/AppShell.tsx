@@ -6,7 +6,7 @@ import { Bell, CalendarDays, ChevronDown, ChevronRight, LogOut, Menu, Search, Se
 import type { Notification } from '@progressstack/shared';
 import { api } from '@/lib/api';
 import { cn } from '@/lib/utils';
-import { timeAgo } from '@/lib/format';
+import { inAppTz, timeAgo } from '@/lib/format';
 import { useAuth } from '@/features/auth/AuthProvider';
 import { BrandMark } from '@/features/auth/BrandMark';
 import { UserAvatar } from '@/components/shared/badges';
@@ -244,8 +244,8 @@ function Topbar({
         <span className="min-w-0 flex-1 truncate text-left max-[430px]:hidden">Search companies, topics, notes...</span>
       </button>
       <div className="ml-auto flex shrink-0 items-center gap-0.5 sm:gap-2">
-        <span className="mr-2 hidden items-center gap-2 text-sm font-medium md:flex">
-          <CalendarDays className="size-4" /> {format(new Date(), 'EEE, dd MMM yyyy')}
+        <span className="mr-2 hidden items-center gap-2 text-sm font-medium md:flex" data-testid="header-date">
+          <CalendarDays className="size-4" /> {format(inAppTz(), 'EEE, dd MMM yyyy')}
         </span>
         <Notifications />
         {user && (

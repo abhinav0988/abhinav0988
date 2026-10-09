@@ -104,7 +104,7 @@ export function PillTabs<T extends string>({
           )}
         >
           {it.label}
-          {it.count !== undefined && <span className="ml-1 opacity-70">({it.count})</span>}
+          {it.count !== undefined && <span className="ml-1">({it.count})</span>}
         </button>
       ))}
     </div>

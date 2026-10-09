@@ -74,7 +74,7 @@ export function OverviewTab({ today, onEdit, onDelete }: { today: string; onEdit
               {entries.map((e, idx) => (
                 <li key={e.type === 'task' ? e.item.id : `${e.type}-${idx}`} className="relative">
                   {idx === nowIndex && (
-                    <div className="mb-3 flex items-center gap-2 text-xs font-semibold text-red-500" aria-label="Current time">
+                    <div className="mb-3 flex items-center gap-2 text-xs font-semibold text-red-600 dark:text-red-400" aria-label="Current time">
                       <span className="absolute -left-[21px] size-2.5 rounded-full bg-red-500 sm:-left-[29px]" />
                       Now · {fmtTime(`${String(Math.floor(data.nowMinutes / 60)).padStart(2, '0')}:${String(data.nowMinutes % 60).padStart(2, '0')}`)}
                     </div>

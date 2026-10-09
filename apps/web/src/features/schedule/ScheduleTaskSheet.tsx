@@ -1,5 +1,5 @@
 import { useEffect, useId } from 'react';
-import { useForm } from 'react-hook-form';
+import { useForm } from '@/lib/useSubmitOnce';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { CalendarPlus, Trash2 } from 'lucide-react';
 import { PRIORITIES, TASK_CATEGORIES, TASK_STATUSES, taskSchema } from '@progressstack/shared';
@@ -11,7 +11,7 @@ import { Sheet } from '@/components/ui/overlay';
 import { useConfirm } from '@/components/shared/confirm';
 import { formDefaults } from '@/components/shared/FormSheet';
 import type { ScheduleItem } from './api';
-import { ConflictNotice, useConflictCheck } from './shared';
+import { ConflictNotice, REMINDER_OPTIONS, useConflictCheck } from './shared';
 
 export type SheetPreset = { title?: string; category?: string; dueDate?: string; dueTime?: string; durationMin?: number };
 
@@ -45,6 +45,7 @@ export function ScheduleTaskSheet({
     studyTopicId: '',
     status: 'pending',
     notes: '',
+    reminderMin: '',
   });
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const form = useForm<any>({ resolver: zodResolver(taskSchema as any), defaultValues: defaults });
@@ -121,6 +122,9 @@ export function ScheduleTaskSheet({
             </Field>
             <Field label="Duration (minutes)" error={errorOf('durationMin')}>
               <Input type="number" min={5} step={5} placeholder="30" {...register('durationMin')} />
+            </Field>
+            <Field label="Reminder" error={errorOf('reminderMin')}>
+              <Select options={REMINDER_OPTIONS} placeholder="No reminder" {...register('reminderMin')} />
             </Field>
             {item && (
               <Field label="Status">

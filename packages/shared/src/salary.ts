@@ -347,6 +347,7 @@ export type BenchmarkLike = {
   source: string;
   salaryType: string;
   role: string;
+  level?: string | null;
   company?: string | null;
   location: string;
   experienceMin?: number | null;
@@ -374,17 +375,52 @@ export function locationMatches(benchLocation: string, wanted: string[]): boolea
   });
 }
 
+/** Role families the market filter understands. A benchmark can belong to several (e.g. "Backend Engineer" at "SDE-2"). */
+export const MARKET_ROLES = ['nodejs_developer', 'backend_developer', 'backend_engineer', 'sde_backend', 'sde1', 'sde2'] as const;
+export type MarketRole = (typeof MARKET_ROLES)[number];
+export const MARKET_ROLE_LABELS: Record<MarketRole, string> = {
+  nodejs_developer: 'Node.js Developer',
+  backend_developer: 'Backend Developer',
+  backend_engineer: 'Backend Engineer',
+  sde_backend: 'Software Engineer — Backend',
+  sde1: 'SDE-1',
+  sde2: 'SDE-2',
+};
+const SWE = '(?:software (?:development )?engineer|software developer|sde|swe)';
+const ROLE_PATTERNS: Record<MarketRole, RegExp> = {
+  nodejs_developer: /\bnode ?js\b|\bnode (?:developer|engineer)\b/,
+  backend_developer: /\bback ?end (?:developer|dev)\b/,
+  backend_engineer: /\bback ?end engineer\b/,
+  sde_backend: new RegExp(`\\b${SWE}\\b.*\\bback ?end\\b|\\bback ?end\\b.*\\b${SWE}\\b`),
+  sde1: new RegExp(`\\b${SWE} ?(?:1|i)\\b`),
+  sde2: new RegExp(`\\b${SWE} ?(?:2|ii)\\b`),
+};
+
+/** Role families matched by a benchmark's free-text role and level. */
+export function marketRolesOf(role: string, level?: string | null): MarketRole[] {
+  const text = norm(`${role} ${level ?? ''}`);
+  return MARKET_ROLES.filter((r) => ROLE_PATTERNS[r].test(text));
+}
+
+export const parseMarketRoles = (raw: string | null | undefined): MarketRole[] =>
+  (raw ?? '')
+    .split(',')
+    .map((s) => s.trim())
+    .filter((s): s is MarketRole => (MARKET_ROLES as readonly string[]).includes(s));
+
 export type Exclusion = { id: string; reason: string };
 
 export function selectComparable(
   benchmarks: BenchmarkLike[],
-  opts: { years: number | null; locations: string[]; salaryType: SalaryType; today: string },
+  opts: { years: number | null; locations: string[]; salaryType: SalaryType; today: string; roles?: MarketRole[] },
 ): { used: BenchmarkLike[]; excluded: Exclusion[] } {
   const used: BenchmarkLike[] = [];
   const excluded: Exclusion[] = [];
+  const roles = opts.roles ?? [];
   for (const b of benchmarks) {
     const fresh = benchmarkFreshness(b.retrievedDate, opts.today);
     if (b.salaryType !== opts.salaryType) excluded.push({ id: b.id, reason: `${salaryLabel(b.salaryType)} is not comparable with ${salaryLabel(opts.salaryType)}` });
+    else if (roles.length && !marketRolesOf(b.role, b.level).some((r) => roles.includes(r))) excluded.push({ id: b.id, reason: 'Role is outside the selected roles' });
     else if (fresh === 'stale') excluded.push({ id: b.id, reason: `Retrieved more than ${BENCHMARK_MAX_AGE_DAYS} days ago` });
     else if (fresh === 'future') excluded.push({ id: b.id, reason: 'Retrieved date is in the future' });
     else if (opts.years !== null && b.experienceMin != null && opts.years < b.experienceMin - 1) excluded.push({ id: b.id, reason: 'Experience band is above yours' });
@@ -454,12 +490,14 @@ export type ScenarioInput = {
   readiness: { interviewAvg: number | null; interviewAttempts: number; coreEvidence: number | null; coreTotal: number };
   salaryType: SalaryType;
   today: string;
+  roles?: MarketRole[];
 };
 
 export type ScenarioResult = {
   status: 'ok' | 'insufficient';
   reasons: string[];
   salaryType: SalaryType;
+  roles: MarketRole[];
   current: number | null;
   currentLabel: string;
   market: MarketRange | null;
@@ -504,11 +542,13 @@ export function salaryScenarios(input: ScenarioInput): ScenarioResult {
   if (!p) reasons.push('Add your salary profile.');
   else if (!current) reasons.push('Enter your current CTC in My Profile.');
 
-  const { used, excluded } = selectComparable(input.benchmarks, { years, locations, salaryType: input.salaryType, today: input.today });
+  const roles = input.roles ?? [];
+  const { used, excluded } = selectComparable(input.benchmarks, { years, locations, salaryType: input.salaryType, today: input.today, roles });
   const market = marketRange(used);
   if (!market) {
+    const forRoles = roles.length ? ` for ${roles.map((r) => MARKET_ROLE_LABELS[r]).join(' / ')}` : '';
     reasons.push(
-      `Only ${used.length} comparable ${salaryLabel(input.salaryType).toLowerCase()} benchmark${used.length === 1 ? '' : 's'} from the last ${BENCHMARK_MAX_AGE_DAYS} days; at least ${MIN_BENCHMARKS} are needed.`,
+      `Only ${used.length} comparable ${salaryLabel(input.salaryType).toLowerCase()} benchmark${used.length === 1 ? '' : 's'}${forRoles} from the last ${BENCHMARK_MAX_AGE_DAYS} days; at least ${MIN_BENCHMARKS} are needed.`,
     );
   }
 
@@ -516,6 +556,7 @@ export function salaryScenarios(input: ScenarioInput): ScenarioResult {
     status: 'insufficient',
     reasons,
     salaryType: input.salaryType,
+    roles,
     current,
     currentLabel,
     market,

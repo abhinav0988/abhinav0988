@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react';
-import { Controller, useForm, type UseFormReturn } from 'react-hook-form';
+import { Controller, type UseFormReturn } from 'react-hook-form';
+import { useForm } from '@/lib/useSubmitOnce';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { toast } from 'sonner';
 import {
@@ -116,7 +117,7 @@ function ResourceFormSheet({ open, onOpenChange, resource }: { open: boolean; on
   });
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const form = useForm<any>({ resolver: zodResolver(resourceSchema as any), defaultValues: defaults });
-  const { register, control, handleSubmit, formState, reset, setError, watch } = form;
+  const { register, control, handleSubmit, formState, reset, setError } = form;
   const [includeStudyPlan, setIncludeStudyPlan] = useState(Boolean(resource?.topicId));
 
   useEffect(() => {

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
 import { useQueryClient } from '@tanstack/react-query';
-import { BarChart3, BookOpen, CalendarDays, CheckCircle2, Clock, Flag, Flame, Layers, Pencil, Plus, Search, Target, Trash2, X } from 'lucide-react';
+import { BookOpen, CheckCircle2, Clock, Flame, Layers, Pencil, Plus, Search, Target, Trash2, X } from 'lucide-react';
 import { PRIORITIES, STUDY_CATEGORIES, STUDY_STATUSES, labelOf, studyTopicSchema, type StudyMilestone, type StudyTopic } from '@progressstack/shared';
 import { api } from '@/lib/api';
 import { fmtDate, fmtHours, fmtMinutes, pct, todayStr } from '@/lib/format';
@@ -216,48 +216,6 @@ function TopicDrawer({ id, onClose, onEdit }: { id: string | null; onClose: () =
         </div>
       )}
     </Sheet>
-  );
-}
-
-function TopicCard({ t, onOpen, onEdit, onDelete }: { t: StudyTopic; onOpen: () => void; onEdit: () => void; onDelete: () => void }) {
-  const p = topicPct(t);
-  const color = colorFor(t.category, STUDY_CATEGORIES.indexOf(t.category as (typeof STUDY_CATEGORIES)[number]));
-  return (
-    <div onClick={onOpen} className="card-surface group cursor-pointer p-4 transition hover:shadow-md">
-      <div className="mb-3 flex items-start gap-3">
-        <span className="flex size-10 shrink-0 items-center justify-center rounded-xl text-white" style={{ background: color }}>
-          <Layers className="size-5" />
-        </span>
-        <div className="min-w-0 flex-1">
-          <p className="truncate font-semibold">{t.name}</p>
-          <p className="text-xs text-muted-foreground">{labelOf(t.category)}</p>
-        </div>
-        <div className="flex gap-0.5 opacity-0 transition group-hover:opacity-100">
-          <Button variant="ghost" size="icon-sm" onClick={(e) => { e.stopPropagation(); onEdit(); }} aria-label="Edit">
-            <Pencil />
-          </Button>
-          <Button variant="ghost" size="icon-sm" onClick={(e) => { e.stopPropagation(); onDelete(); }} aria-label="Delete">
-            <Trash2 />
-          </Button>
-        </div>
-      </div>
-      <div className="mb-1 flex justify-between text-xs">
-        <span className="text-muted-foreground">
-          {fmtMinutes(t.completedMinutes)}
-          {t.estimatedHours ? ` / ${t.estimatedHours}h` : ''}
-        </span>
-        <span className="font-medium">{p}%</span>
-      </div>
-      <Progress value={p} className="mb-3" />
-      <div className="flex items-center justify-between gap-2">
-        <StatusBadge value={t.status} />
-        {t.targetDate && (
-          <span className="flex items-center gap-1 text-xs text-muted-foreground">
-            <CalendarDays className="size-3.5" /> {fmtDate(t.targetDate, 'dd MMM')}
-          </span>
-        )}
-      </div>
-    </div>
   );
 }
 

@@ -5,7 +5,7 @@ import {
   type ScheduleState,
   type ScheduleTemplateKey,
 } from '@progressstack/shared';
-import { addDays, localParts } from './dates';
+import { addDays, localParts, zonedTimeToUtc } from './dates';
 import { newId } from './http';
 
 export type Template = {
@@ -167,6 +167,7 @@ export type TaskRow = {
   notes: string | null;
   recurrenceId: string | null;
   originalDueDate: string | null;
+  reminderMin?: number | null;
   createdAt: number;
 };
 
@@ -174,7 +175,7 @@ export const TASK_SELECT = `SELECT t.id, t.title, t.category, t.priority, t.due_
   t.duration_min AS durationMin, t.status, t.done, t.target_id AS targetId, t.study_topic_id AS studyTopicId,
   t.started_at AS startedAt, t.actual_min AS actualMin, t.completed_at AS completedAt, t.skip_reason AS skipReason,
   t.miss_count AS missCount, t.notes, t.recurrence_id AS recurrenceId, t.original_due_date AS originalDueDate,
-  t.created_at AS createdAt
+  t.reminder_min AS reminderMin, t.created_at AS createdAt
   FROM tasks t`;
 
 /** Minutes after the day's midnight when the task's window closes. Untimed tasks close at end of day. */
@@ -268,23 +269,46 @@ export function protectedIntervals(tpl: Template): Interval[] {
 
 const overlaps = (a: { start: number; end: number }, b: { start: number; end: number }) => a.start < b.end && b.start < a.end;
 
+const blockMin = (t: Pick<TaskRow, 'durationMin'>) => (t.durationMin && t.durationMin > 0 ? t.durationMin : 30);
+
+/** Real-time interval of a timed task in the user's timezone, so blocks on different dates compare correctly. */
+export function taskInterval(t: Pick<TaskRow, 'dueDate' | 'dueTime' | 'durationMin'>, tz: string): { start: number; end: number } | null {
+  if (!t.dueDate || !t.dueTime) return null;
+  const start = zonedTimeToUtc(t.dueDate, t.dueTime, tz);
+  return { start, end: start + blockMin(t) * 60_000 };
+}
+
+/**
+ * Conflicts for a proposed block. `nearbyTasks` should cover the day before through the day after `date`
+ * (durations are capped at 24h), so blocks that cross midnight in either direction are compared.
+ */
 export function conflictsFor(
   settings: ScheduleSettings,
   date: string,
   start: number,
   duration: number,
-  interviewDay: boolean,
-  dayTasks: Pick<TaskRow, 'id' | 'title' | 'dueTime' | 'durationMin' | 'status'>[],
+  busyDays: Set<string>,
+  nearbyTasks: Pick<TaskRow, 'id' | 'title' | 'dueDate' | 'dueTime' | 'durationMin' | 'status'>[],
+  tz: string,
   excludeId?: string | null,
 ) {
-  const tplKey = templateKeyFor(settings, date, interviewDay);
+  const tplKey = templateKeyFor(settings, date, busyDays.has(date));
   const slot = { start, end: start + duration };
   const found: { kind: 'office' | 'block' | 'task'; label: string }[] = [];
   for (const iv of protectedIntervals(settings.templates[tplKey])) if (overlaps(slot, iv)) found.push({ kind: iv.kind, label: iv.label });
-  for (const t of dayTasks) {
-    if (t.id === excludeId || !t.dueTime || t.status === 'cancel') continue;
-    const s = toMin(t.dueTime);
-    if (overlaps(slot, { start: s, end: s + (t.durationMin && t.durationMin > 0 ? t.durationMin : 30) })) found.push({ kind: 'task', label: t.title });
+  if (slot.end > 1440) {
+    const next = addDays(date, 1);
+    const spill = { start: 0, end: slot.end - 1440 };
+    for (const iv of protectedIntervals(settings.templates[templateKeyFor(settings, next, busyDays.has(next))])) {
+      if (overlaps(spill, iv)) found.push({ kind: iv.kind, label: `${iv.label} (next day)` });
+    }
+  }
+  const at = zonedTimeToUtc(date, fromMin(start), tz);
+  const real = { start: at, end: at + duration * 60_000 };
+  for (const t of nearbyTasks) {
+    if (t.id === excludeId || t.status === 'cancel') continue;
+    const iv = taskInterval(t, tz);
+    if (iv && overlaps(real, iv)) found.push({ kind: 'task', label: t.title });
   }
   return { template: tplKey, conflicts: found };
 }
@@ -329,7 +353,7 @@ export async function proposeRecovery(
   const now = localNow(tz, opts.nowMs);
   const horizon = addDays(now.date, LOOKAHEAD);
   const ids = new Set(tasks.map((t) => t.id));
-  const pending = (await loadTasks(db, userId, now.date, horizon)).filter((t) => t.status === 'pending' && !ids.has(t.id));
+  const pending = (await loadTasks(db, userId, addDays(now.date, -1), horizon)).filter((t) => t.status === 'pending' && !ids.has(t.id));
   const busyDays = await interviewDays(db, userId, tz, now.date, horizon);
   const days = new Map<string, DayState>();
   const dayState = (date: string): DayState => {
@@ -340,6 +364,10 @@ export async function proposeRecovery(
       for (const t of pending.filter((p) => p.dueDate === date)) {
         s.count += 1;
         if (t.dueTime) s.busy.push({ start: toMin(t.dueTime), end: windowEnd(t), label: t.title, kind: 'task' });
+      }
+      // The previous evening's blocks that run past midnight still occupy the start of this day.
+      for (const t of pending.filter((p) => p.dueDate === addDays(date, -1) && p.dueTime && windowEnd(p) > 1440)) {
+        s.busy.push({ start: 0, end: windowEnd(t) - 1440, label: t.title, kind: 'task' });
       }
       days.set(date, s);
     }
@@ -419,6 +447,7 @@ export type RecurrenceRow = {
   targetId: string | null;
   studyTopicId: string | null;
   notes: string | null;
+  reminderMin?: number | null;
   active: number | boolean;
   generatedUntil: string | null;
 };
@@ -438,10 +467,25 @@ export async function generateOccurrences(db: D1Database, r: RecurrenceRow, toda
       db
         .prepare(
           `INSERT OR IGNORE INTO tasks (id, user_id, title, category, priority, due_date, due_time, duration_min, status, done,
-             target_id, study_topic_id, notes, recurrence_id, actual_min, miss_count, created_at)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'pending', 0, ?, ?, ?, ?, 0, 0, ?)`,
+             target_id, study_topic_id, notes, recurrence_id, reminder_min, actual_min, miss_count, created_at)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'pending', 0, ?, ?, ?, ?, ?, 0, 0, ?)`,
         )
-        .bind(newId(), r.userId, r.title, r.category, r.priority, d, r.startTime, r.durationMin, r.targetId, r.studyTopicId, r.notes, r.id, Date.now()),
+        .bind(
+          newId(),
+          r.userId,
+          r.title,
+          r.category,
+          r.priority,
+          d,
+          r.startTime,
+          r.durationMin,
+          r.targetId,
+          r.studyTopicId,
+          r.notes,
+          r.id,
+          r.reminderMin ?? null,
+          Date.now(),
+        ),
     );
   }
   const newUntil = [r.generatedUntil ?? '', last].sort().at(-1)!;

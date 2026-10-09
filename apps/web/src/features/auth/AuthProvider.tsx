@@ -3,7 +3,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
 import type { LoginInput, Preferences, PreferencesInput, SignupInput, User } from '@progressstack/shared';
 import { ApiError, api, setUnauthorizedHandler } from '@/lib/api';
-import { setDefaultDateFormat, setTimeFormat } from '@/lib/format';
+import { setAppTimezone, setDefaultDateFormat, setTimeFormat } from '@/lib/format';
 
 type Me = { user: User; preferences: Preferences } | null;
 
@@ -75,6 +75,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   if (data?.preferences) {
     setDefaultDateFormat(data.preferences.dateFormat);
     setTimeFormat(data.preferences.timeFormat);
+    setAppTimezone(data.preferences.timezone);
   }
 
   useEffect(() => {

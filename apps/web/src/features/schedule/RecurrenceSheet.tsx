@@ -4,13 +4,14 @@ import { PRIORITIES, TASK_CATEGORIES } from '@progressstack/shared';
 import { ApiError } from '@/lib/api';
 import { todayStr } from '@/lib/format';
 import { studyTopicsApi, targetsApi } from '@/lib/resources';
+import { useSubmitOnce } from '@/lib/useSubmitOnce';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { Field, Input, Select, Textarea, toOptions } from '@/components/ui/form';
 import { Switch } from '@/components/ui/misc';
 import { Sheet } from '@/components/ui/overlay';
 import { useSaveRecurrence, type Recurrence } from './api';
-import { ConflictNotice, useConflictCheck } from './shared';
+import { ConflictNotice, REMINDER_OPTIONS, useConflictCheck } from './shared';
 
 export const DOW = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
@@ -26,6 +27,7 @@ type Draft = {
   targetId: string;
   studyTopicId: string;
   notes: string;
+  reminderMin: string;
   active: boolean;
 };
 
@@ -41,11 +43,13 @@ const blank = (): Draft => ({
   targetId: '',
   studyTopicId: '',
   notes: '',
+  reminderMin: '',
   active: true,
 });
 
 export function RecurrenceSheet({ open, onOpenChange, recurrence }: { open: boolean; onOpenChange: (o: boolean) => void; recurrence?: Recurrence | null }) {
   const save = useSaveRecurrence();
+  const once = useSubmitOnce();
   const { data: targets } = targetsApi.useList({ limit: 200 });
   const { data: topics } = studyTopicsApi.useList({ limit: 200 });
   const formId = useId();
@@ -68,6 +72,7 @@ export function RecurrenceSheet({ open, onOpenChange, recurrence }: { open: bool
             targetId: recurrence.targetId ?? '',
             studyTopicId: recurrence.studyTopicId ?? '',
             notes: recurrence.notes ?? '',
+            reminderMin: recurrence.reminderMin ? String(recurrence.reminderMin) : '',
             active: recurrence.active,
           }
         : blank(),
@@ -108,18 +113,18 @@ export function RecurrenceSheet({ open, onOpenChange, recurrence }: { open: bool
         <form
           id={formId}
           className="space-y-5"
-          onSubmit={async (e) => {
+          onSubmit={once(async (e: React.FormEvent) => {
             e.preventDefault();
             try {
               await save.mutateAsync({
                 id: recurrence?.id,
-                data: { ...d, durationMin: Number(d.durationMin), endDate: d.endDate || null, priority: d.priority || null, targetId: d.targetId || null, studyTopicId: d.studyTopicId || null, notes: d.notes || null },
+                data: { ...d, durationMin: Number(d.durationMin), endDate: d.endDate || null, priority: d.priority || null, targetId: d.targetId || null, studyTopicId: d.studyTopicId || null, notes: d.notes || null, reminderMin: d.reminderMin ? Number(d.reminderMin) : null },
               });
               onOpenChange(false);
             } catch (err) {
               if (err instanceof ApiError && err.fields) setErrors(Object.fromEntries(Object.entries(err.fields).map(([k, v]) => [k, v?.[0] ?? 'Invalid'])));
             }
-          }}
+          })}
         >
           <Field label="Title" required error={errors.title}>
             <Input value={d.title} onChange={(e) => set('title', e.target.value)} placeholder="e.g. [English] Speaking practice" />
@@ -162,6 +167,9 @@ export function RecurrenceSheet({ open, onOpenChange, recurrence }: { open: bool
             </Field>
             <Field label="Ends" hint="Optional" error={errors.endDate}>
               <Input type="date" value={d.endDate} onChange={(e) => set('endDate', e.target.value)} />
+            </Field>
+            <Field label="Reminder" error={errors.reminderMin}>
+              <Select options={REMINDER_OPTIONS} placeholder="No reminder" value={d.reminderMin} onChange={(e) => set('reminderMin', e.target.value)} />
             </Field>
           </div>
           <ConflictNotice result={conflicts} />

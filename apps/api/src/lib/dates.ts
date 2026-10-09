@@ -27,6 +27,27 @@ export function localParts(ms: number, tz: string): { date: string; time: string
   return { date: `${parts.year}-${parts.month}-${parts.day}`, time: `${parts.hour}:${parts.minute}` };
 }
 
+/**
+ * Epoch ms for a wall-clock date/time in an IANA timezone. Handles DST: a time skipped by a spring-forward gap
+ * resolves to the instant after the gap, an ambiguous fall-back time resolves to its first occurrence.
+ */
+export function zonedTimeToUtc(date: string, hhmm: string, tz: string): number {
+  const [h, m] = hhmm.split(':').map(Number);
+  const wall = Date.parse(`${date}T00:00:00Z`) + (h * 60 + m) * 60_000;
+  const offsetAt = (ms: number) => {
+    const p = localParts(ms, tz);
+    return Date.parse(`${p.date}T${p.time}:00Z`) - Math.floor(ms / 60_000) * 60_000;
+  };
+  const before = offsetAt(wall - 43_200_000);
+  const after = offsetAt(wall + 43_200_000);
+  const target = `${date} ${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+  const valid = [wall - before, wall - after].filter((ms) => {
+    const p = localParts(ms, tz);
+    return `${p.date} ${p.time}` === target;
+  });
+  return valid.length ? Math.min(...valid) : wall - before;
+}
+
 export function todayIn(tz: string): string {
   return localParts(Date.now(), tz).date;
 }

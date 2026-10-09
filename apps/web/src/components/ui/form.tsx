@@ -1,4 +1,4 @@
-import { forwardRef, type InputHTMLAttributes, type LabelHTMLAttributes, type ReactNode, type SelectHTMLAttributes, type TextareaHTMLAttributes } from 'react';
+import { cloneElement, forwardRef, isValidElement, useId, type InputHTMLAttributes, type LabelHTMLAttributes, type ReactNode, type SelectHTMLAttributes, type TextareaHTMLAttributes } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { labelOf } from '@progressstack/shared';
 import { cn } from '@/lib/utils';
@@ -56,6 +56,7 @@ export function Field({
   children,
   className,
   hint,
+  htmlFor,
 }: {
   label?: string;
   required?: boolean;
@@ -63,20 +64,41 @@ export function Field({
   hint?: string;
   children: ReactNode;
   className?: string;
+  /** For custom controls Field cannot detect; the control must carry this id. */
+  htmlFor?: string;
 }) {
+  const autoId = useId();
+  const control = isValidElement<ControlProps>(children) && CONTROLS.has(children.type) ? children : null;
+  const id = control?.props.id ?? autoId;
+  const errorId = `${id}-error`;
+  const body = control
+    ? cloneElement(control, {
+        id,
+        'aria-invalid': error ? true : control.props['aria-invalid'],
+        'aria-describedby': [control.props['aria-describedby'], error && errorId].filter(Boolean).join(' ') || undefined,
+      })
+    : children;
   return (
     <div className={cn('flex flex-col gap-1.5', className)}>
       {label && (
-        <Label>
+        <Label htmlFor={control ? id : htmlFor}>
           {label} {required && <span className="text-destructive">*</span>}
           {!required && hint && <span className="font-normal text-muted-foreground"> ({hint})</span>}
         </Label>
       )}
-      {children}
-      {error && <p className="text-xs text-destructive">{error}</p>}
+      {body}
+      {error && (
+        <p id={errorId} role="alert" className="text-xs text-destructive">
+          {error}
+        </p>
+      )}
     </div>
   );
 }
+
+type ControlProps = { id?: string; 'aria-invalid'?: boolean | 'true' | 'false'; 'aria-describedby'?: string };
+/** Single-control children that Field links to its label and error via id. */
+const CONTROLS = new Set<unknown>([Input, Textarea, Select]);
 
 export const Checkbox = forwardRef<HTMLInputElement, Omit<InputHTMLAttributes<HTMLInputElement>, 'type'>>(({ className, ...props }, ref) => (
   <input

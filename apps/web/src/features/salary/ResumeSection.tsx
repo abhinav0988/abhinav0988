@@ -53,10 +53,17 @@ export function ResumeSection() {
     setError(null);
     if (!file) return;
     if (file.type !== 'application/pdf') return setError('Choose a PDF file.');
+    if (file.size === 0) return setError('This file is empty. Choose your resume PDF.');
     if (file.size > 10 * 1024 * 1024) return setError('The PDF is larger than 10 MB.');
     setExtracting(true);
     try {
-      const { text: extracted } = await extractPdfText(file);
+      let extracted: string;
+      try {
+        extracted = (await extractPdfText(file)).text;
+      } catch {
+        setError('This file could not be read as a PDF. It may be damaged or not a real PDF — export it again, or paste the resume text instead.');
+        return;
+      }
       if (extracted.length < 200) {
         setError('Very little text could be read from this PDF (it may be scanned). Paste the resume text instead.');
         setPasting(true);
@@ -64,7 +71,7 @@ export function ResumeSection() {
       }
       await upload.mutateAsync({ file, text: extracted });
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'Could not read this PDF.');
+      setError(e instanceof Error ? e.message : 'Could not upload this PDF.');
     } finally {
       setExtracting(false);
       if (input.current) input.current.value = '';

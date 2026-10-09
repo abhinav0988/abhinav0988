@@ -4,7 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 import type { Tag as TagRow } from '@progressstack/shared';
 import { api } from '@/lib/api';
 
-export function TagInput({ value, onChange, placeholder = 'Add Tag' }: { value: string[]; onChange: (v: string[]) => void; placeholder?: string }) {
+export function TagInput({ value, onChange, placeholder = 'Add Tag', id }: { value: string[]; onChange: (v: string[]) => void; placeholder?: string; id?: string }) {
   const [draft, setDraft] = useState('');
   const { data } = useQuery({ queryKey: ['tags'], queryFn: () => api.get<{ items: TagRow[] }>('/tags'), staleTime: 60_000 });
   const suggestions = (data?.items ?? [])
@@ -40,6 +40,7 @@ export function TagInput({ value, onChange, placeholder = 'Add Tag' }: { value: 
           </span>
         ))}
         <input
+          id={id}
           value={draft}
           onChange={(e) => setDraft(e.target.value)}
           onKeyDown={onKey}

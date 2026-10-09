@@ -1,5 +1,5 @@
 import { useEffect, useId, useMemo, useState } from 'react';
-import { useForm } from 'react-hook-form';
+import { useForm } from '@/lib/useSubmitOnce';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { AlertTriangle, CalendarDays, CheckCircle2, ListTodo, Pencil, Plus, Search, Trash2 } from 'lucide-react';
 import { PRIORITIES, TASK_CATEGORIES, TASK_STATUSES, taskSchema, type Task } from '@progressstack/shared';
@@ -42,7 +42,10 @@ function TaskFormSheet({ open, onOpenChange, task }: { open: boolean; onOpenChan
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const form = useForm<any>({ resolver: zodResolver(taskSchema as any), defaultValues: defaults });
   const { register, handleSubmit, formState, reset } = form;
-  useEffect(() => { if (open) reset(defaults); /* eslint-disable-next-line react-hooks/exhaustive-deps */ }, [open, task?.id]);
+  useEffect(() => {
+    if (open) reset(defaults);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open, task?.id]);
   const errorOf = (name: string) => formState.errors[name]?.message ? String(formState.errors[name].message) : undefined;
   return (
     <Sheet
@@ -240,13 +243,13 @@ export function TasksPage() {
             <Input icon={<Plus />} placeholder="Quick add a task for today and press Enter..." value={quick} onChange={(e) => setQuick(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && quickAdd()} />
           </div>
           <div className="w-36">
-            <Select options={toOptions(TASK_CATEGORIES)} placeholder="All categories" value={category} onChange={(e) => setCategory(e.target.value)} />
+            <Select aria-label="Filter by category" options={toOptions(TASK_CATEGORIES)} placeholder="All categories" value={category} onChange={(e) => setCategory(e.target.value)} />
           </div>
           <div className="w-32">
-            <Select options={toOptions(PRIORITIES)} placeholder="Any priority" value={priority} onChange={(e) => setPriority(e.target.value)} />
+            <Select aria-label="Filter by priority" options={toOptions(PRIORITIES)} placeholder="Any priority" value={priority} onChange={(e) => setPriority(e.target.value)} />
           </div>
           <div className="w-32">
-            <Select options={toOptions(TASK_STATUSES)} placeholder="Any status" value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} />
+            <Select aria-label="Filter by status" options={toOptions(TASK_STATUSES)} placeholder="Any status" value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} />
           </div>
           <div className="min-w-40 flex-1 sm:max-w-48">
             <Input icon={<Search />} placeholder="Search..." value={q} onChange={(e) => setQ(e.target.value)} />

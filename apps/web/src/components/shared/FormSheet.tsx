@@ -1,5 +1,6 @@
 import { useEffect, useId, type ReactNode } from 'react';
-import { Controller, useForm, type UseFormReturn } from 'react-hook-form';
+import { Controller, type UseFormReturn } from 'react-hook-form';
+import { useForm } from '@/lib/useSubmitOnce';
 import { zodResolver } from '@hookform/resolvers/zod';
 import type { ZodTypeAny } from 'zod';
 import { ApiError } from '@/lib/api';
@@ -103,35 +104,37 @@ export function EntityForm({
           );
         }
 
+        const controlId = `${id}-${f.name}`;
+        const input =
+          type === 'textarea' ? (
+            <Textarea rows={f.rows ?? 3} placeholder={f.placeholder} {...register(f.name)} />
+          ) : type === 'select' ? (
+            <Select options={f.options ?? []} placeholder={f.required ? undefined : (f.placeholder ?? 'Select...')} {...register(f.name)} />
+          ) : type === 'radio' ? (
+            <div className="flex h-10 items-center gap-5" role="radiogroup" aria-label={f.label}>
+              {(f.options ?? []).map((o) => (
+                <label key={o.value} className="flex cursor-pointer items-center gap-2 text-sm">
+                  <input type="radio" value={o.value} className="accent-[var(--primary)]" {...register(f.name)} />
+                  {o.label}
+                </label>
+              ))}
+            </div>
+          ) : type === 'tags' ? (
+            <Controller name={f.name} control={control} render={({ field }) => <TagInput id={controlId} value={(field.value as string[]) ?? []} onChange={field.onChange} />} />
+          ) : type === 'datetime' ? (
+            <Controller
+              name={f.name}
+              control={control}
+              render={({ field }) => (
+                <Input id={controlId} type="datetime-local" value={toLocalInput(field.value as number)} onChange={(e) => field.onChange(fromLocalInput(e.target.value))} />
+              )}
+            />
+          ) : (
+            <Input type={type} step={f.step} placeholder={f.placeholder} icon={f.icon} {...register(f.name)} />
+          );
         return (
-          <Field key={f.name} {...common}>
-            {type === 'textarea' && <Textarea rows={f.rows ?? 3} placeholder={f.placeholder} {...register(f.name)} />}
-            {type === 'select' && <Select options={f.options ?? []} placeholder={f.required ? undefined : (f.placeholder ?? 'Select...')} {...register(f.name)} />}
-            {type === 'radio' && (
-              <div className="flex h-10 items-center gap-5">
-                {(f.options ?? []).map((o) => (
-                  <label key={o.value} className="flex cursor-pointer items-center gap-2 text-sm">
-                    <input type="radio" value={o.value} className="accent-[var(--primary)]" {...register(f.name)} />
-                    {o.label}
-                  </label>
-                ))}
-              </div>
-            )}
-            {type === 'tags' && (
-              <Controller name={f.name} control={control} render={({ field }) => <TagInput value={(field.value as string[]) ?? []} onChange={field.onChange} />} />
-            )}
-            {type === 'datetime' && (
-              <Controller
-                name={f.name}
-                control={control}
-                render={({ field }) => (
-                  <Input type="datetime-local" value={toLocalInput(field.value as number)} onChange={(e) => field.onChange(fromLocalInput(e.target.value))} />
-                )}
-              />
-            )}
-            {['text', 'url', 'email', 'date', 'time', 'number'].includes(type) && (
-              <Input type={type} step={f.step} placeholder={f.placeholder} icon={f.icon} {...register(f.name)} />
-            )}
+          <Field key={f.name} {...common} htmlFor={type === 'datetime' || type === 'tags' ? controlId : undefined}>
+            {input}
           </Field>
         );
       })}

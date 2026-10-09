@@ -1,9 +1,10 @@
 import { useEffect, useId, useMemo, useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
-import { Controller, useForm } from 'react-hook-form';
+import { Controller } from 'react-hook-form';
+import { useForm } from '@/lib/useSubmitOnce';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { AlertTriangle, CheckCircle2, Clock, Flag, Minus, Pencil, Plus, Search, Target as TargetIcon, Trash2, X, Zap } from 'lucide-react';
-import { PRIORITIES, TARGET_CATEGORIES, TARGET_PERIODS, TARGET_STATUSES, TARGET_TYPES, labelOf, targetSchema, type Target, type TargetMilestone } from '@progressstack/shared';
+import { PRIORITIES, TARGET_CATEGORIES, TARGET_PERIODS, TARGET_STATUSES, labelOf, targetSchema, type Target, type TargetMilestone } from '@progressstack/shared';
 import { api } from '@/lib/api';
 import { fmtDate, pct, todayStr } from '@/lib/format';
 import { useInvalidate } from '@/lib/queries';
@@ -283,7 +284,7 @@ export function TargetsPage() {
           />
           <div className="flex gap-2">
             <div className="w-40">
-              <Select options={toOptions(TARGET_CATEGORIES)} placeholder="All categories" value={category} onChange={(e) => setCategory(e.target.value)} />
+              <Select aria-label="Filter by category" options={toOptions(TARGET_CATEGORIES)} placeholder="All categories" value={category} onChange={(e) => setCategory(e.target.value)} />
             </div>
             <div className="w-52">
               <Input icon={<Search />} placeholder="Search targets..." value={q} onChange={(e) => setQ(e.target.value)} />
@@ -327,7 +328,7 @@ export function TargetsPage() {
         <Card>
           <CardHeader title="Upcoming Deadlines" />
           <ul className="space-y-3 px-5 pb-5">
-            {!deadlines.length && <p className="py-6 text-center text-sm text-muted-foreground">No upcoming deadlines.</p>}
+            {!deadlines.length && <li className="py-6 text-center text-sm text-muted-foreground">No upcoming deadlines.</li>}
             {deadlines.map((t) => (
               <li key={t.id} className="flex items-center gap-3">
                 <div className="flex size-10 shrink-0 flex-col items-center justify-center rounded-xl bg-primary-soft text-primary">

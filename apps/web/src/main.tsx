@@ -11,6 +11,8 @@ import './index.css';
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: { staleTime: 30_000, refetchOnWindowFocus: false, retry: 1 },
+    // Fail writes immediately when offline instead of pausing and replaying them silently on reconnect.
+    mutations: { networkMode: 'always' },
   },
 });
 
