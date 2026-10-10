@@ -19,6 +19,7 @@ const TEMPLATE_HELP: Record<ScheduleTemplateKey, string> = {
   leave: 'Holiday or leave',
   interview: 'Used automatically on days with an interview',
   busy: 'Long office day or travel',
+  recovery: 'Sick, exhausted, or after a hard week: rest first, one light task',
 };
 
 const templateOptions = SCHEDULE_TEMPLATE_KEYS.map((k) => ({ value: k, label: labelOf(k) }));

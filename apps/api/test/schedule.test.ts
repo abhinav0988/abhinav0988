@@ -240,6 +240,9 @@ describe('schedule API', () => {
     expect((await client.put('/schedule/settings', { ...settings, dayMap: settings.dayMap.slice(1) })).status).toBe(400);
     const busy = { ...settings, overrides: { [addDays(today(), 2)]: 'busy' } };
     expect((await client.put('/schedule/settings', busy)).json.overrides).toEqual(busy.overrides);
+    expect(settings.templates.recovery.maxTasks).toBe(2);
+    const recovery = { ...settings, overrides: { [addDays(today(), 3)]: 'recovery' } };
+    expect((await client.put('/schedule/settings', recovery)).json.overrides).toEqual(recovery.overrides);
 
     const missed = await task(client, { title: 'Missed study', dueDate: addDays(today(), -2) });
     await runScheduled(env);

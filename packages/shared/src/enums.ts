@@ -124,7 +124,7 @@ export function scheduleKindOf(title: string, category: string | null | undefine
   return CATEGORY_KINDS[category ?? ''] ?? 'personal';
 }
 
-export const SCHEDULE_TEMPLATE_KEYS = ['weekday', 'saturday', 'sunday', 'leave', 'interview', 'busy'] as const;
+export const SCHEDULE_TEMPLATE_KEYS = ['weekday', 'saturday', 'sunday', 'leave', 'interview', 'busy', 'recovery'] as const;
 export type ScheduleTemplateKey = (typeof SCHEDULE_TEMPLATE_KEYS)[number];
 
 export const NOTE_CATEGORIES = ['study', 'interview', 'company', 'personal', 'ideas'] as const;
@@ -282,6 +282,7 @@ const LABEL_OVERRIDES: Record<string, string> = {
   sunday: 'Sunday',
   leave: 'Leave / Holiday',
   busy: 'Busy office day',
+  recovery: 'Recovery day',
   hourly: 'Every hour',
   daily: 'Once a day',
   weekly: 'Once a week',

@@ -79,7 +79,7 @@ describe('cross-midnight overlap detection', () => {
     const night = { workStart: null, workEnd: null, commuteMin: 0, studyStart: '00:00', studyEnd: '06:00', maxTasks: 5, studyTargetMin: 60, blocks: [] };
     const settings: ScheduleSettings = {
       autoRecover: false,
-      templates: { weekday: night, saturday: night, sunday: night, leave: night, interview: night, busy: night },
+      templates: { weekday: night, saturday: night, sunday: night, leave: night, interview: night, busy: night, recovery: night },
       dayMap: ['sunday', 'weekday', 'weekday', 'weekday', 'weekday', 'weekday', 'saturday'],
       overrides: {},
     };

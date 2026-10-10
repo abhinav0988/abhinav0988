@@ -87,6 +87,16 @@ export const DEFAULT_TEMPLATES: Record<ScheduleTemplateKey, Template> = {
     studyTargetMin: 45,
     blocks: [],
   },
+  recovery: {
+    workStart: null,
+    workEnd: null,
+    commuteMin: 0,
+    studyStart: '17:00',
+    studyEnd: '18:00',
+    maxTasks: 2,
+    studyTargetMin: 30,
+    blocks: [],
+  },
 };
 
 export const DEFAULT_DAY_MAP: ScheduleTemplateKey[] = ['sunday', 'weekday', 'weekday', 'weekday', 'weekday', 'weekday', 'saturday'];
