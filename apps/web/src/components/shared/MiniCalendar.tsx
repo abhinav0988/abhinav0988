@@ -90,7 +90,7 @@ export function MiniCalendar({
               onClick={() => onSelect?.(key)}
               className={cn(
                 'mx-auto flex aspect-square w-full max-w-8 flex-col items-center justify-center rounded-lg transition',
-                !isSameMonth(d, month) && 'text-muted-foreground/50',
+                !isSameMonth(d, month) && 'text-muted-foreground',
                 key === today && !isSel && 'font-bold text-primary',
                 isSel ? 'bg-primary text-primary-foreground' : 'hover:bg-muted',
               )}

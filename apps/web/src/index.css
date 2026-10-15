@@ -3,14 +3,14 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: #f4f6fb;
-  --foreground: #0f172a;
+  --background: #f7f8ff;
+  --foreground: #101828;
   --card: #ffffff;
-  --card-foreground: #0f172a;
+  --card-foreground: #101828;
   --popover: #ffffff;
   --muted: #f1f4f9;
-  --muted-foreground: #5a6678;
-  --border: #e5e9f2;
+  --muted-foreground: #667085;
+  --border: #e6eaf2;
   --input: #dfe4ee;
   --primary: #2563eb;
   --primary-soft: #eff4ff;
@@ -52,15 +52,15 @@
 }
 
 .dark {
-  --background: #070b1f;
-  --foreground: #e2e8f0;
-  --card: #0e1433;
-  --card-foreground: #e2e8f0;
-  --popover: #111842;
-  --muted: #151c44;
-  --muted-foreground: #94a3b8;
-  --border: #1e2754;
-  --input: #253065;
+  --background: #0b1020;
+  --foreground: #f5f7ff;
+  --card: #171f35;
+  --card-foreground: #f5f7ff;
+  --popover: #202a43;
+  --muted: #202a43;
+  --muted-foreground: #a7b0c5;
+  --border: #2c3750;
+  --input: #36425b;
   --primary-soft: color-mix(in srgb, var(--primary) 18%, transparent);
   --destructive: #ef4444;
   --accent: #1c1a4a;
@@ -75,11 +75,19 @@ html[data-color='green']:not(.dark) .text-primary,
 html[data-color='teal']:not(.dark) .text-primary {
   color: color-mix(in srgb, var(--primary) 75%, black);
 }
-.dark .text-primary {
+.dark .text-primary,
+.dark [role='tab'][data-state='active'] {
   color: color-mix(in srgb, var(--primary) 55%, white);
 }
 .dark .text-destructive {
   color: #f87171;
+}
+/* red-500 is below 4.5:1 for small status text on both card surfaces. */
+html:not(.dark) .text-red-500 {
+  color: var(--color-red-600);
+}
+.dark .text-red-500 {
+  color: var(--color-red-400);
 }
 
 html[data-density='compact'] {
@@ -209,3 +217,77 @@ html[data-motion='reduce'] *::after {
     @apply pointer-events-none float-left h-0 text-muted-foreground;
   }
 }
+
+/* Premium presentation layer. All values remain semantic to honor saved themes. */
+@layer components {
+  .page-hero {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    min-height: 156px;
+    padding: 1.75rem;
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    background: linear-gradient(110deg, var(--card) 35%, color-mix(in srgb, var(--primary-soft) 65%, var(--card)));
+    box-shadow: 0 4px 24px -12px rgb(69 57 124 / .16);
+  }
+  .page-hero > div:first-of-type { max-width: calc(100% - 250px); }
+  .page-hero-art {
+    pointer-events: none;
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 340px;
+    height: 100%;
+    object-fit: contain;
+    object-position: right bottom;
+    opacity: .8;
+    mask-image: linear-gradient(90deg, transparent, black 24%);
+    border-radius: inherit;
+  }
+  .page-hero-icon {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    border: 1px solid color-mix(in srgb, var(--primary) 15%, var(--border));
+    border-radius: 15px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    box-shadow: inset 0 2px 3px rgb(255 255 255 / .3);
+  }
+  .page-hero > div:last-child:not(:first-of-type) { align-self: flex-end; }
+  .card-surface {
+    box-shadow: 0 3px 15px -7px rgb(44 49 91 / .15), 0 1px 2px rgb(16 24 40 / .025);
+  }
+  .premium-empty {
+    position: relative;
+    background: radial-gradient(ellipse at 50% 20%, var(--primary-soft), transparent 68%);
+    border-radius: inherit;
+  }
+  .premium-topbar {
+    background: color-mix(in srgb, var(--background) 88%, transparent);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid color-mix(in srgb, var(--border) 65%, transparent);
+    margin-bottom: 12px;
+  }
+  .dark .page-hero-art { opacity: .34; }
+  .dark .page-hero-icon { color: color-mix(in srgb, var(--primary) 55%, white); }
+}
+@media (max-width: 767px) {
+  .page-hero { min-height: 140px; padding: 1.25rem; gap: 1rem; }
+  .page-hero > div:first-of-type { max-width: 100%; }
+  .page-hero-art { width: 200px; opacity: .18; }
+  .page-hero-icon { width: 42px; height: 42px; border-radius: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+:focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
+input[aria-invalid='true'], textarea[aria-invalid='true'], select[aria-invalid='true'] { border-color: var(--destructive); }

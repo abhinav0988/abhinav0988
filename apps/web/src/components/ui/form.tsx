@@ -4,7 +4,7 @@ import { labelOf } from '@progressstack/shared';
 import { cn } from '@/lib/utils';
 
 const fieldBase =
-  'w-full rounded-xl border border-input bg-card px-3 text-sm outline-none transition placeholder:text-muted-foreground/70 focus:border-ring focus:ring-2 focus:ring-ring/20 disabled:opacity-60';
+  'w-full min-w-0 rounded-xl border border-input bg-card px-3 text-sm shadow-xs outline-none transition duration-200 placeholder:text-muted-foreground hover:border-muted-foreground/50 focus:border-ring focus:ring-4 focus:ring-ring/10 disabled:cursor-not-allowed disabled:opacity-60';
 
 export const Input = forwardRef<HTMLInputElement, InputHTMLAttributes<HTMLInputElement> & { icon?: ReactNode }>(
   ({ className, icon, ...props }, ref) =>
@@ -46,7 +46,7 @@ export const Select = forwardRef<
 Select.displayName = 'Select';
 
 export function Label({ className, ...props }: LabelHTMLAttributes<HTMLLabelElement>) {
-  return <label className={cn('text-xs font-medium text-foreground/80', className)} {...props} />;
+  return <label className={cn('text-sm font-medium text-foreground/90', className)} {...props} />;
 }
 
 export function Field({

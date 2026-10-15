@@ -218,7 +218,7 @@ function Topbar({
   const { user, logout } = useAuth();
   const navigate = useNavigate();
   return (
-    <header className="sticky top-0 z-30 flex h-16 items-center gap-2 px-3 sm:gap-3 sm:px-4 md:px-6">
+    <header className="premium-topbar sticky top-0 z-30 flex h-16 items-center gap-2 px-3 sm:gap-3 sm:px-4 md:px-6">
       <button
         ref={menuButtonRef}
         type="button"

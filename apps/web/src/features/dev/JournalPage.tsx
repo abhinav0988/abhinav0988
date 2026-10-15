@@ -27,7 +27,7 @@ import { TagInput } from '@/components/shared/TagInput';
 
 const MOOD_EMOJI: Record<string, string> = { great: '🤩', good: '🙂', okay: '😐', low: '😕', bad: '😞' };
 const KIND_META: Record<string, { label: string; icon: ReactNode; tone: string }> = {
-  learned: { label: 'What I learned', icon: <Lightbulb className="size-4" />, tone: 'text-emerald-600 dark:text-emerald-400' },
+  learned: { label: 'What I learned', icon: <Lightbulb className="size-4" />, tone: 'text-emerald-700 dark:text-emerald-400' },
   challenge: { label: 'Challenges', icon: <MountainSnow className="size-4" />, tone: 'text-orange-500' },
   next_step: { label: 'Next steps', icon: <ListChecks className="size-4" />, tone: 'text-blue-600 dark:text-blue-400' },
 };
@@ -284,7 +284,7 @@ function EntryCard({ entry, onEdit, onDelete }: { entry: JournalEntry; onEdit: (
             </p>
           </div>
           <span className="font-mono text-xs">
-            <span className="text-emerald-600 dark:text-emerald-400">+{entry.codeChange.additions}</span> <span className="text-red-500">-{entry.codeChange.deletions}</span>
+            <span className="text-emerald-700 dark:text-emerald-400">+{entry.codeChange.additions}</span> <span className="text-red-600 dark:text-red-400">-{entry.codeChange.deletions}</span>
           </span>
         </Link>
       )}
@@ -382,7 +382,7 @@ export function JournalPage() {
                   onClick={() => setDate(d)}
                   className={cn('flex flex-col items-center rounded-xl py-2 text-xs transition', d === date ? 'bg-primary text-primary-foreground' : 'hover:bg-muted')}
                 >
-                  <span className={cn(d === date ? 'opacity-90' : 'text-muted-foreground')}>{fmtDate(d, 'EEE')}</span>
+                  <span className={cn(d === date ? undefined : 'text-muted-foreground')}>{fmtDate(d, 'EEE')}</span>
                   <span className="text-base font-semibold">{fmtDate(d, 'd')}</span>
                   <span className={cn('mt-0.5 size-1.5 rounded-full', countOn(d) ? (d === date ? 'bg-white' : 'bg-primary') : 'bg-transparent')} />
                 </button>

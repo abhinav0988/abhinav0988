@@ -15,13 +15,15 @@ import {
 import { labelOf } from '@progressstack/shared';
 import { cn } from '@/lib/utils';
 import { colorFor } from './badges';
+import { BarChart3 } from 'lucide-react';
 
 export type Slice = { key: string; label?: string; value: number; color?: string };
 
 const tooltipStyle = {
   background: 'var(--popover)',
   border: '1px solid var(--border)',
-  borderRadius: 12,
+  borderRadius: 14,
+  boxShadow: '0 8px 28px -10px rgb(16 24 40 / .22)',
   fontSize: 12,
   color: 'var(--foreground)',
 };
@@ -102,7 +104,7 @@ export function BarChart({
   legend = false,
   formatY,
   formatX,
-  radius = 4,
+  radius = 6,
 }: {
   data: Record<string, unknown>[];
   xKey: string;
@@ -114,13 +116,20 @@ export function BarChart({
   formatX?: (v: string) => string;
   radius?: number;
 }) {
+  if (!data.length) return (
+    <div style={{ minHeight: height }} className="flex flex-col items-center justify-center gap-2 rounded-xl bg-muted/30 p-5 text-center">
+      <BarChart3 aria-hidden="true" className="mb-1 size-8 text-primary" />
+      <p className="text-sm font-semibold">No chart data yet</p>
+      <p className="text-sm text-muted-foreground">Recorded activity will appear here.</p>
+    </div>
+  );
   return (
     <div style={{ height }} className="w-full">
       <ResponsiveContainer>
         <RBarChart data={data} margin={{ top: 8, right: 8, left: -18, bottom: 0 }}>
-          <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--border)" />
-          <XAxis dataKey={xKey} tickLine={false} axisLine={false} fontSize={11} tickFormatter={formatX} stroke="var(--muted-foreground)" />
-          <YAxis tickLine={false} axisLine={false} fontSize={11} allowDecimals={false} tickFormatter={formatY} stroke="var(--muted-foreground)" />
+          <CartesianGrid strokeDasharray="2 5" vertical={false} stroke="var(--border)" />
+          <XAxis dataKey={xKey} tickLine={false} axisLine={false} fontSize={12} tickFormatter={formatX} stroke="var(--muted-foreground)" />
+          <YAxis tickLine={false} axisLine={false} fontSize={12} allowDecimals={false} tickFormatter={formatY} stroke="var(--muted-foreground)" />
           <Tooltip
             cursor={{ fill: 'var(--muted)', opacity: 0.5 }}
             contentStyle={tooltipStyle}

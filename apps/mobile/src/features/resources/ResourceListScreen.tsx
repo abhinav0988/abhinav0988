@@ -1,6 +1,7 @@
 import { Stack, useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { FlatList, RefreshControl, ScrollView, TextInput, View } from 'react-native';
+import { IllustratedHeader } from '@/ui/IllustratedHeader';
 import { useTheme } from '@/theme/ThemeProvider';
 import { radius, space, TOUCH } from '@/theme/tokens';
 import { Chip, Fab, Icon, Row } from '@/ui/primitives';
@@ -25,6 +26,7 @@ export function ResourceListScreen({ config, fixedQuery, headerShown = true }: {
   const Summary = fixedQuery ? undefined : config.ListSummary;
   const header = (
     <View style={{ gap: space.sm, paddingBottom: space.sm }}>
+      {!fixedQuery ? <IllustratedHeader title={config.title} category={config.key} /> : null}
       {Summary ? <Summary /> : null}
       {config.searchable !== false ? (
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: colors.card, borderRadius: radius.md, borderWidth: 1, borderColor: colors.border, paddingHorizontal: space.md, minHeight: TOUCH }}>
@@ -72,6 +74,7 @@ export function ResourceListScreen({ config, fixedQuery, headerShown = true }: {
             <EmptyState icon="search-outline" title="No results found" body="Try a different search or clear the filters." />
           ) : (
             <EmptyState
+              category={config.key}
               icon={config.icon}
               title={config.empty.title}
               body={config.empty.body}

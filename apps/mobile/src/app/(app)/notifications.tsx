@@ -1,3 +1,4 @@
+import { IllustratedHeader } from '@/ui/IllustratedHeader';
 import type { Notification } from '@progressstack/shared';
 import { Stack as RouterStack, useRouter } from 'expo-router';
 import { View } from 'react-native';
@@ -37,6 +38,7 @@ export default function Notifications() {
 
   return (
     <Screen testID="notifications-screen" onRefresh={() => q.refetch()}>
+      <IllustratedHeader title="Notifications" category="settings" />
       <RouterStack.Screen
         options={{
           title: 'Notifications',

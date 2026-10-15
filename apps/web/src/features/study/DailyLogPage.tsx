@@ -214,7 +214,7 @@ export function DailyLogPage() {
               <Button variant="ghost" size="icon-sm" onClick={() => shift(-1)} aria-label="Previous day">
                 <ChevronLeft />
               </Button>
-              <Input type="date" value={date} onChange={(e) => e.target.value && setDate(e.target.value)} className="h-8 w-36 border-0" />
+              <Input aria-label="Log date" type="date" value={date} onChange={(e) => e.target.value && setDate(e.target.value)} className="h-8 w-36 border-0" />
               <Button variant="ghost" size="icon-sm" onClick={() => shift(1)} aria-label="Next day">
                 <ChevronRight />
               </Button>

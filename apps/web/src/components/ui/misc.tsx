@@ -1,4 +1,6 @@
 import type { HTMLAttributes, ReactNode } from 'react';
+import { useLocation } from 'react-router';
+import { CategoryArtwork } from '@/components/shared/CategoryArtwork';
 import * as SwitchPrimitive from '@radix-ui/react-switch';
 import * as TabsPrimitive from '@radix-ui/react-tabs';
 import * as PopoverPrimitive from '@radix-ui/react-popover';
@@ -62,14 +64,14 @@ export const Tabs = TabsPrimitive.Root;
 export const TabsContent = TabsPrimitive.Content;
 
 export function TabsList({ className, ...props }: TabsPrimitive.TabsListProps) {
-  return <TabsPrimitive.List className={cn('flex items-center gap-1 border-b', className)} {...props} />;
+  return <TabsPrimitive.List className={cn('scrollbar-thin flex max-w-full items-center gap-1 overflow-x-auto rounded-xl border bg-muted/40 p-1', className)} {...props} />;
 }
 
 export function TabsTrigger({ className, ...props }: TabsPrimitive.TabsTriggerProps) {
   return (
     <TabsPrimitive.Trigger
       className={cn(
-        '-mb-px border-b-2 border-transparent px-3 py-2 text-sm text-muted-foreground transition hover:text-foreground data-[state=active]:border-primary data-[state=active]:font-medium data-[state=active]:text-primary',
+        'shrink-0 rounded-lg border border-transparent px-3 py-2 text-sm text-muted-foreground transition duration-200 hover:bg-card/60 hover:text-foreground data-[state=active]:border-border data-[state=active]:bg-card data-[state=active]:font-semibold data-[state=active]:text-primary data-[state=active]:shadow-xs',
         className,
       )}
       {...props}
@@ -131,10 +133,12 @@ export function Skeleton({ className }: { className?: string }) {
 }
 
 export function EmptyState({ icon, title, description, action }: { icon?: ReactNode; title: string; description?: string; action?: ReactNode }) {
+  const { pathname } = useLocation();
   return (
-    <div className="flex flex-col items-center justify-center gap-2 px-6 py-10 text-center">
-      {icon && <div className="mb-1 rounded-2xl bg-primary-soft p-3 text-primary [&_svg]:size-6">{icon}</div>}
-      <p className="font-medium">{title}</p>
+    <div className="premium-empty flex flex-col items-center justify-center gap-3 px-6 py-10 text-center">
+      <CategoryArtwork category={pathname.split('/')[1] || 'dashboard'} className="h-24 w-56 max-w-full object-contain dark:opacity-60" />
+      {icon && <div className="mb-1 rotate-[-6deg] rounded-2xl border border-primary/10 bg-primary-soft p-4 shadow-sm text-primary [&_svg]:size-6">{icon}</div>}
+      <p className="text-base font-semibold">{title}</p>
       {description && <p className="max-w-sm text-sm text-muted-foreground">{description}</p>}
       {action && <div className="mt-2">{action}</div>}
     </div>

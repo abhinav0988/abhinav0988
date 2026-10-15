@@ -842,8 +842,8 @@ function ProfileDashboard({ onTab }: { onTab: (tab: string) => void }) {
   const show = (v: number | undefined | null) => (v === undefined || v === null ? '—' : v);
 
   return (
-    <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_350px]">
-      <div className="space-y-4">
+    <div className="grid min-w-0 grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1fr)_350px]">
+      <div className="min-w-0 space-y-4">
         <PageHeader title="Profile" subtitle="Manage your account, preferences, goals and track your journey." actions={<Button variant="gradient" onClick={() => onTab('profileInfo')}><Pencil /> Edit Profile</Button>} />
         {isError && (
           <div className="rounded-xl border border-destructive/40 bg-destructive/5 p-3 text-sm">
@@ -855,15 +855,15 @@ function ProfileDashboard({ onTab }: { onTab: (tab: string) => void }) {
           <div className="flex flex-wrap items-center gap-5">
             <UserAvatar name={user.fullName} avatarKey={user.avatarKey} size={104} />
             <div className="min-w-0 flex-1">
-              <h2 className="text-2xl font-bold">{user.fullName}</h2>
+              <h2 className="break-words text-2xl font-bold">{user.fullName}</h2>
               {user.headline ? <p className="mt-1 text-sm font-medium">{user.headline}</p> : null}
-              <p className="mt-1 text-sm text-muted-foreground">{user.email}</p>
+              <p className="mt-1 break-all text-sm text-muted-foreground">{user.email}</p>
               <p className="mt-2 max-w-xl text-sm text-muted-foreground">
                 {[user.location, user.currentRole, user.experience ? labelOf(user.experience) : null].filter(Boolean).join(' · ') ||
                   `Member since ${fmtDate(user.createdAt)}`}
               </p>
             </div>
-            <div className="grid grid-cols-4 gap-5 border-l pl-5 text-center">
+            <div className="grid w-full grid-cols-2 gap-4 border-t pt-4 text-center sm:w-auto sm:grid-cols-4 sm:border-t-0 sm:border-l sm:pt-0 sm:pl-5">
               <div><b className="text-xl">{show(career?.totalApplications)}</b><p className="text-xs text-muted-foreground">Applications</p></div>
               <div><b className="text-xl">{show(career?.interviews)}</b><p className="text-xs text-muted-foreground">Interviews</p></div>
               <div><b className="text-xl">{show(learning?.topics)}</b><p className="text-xs text-muted-foreground">Study<br />Topics</p></div>
@@ -928,7 +928,7 @@ function ProfileDashboard({ onTab }: { onTab: (tab: string) => void }) {
           </Card>
         </div>
       </div>
-      <aside className="space-y-4 xl:pt-7">
+      <aside className="min-w-0 space-y-4 xl:pt-7">
         <Card className="p-5">
           <div className="flex items-center gap-3">
             <span className="rounded-xl bg-orange-100 p-3 text-orange-600"><Target className="size-6" /></span>
@@ -985,7 +985,7 @@ export function SettingsPage() {
   return (
     <>
       <div className="mb-5"><p className="text-sm text-muted-foreground">Profile <span className="mx-1">›</span> Account Settings <span className="mx-1">›</span> <span className="rounded bg-primary-soft px-2 py-0.5 text-primary">{tab === 'preferences' ? 'Preferences' : tab === 'appearance' ? 'Appearance' : tab === 'notifications' ? 'Notifications' : tab === 'connections' ? 'Connected Accounts' : tab === 'data' ? 'Data & Privacy' : 'Account Settings'}</span></p><PageHeader title="Account Settings" subtitle="Manage your account, security, notifications and preferences." /></div>
-      <div className="grid gap-5 lg:grid-cols-[310px_minmax(0,1fr)]">
+      <div className="grid min-w-0 grid-cols-1 gap-5 lg:grid-cols-[310px_minmax(0,1fr)]">
         <nav className="flex gap-1 overflow-x-auto rounded-2xl border bg-card p-2 lg:flex-col lg:p-3">
           <p className="hidden px-2 pb-2 pt-1 text-sm font-bold lg:block">Account Settings</p>
           {TABS.map((t) => (
@@ -1001,7 +1001,7 @@ export function SettingsPage() {
             </button>
           ))}
         </nav>
-        <div className="max-w-none">
+        <div className="min-w-0 max-w-none">
           {tab === 'profileInfo' && <ProfileSection />}
           {tab === 'account' && <AccountSection />}
           {tab === 'notifications' && <NotificationsSection />}

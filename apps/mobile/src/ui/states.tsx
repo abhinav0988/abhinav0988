@@ -2,6 +2,9 @@ import { useNetInfo } from '@react-native-community/netinfo';
 import type { UseQueryResult } from '@tanstack/react-query';
 import { useEffect, useRef, type ReactNode } from 'react';
 import { Animated, View } from 'react-native';
+import { SvgXml } from 'react-native-svg';
+import { illustrationArtwork } from './illustrationArtwork';
+import { artworkCategory } from './artworkCategory';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ApiError } from '@/core/api/client';
 import { useTheme } from '@/theme/ThemeProvider';
@@ -44,6 +47,7 @@ export function EmptyState({
   actionLabel,
   onAction,
   compact,
+  category: illustrationCategory,
 }: {
   icon?: IconName;
   title: string;
@@ -51,12 +55,15 @@ export function EmptyState({
   actionLabel?: string;
   onAction?: () => void;
   compact?: boolean;
+  category?: string;
 }) {
-  const { colors } = useTheme();
-  const size = compact ? 48 : 84;
+  const { colors, scheme } = useTheme();
+  const size = compact ? 48 : 64;
+  const category = illustrationCategory ? artworkCategory(illustrationCategory) : icon.includes('business') ? 'companies' : icon.includes('book') ? 'study-plan' : icon.includes('calendar') ? 'calendar' : icon.includes('chat') ? 'communication' : icon.includes('flag') ? 'targets' : 'tasks';
   return (
     <View style={{ alignItems: 'center', padding: compact ? space.md : space.xxl, gap: compact ? space.sm : space.md }}>
-      <View style={{ width: size, height: size, borderRadius: size / 2, backgroundColor: colors.primarySoft, alignItems: 'center', justifyContent: 'center' }}>
+      {!compact ? <View pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ width: 220, maxWidth: '100%', height: 92, opacity: scheme === 'dark' ? 0.65 : 1 }}><SvgXml xml={illustrationArtwork[category] ?? illustrationArtwork.tasks} width="100%" height="100%" /></View> : null}
+      <View style={{ width: size, height: size, borderRadius: compact ? 16 : 26, borderWidth: 1, borderColor: colors.border, transform: [{ rotate: '-6deg' }], backgroundColor: colors.primarySoft, alignItems: 'center', justifyContent: 'center' }}>
         <Icon name={icon} size={compact ? 22 : 38} color={colors.primary} />
       </View>
       <Text variant="title" center>

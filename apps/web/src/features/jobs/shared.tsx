@@ -520,6 +520,7 @@ export function ApplicationCharts() {
           title="Applications Over Time"
           action={
             <Select
+              aria-label="Chart date range"
               className="h-8 w-36 text-xs"
               value={String(days)}
               onChange={(e) => setDays(Number(e.target.value))}

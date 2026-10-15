@@ -288,7 +288,7 @@ export function SignupPage() {
         <AuthInput icon={<Lock />} label="Password" type="password" placeholder="Create a password" {...register('password')} />
         <ul className="space-y-0.5 pl-1 text-xs">
           {rules.map((r) => (
-            <li key={r.label} className={cn('flex items-center gap-1.5', r.ok ? 'text-emerald-600 dark:text-emerald-400' : 'text-muted-foreground')}>
+            <li key={r.label} className={cn('flex items-center gap-1.5', r.ok ? 'text-emerald-700 dark:text-emerald-400' : 'text-muted-foreground')}>
               <Check className="size-3.5" /> {r.label}
             </li>
           ))}
@@ -395,7 +395,7 @@ export function ForgotPasswordPage() {
         <AuthInput icon={<Lock />} label="New Password" type="password" placeholder="Create a new password" {...register('newPassword')} />
         <ul className="space-y-0.5 pl-1 text-xs">
           {rules.map((r) => (
-            <li key={r.label} className={cn('flex items-center gap-1.5', r.ok ? 'text-emerald-600 dark:text-emerald-400' : 'text-muted-foreground')}>
+            <li key={r.label} className={cn('flex items-center gap-1.5', r.ok ? 'text-emerald-700 dark:text-emerald-400' : 'text-muted-foreground')}>
               <Check className="size-3.5" /> {r.label}
             </li>
           ))}

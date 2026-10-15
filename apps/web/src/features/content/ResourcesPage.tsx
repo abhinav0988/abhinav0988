@@ -353,7 +353,7 @@ function ResourceCard({ r, onOpen }: { r: Resource; onOpen: () => void }) {
         <div className="mt-auto flex items-center justify-between gap-2 pt-1">
           <StatusBadge value={r.type} />
           <button
-            className={cn('flex items-center gap-1 text-xs', r.isRead ? 'text-emerald-600 dark:text-emerald-400' : 'text-muted-foreground hover:text-foreground')}
+            className={cn('flex items-center gap-1 text-xs', r.isRead ? 'text-emerald-700 dark:text-emerald-400' : 'text-muted-foreground hover:text-foreground')}
             onClick={(e) => {
               e.stopPropagation();
               save.mutate({ id: r.id, data: { isRead: !r.isRead } });
@@ -430,6 +430,7 @@ export function ResourcesPage() {
         <div className="flex gap-2">
           <div className="w-36">
             <Select
+              aria-label="Filter resources"
               options={[
                 { value: 'bookmarked', label: 'Bookmarked' },
                 { value: 'unread', label: 'Unread' },

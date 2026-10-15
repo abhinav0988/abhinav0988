@@ -1,3 +1,4 @@
+import { IllustratedHeader } from '@/ui/IllustratedHeader';
 import { CALENDAR_FILTER_TYPES, labelOf, type CalendarItem } from '@progressstack/shared';
 import { Stack as RouterStack, useRouter, type Href } from 'expo-router';
 import { useMemo, useState } from 'react';
@@ -83,6 +84,7 @@ export default function Calendar() {
       onRefresh={() => q.refetch()}
       overlay={<Fab label="Add event" testID="calendar-add" onPress={() => router.push({ pathname: '/r/[resource]/edit', params: { resource: 'calendar-events', prefill: JSON.stringify({ startsAt: parseIsoDate(selected).setHours(9, 0, 0, 0) }) } })} />}
     >
+      <IllustratedHeader title="Calendar" category="calendar" />
       <RouterStack.Screen options={{ title: 'Calendar' }} />
       <Row wrap>
         {CALENDAR_FILTER_TYPES.map((t) => (

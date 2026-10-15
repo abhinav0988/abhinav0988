@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react';
 import { View } from 'react-native';
+import { SvgXml } from 'react-native-svg';
+import { illustrationArtwork } from '@/ui/illustrationArtwork';
 import { useTheme } from '@/theme/ThemeProvider';
 import { radius, space } from '@/theme/tokens';
 import { Screen } from '@/ui/Screen';
@@ -21,6 +23,9 @@ export function AuthLayout({ title, subtitle, children, testID }: { title: strin
   return (
     <Screen topInset testID={testID} contentStyle={{ paddingTop: space.xxl * 2, maxWidth: 520, width: '100%', alignSelf: 'center' }}>
       <Stack gap={space.sm} style={{ alignItems: 'center', marginBottom: space.lg }}>
+        <View pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ width: '100%', height: 110, marginBottom: space.sm }}>
+          <SvgXml xml={illustrationArtwork.dashboard} width="100%" height="100%" />
+        </View>
         <BrandMark />
         <Text variant="display" center accessibilityRole="header">
           {title}

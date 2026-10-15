@@ -1,3 +1,4 @@
+import { IllustratedHeader } from '@/ui/IllustratedHeader';
 import { fmtLpa, pctIncrease, SALARY_TYPES, salaryLabel, type SalaryType } from '@progressstack/shared';
 import { Stack as RouterStack, useRouter, type Href } from 'expo-router';
 import { View } from 'react-native';
@@ -340,6 +341,7 @@ export default function SalaryHome() {
 
   return (
     <Screen testID="salary-screen" onRefresh={() => q.refetch()}>
+      <IllustratedHeader title="Salary Intelligence" category="salary-intelligence" />
       <RouterStack.Screen options={{ title: 'Salary Intelligence' }} />
       <Text tone="muted">Understand your market value, prepare for HR discussions and plan the skills behind your next raise.</Text>
       <Stack gap={4}>

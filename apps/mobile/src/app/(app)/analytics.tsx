@@ -1,3 +1,4 @@
+import { IllustratedHeader } from '@/ui/IllustratedHeader';
 import { Stack as RouterStack, useLocalSearchParams } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { ScrollView, View } from 'react-native';
@@ -47,6 +48,7 @@ export default function Analytics() {
 
   return (
     <Screen testID="analytics-screen">
+      <IllustratedHeader title="Analytics" category="analytics" />
       <RouterStack.Screen
         options={{ title: 'Analytics', headerRight: () => <Button small variant="ghost" icon="download-outline" title="CSV" loading={exporting} onPress={exportCsv} testID="analytics-export" /> }}
       />

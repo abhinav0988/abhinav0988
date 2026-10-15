@@ -15,13 +15,13 @@ export type AccentName = keyof typeof ACCENTS;
 export const DEFAULT_ACCENT: AccentName = 'violet';
 
 const light = {
-  background: '#F4F6FB',
+  background: '#F7F8FF',
   card: '#FFFFFF',
   elevated: '#FFFFFF',
-  text: '#0F172A',
-  textMuted: '#5A6678',
+  text: '#101828',
+  textMuted: '#667085',
   textFaint: '#8A94A6',
-  border: '#E5E9F2',
+  border: '#E6EAF2',
   input: '#DFE4EE',
   muted: '#F1F4F9',
   success: '#16A34A',
@@ -37,15 +37,15 @@ const light = {
 };
 
 const dark: typeof light = {
-  background: '#070B1F',
-  card: '#0E1433',
-  elevated: '#111842',
-  text: '#E2E8F0',
-  textMuted: '#94A3B8',
+  background: '#0B1020',
+  card: '#171F35',
+  elevated: '#202A43',
+  text: '#F5F7FF',
+  textMuted: '#A7B0C5',
   textFaint: '#6B7891',
-  border: '#1E2754',
-  input: '#253065',
-  muted: '#151C44',
+  border: '#2C3750',
+  input: '#36425B',
+  muted: '#202A43',
   success: '#4ADE80',
   successSoft: '#0F2E1C',
   warning: '#FBBF24',
@@ -58,18 +58,24 @@ const dark: typeof light = {
   onPrimary: '#FFFFFF',
 };
 
-export type Palette = typeof light & { primary: string; primarySoft: string };
+export type Palette = typeof light & { primary: string; primarySoft: string; primaryText: string };
+
+// Text accents are separate from filled controls so every saved accent stays legible.
+const accentText = {
+  light: { blue: '#1D4ED8', violet: '#6D28D9', pink: '#BE185D', orange: '#C2410C', green: '#15803D', teal: '#0F766E' },
+  dark: { blue: '#93C5FD', violet: '#C4B5FD', pink: '#F9A8D4', orange: '#FDBA74', green: '#86EFAC', teal: '#5EEAD4' },
+} as const;
 
 /** Stronger secondary text and borders for the `highContrast` preference. */
 const contrast = {
-  light: { textMuted: '#334155', textFaint: '#475569', border: '#94A3B8', input: '#64748B' },
+  light: { textMuted: '#334155', textFaint: '#475569', border: '#A7B0C5', input: '#64748B' },
   dark: { textMuted: '#CBD5E1', textFaint: '#A3B1C6', border: '#475A9C', input: '#6475B5' },
 };
 
 export function palette(scheme: 'light' | 'dark', accent: AccentName, highContrast = false): Palette {
   const a = ACCENTS[accent] ?? ACCENTS[DEFAULT_ACCENT];
   const base = scheme === 'dark' ? dark : light;
-  return { ...base, ...(highContrast ? contrast[scheme] : null), primary: a.primary, primarySoft: scheme === 'dark' ? a.darkSoft : a.soft };
+  return { ...base, ...(highContrast ? contrast[scheme] : null), primary: a.primary, primarySoft: scheme === 'dark' ? a.darkSoft : a.soft, primaryText: accentText[scheme][accent] ?? accentText[scheme][DEFAULT_ACCENT] };
 }
 
 /** Category colours used for schedule kinds, log categories and chart series (same hue in both schemes). */

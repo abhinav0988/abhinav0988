@@ -2,6 +2,8 @@ import type { Notification } from '@progressstack/shared';
 import { useRouter } from 'expo-router';
 import type { ReactNode } from 'react';
 import { View } from 'react-native';
+import { SvgXml } from 'react-native-svg';
+import { illustrationArtwork } from '@/ui/illustrationArtwork';
 import { useGet } from '@/core/api/useGet';
 import { useTheme } from '@/theme/ThemeProvider';
 import { space } from '@/theme/tokens';
@@ -16,12 +18,16 @@ export function useNotifications() {
 /** Title row used by every tab: global search and the notification bell are reachable from anywhere. */
 export function TabHeader({ title, subtitle, actions }: { title: string; subtitle?: string; actions?: ReactNode }) {
   const router = useRouter();
-  const { colors } = useTheme();
+  const { colors, scheme } = useTheme();
   const unread = useNotifications().data?.unread ?? 0;
+  const category = title === 'Study' ? 'study-plan' : title === 'Job Tracker' ? 'companies' : title === 'My Schedule' ? 'schedule' : title === 'More' ? 'settings' : 'dashboard';
   return (
-    <Row style={{ justifyContent: 'space-between', alignItems: 'flex-start' }}>
-      <View style={{ flex: 1 }}>
-        <Text variant="display" accessibilityRole="header" numberOfLines={2}>
+    <View style={{ borderRadius: 22, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.card, padding: space.md, overflow: 'hidden', gap: space.sm }}>
+      <View pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ position: 'absolute', right: -35, bottom: 0, width: 210, height: 110, opacity: scheme === 'dark' ? 0.14 : 0.16 }}>
+        <SvgXml xml={illustrationArtwork[category]} width="100%" height="100%" />
+      </View>
+      <View style={{ paddingTop: 44, paddingHorizontal: space.xs }}>
+        <Text variant="heading" accessibilityRole="header">
           {title}
         </Text>
         {subtitle ? (
@@ -30,7 +36,7 @@ export function TabHeader({ title, subtitle, actions }: { title: string; subtitl
           </Text>
         ) : null}
       </View>
-      <Row gap={0}>
+      <Row gap={0} style={{ position: 'absolute', right: 4, top: 0 }}>
         {actions}
         <IconButton testID="header-search" icon="search" label="Search" onPress={() => router.push('/search')} />
         <View>
@@ -52,6 +58,6 @@ export function TabHeader({ title, subtitle, actions }: { title: string; subtitl
           ) : null}
         </View>
       </Row>
-    </Row>
+    </View>
   );
 }

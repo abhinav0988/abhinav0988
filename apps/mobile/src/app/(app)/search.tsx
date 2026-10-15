@@ -1,3 +1,4 @@
+import { IllustratedHeader } from '@/ui/IllustratedHeader';
 import type { SearchHit } from '@progressstack/shared';
 import { Stack as RouterStack, useRouter } from 'expo-router';
 import { useState } from 'react';
@@ -22,6 +23,7 @@ export default function Search() {
 
   return (
     <Screen testID="search-screen">
+      <IllustratedHeader title="Search" category="resources" />
       <RouterStack.Screen options={{ title: 'Search' }} />
       <Row style={{ borderWidth: 1, borderColor: colors.input, borderRadius: radius.md, paddingHorizontal: space.md, backgroundColor: colors.card, minHeight: TOUCH }}>
         <Icon name="search" />

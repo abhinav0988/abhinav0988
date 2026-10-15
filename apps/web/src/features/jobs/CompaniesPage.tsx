@@ -264,6 +264,7 @@ export function CompaniesPage() {
               </DropdownMenuContent>
             </DropdownMenu>
             <Select
+              aria-label="Sort companies"
               className="w-32"
               value={sort}
               onChange={(e) => setSort(e.target.value)}

@@ -86,8 +86,8 @@ function EventChip({ item, onClick }: { item: CalendarItem; onClick: () => void 
         e.stopPropagation();
         onClick();
       }}
-      className={cn('flex w-full items-center gap-1 truncate rounded-md px-1.5 py-0.5 text-left text-[11px] font-medium', item.done && 'opacity-60 line-through')}
-      style={{ background: `${color}1f`, color }}
+      className={cn('flex w-full items-center gap-1 truncate rounded-md px-1.5 py-0.5 text-left text-[11px] font-medium', item.done && 'line-through')}
+      style={{ background: `${color}1f`, color: `color-mix(in srgb, ${color} 62%, var(--foreground))` }}
       title={item.title}
     >
       {item.time && <span className="shrink-0 opacity-80">{fmtTime(item.time).replace(':00', '')}</span>}
@@ -242,7 +242,7 @@ export function CalendarPage() {
                   onClick={() => selectDate(key)}
                   className={cn(
                     'min-h-24 cursor-pointer border-r border-b p-1.5 transition last:border-r-0 hover:bg-muted/40 sm:min-h-28 [&:nth-child(7n)]:border-r-0',
-                    !isSameMonth(d, month) && 'bg-muted/20 text-muted-foreground/60',
+                    !isSameMonth(d, month) && 'bg-muted/20 text-muted-foreground',
                     isSel && 'bg-primary-soft/50',
                   )}
                 >

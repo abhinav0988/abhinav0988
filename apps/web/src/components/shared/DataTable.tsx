@@ -35,12 +35,12 @@ export function DataTable<T extends { id: string }>({
 }) {
   if (error) return <QueryError error={error} onRetry={onRetry} />;
   return (
-    <div className="overflow-x-auto">
-      <table className="w-full text-sm">
+    <div className="scrollbar-thin max-w-full overflow-x-auto rounded-xl">
+      <table className="w-full text-sm tabular-nums">
         <thead>
           <tr className="border-b bg-muted/40 text-left text-xs text-muted-foreground">
             {columns.map((c) => (
-              <th key={c.key} className={cn('px-4 py-3 font-medium whitespace-nowrap', c.headerClassName)}>
+              <th key={c.key} scope="col" className={cn('px-4 py-3.5 font-semibold whitespace-nowrap', c.headerClassName)}>
                 {c.header}
               </th>
             ))}
@@ -62,7 +62,7 @@ export function DataTable<T extends { id: string }>({
                   key={row.id}
                   onClick={() => onRowClick?.(row)}
                   className={cn(
-                    'border-b transition last:border-0',
+                    'border-b border-border/70 transition-colors duration-150 last:border-0 hover:bg-muted/30',
                     onRowClick && 'cursor-pointer hover:bg-muted/50',
                     selectedId === row.id && 'bg-primary-soft/60',
                   )}

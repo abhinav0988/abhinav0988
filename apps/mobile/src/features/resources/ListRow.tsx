@@ -16,19 +16,19 @@ export function ListRow({ view, icon, onPress, testID }: { view: RowView; icon?:
           </View>
         ) : null}
         <View style={{ flex: 1, gap: 4 }}>
-          <Row style={{ justifyContent: 'space-between', alignItems: 'flex-start' }}>
-            <Text weight="600" numberOfLines={2} style={{ flex: 1 }}>
+          <View style={{ gap: space.xs }}>
+            <Text weight="600" numberOfLines={2}>
               {view.title}
             </Text>
             {view.badge ? <Badge label={view.badge.label} tone={view.badge.tone} color={view.badge.color} /> : null}
-          </Row>
+          </View>
           {view.subtitle ? (
             <Text variant="small" tone="muted" numberOfLines={2}>
               {view.subtitle}
             </Text>
           ) : null}
           {view.meta ? (
-            <Text variant="caption" tone="faint" numberOfLines={1}>
+            <Text variant="caption" tone="muted" numberOfLines={2}>
               {view.meta}
             </Text>
           ) : null}

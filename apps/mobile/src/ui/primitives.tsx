@@ -32,7 +32,7 @@ export function Text({ variant = 'body', tone = 'default', weight, center, style
     default: colors.text,
     muted: colors.textMuted,
     faint: colors.textFaint,
-    primary: colors.primary,
+    primary: colors.primaryText,
     danger: colors.danger,
     success: colors.success,
     warning: colors.warning,
@@ -56,7 +56,7 @@ export function Icon({ name, size = 20, color, style }: { name: IconName; size?:
 
 export function Card({ children, style, onPress, accessibilityLabel, testID }: { children: ReactNode; style?: StyleProp<ViewStyle>; onPress?: () => void; accessibilityLabel?: string; testID?: string }) {
   const { colors } = useTheme();
-  const base: ViewStyle = { backgroundColor: colors.card, borderRadius: radius.lg, borderWidth: 1, borderColor: colors.border, padding: space.lg };
+  const base: ViewStyle = { backgroundColor: colors.card, borderRadius: radius.lg, borderWidth: 1, borderColor: colors.border, padding: space.lg, shadowColor: colors.text, shadowOpacity: 0.045, shadowRadius: 10, shadowOffset: { width: 0, height: 3 }, elevation: 1 };
   if (!onPress) return <View testID={testID} style={[base, style]}>{children}</View>;
   return (
     <Pressable
@@ -64,7 +64,7 @@ export function Card({ children, style, onPress, accessibilityLabel, testID }: {
       onPress={onPress}
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel}
-      style={({ pressed }) => [base, pressed && { opacity: 0.85 }, style]}
+      style={({ pressed }) => [base, pressed && { opacity: 0.85, transform: [{ scale: 0.99 }] }, style]}
     >
       {children}
     </Pressable>
@@ -94,7 +94,7 @@ export function Button({ title, variant = 'primary', icon, loading, small, disab
   const { colors } = useTheme();
   const palette = {
     primary: { bg: colors.primary, fg: colors.onPrimary, border: colors.primary },
-    secondary: { bg: colors.primarySoft, fg: colors.primary, border: colors.primarySoft },
+    secondary: { bg: colors.primarySoft, fg: colors.primaryText, border: colors.primarySoft },
     ghost: { bg: 'transparent', fg: colors.text, border: colors.border },
     danger: { bg: colors.danger, fg: '#FFFFFF', border: colors.danger },
   }[variant];
@@ -107,8 +107,9 @@ export function Button({ title, variant = 'primary', icon, loading, small, disab
       disabled={isDisabled}
       style={({ pressed }) => [
         {
-          minHeight: small ? 38 : TOUCH,
+          minHeight: TOUCH,
           paddingHorizontal: small ? space.md : space.lg,
+          paddingVertical: space.sm,
           borderRadius: radius.md,
           backgroundColor: palette.bg,
           borderWidth: 1,
@@ -124,7 +125,7 @@ export function Button({ title, variant = 'primary', icon, loading, small, disab
       {...rest}
     >
       {loading ? <ActivityIndicator color={palette.fg} /> : icon ? <Ionicons name={icon} size={small ? 16 : 18} color={palette.fg} /> : null}
-      <Text weight="600" variant={small ? 'small' : 'body'} numberOfLines={1} style={{ color: palette.fg }}>
+      <Text weight="600" variant={small ? 'small' : 'body'} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75} style={{ color: palette.fg, flexShrink: 1 }}>
         {title}
       </Text>
     </Pressable>
@@ -158,9 +159,9 @@ export function Chip({ label, selected, onPress, color, testID }: { label: strin
       accessibilityRole={onPress ? 'button' : 'text'}
       accessibilityState={{ selected: !!selected }}
       style={({ pressed }) => ({
-        minHeight: 36,
+        minHeight: TOUCH,
         paddingHorizontal: space.md,
-        borderRadius: radius.pill,
+        borderRadius: radius.md,
         justifyContent: 'center',
         backgroundColor: selected ? colors.primary : colors.card,
         borderWidth: 1,
@@ -181,7 +182,7 @@ export function Badge({ label, tone = 'neutral', color }: { label: string; tone?
   const { colors } = useTheme();
   const map = {
     neutral: [colors.muted, colors.textMuted],
-    primary: [colors.primarySoft, colors.primary],
+    primary: [colors.primarySoft, colors.primaryText],
     success: [colors.successSoft, colors.success],
     warning: [colors.warningSoft, colors.warning],
     danger: [colors.dangerSoft, colors.danger],
@@ -224,7 +225,7 @@ export function Dot({ color, size = 10 }: { color: string; size?: number }) {
 export function SectionHeader({ title, action, onAction }: { title: string; action?: string; onAction?: () => void }) {
   return (
     <Row style={{ justifyContent: 'space-between', marginTop: space.sm }}>
-      <Text variant="title" accessibilityRole="header">
+      <Text variant="title" accessibilityRole="header" style={{ flex: 1 }}>
         {title}
       </Text>
       {action && onAction ? (
@@ -245,7 +246,7 @@ export function StatCard({ label, value, hint, icon, color, onPress, testID }: {
     <Card testID={testID} style={{ flex: 1, minWidth: 140, alignSelf: 'stretch', padding: space.md }} onPress={onPress} accessibilityLabel={`${label}: ${value}`}>
       <Row gap={6}>
         {icon ? <Icon name={icon} size={16} color={color ?? colors.primary} /> : null}
-        <Text variant="caption" tone="muted" numberOfLines={1} style={{ flex: 1 }}>
+        <Text variant="caption" tone="muted" style={{ flex: 1 }}>
           {label}
         </Text>
       </Row>
@@ -253,7 +254,7 @@ export function StatCard({ label, value, hint, icon, color, onPress, testID }: {
         {value}
       </Text>
       {hint ? (
-        <Text variant="caption" tone="faint" numberOfLines={1}>
+        <Text variant="caption" tone="muted">
           {hint}
         </Text>
       ) : null}
@@ -304,9 +305,9 @@ export function Segmented<T extends string>({ value, options, onChange }: { valu
             accessibilityRole="tab"
             accessibilityState={{ selected: active }}
             onPress={() => onChange(o.value)}
-            style={{ flex: 1, minHeight: 38, borderRadius: radius.sm, alignItems: 'center', justifyContent: 'center', backgroundColor: active ? colors.card : 'transparent' }}
+            style={{ flex: 1, minHeight: TOUCH, paddingVertical: space.sm, paddingHorizontal: space.xs, borderRadius: radius.sm, alignItems: 'center', justifyContent: 'center', backgroundColor: active ? colors.card : 'transparent' }}
           >
-            <Text variant="small" weight={active ? '700' : '500'} tone={active ? 'primary' : 'muted'} numberOfLines={1}>
+            <Text variant="small" weight={active ? '700' : '500'} tone={active ? 'primary' : 'muted'} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>
               {o.label}
             </Text>
           </Pressable>

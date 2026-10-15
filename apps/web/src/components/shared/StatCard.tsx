@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { CategoryArtwork, categoryForTitle } from './CategoryArtwork';
 import { cn } from '@/lib/utils';
 
 const ICON_TONES = {
@@ -69,13 +70,18 @@ export function StatCard({
 }
 
 export function PageHeader({ title, subtitle, actions }: { title: string; subtitle?: string; actions?: ReactNode }) {
+  const { key, Icon } = categoryForTitle(title);
   return (
-    <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
-      <div className="min-w-0">
-        <h1 className="text-3xl leading-tight font-bold tracking-tight sm:text-[28px]">{title}</h1>
-        {subtitle && <p className="text-sm text-muted-foreground">{subtitle}</p>}
+    <div className="page-hero mb-5" data-category={key}>
+      <CategoryArtwork category={key} className="page-hero-art" />
+      <div className="relative z-10 flex min-w-0 items-start gap-3 sm:gap-4">
+        <span className="page-hero-icon"><Icon aria-hidden="true" className="size-6" /></span>
+        <div className="min-w-0">
+          <h1 className="text-2xl leading-tight font-bold tracking-tight sm:text-[30px]">{title}</h1>
+          {subtitle && <p className="mt-1.5 max-w-xl text-sm leading-relaxed text-muted-foreground">{subtitle}</p>}
+        </div>
       </div>
-      {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
+      {actions && <div className="relative z-10 flex flex-wrap items-center gap-2">{actions}</div>}
     </div>
   );
 }

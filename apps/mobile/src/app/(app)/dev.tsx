@@ -1,3 +1,4 @@
+import { IllustratedHeader } from '@/ui/IllustratedHeader';
 import { labelOf, type Target } from '@progressstack/shared';
 import { Stack as RouterStack, useRouter } from 'expo-router';
 import { View } from 'react-native';
@@ -65,6 +66,7 @@ export default function DevDashboardScreen() {
 
   return (
     <Screen testID="dev-screen" onRefresh={() => q.refetch()}>
+      <IllustratedHeader title="Developer Dashboard" category="dev" />
       <RouterStack.Screen options={{ title: 'Dev dashboard' }} />
       <Row wrap gap={space.sm}>
         <StatCard label="Code changes this week" value={d.kpis.codeChangesThisWeek} icon="git-commit-outline" onPress={() => router.push('/r/code-changes')} />

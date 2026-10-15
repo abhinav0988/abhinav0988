@@ -26,7 +26,7 @@ export function DialogContent({
       <DialogPrimitive.Overlay className={overlayCls} />
       <DialogPrimitive.Content
         className={cn(
-          'fixed top-1/2 left-1/2 z-50 max-h-[90vh] w-[calc(100vw-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-2xl border bg-card p-6 shadow-2xl outline-none',
+          'fixed top-1/2 left-1/2 z-50 max-h-[90dvh] w-[calc(100vw-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 overflow-y-auto overscroll-contain rounded-2xl border bg-card p-5 shadow-2xl outline-none sm:p-6',
           className,
         )}
       >
@@ -45,7 +45,7 @@ function DialogHeader({ title, description, icon }: { title: ReactNode; descript
           {icon}
         </div>
       )}
-      <div className="flex-1">
+      <div className="min-w-0 flex-1 break-words">
         <DialogPrimitive.Title className="text-lg font-semibold">{title}</DialogPrimitive.Title>
         {description ? (
           <DialogPrimitive.Description className="text-sm text-muted-foreground">{description}</DialogPrimitive.Description>
@@ -55,7 +55,7 @@ function DialogHeader({ title, description, icon }: { title: ReactNode; descript
       </div>
       <DialogPrimitive.Close
         aria-label="Close"
-        className="rounded-lg p-1 text-muted-foreground hover:bg-muted hover:text-foreground"
+        className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-transparent text-muted-foreground transition hover:border-border hover:bg-muted hover:text-foreground"
       >
         <X className="size-5" />
       </DialogPrimitive.Close>
@@ -107,8 +107,8 @@ export function Sheet({
               </>
             )}
           </div>
-          <div className="scrollbar-thin flex-1 overflow-y-auto px-6 py-5">{children}</div>
-          {footer && <div className="flex items-center justify-end gap-2 border-t px-6 py-4">{footer}</div>}
+          <div className="scrollbar-thin min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-5 sm:px-6">{children}</div>
+          {footer && <div className="flex shrink-0 flex-wrap items-center justify-end gap-2 border-t bg-muted/30 px-5 py-4 sm:px-6">{footer}</div>}
         </DialogPrimitive.Content>
       </DialogPrimitive.Portal>
     </DialogPrimitive.Root>

@@ -1,0 +1,1784 @@
+[
+  {
+    "route": "/settings",
+    "theme": "light",
+    "width": 360,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 202.25,
+    "screenshot": false
+  },
+  {
+    "route": "/settings?tab=profileInfo",
+    "theme": "light",
+    "width": 360,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 140,
+    "screenshot": false
+  },
+  {
+    "route": "/settings?tab=account",
+    "theme": "light",
+    "width": 360,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 140,
+    "screenshot": false
+  },
+  {
+    "route": "/settings?tab=notifications",
+    "theme": "light",
+    "width": 360,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 140,
+    "screenshot": false
+  },
+  {
+    "route": "/settings?tab=preferences",
+    "theme": "light",
+    "width": 360,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 140,
+    "screenshot": false
+  },
+  {
+    "route": "/settings?tab=connections",
+    "theme": "light",
+    "width": 360,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 140,
+    "screenshot": false
+  },
+  {
+    "route": "/settings?tab=data",
+    "theme": "light",
+    "width": 360,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 140,
+    "screenshot": false
+  },
+  {
+    "route": "/settings?tab=appearance",
+    "theme": "light",
+    "width": 360,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 140,
+    "screenshot": false
+  },
+  {
+    "route": "/schedule?tab=calendar",
+    "theme": "light",
+    "width": 360,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 298.25,
+    "screenshot": false
+  },
+  {
+    "route": "/schedule?tab=missed",
+    "theme": "light",
+    "width": 360,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 298.25,
+    "screenshot": false
+  },
+  {
+    "route": "/schedule?tab=plans",
+    "theme": "light",
+    "width": 360,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 298.25,
+    "screenshot": false
+  },
+  {
+    "route": "/schedule?tab=progress",
+    "theme": "light",
+    "width": 360,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 298.25,
+    "screenshot": false
+  },
+  {
+    "route": "/schedule?tab=reports",
+    "theme": "light",
+    "width": 360,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 298.25,
+    "screenshot": false
+  },
+  {
+    "route": "/schedule?tab=routines",
+    "theme": "light",
+    "width": 360,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 298.25,
+    "screenshot": false
+  },
+  {
+    "route": "/schedule?tab=review",
+    "theme": "light",
+    "width": 360,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 298.25,
+    "screenshot": false
+  },
+  {
+    "route": "/salary-intelligence?tab=profile",
+    "theme": "light",
+    "width": 360,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 255,
+    "screenshot": false
+  },
+  {
+    "route": "/salary-intelligence?tab=market",
+    "theme": "light",
+    "width": 360,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 255,
+    "screenshot": false
+  },
+  {
+    "route": "/salary-intelligence?tab=offers",
+    "theme": "light",
+    "width": 360,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 255,
+    "screenshot": false
+  },
+  {
+    "route": "/salary-intelligence?tab=practice",
+    "theme": "light",
+    "width": 360,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 255,
+    "screenshot": false
+  },
+  {
+    "route": "/salary-intelligence?tab=roadmap",
+    "theme": "light",
+    "width": 360,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 255,
+    "screenshot": false
+  },
+  {
+    "route": "/companies?new=1",
+    "theme": "light",
+    "width": 360,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 202.25,
+    "screenshot": false
+  },
+  {
+    "route": "/applications?new=1",
+    "theme": "light",
+    "width": 360,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 179.5,
+    "screenshot": false
+  },
+  {
+    "route": "/interviews?new=1",
+    "theme": "light",
+    "width": 360,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 179.5,
+    "screenshot": false
+  },
+  {
+    "route": "/study-plan?new=1",
+    "theme": "light",
+    "width": 360,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 179.5,
+    "screenshot": false
+  },
+  {
+    "route": "/daily-log?new=1",
+    "theme": "light",
+    "width": 360,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 229.5,
+    "screenshot": false
+  },
+  {
+    "route": "/targets?new=1",
+    "theme": "light",
+    "width": 360,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 179.5,
+    "screenshot": false
+  },
+  {
+    "route": "/tasks?new=1",
+    "theme": "light",
+    "width": 360,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 179.5,
+    "screenshot": false
+  },
+  {
+    "route": "/notes?new=1",
+    "theme": "light",
+    "width": 360,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 202.25,
+    "screenshot": false
+  },
+  {
+    "route": "/resources?new=1",
+    "theme": "light",
+    "width": 360,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 202.25,
+    "screenshot": false
+  },
+  {
+    "route": "/code-changes?new=1",
+    "theme": "light",
+    "width": 360,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 227.5,
+    "screenshot": false
+  },
+  {
+    "route": "/journal?new=1",
+    "theme": "light",
+    "width": 360,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 179.5,
+    "screenshot": false
+  },
+  {
+    "route": "/weak-points?new=1",
+    "theme": "light",
+    "width": 360,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 227.5,
+    "screenshot": false
+  },
+  {
+    "route": "/communication?new=1",
+    "theme": "light",
+    "width": 360,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 225,
+    "screenshot": false
+  },
+  {
+    "route": "/settings",
+    "theme": "light",
+    "width": 390,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 179.5,
+    "screenshot": false
+  },
+  {
+    "route": "/settings?tab=profileInfo",
+    "theme": "light",
+    "width": 390,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 140,
+    "screenshot": false
+  },
+  {
+    "route": "/settings?tab=account",
+    "theme": "light",
+    "width": 390,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 140,
+    "screenshot": false
+  },
+  {
+    "route": "/settings?tab=notifications",
+    "theme": "light",
+    "width": 390,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 140,
+    "screenshot": false
+  },
+  {
+    "route": "/settings?tab=preferences",
+    "theme": "light",
+    "width": 390,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 140,
+    "screenshot": false
+  },
+  {
+    "route": "/settings?tab=connections",
+    "theme": "light",
+    "width": 390,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 140,
+    "screenshot": false
+  },
+  {
+    "route": "/settings?tab=data",
+    "theme": "light",
+    "width": 390,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 140,
+    "screenshot": false
+  },
+  {
+    "route": "/settings?tab=appearance",
+    "theme": "light",
+    "width": 390,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 140,
+    "screenshot": false
+  },
+  {
+    "route": "/schedule?tab=calendar",
+    "theme": "light",
+    "width": 390,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 250.25,
+    "screenshot": false
+  },
+  {
+    "route": "/schedule?tab=missed",
+    "theme": "light",
+    "width": 390,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 250.25,
+    "screenshot": false
+  },
+  {
+    "route": "/schedule?tab=plans",
+    "theme": "light",
+    "width": 390,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 250.25,
+    "screenshot": false
+  },
+  {
+    "route": "/schedule?tab=progress",
+    "theme": "light",
+    "width": 390,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 250.25,
+    "screenshot": false
+  },
+  {
+    "route": "/schedule?tab=reports",
+    "theme": "light",
+    "width": 390,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 250.25,
+    "screenshot": false
+  },
+  {
+    "route": "/schedule?tab=routines",
+    "theme": "light",
+    "width": 390,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 250.25,
+    "screenshot": false
+  },
+  {
+    "route": "/schedule?tab=review",
+    "theme": "light",
+    "width": 390,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 250.25,
+    "screenshot": false
+  },
+  {
+    "route": "/salary-intelligence?tab=profile",
+    "theme": "light",
+    "width": 390,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 202.25,
+    "screenshot": false
+  },
+  {
+    "route": "/salary-intelligence?tab=market",
+    "theme": "light",
+    "width": 390,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 202.25,
+    "screenshot": false
+  },
+  {
+    "route": "/salary-intelligence?tab=offers",
+    "theme": "light",
+    "width": 390,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 202.25,
+    "screenshot": false
+  },
+  {
+    "route": "/salary-intelligence?tab=practice",
+    "theme": "light",
+    "width": 390,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 202.25,
+    "screenshot": false
+  },
+  {
+    "route": "/salary-intelligence?tab=roadmap",
+    "theme": "light",
+    "width": 390,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 202.25,
+    "screenshot": false
+  },
+  {
+    "route": "/companies?new=1",
+    "theme": "light",
+    "width": 390,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 202.25,
+    "screenshot": false
+  },
+  {
+    "route": "/applications?new=1",
+    "theme": "light",
+    "width": 390,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 179.5,
+    "screenshot": false
+  },
+  {
+    "route": "/interviews?new=1",
+    "theme": "light",
+    "width": 390,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 179.5,
+    "screenshot": false
+  },
+  {
+    "route": "/study-plan?new=1",
+    "theme": "light",
+    "width": 390,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 179.5,
+    "screenshot": false
+  },
+  {
+    "route": "/daily-log?new=1",
+    "theme": "light",
+    "width": 390,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 229.5,
+    "screenshot": false
+  },
+  {
+    "route": "/targets?new=1",
+    "theme": "light",
+    "width": 390,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 179.5,
+    "screenshot": false
+  },
+  {
+    "route": "/tasks?new=1",
+    "theme": "light",
+    "width": 390,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 179.5,
+    "screenshot": false
+  },
+  {
+    "route": "/notes?new=1",
+    "theme": "light",
+    "width": 390,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 179.5,
+    "screenshot": false
+  },
+  {
+    "route": "/resources?new=1",
+    "theme": "light",
+    "width": 390,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 202.25,
+    "screenshot": false
+  },
+  {
+    "route": "/code-changes?new=1",
+    "theme": "light",
+    "width": 390,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 227.5,
+    "screenshot": false
+  },
+  {
+    "route": "/journal?new=1",
+    "theme": "light",
+    "width": 390,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 179.5,
+    "screenshot": false
+  },
+  {
+    "route": "/weak-points?new=1",
+    "theme": "light",
+    "width": 390,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 227.5,
+    "screenshot": false
+  },
+  {
+    "route": "/communication?new=1",
+    "theme": "light",
+    "width": 390,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 202.25,
+    "screenshot": false
+  },
+  {
+    "route": "/settings",
+    "theme": "light",
+    "width": 1440,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 156,
+    "screenshot": true
+  },
+  {
+    "route": "/settings?tab=profileInfo",
+    "theme": "light",
+    "width": 1440,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 156,
+    "screenshot": true
+  },
+  {
+    "route": "/settings?tab=account",
+    "theme": "light",
+    "width": 1440,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 156,
+    "screenshot": true
+  },
+  {
+    "route": "/settings?tab=notifications",
+    "theme": "light",
+    "width": 1440,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 156,
+    "screenshot": true
+  },
+  {
+    "route": "/settings?tab=preferences",
+    "theme": "light",
+    "width": 1440,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 156,
+    "screenshot": true
+  },
+  {
+    "route": "/settings?tab=connections",
+    "theme": "light",
+    "width": 1440,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 156,
+    "screenshot": true
+  },
+  {
+    "route": "/settings?tab=data",
+    "theme": "light",
+    "width": 1440,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 156,
+    "screenshot": true
+  },
+  {
+    "route": "/settings?tab=appearance",
+    "theme": "light",
+    "width": 1440,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 156,
+    "screenshot": true
+  },
+  {
+    "route": "/schedule?tab=calendar",
+    "theme": "light",
+    "width": 1440,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 207,
+    "screenshot": true
+  },
+  {
+    "route": "/schedule?tab=missed",
+    "theme": "light",
+    "width": 1440,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 207,
+    "screenshot": true
+  },
+  {
+    "route": "/schedule?tab=plans",
+    "theme": "light",
+    "width": 1440,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 207,
+    "screenshot": true
+  },
+  {
+    "route": "/schedule?tab=progress",
+    "theme": "light",
+    "width": 1440,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 207,
+    "screenshot": true
+  },
+  {
+    "route": "/schedule?tab=reports",
+    "theme": "light",
+    "width": 1440,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 207,
+    "screenshot": true
+  },
+  {
+    "route": "/schedule?tab=routines",
+    "theme": "light",
+    "width": 1440,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 207,
+    "screenshot": true
+  },
+  {
+    "route": "/schedule?tab=review",
+    "theme": "light",
+    "width": 1440,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 207,
+    "screenshot": true
+  },
+  {
+    "route": "/salary-intelligence?tab=profile",
+    "theme": "light",
+    "width": 1440,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 156,
+    "screenshot": true
+  },
+  {
+    "route": "/salary-intelligence?tab=market",
+    "theme": "light",
+    "width": 1440,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 156,
+    "screenshot": true
+  },
+  {
+    "route": "/salary-intelligence?tab=offers",
+    "theme": "light",
+    "width": 1440,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 156,
+    "screenshot": true
+  },
+  {
+    "route": "/salary-intelligence?tab=practice",
+    "theme": "light",
+    "width": 1440,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 156,
+    "screenshot": true
+  },
+  {
+    "route": "/salary-intelligence?tab=roadmap",
+    "theme": "light",
+    "width": 1440,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 156,
+    "screenshot": true
+  },
+  {
+    "route": "/companies?new=1",
+    "theme": "light",
+    "width": 1440,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 156,
+    "screenshot": true
+  },
+  {
+    "route": "/applications?new=1",
+    "theme": "light",
+    "width": 1440,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 156,
+    "screenshot": true
+  },
+  {
+    "route": "/interviews?new=1",
+    "theme": "light",
+    "width": 1440,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 156,
+    "screenshot": true
+  },
+  {
+    "route": "/study-plan?new=1",
+    "theme": "light",
+    "width": 1440,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 156,
+    "screenshot": true
+  },
+  {
+    "route": "/daily-log?new=1",
+    "theme": "light",
+    "width": 1440,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 156,
+    "screenshot": true
+  },
+  {
+    "route": "/targets?new=1",
+    "theme": "light",
+    "width": 1440,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 156,
+    "screenshot": true
+  },
+  {
+    "route": "/tasks?new=1",
+    "theme": "light",
+    "width": 1440,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 156,
+    "screenshot": true
+  },
+  {
+    "route": "/notes?new=1",
+    "theme": "light",
+    "width": 1440,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 156,
+    "screenshot": true
+  },
+  {
+    "route": "/resources?new=1",
+    "theme": "light",
+    "width": 1440,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 156,
+    "screenshot": true
+  },
+  {
+    "route": "/code-changes?new=1",
+    "theme": "light",
+    "width": 1440,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 156,
+    "screenshot": true
+  },
+  {
+    "route": "/journal?new=1",
+    "theme": "light",
+    "width": 1440,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 156,
+    "screenshot": true
+  },
+  {
+    "route": "/weak-points?new=1",
+    "theme": "light",
+    "width": 1440,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 156,
+    "screenshot": true
+  },
+  {
+    "route": "/communication?new=1",
+    "theme": "light",
+    "width": 1440,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 156,
+    "screenshot": true
+  },
+  {
+    "route": "/settings",
+    "theme": "dark",
+    "width": 360,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 202.25,
+    "screenshot": false
+  },
+  {
+    "route": "/settings?tab=profileInfo",
+    "theme": "dark",
+    "width": 360,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 140,
+    "screenshot": false
+  },
+  {
+    "route": "/settings?tab=account",
+    "theme": "dark",
+    "width": 360,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 140,
+    "screenshot": false
+  },
+  {
+    "route": "/settings?tab=notifications",
+    "theme": "dark",
+    "width": 360,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 140,
+    "screenshot": false
+  },
+  {
+    "route": "/settings?tab=preferences",
+    "theme": "dark",
+    "width": 360,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 140,
+    "screenshot": false
+  },
+  {
+    "route": "/settings?tab=connections",
+    "theme": "dark",
+    "width": 360,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 140,
+    "screenshot": false
+  },
+  {
+    "route": "/settings?tab=data",
+    "theme": "dark",
+    "width": 360,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 140,
+    "screenshot": false
+  },
+  {
+    "route": "/settings?tab=appearance",
+    "theme": "dark",
+    "width": 360,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 140,
+    "screenshot": false
+  },
+  {
+    "route": "/schedule?tab=calendar",
+    "theme": "dark",
+    "width": 360,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 298.25,
+    "screenshot": false
+  },
+  {
+    "route": "/schedule?tab=missed",
+    "theme": "dark",
+    "width": 360,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 298.25,
+    "screenshot": false
+  },
+  {
+    "route": "/schedule?tab=plans",
+    "theme": "dark",
+    "width": 360,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 298.25,
+    "screenshot": false
+  },
+  {
+    "route": "/schedule?tab=progress",
+    "theme": "dark",
+    "width": 360,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 298.25,
+    "screenshot": false
+  },
+  {
+    "route": "/schedule?tab=reports",
+    "theme": "dark",
+    "width": 360,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 298.25,
+    "screenshot": false
+  },
+  {
+    "route": "/schedule?tab=routines",
+    "theme": "dark",
+    "width": 360,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 298.25,
+    "screenshot": false
+  },
+  {
+    "route": "/schedule?tab=review",
+    "theme": "dark",
+    "width": 360,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 298.25,
+    "screenshot": false
+  },
+  {
+    "route": "/salary-intelligence?tab=profile",
+    "theme": "dark",
+    "width": 360,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 255,
+    "screenshot": false
+  },
+  {
+    "route": "/salary-intelligence?tab=market",
+    "theme": "dark",
+    "width": 360,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 255,
+    "screenshot": false
+  },
+  {
+    "route": "/salary-intelligence?tab=offers",
+    "theme": "dark",
+    "width": 360,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 255,
+    "screenshot": false
+  },
+  {
+    "route": "/salary-intelligence?tab=practice",
+    "theme": "dark",
+    "width": 360,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 255,
+    "screenshot": false
+  },
+  {
+    "route": "/salary-intelligence?tab=roadmap",
+    "theme": "dark",
+    "width": 360,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 255,
+    "screenshot": false
+  },
+  {
+    "route": "/companies?new=1",
+    "theme": "dark",
+    "width": 360,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 202.25,
+    "screenshot": false
+  },
+  {
+    "route": "/applications?new=1",
+    "theme": "dark",
+    "width": 360,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 179.5,
+    "screenshot": false
+  },
+  {
+    "route": "/interviews?new=1",
+    "theme": "dark",
+    "width": 360,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 179.5,
+    "screenshot": false
+  },
+  {
+    "route": "/study-plan?new=1",
+    "theme": "dark",
+    "width": 360,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 179.5,
+    "screenshot": false
+  },
+  {
+    "route": "/daily-log?new=1",
+    "theme": "dark",
+    "width": 360,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 229.5,
+    "screenshot": false
+  },
+  {
+    "route": "/targets?new=1",
+    "theme": "dark",
+    "width": 360,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 179.5,
+    "screenshot": false
+  },
+  {
+    "route": "/tasks?new=1",
+    "theme": "dark",
+    "width": 360,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 179.5,
+    "screenshot": false
+  },
+  {
+    "route": "/notes?new=1",
+    "theme": "dark",
+    "width": 360,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 202.25,
+    "screenshot": false
+  },
+  {
+    "route": "/resources?new=1",
+    "theme": "dark",
+    "width": 360,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 202.25,
+    "screenshot": false
+  },
+  {
+    "route": "/code-changes?new=1",
+    "theme": "dark",
+    "width": 360,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 227.5,
+    "screenshot": false
+  },
+  {
+    "route": "/journal?new=1",
+    "theme": "dark",
+    "width": 360,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 179.5,
+    "screenshot": false
+  },
+  {
+    "route": "/weak-points?new=1",
+    "theme": "dark",
+    "width": 360,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 227.5,
+    "screenshot": false
+  },
+  {
+    "route": "/communication?new=1",
+    "theme": "dark",
+    "width": 360,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 225,
+    "screenshot": false
+  },
+  {
+    "route": "/settings",
+    "theme": "dark",
+    "width": 390,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 179.5,
+    "screenshot": true
+  },
+  {
+    "route": "/settings?tab=profileInfo",
+    "theme": "dark",
+    "width": 390,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 140,
+    "screenshot": true
+  },
+  {
+    "route": "/settings?tab=account",
+    "theme": "dark",
+    "width": 390,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 140,
+    "screenshot": true
+  },
+  {
+    "route": "/settings?tab=notifications",
+    "theme": "dark",
+    "width": 390,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 140,
+    "screenshot": true
+  },
+  {
+    "route": "/settings?tab=preferences",
+    "theme": "dark",
+    "width": 390,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 140,
+    "screenshot": true
+  },
+  {
+    "route": "/settings?tab=connections",
+    "theme": "dark",
+    "width": 390,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 140,
+    "screenshot": true
+  },
+  {
+    "route": "/settings?tab=data",
+    "theme": "dark",
+    "width": 390,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 140,
+    "screenshot": true
+  },
+  {
+    "route": "/settings?tab=appearance",
+    "theme": "dark",
+    "width": 390,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 140,
+    "screenshot": true
+  },
+  {
+    "route": "/schedule?tab=calendar",
+    "theme": "dark",
+    "width": 390,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 250.25,
+    "screenshot": true
+  },
+  {
+    "route": "/schedule?tab=missed",
+    "theme": "dark",
+    "width": 390,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 250.25,
+    "screenshot": true
+  },
+  {
+    "route": "/schedule?tab=plans",
+    "theme": "dark",
+    "width": 390,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 250.25,
+    "screenshot": true
+  },
+  {
+    "route": "/schedule?tab=progress",
+    "theme": "dark",
+    "width": 390,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 250.25,
+    "screenshot": true
+  },
+  {
+    "route": "/schedule?tab=reports",
+    "theme": "dark",
+    "width": 390,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 250.25,
+    "screenshot": true
+  },
+  {
+    "route": "/schedule?tab=routines",
+    "theme": "dark",
+    "width": 390,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 250.25,
+    "screenshot": true
+  },
+  {
+    "route": "/schedule?tab=review",
+    "theme": "dark",
+    "width": 390,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 250.25,
+    "screenshot": true
+  },
+  {
+    "route": "/salary-intelligence?tab=profile",
+    "theme": "dark",
+    "width": 390,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 202.25,
+    "screenshot": true
+  },
+  {
+    "route": "/salary-intelligence?tab=market",
+    "theme": "dark",
+    "width": 390,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 202.25,
+    "screenshot": true
+  },
+  {
+    "route": "/salary-intelligence?tab=offers",
+    "theme": "dark",
+    "width": 390,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 202.25,
+    "screenshot": true
+  },
+  {
+    "route": "/salary-intelligence?tab=practice",
+    "theme": "dark",
+    "width": 390,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 202.25,
+    "screenshot": true
+  },
+  {
+    "route": "/salary-intelligence?tab=roadmap",
+    "theme": "dark",
+    "width": 390,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 202.25,
+    "screenshot": true
+  },
+  {
+    "route": "/companies?new=1",
+    "theme": "dark",
+    "width": 390,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 202.25,
+    "screenshot": true
+  },
+  {
+    "route": "/applications?new=1",
+    "theme": "dark",
+    "width": 390,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 179.5,
+    "screenshot": true
+  },
+  {
+    "route": "/interviews?new=1",
+    "theme": "dark",
+    "width": 390,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 179.5,
+    "screenshot": true
+  },
+  {
+    "route": "/study-plan?new=1",
+    "theme": "dark",
+    "width": 390,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 179.5,
+    "screenshot": true
+  },
+  {
+    "route": "/daily-log?new=1",
+    "theme": "dark",
+    "width": 390,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 229.5,
+    "screenshot": true
+  },
+  {
+    "route": "/targets?new=1",
+    "theme": "dark",
+    "width": 390,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 179.5,
+    "screenshot": true
+  },
+  {
+    "route": "/tasks?new=1",
+    "theme": "dark",
+    "width": 390,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 179.5,
+    "screenshot": true
+  },
+  {
+    "route": "/notes?new=1",
+    "theme": "dark",
+    "width": 390,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 179.5,
+    "screenshot": true
+  },
+  {
+    "route": "/resources?new=1",
+    "theme": "dark",
+    "width": 390,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 202.25,
+    "screenshot": true
+  },
+  {
+    "route": "/code-changes?new=1",
+    "theme": "dark",
+    "width": 390,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 227.5,
+    "screenshot": true
+  },
+  {
+    "route": "/journal?new=1",
+    "theme": "dark",
+    "width": 390,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 179.5,
+    "screenshot": true
+  },
+  {
+    "route": "/weak-points?new=1",
+    "theme": "dark",
+    "width": 390,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 227.5,
+    "screenshot": true
+  },
+  {
+    "route": "/communication?new=1",
+    "theme": "dark",
+    "width": 390,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 202.25,
+    "screenshot": true
+  },
+  {
+    "route": "/settings",
+    "theme": "dark",
+    "width": 1440,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 156,
+    "screenshot": false
+  },
+  {
+    "route": "/settings?tab=profileInfo",
+    "theme": "dark",
+    "width": 1440,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 156,
+    "screenshot": false
+  },
+  {
+    "route": "/settings?tab=account",
+    "theme": "dark",
+    "width": 1440,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 156,
+    "screenshot": false
+  },
+  {
+    "route": "/settings?tab=notifications",
+    "theme": "dark",
+    "width": 1440,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 156,
+    "screenshot": false
+  },
+  {
+    "route": "/settings?tab=preferences",
+    "theme": "dark",
+    "width": 1440,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 156,
+    "screenshot": false
+  },
+  {
+    "route": "/settings?tab=connections",
+    "theme": "dark",
+    "width": 1440,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 156,
+    "screenshot": false
+  },
+  {
+    "route": "/settings?tab=data",
+    "theme": "dark",
+    "width": 1440,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 156,
+    "screenshot": false
+  },
+  {
+    "route": "/settings?tab=appearance",
+    "theme": "dark",
+    "width": 1440,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 156,
+    "screenshot": false
+  },
+  {
+    "route": "/schedule?tab=calendar",
+    "theme": "dark",
+    "width": 1440,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 207,
+    "screenshot": false
+  },
+  {
+    "route": "/schedule?tab=missed",
+    "theme": "dark",
+    "width": 1440,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 207,
+    "screenshot": false
+  },
+  {
+    "route": "/schedule?tab=plans",
+    "theme": "dark",
+    "width": 1440,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 207,
+    "screenshot": false
+  },
+  {
+    "route": "/schedule?tab=progress",
+    "theme": "dark",
+    "width": 1440,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 207,
+    "screenshot": false
+  },
+  {
+    "route": "/schedule?tab=reports",
+    "theme": "dark",
+    "width": 1440,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 207,
+    "screenshot": false
+  },
+  {
+    "route": "/schedule?tab=routines",
+    "theme": "dark",
+    "width": 1440,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 207,
+    "screenshot": false
+  },
+  {
+    "route": "/schedule?tab=review",
+    "theme": "dark",
+    "width": 1440,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 207,
+    "screenshot": false
+  },
+  {
+    "route": "/salary-intelligence?tab=profile",
+    "theme": "dark",
+    "width": 1440,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 156,
+    "screenshot": false
+  },
+  {
+    "route": "/salary-intelligence?tab=market",
+    "theme": "dark",
+    "width": 1440,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 156,
+    "screenshot": false
+  },
+  {
+    "route": "/salary-intelligence?tab=offers",
+    "theme": "dark",
+    "width": 1440,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 156,
+    "screenshot": false
+  },
+  {
+    "route": "/salary-intelligence?tab=practice",
+    "theme": "dark",
+    "width": 1440,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 156,
+    "screenshot": false
+  },
+  {
+    "route": "/salary-intelligence?tab=roadmap",
+    "theme": "dark",
+    "width": 1440,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 156,
+    "screenshot": false
+  },
+  {
+    "route": "/companies?new=1",
+    "theme": "dark",
+    "width": 1440,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 156,
+    "screenshot": false
+  },
+  {
+    "route": "/applications?new=1",
+    "theme": "dark",
+    "width": 1440,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 156,
+    "screenshot": false
+  },
+  {
+    "route": "/interviews?new=1",
+    "theme": "dark",
+    "width": 1440,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 156,
+    "screenshot": false
+  },
+  {
+    "route": "/study-plan?new=1",
+    "theme": "dark",
+    "width": 1440,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 156,
+    "screenshot": false
+  },
+  {
+    "route": "/daily-log?new=1",
+    "theme": "dark",
+    "width": 1440,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 156,
+    "screenshot": false
+  },
+  {
+    "route": "/targets?new=1",
+    "theme": "dark",
+    "width": 1440,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 156,
+    "screenshot": false
+  },
+  {
+    "route": "/tasks?new=1",
+    "theme": "dark",
+    "width": 1440,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 156,
+    "screenshot": false
+  },
+  {
+    "route": "/notes?new=1",
+    "theme": "dark",
+    "width": 1440,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 156,
+    "screenshot": false
+  },
+  {
+    "route": "/resources?new=1",
+    "theme": "dark",
+    "width": 1440,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 156,
+    "screenshot": false
+  },
+  {
+    "route": "/code-changes?new=1",
+    "theme": "dark",
+    "width": 1440,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 156,
+    "screenshot": false
+  },
+  {
+    "route": "/journal?new=1",
+    "theme": "dark",
+    "width": 1440,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 156,
+    "screenshot": false
+  },
+  {
+    "route": "/weak-points?new=1",
+    "theme": "dark",
+    "width": 1440,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 156,
+    "screenshot": false
+  },
+  {
+    "route": "/communication?new=1",
+    "theme": "dark",
+    "width": 1440,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 156,
+    "screenshot": false
+  }
+]

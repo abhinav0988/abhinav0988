@@ -174,9 +174,10 @@ export function ApplicationsPage() {
           <div className="w-full sm:w-64">
             <Input icon={<Search />} placeholder="Search applications..." value={q} onChange={(e) => { setQ(e.target.value); setPage(1); }} />
           </div>
-          <Select className="w-36" value={workMode} onChange={(e) => setWorkMode(e.target.value)} options={toOptions(WORK_MODES)} placeholder="Work mode" />
-          <Select className="w-36" value={source} onChange={(e) => setSource(e.target.value)} options={toOptions(APPLICATION_SOURCES)} placeholder="Source" />
+          <Select aria-label="Filter by work mode" className="w-36" value={workMode} onChange={(e) => setWorkMode(e.target.value)} options={toOptions(WORK_MODES)} placeholder="Work mode" />
+          <Select aria-label="Filter by source" className="w-36" value={source} onChange={(e) => setSource(e.target.value)} options={toOptions(APPLICATION_SOURCES)} placeholder="Source" />
           <Select
+            aria-label="Sort applications"
             className="w-40"
             value={sort}
             onChange={(e) => setSort(e.target.value)}

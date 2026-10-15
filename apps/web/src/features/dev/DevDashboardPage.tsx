@@ -15,6 +15,7 @@ import {
 import { labelOf, type Target } from '@progressstack/shared';
 import { fmtDate, fmtMinutes, greeting, pct, relativeDay, timeAgo } from '@/lib/format';
 import { useApiQuery } from '@/lib/queries';
+import { CategoryArtwork } from '@/components/shared/CategoryArtwork';
 import { cn } from '@/lib/utils';
 import { buttonVariants } from '@/components/ui/button';
 import { Card, CardHeader, EmptyState, Progress, Skeleton } from '@/components/ui/misc';
@@ -105,8 +106,9 @@ export function DevDashboardPage() {
   return (
     <div data-testid="dev-dashboard" className="w-full min-w-0 max-w-full">
       {/* Hero */}
-      <div className="mb-5 flex min-w-0 flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between">
-        <div className="min-w-0">
+      <div className="page-hero mb-5 flex min-w-0 flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between">
+        <CategoryArtwork category="dev" className="page-hero-art" />
+        <div className="relative z-10 min-w-0">
           <p className="font-mono text-xs text-emerald-700 dark:text-emerald-400">~/dev-dashboard $</p>
           <h1 className="text-2xl leading-tight font-bold tracking-tight sm:text-[28px]">
             {greeting()}, {user?.fullName.split(' ')[0]}

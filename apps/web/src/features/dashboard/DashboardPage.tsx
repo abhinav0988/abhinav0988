@@ -333,7 +333,7 @@ export function DashboardPage() {
 
   return (
     <div data-testid="main-dashboard" className="w-full min-w-0 max-w-full space-y-4">
-      <div className="flex min-w-0 items-center justify-between gap-4">
+      <div className="page-hero flex min-w-0 items-center justify-between gap-4">
         <div className="min-w-0 max-w-full">
           <h1 className="text-3xl leading-tight font-bold tracking-tight sm:text-[28px]">
             {greeting()}, {user?.fullName.split(' ')[0]}! <span aria-hidden>👋</span>

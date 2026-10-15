@@ -20,7 +20,7 @@ function FieldShell({ label, error, hint, required, children }: { label: string;
           {error}
         </Text>
       ) : hint ? (
-        <Text variant="caption" tone="faint">
+        <Text variant="caption" tone="muted">
           {hint}
         </Text>
       ) : null}
@@ -63,7 +63,7 @@ export function TextField({ label, value, onChangeText, error, hint, required, m
         value={value}
         onChangeText={onChangeText}
         multiline={multiline}
-        placeholderTextColor={colors.textFaint}
+        placeholderTextColor={colors.textMuted}
         style={style}
         {...rest}
       />

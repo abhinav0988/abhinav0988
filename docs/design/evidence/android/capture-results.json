@@ -1,0 +1,146 @@
+[
+  {
+    "screen": "dashboard",
+    "route": "",
+    "screenshot": "docs/design/evidence/android/dashboard.png",
+    "status": "CAPTURED \u2014 requires visual inspection"
+  },
+  {
+    "screen": "companies",
+    "route": "r/companies",
+    "screenshot": "docs/design/evidence/android/companies.png",
+    "status": "CAPTURED \u2014 requires visual inspection"
+  },
+  {
+    "screen": "applications",
+    "route": "r/applications",
+    "screenshot": "docs/design/evidence/android/applications.png",
+    "status": "CAPTURED \u2014 requires visual inspection"
+  },
+  {
+    "screen": "interviews",
+    "route": "r/interviews",
+    "screenshot": "docs/design/evidence/android/interviews.png",
+    "status": "CAPTURED \u2014 requires visual inspection"
+  },
+  {
+    "screen": "study-plan",
+    "route": "r/study-topics",
+    "screenshot": "docs/design/evidence/android/study-plan.png",
+    "status": "CAPTURED \u2014 requires visual inspection"
+  },
+  {
+    "screen": "daily-log",
+    "route": "r/daily-logs",
+    "screenshot": "docs/design/evidence/android/daily-log.png",
+    "status": "CAPTURED \u2014 requires visual inspection"
+  },
+  {
+    "screen": "targets",
+    "route": "r/targets",
+    "screenshot": "docs/design/evidence/android/targets.png",
+    "status": "CAPTURED \u2014 requires visual inspection"
+  },
+  {
+    "screen": "schedule",
+    "route": "schedule",
+    "screenshot": "docs/design/evidence/android/schedule.png",
+    "status": "CAPTURED \u2014 requires visual inspection"
+  },
+  {
+    "screen": "tasks",
+    "route": "r/tasks",
+    "screenshot": "docs/design/evidence/android/tasks.png",
+    "status": "CAPTURED \u2014 requires visual inspection"
+  },
+  {
+    "screen": "analytics",
+    "route": "analytics",
+    "screenshot": "docs/design/evidence/android/analytics.png",
+    "status": "CAPTURED \u2014 requires visual inspection"
+  },
+  {
+    "screen": "calendar",
+    "route": "calendar",
+    "screenshot": "docs/design/evidence/android/calendar.png",
+    "status": "CAPTURED \u2014 requires visual inspection"
+  },
+  {
+    "screen": "notes",
+    "route": "r/notes",
+    "screenshot": "docs/design/evidence/android/notes.png",
+    "status": "CAPTURED \u2014 requires visual inspection"
+  },
+  {
+    "screen": "resources",
+    "route": "r/resources",
+    "screenshot": "docs/design/evidence/android/resources.png",
+    "status": "CAPTURED \u2014 requires visual inspection"
+  },
+  {
+    "screen": "dev",
+    "route": "dev",
+    "screenshot": "docs/design/evidence/android/dev.png",
+    "status": "CAPTURED \u2014 requires visual inspection"
+  },
+  {
+    "screen": "code-changes",
+    "route": "r/code-changes",
+    "screenshot": "docs/design/evidence/android/code-changes.png",
+    "status": "CAPTURED \u2014 requires visual inspection"
+  },
+  {
+    "screen": "microservices",
+    "route": "r/microservices",
+    "screenshot": "docs/design/evidence/android/microservices.png",
+    "status": "CAPTURED \u2014 requires visual inspection"
+  },
+  {
+    "screen": "journal",
+    "route": "r/journal",
+    "screenshot": "docs/design/evidence/android/journal.png",
+    "status": "CAPTURED \u2014 requires visual inspection"
+  },
+  {
+    "screen": "weak-points",
+    "route": "r/weak-points",
+    "screenshot": "docs/design/evidence/android/weak-points.png",
+    "status": "CAPTURED \u2014 requires visual inspection"
+  },
+  {
+    "screen": "communication",
+    "route": "r/communication",
+    "screenshot": "docs/design/evidence/android/communication.png",
+    "status": "CAPTURED \u2014 requires visual inspection"
+  },
+  {
+    "screen": "salary",
+    "route": "salary",
+    "screenshot": "docs/design/evidence/android/salary.png",
+    "status": "CAPTURED \u2014 requires visual inspection"
+  },
+  {
+    "screen": "search",
+    "route": "search",
+    "screenshot": "docs/design/evidence/android/search.png",
+    "status": "CAPTURED \u2014 requires visual inspection"
+  },
+  {
+    "screen": "notifications",
+    "route": "notifications",
+    "screenshot": "docs/design/evidence/android/notifications.png",
+    "status": "CAPTURED \u2014 requires visual inspection"
+  },
+  {
+    "screen": "settings",
+    "route": "settings",
+    "screenshot": "docs/design/evidence/android/settings.png",
+    "status": "CAPTURED \u2014 requires visual inspection"
+  },
+  {
+    "screen": "appearance",
+    "route": "settings/appearance",
+    "screenshot": "docs/design/evidence/android/appearance.png",
+    "status": "CAPTURED \u2014 requires visual inspection"
+  }
+]

@@ -1,0 +1,402 @@
+[
+  {
+    "route": "/",
+    "theme": "light",
+    "width": 1440,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 178,
+    "screenshot": true,
+    "violations": []
+  },
+  {
+    "route": "/companies",
+    "theme": "light",
+    "width": 1440,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 156,
+    "screenshot": true,
+    "violations": []
+  },
+  {
+    "route": "/applications",
+    "theme": "light",
+    "width": 1440,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 156,
+    "screenshot": true,
+    "violations": []
+  },
+  {
+    "route": "/interviews",
+    "theme": "light",
+    "width": 1440,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 156,
+    "screenshot": true,
+    "violations": []
+  },
+  {
+    "route": "/salary-intelligence",
+    "theme": "light",
+    "width": 1440,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 156,
+    "screenshot": true,
+    "violations": []
+  },
+  {
+    "route": "/study-plan",
+    "theme": "light",
+    "width": 1440,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 156,
+    "screenshot": true,
+    "violations": []
+  },
+  {
+    "route": "/daily-log",
+    "theme": "light",
+    "width": 1440,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 156,
+    "screenshot": true,
+    "violations": []
+  },
+  {
+    "route": "/targets",
+    "theme": "light",
+    "width": 1440,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 156,
+    "screenshot": true,
+    "violations": []
+  },
+  {
+    "route": "/schedule",
+    "theme": "light",
+    "width": 1440,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 207,
+    "screenshot": true,
+    "violations": []
+  },
+  {
+    "route": "/tasks",
+    "theme": "light",
+    "width": 1440,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 156,
+    "screenshot": true,
+    "violations": []
+  },
+  {
+    "route": "/analytics",
+    "theme": "light",
+    "width": 1440,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 184.25,
+    "screenshot": true,
+    "violations": []
+  },
+  {
+    "route": "/calendar",
+    "theme": "light",
+    "width": 1440,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 156,
+    "screenshot": true,
+    "violations": []
+  },
+  {
+    "route": "/notes",
+    "theme": "light",
+    "width": 1440,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 156,
+    "screenshot": true,
+    "violations": []
+  },
+  {
+    "route": "/resources",
+    "theme": "light",
+    "width": 1440,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 156,
+    "screenshot": true,
+    "violations": []
+  },
+  {
+    "route": "/dev",
+    "theme": "light",
+    "width": 1440,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 156,
+    "screenshot": true,
+    "violations": []
+  },
+  {
+    "route": "/code-changes",
+    "theme": "light",
+    "width": 1440,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 156,
+    "screenshot": true,
+    "violations": []
+  },
+  {
+    "route": "/journal",
+    "theme": "light",
+    "width": 1440,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 156,
+    "screenshot": true,
+    "violations": []
+  },
+  {
+    "route": "/weak-points",
+    "theme": "light",
+    "width": 1440,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 156,
+    "screenshot": true,
+    "violations": []
+  },
+  {
+    "route": "/communication",
+    "theme": "light",
+    "width": 1440,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 156,
+    "screenshot": true,
+    "violations": []
+  },
+  {
+    "route": "/settings",
+    "theme": "light",
+    "width": 1440,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 156,
+    "screenshot": true,
+    "violations": []
+  },
+  {
+    "route": "/",
+    "theme": "dark",
+    "width": 1440,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 178,
+    "screenshot": false,
+    "violations": []
+  },
+  {
+    "route": "/companies",
+    "theme": "dark",
+    "width": 1440,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 156,
+    "screenshot": false,
+    "violations": []
+  },
+  {
+    "route": "/applications",
+    "theme": "dark",
+    "width": 1440,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 156,
+    "screenshot": false,
+    "violations": []
+  },
+  {
+    "route": "/interviews",
+    "theme": "dark",
+    "width": 1440,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 156,
+    "screenshot": false,
+    "violations": []
+  },
+  {
+    "route": "/salary-intelligence",
+    "theme": "dark",
+    "width": 1440,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 156,
+    "screenshot": false,
+    "violations": []
+  },
+  {
+    "route": "/study-plan",
+    "theme": "dark",
+    "width": 1440,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 156,
+    "screenshot": false,
+    "violations": []
+  },
+  {
+    "route": "/daily-log",
+    "theme": "dark",
+    "width": 1440,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 156,
+    "screenshot": false,
+    "violations": []
+  },
+  {
+    "route": "/targets",
+    "theme": "dark",
+    "width": 1440,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 156,
+    "screenshot": false,
+    "violations": []
+  },
+  {
+    "route": "/schedule",
+    "theme": "dark",
+    "width": 1440,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 207,
+    "screenshot": false,
+    "violations": []
+  },
+  {
+    "route": "/tasks",
+    "theme": "dark",
+    "width": 1440,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 156,
+    "screenshot": false,
+    "violations": []
+  },
+  {
+    "route": "/analytics",
+    "theme": "dark",
+    "width": 1440,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 184.25,
+    "screenshot": false,
+    "violations": []
+  },
+  {
+    "route": "/calendar",
+    "theme": "dark",
+    "width": 1440,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 156,
+    "screenshot": false,
+    "violations": []
+  },
+  {
+    "route": "/notes",
+    "theme": "dark",
+    "width": 1440,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 156,
+    "screenshot": false,
+    "violations": []
+  },
+  {
+    "route": "/resources",
+    "theme": "dark",
+    "width": 1440,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 156,
+    "screenshot": false,
+    "violations": []
+  },
+  {
+    "route": "/dev",
+    "theme": "dark",
+    "width": 1440,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 156,
+    "screenshot": false,
+    "violations": []
+  },
+  {
+    "route": "/code-changes",
+    "theme": "dark",
+    "width": 1440,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 156,
+    "screenshot": false,
+    "violations": []
+  },
+  {
+    "route": "/journal",
+    "theme": "dark",
+    "width": 1440,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 156,
+    "screenshot": false,
+    "violations": []
+  },
+  {
+    "route": "/weak-points",
+    "theme": "dark",
+    "width": 1440,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 156,
+    "screenshot": false,
+    "violations": []
+  },
+  {
+    "route": "/communication",
+    "theme": "dark",
+    "width": 1440,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 156,
+    "screenshot": false,
+    "violations": []
+  },
+  {
+    "route": "/settings",
+    "theme": "dark",
+    "width": 1440,
+    "overflow": false,
+    "headingFits": true,
+    "heroHeight": 156,
+    "screenshot": false,
+    "violations": []
+  }
+]

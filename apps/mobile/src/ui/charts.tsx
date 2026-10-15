@@ -3,6 +3,7 @@ import Svg, { Circle, Polyline, Rect } from 'react-native-svg';
 import { useTheme } from '@/theme/ThemeProvider';
 import { space } from '@/theme/tokens';
 import { Dot, Row, Text } from './primitives';
+import { EmptyState } from './states';
 
 export interface BarDatum {
   label: string;
@@ -15,6 +16,7 @@ export function BarChart({ data, height = 140, format = (v: number) => String(v)
   const { colors } = useTheme();
   const max = Math.max(1, ...data.map((d) => d.value));
   const summary = data.map((d) => `${d.label} ${format(d.value)}`).join(', ');
+  if (!data.length) return <EmptyState compact icon="bar-chart-outline" title="No chart data yet" body="Recorded activity will appear here." />;
   return (
     <View accessible accessibilityLabel={`${title}: ${summary || 'no data'}`}>
       <Row gap={6} style={{ alignItems: 'flex-end', height }}>
@@ -121,10 +123,11 @@ export function LineChart({ values, height = 120, title }: { values: number[]; h
   const max = Math.max(1, ...values);
   const step = values.length > 1 ? width / (values.length - 1) : width;
   const points = values.map((v, i) => `${i * step},${height - 6 - ((height - 12) * v) / max}`).join(' ');
+  if (!values.length) return <EmptyState compact icon="analytics-outline" title="No trend data yet" body="Recorded activity will appear here." />;
   return (
     <View accessible accessibilityLabel={`${title}: ${values.join(', ')}`}>
       <Svg width="100%" height={height} viewBox={`0 0 ${width} ${height}`} preserveAspectRatio="none">
-        <Rect x={0} y={height - 1} width={width} height={1} fill={colors.border} />
+        {[0.25, 0.5, 0.75, 1].map((fraction) => <Rect key={fraction} x={0} y={(height - 1) * fraction} width={width} height={1} fill={colors.border} opacity={0.6} />)}
         {values.length > 1 ? <Polyline points={points} fill="none" stroke={colors.primary} strokeWidth={3} strokeLinejoin="round" /> : null}
       </Svg>
     </View>

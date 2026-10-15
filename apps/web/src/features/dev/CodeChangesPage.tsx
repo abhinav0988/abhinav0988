@@ -36,7 +36,7 @@ type Stats = { byService: { name: string; n: number }[]; byEnvironment: { enviro
 function Diff({ add, del }: { add: number | null; del: number | null }) {
   return (
     <span className="font-mono text-xs whitespace-nowrap">
-      <span className="text-emerald-600 dark:text-emerald-400">+{add ?? 0}</span> <span className="text-red-500">-{del ?? 0}</span>
+      <span className="text-emerald-700 dark:text-emerald-400">+{add ?? 0}</span> <span className="text-red-600 dark:text-red-400">-{del ?? 0}</span>
     </span>
   );
 }
@@ -623,6 +623,7 @@ export function CodeChangesPage() {
         <div className="flex flex-wrap items-center gap-2 border-b px-4 py-3">
           <div className="w-44">
             <Select
+              aria-label="Filter by microservice"
               options={(services?.items ?? []).map((m) => ({ value: m.id, label: m.name }))}
               placeholder="All services"
               value={microserviceId}
@@ -630,10 +631,10 @@ export function CodeChangesPage() {
             />
           </div>
           <div className="w-32">
-            <Select options={toOptions(ENVIRONMENTS)} placeholder="All envs" value={environment} onChange={(e) => { setEnvironment(e.target.value); setPage(1); }} />
+            <Select aria-label="Filter by environment" options={toOptions(ENVIRONMENTS)} placeholder="All envs" value={environment} onChange={(e) => { setEnvironment(e.target.value); setPage(1); }} />
           </div>
           <div className="w-36">
-            <Select options={toOptions(CODE_CHANGE_STATUSES)} placeholder="Any status" value={status} onChange={(e) => { setStatus(e.target.value); setPage(1); }} />
+            <Select aria-label="Filter by status" options={toOptions(CODE_CHANGE_STATUSES)} placeholder="Any status" value={status} onChange={(e) => { setStatus(e.target.value); setPage(1); }} />
           </div>
           <div className="ml-auto w-56">
             <Input icon={<Search />} placeholder="Purpose, ticket, commit..." value={q} onChange={(e) => { setQ(e.target.value); setPage(1); }} />

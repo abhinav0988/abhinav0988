@@ -310,7 +310,7 @@ export function StudyPlanPage() {
         <PillTabs value={status} onChange={setStatus} items={[{ value: '', label: 'All' }, ...toOptions(STUDY_STATUSES)]} />
         <div className="flex gap-2">
           <div className="w-44">
-            <Select options={toOptions(STUDY_CATEGORIES)} placeholder="All categories" value={category} onChange={(e) => setCategory(e.target.value)} />
+            <Select aria-label="Filter by category" options={toOptions(STUDY_CATEGORIES)} placeholder="All categories" value={category} onChange={(e) => setCategory(e.target.value)} />
           </div>
           <div className="w-56">
             <Input icon={<Search />} placeholder="Search topics..." value={q} onChange={(e) => setQ(e.target.value)} />
@@ -365,7 +365,7 @@ export function StudyPlanPage() {
                   <span className="text-xs text-muted-foreground">{task.durationMin ? fmtMinutes(task.durationMin) : ''}</span>
                 </li>
               ))}
-              {!todayTasks?.items.length && <p className="text-sm text-muted-foreground">No tasks due today.</p>}
+              {!todayTasks?.items.length && <li className="text-sm text-muted-foreground">No tasks due today.</li>}
             </ul>
             <Button variant="soft" className="mt-4 w-full" onClick={() => navigate('/tasks?new=1')}>
               <Plus /> Add Task
@@ -410,7 +410,7 @@ export function StudyPlanPage() {
             subtitle={`Hours per day, last ${days} days`}
             action={
               <div className="w-32">
-                <Select options={[7, 30, 90].map((d) => ({ value: String(d), label: `Last ${d} days` }))} value={String(days)} onChange={(e) => setDays(Number(e.target.value))} />
+                <Select aria-label="Date range" options={[7, 30, 90].map((d) => ({ value: String(d), label: `Last ${d} days` }))} value={String(days)} onChange={(e) => setDays(Number(e.target.value))} />
               </div>
             }
           />
@@ -438,7 +438,7 @@ export function StudyPlanPage() {
                 <span className="text-xs text-muted-foreground">{task.dueDate ? fmtDate(task.dueDate, 'MMM dd') : 'No date'}</span>
               </li>
             ))}
-            {!upcoming.length && <p className="py-6 text-center text-sm text-muted-foreground">No upcoming study tasks.</p>}
+            {!upcoming.length && <li className="py-6 text-center text-sm text-muted-foreground">No upcoming study tasks.</li>}
           </ul>
         </Card>
       </div>

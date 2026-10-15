@@ -66,7 +66,7 @@ function ChangeLabel({ change, invert = false }: { change: number; invert?: bool
   const good = invert ? change <= 0 : change >= 0;
   const Icon = change >= 0 ? ArrowUpRight : ArrowDownRight;
   return (
-    <span className={cn('inline-flex items-center gap-0.5', good ? 'text-emerald-600 dark:text-emerald-400' : 'text-red-500')}>
+    <span className={cn('inline-flex items-center gap-0.5', good ? 'text-emerald-700 dark:text-emerald-400' : 'text-red-600 dark:text-red-400')}>
       <Icon className="size-3.5" />
       {Math.abs(change)}% vs prev
     </span>
@@ -507,7 +507,7 @@ export function AnalyticsPage() {
               <CalendarDays className="size-4 text-primary" /> {fmtDate(range.from)} - {fmtDate(range.to)}
             </div>
             <div className="w-40">
-              <Select options={RANGES} value={days} onChange={(e) => setDays(e.target.value)} />
+              <Select aria-label="Date range" options={RANGES} value={days} onChange={(e) => setDays(e.target.value)} />
             </div>
             {days === 'custom' && (
               <>
