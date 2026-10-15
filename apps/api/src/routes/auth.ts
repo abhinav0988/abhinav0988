@@ -24,8 +24,8 @@ authRoutes.post('/signup', validate('json', signupSchema), async (c) => {
   const [existing] = await db.select({ id: users.id }).from(users).where(eq(users.email, email));
   if (existing) throw conflict('An account with this email already exists');
   const user = await createUser(db, fullName, email, await hashPassword(password));
-  await createSession(c, db, user.id);
-  return c.json({ user: publicUser(user) }, 201);
+  const token = await createSession(c, db, user.id);
+  return c.json({ user: publicUser(user), ...(token && { token }) }, 201);
 });
 
 authRoutes.post('/login', validate('json', loginSchema), async (c) => {
@@ -43,8 +43,8 @@ authRoutes.post('/login', validate('json', loginSchema), async (c) => {
     throw unauthorized('Invalid email or password');
   }
   await resetLimit(c.env.DB, AUTH_LIMITS.loginEmail, email);
-  await createSession(c, db, user.id, remember);
-  return c.json({ user: publicUser(user) });
+  const token = await createSession(c, db, user.id, remember);
+  return c.json({ user: publicUser(user), ...(token && { token }) });
 });
 
 authRoutes.post('/logout', async (c) => {

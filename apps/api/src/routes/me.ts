@@ -175,8 +175,8 @@ meRoutes.patch('/email', validate('json', emailChangeSchema), async (c) => {
   const [taken] = await db.select({ id: users.id }).from(users).where(eq(users.email, email));
   if (taken) throw fieldError('email', 'Email is already in use', 409);
   const [updated] = await db.update(users).set({ email, updatedAt: now() }).where(eq(users.id, user.id)).returning();
-  await rotateSessions(c, db, user.id);
-  return c.json({ user: publicUser(updated) });
+  const token = await rotateSessions(c, db, user.id);
+  return c.json({ user: publicUser(updated), ...(token && { token }) });
 });
 
 meRoutes.patch('/password', validate('json', passwordChangeSchema), async (c) => {
@@ -189,8 +189,8 @@ meRoutes.patch('/password', validate('json', passwordChangeSchema), async (c) =>
     .set({ passwordHash: await hashPassword(newPassword), updatedAt: now() })
     .where(eq(users.id, user.id))
     .returning();
-  await rotateSessions(c, db, user.id);
-  return c.json({ user: publicUser(updated) });
+  const token = await rotateSessions(c, db, user.id);
+  return c.json({ user: publicUser(updated), ...(token && { token }) });
 });
 
 meRoutes.get('/connections', async (c) => {

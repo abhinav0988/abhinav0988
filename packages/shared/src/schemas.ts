@@ -446,7 +446,7 @@ const calendarEventFields = z.object({
   title: z.string().trim().min(1).max(200),
   type: z.enum(CALENDAR_EVENT_TYPES).default('personal'),
   startsAt: z.coerce.number().int().positive(),
-  endsAt: optNum(0),
+  endsAt: optNum(0, 4e12),
   description: optStr(2000),
 });
 const eventRange = orderedRange('startsAt', 'endsAt', 'End must be on or after the start');

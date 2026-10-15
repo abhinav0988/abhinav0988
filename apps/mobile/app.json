@@ -1,0 +1,42 @@
+{
+  "expo": {
+    "name": "ProgressStack",
+    "slug": "progressstack",
+    "scheme": "progressstack",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.progressstack.app"
+    },
+    "android": {
+      "package": "com.progressstack.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#4F46E5",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "allowBackup": false
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      "expo-sharing",
+      "@react-native-community/datetimepicker",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 160,
+          "backgroundColor": "#F4F6FB",
+          "dark": { "backgroundColor": "#070B1F" }
+        }
+      ],
+      ["expo-notifications", { "color": "#4F46E5" }]
+    ]
+  }
+}

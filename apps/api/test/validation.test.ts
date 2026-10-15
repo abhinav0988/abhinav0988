@@ -82,6 +82,10 @@ describe('API validation', () => {
     const ev = await client.post('/calendar-events', { title: 'x', startsAt: 2_000_000_000_000, endsAt: 1_999_999_999_000 });
     expect(ev.status).toBe(400);
     expect(ev.json.fields.endsAt).toBeDefined();
+
+    const ordered = await client.post('/calendar-events', { title: 'x', startsAt: 2_000_000_000_000, endsAt: 2_000_003_600_000 });
+    expect(ordered.status).toBe(201);
+    expect(ordered.json.endsAt).toBe(2_000_003_600_000);
   });
 
   it('rejects javascript: URLs and accepts https URLs', async () => {

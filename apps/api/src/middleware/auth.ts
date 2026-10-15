@@ -1,16 +1,15 @@
 import { createMiddleware } from 'hono/factory';
-import { getCookie } from 'hono/cookie';
 import type { AppEnv } from '../env';
 import { sha256Hex } from '../lib/crypto';
 import { unauthorized } from '../lib/http';
-import { SESSION_COOKIE, SESSION_MAX_AGE_MS, refreshCookie, sessionTtlMs } from '../lib/session';
+import { SESSION_MAX_AGE_MS, refreshCookie, sessionTtlMs, sessionToken } from '../lib/session';
 
 /**
- * Resolves the session cookie to `userId` and the user's timezone, sliding the expiry when past
+ * Resolves the session (cookie, or bearer token for native clients) to `userId` and the user's timezone, sliding the expiry when past
  * half-life. Sliding never extends a session beyond SESSION_MAX_AGE_MS from when it was created.
  */
 export const authMiddleware = createMiddleware<AppEnv>(async (c, next) => {
-  const token = getCookie(c, SESSION_COOKIE);
+  const token = sessionToken(c);
   if (!token) throw unauthorized();
 
   const sessionId = await sha256Hex(token);
