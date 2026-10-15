@@ -36,7 +36,8 @@
           "dark": { "backgroundColor": "#070B1F" }
         }
       ],
-      ["expo-notifications", { "color": "#4F46E5" }]
+      ["expo-notifications", { "color": "#4F46E5" }],
+      "./plugins/with-android-new-intent"
     ]
   }
 }

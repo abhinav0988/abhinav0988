@@ -13,6 +13,12 @@ describe('crypto', () => {
     expect(await verifyPassword('wrong', stored)).toBe(false);
   });
 
+  it('verifies a known PBKDF2-SHA256 vector, so existing stored hashes keep working', async () => {
+    const stored = 'pbkdf2$100000$AAECAwQFBgcICQoLDA0ODw==$p7UMFzsf6O3uZq3dV+mBWFvkpotUdRlG3IICup5D1vo=';
+    expect(await verifyPassword('secret1!', stored)).toBe(true);
+    expect(await verifyPassword('secret1?', stored)).toBe(false);
+  });
+
   it('salts every hash', async () => {
     expect(await hashPassword('same')).not.toBe(await hashPassword('same'));
   });
