@@ -51,7 +51,10 @@ export async function prepareCareWorkflow(c: Ctx, input: CareInput, existing?: {
     if (Number(data.details.deep ?? 0) + Number(data.details.rem ?? 0) > asleep) throw badRequest('Reported sleep stages cannot exceed total time asleep');
     data = { ...data, amount: asleep, details: { ...data.details, timezone, bedDate, wakeDate } };
   }
-  if (data.module === 'medicine' && data.kind === 'log' && data.details.outcome) data.status = data.details.outcome === 'Taken' ? 'completed' : 'skipped';
+  // Outcome maps Taken/Missed/Skipped onto status, but never overrides an explicit cancellation.
+  if (data.module === 'medicine' && data.kind === 'log' && data.details.outcome && data.status !== 'cancelled') {
+    data.status = data.details.outcome === 'Taken' ? 'completed' : 'skipped';
+  }
   return data;
 }
 export const careWorkflowRoutes = new Hono<AppEnv>();

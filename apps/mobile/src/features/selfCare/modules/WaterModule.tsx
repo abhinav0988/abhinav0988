@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { View } from 'react-native';
-import { Stack as RouterStack, useRouter, type Href } from 'expo-router';
+import { Stack as RouterStack, useLocalSearchParams, useRouter, type Href } from 'expo-router';
 import { CARE, careProgress, careRange, careStreak, type CareModule } from '@progressstack/shared';
 import { Screen } from '@/ui/Screen';
 import { Button, Row, Segmented, Stack, Text } from '@/ui/primitives';
@@ -29,16 +29,19 @@ const COLOR = CARE.water.color;
 
 export function WaterModule() {
   const router = useRouter();
+  const { view: initialView } = useLocalSearchParams<{ view?: string }>();
   const [period, setPeriod] = useState('1');
   const [date, setDate] = useState(careToday());
-  const [view, setView] = useState<'today' | 'history' | 'insights' | 'reminders'>('today');
+  const [view, setView] = useState<'today' | 'history' | 'insights' | 'reminders'>(
+    initialView === 'reminders' ? 'reminders' : initialView === 'history' ? 'history' : initialView === 'insights' ? 'insights' : 'today',
+  );
   const [goalValue, setGoalValue] = useState('');
   const [goalError, setGoalError] = useState('');
   const [page, setPage] = useState(1);
 
   const recentRange = careRange(date, 30);
   const recent = useCareSummary(recentRange.from, recentRange.to);
-  const range = careRange(date, Number(period));
+  const range = careRange(date, view === 'history' && period === '1' ? 30 : Number(period));
   const summary = useCareSummary(range.from, range.to);
   const records = useCareEntries({ module: MODULE, kind: 'log', ...range, page, limit: 25 });
   const reminders = useCareReminders(MODULE);

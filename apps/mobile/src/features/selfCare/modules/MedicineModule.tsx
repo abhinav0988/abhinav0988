@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { View } from 'react-native';
-import { Stack as RouterStack, useRouter, type Href } from 'expo-router';
+import { Stack as RouterStack, useLocalSearchParams, useRouter, type Href } from 'expo-router';
 import { CARE, careProgress, careRange, type CareModule } from '@progressstack/shared';
 import { Screen } from '@/ui/Screen';
 import { Badge, Button, Row, Segmented, Stack, Text } from '@/ui/primitives';
@@ -27,13 +27,22 @@ const COLOR = CARE.medicine.color;
 
 export function MedicineModule() {
   const router = useRouter();
+  const { view: initialView } = useLocalSearchParams<{ view?: string }>();
   const [period, setPeriod] = useState('1');
   const [date, setDate] = useState(careToday());
-  const [view, setView] = useState<'today' | 'schedule' | 'history' | 'inventory' | 'reminders'>('today');
+  const [view, setView] = useState<'today' | 'schedule' | 'history' | 'inventory' | 'reminders'>(
+    initialView === 'reminders'
+      ? 'reminders'
+      : initialView === 'history'
+        ? 'history'
+        : initialView === 'library'
+          ? 'inventory'
+          : 'today',
+  );
   const [search, setSearch] = useState('');
   const [page, setPage] = useState(1);
 
-  const range = careRange(date, Number(period));
+  const range = careRange(date, view === 'history' && period === '1' ? 30 : Number(period));
   const summary = useCareSummary(range.from, range.to);
   const doses = useCareEntries({
     module: MODULE,

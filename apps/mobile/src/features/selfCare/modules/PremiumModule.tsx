@@ -277,15 +277,18 @@ export function PremiumModule({ module }: { module: CareModule }) {
                   color={color}
                   busy={mutation.isPending}
                   onOpen={open}
-                  onToggle={(id, done) =>
-                    mutation.mutate({ action: 'save', id, data: { status: done ? 'planned' : 'completed' } })
-                  }
+                  onToggle={(id, done) => {
+                    const entry = filtered.find((e) => e.id === id);
+                    if (entry?.details.sessionState || entry?.details.workoutState) return;
+                    mutation.mutate({ action: 'save', id, data: { status: done ? 'planned' : 'completed' } });
+                  }}
                   rows={filtered.map((e) => ({
                     id: e.id,
                     time: e.time,
                     title: e.title,
-                    meta: `${fmtAmount(e.amount)} ${CARE[module].unit} · ${e.status}`,
+                    meta: `${fmtAmount(e.amount)} ${CARE[module].unit} · ${e.status}${e.details.sessionState || e.details.workoutState ? ` · ${String(e.details.sessionState ?? e.details.workoutState)}` : ''}`,
                     done: e.status === 'completed',
+                    // timed sessions must use detail actions — toggle omitted via onToggle guard
                   }))}
                 />
               )}

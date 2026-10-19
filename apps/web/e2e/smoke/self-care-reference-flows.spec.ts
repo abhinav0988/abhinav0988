@@ -76,12 +76,15 @@ test('medicine refill updates remaining stock and retains its reason in history'
   await dialog.getByRole('button', { name: 'Save Medicine', exact: true }).click();
   await expect(dialog).not.toBeVisible();
   await page.getByRole('button', { name: new RegExp(`^${title}`) }).click();
+  await dialog.getByRole('button', { name: 'Inventory', exact: true }).click();
   await dialog.getByLabel('Stock adjustment (positive to add, negative to remove)', { exact: true }).fill('20');
   await dialog.getByLabel('Adjustment reason', { exact: true }).fill('QA labelled refill');
   await dialog.getByRole('button', { name: 'Save stock adjustment', exact: true }).click();
+  await expect(dialog).toContainText('Remaining stock');
+  await expect(dialog).toContainText('30');
+  await dialog.getByRole('button', { name: 'History', exact: true }).click();
   await expect(dialog).toContainText('Stock supplied after: 30');
   await expect(dialog).toContainText('Stock adjustment reason: QA labelled refill');
-  await expect(dialog).toContainText('Remaining stock');
   await page.reload();
   await expect(page.locator('.care-product-grid')).toContainText('30 doses remaining');
 });

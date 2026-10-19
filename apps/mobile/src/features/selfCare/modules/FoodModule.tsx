@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { View } from 'react-native';
-import { Stack as RouterStack, useRouter, type Href } from 'expo-router';
+import { Stack as RouterStack, useLocalSearchParams, useRouter, type Href } from 'expo-router';
 import { CARE, careProgress, careRange, type CareModule } from '@progressstack/shared';
 import { Screen } from '@/ui/Screen';
 import { Button, Card, Row, Segmented, Stack, Text } from '@/ui/primitives';
@@ -28,15 +28,18 @@ const COLOR = CARE.food.color;
 
 export function FoodModule() {
   const router = useRouter();
+  const { view: initialView } = useLocalSearchParams<{ view?: string }>();
   const [period, setPeriod] = useState('1');
   const [date, setDate] = useState(careToday());
-  const [view, setView] = useState<'today' | 'history' | 'goals' | 'reminders'>('today');
+  const [view, setView] = useState<'today' | 'history' | 'goals' | 'reminders'>(
+    initialView === 'reminders' ? 'reminders' : initialView === 'history' ? 'history' : 'today',
+  );
   const [search, setSearch] = useState('');
   const [goalValue, setGoalValue] = useState('');
   const [goalError, setGoalError] = useState('');
   const [page, setPage] = useState(1);
 
-  const range = careRange(date, Number(period));
+  const range = careRange(date, view === 'history' && period === '1' ? 30 : Number(period));
   const summary = useCareSummary(range.from, range.to);
   const meals = useCareEntries({ module: MODULE, kind: 'log', ...range, q: search, page, limit: 25 });
   const library = useCareEntries({ module: MODULE, kind: 'item', limit: 50 });

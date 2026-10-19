@@ -172,7 +172,7 @@ export function CareEdit() {
   if ((id || parentId) && existing.isPending) return <LoadingState />;
   if (existing.isError) return <ErrorState error={existing.error} onRetry={() => existing.refetch()} />;
   const m = existing.data?.module ?? (CARE_MODULES.includes(module as CareModule) ? module as CareModule : undefined);
-  if (m === 'study') return <Redirect href="/r/daily-logs" />;
+  if (m === 'study') return <Redirect href={kind === 'item' ? '/(app)/(tabs)/study' : '/r/daily-logs'} />;
   if (!m) return <EmptyState title="Choose a valid tracker" />;
   let initial = base(m, kind === 'item' ? 'item' : 'log');
   if (id && existing.data) initial = careEntrySchema.parse(Object.fromEntries(Object.keys(careEntrySchema.shape).map(key => [key, existing.data![key as keyof CareEntry]])));

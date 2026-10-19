@@ -67,7 +67,7 @@ export function MedicineDetailTabs({ entry }: { entry: CareEntry }) {
         </div>
       ) : null}
 
-      {tab === 'history' ? <WorkflowDetail entry={entry} /> : null}
+      {tab === 'history' ? <WorkflowDetail entry={entry} mode="audit" /> : null}
 
       {tab === 'inventory' ? (
         <div className="care-detail">

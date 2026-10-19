@@ -81,7 +81,11 @@ export function webLinkToHref(link: string | null | undefined): Href | null {
     if (entry) return `/self-care/detail?id=${encodeURIComponent(entry)}` as Href;
     const tracker = path.split('/').filter(Boolean)[1];
     if (!tracker) return '/self-care' as Href;
-    if (tracker === 'reports' || CARE_MODULES.some(m => m === tracker)) return `${path}${params.get('view') === 'reminders' ? '?view=reminders' : ''}` as Href;
+    if (tracker === 'reports' || CARE_MODULES.some(m => m === tracker)) {
+      const view = params.get('view');
+      const allowed = view && ['today', 'history', 'library', 'reminders', 'upcoming', 'insights'].includes(view) ? `?view=${encodeURIComponent(view)}` : '';
+      return `${path}${allowed}` as Href;
+    }
     return null;
   }
   const screen = WEB_SCREEN[segment];

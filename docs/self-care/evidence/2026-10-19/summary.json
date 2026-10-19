@@ -1,0 +1,13 @@
+{
+  "date": "2026-10-19",
+  "policy": "Evidence-based; historical suite counts are not re-used as current certification.",
+  "apiTests": { "passed": 228, "total": 228 },
+  "mobileJest": { "passed": 249, "total": 249 },
+  "playwrightSelfCare": { "passed": 12, "skipped": 1, "failed": 0, "log": "/tmp/sc-pw4.log" },
+  "androidEmulator": { "status": "BLOCKED", "reason": "NovaPlay_API35 snapshot lock / FATAL timeout" },
+  "localMigrationsApplied": ["0016_self_care_workflows.sql", "0017_self_care_dose_guard.sql", "0018_self_care_reminder_weekdays.sql", "0019_self_care_appointment_audit.sql"],
+  "bugsFixed": ["SC-A01", "SC-A02", "SC-A03", "SC-A04", "SC-A05", "SC-A06", "SC-A07", "SC-A08", "SC-A09"],
+  "inventoryRows": 128,
+  "acceptedRows": 0,
+  "referencePngsPresent": 15
+}
