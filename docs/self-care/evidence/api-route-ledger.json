@@ -1,0 +1,32 @@
+{
+  "scope": "Successful contract checks in Self-Care API test files; not exhaustive per-route acceptance. Current continuation: 2026-10-17.",
+  "routes": [
+    "GET /self-care/summary",
+    "GET /self-care/water/insights",
+    "PUT /self-care/goals/:module",
+    "GET /self-care/entries",
+    "GET /self-care/entries/:id",
+    "POST /self-care/entries",
+    "PATCH /self-care/entries/:id",
+    "DELETE /self-care/entries/:id",
+    "GET /self-care/reminders",
+    "GET /self-care/reminders/:id",
+    "POST /self-care/reminders",
+    "PATCH /self-care/reminders/:id",
+    "DELETE /self-care/reminders/:id",
+    "POST /self-care/records",
+    "GET /self-care/entries/:id/audit",
+    "POST /self-care/entries/:id/workout-action",
+    "POST /self-care/entries/:id/session-action",
+    "GET /self-care/notification-plan",
+    "POST /self-care/reminders/:id/snooze",
+    "GET /self-care/insights",
+    "POST /self-care/entries/:id/set-action",
+    "POST /self-care/entries/:id/inventory-action"
+  ],
+  "integrationRoutes": [
+    "GET /schedule/items",
+    "GET /calendar"
+  ],
+  "count": 22
+}

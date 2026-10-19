@@ -1,0 +1,109 @@
+{
+  "device": "NovaPlay_API35 emulator",
+  "physicalDevice": false,
+  "scenarios": [
+    {
+      "scenario": "Permission allowed",
+      "status": "OBSERVED_WITH_SINGLE_OS_DELIVERY",
+      "evidence": [
+        "progressstack-android-notification-current-final.txt",
+        "progressstack-android-current-rerun/notification-permission-enabled.png",
+        "progressstack-android-current-rerun/notification-observed.txt"
+      ],
+      "scope": "Limited observation; see report for remaining acceptance"
+    },
+    {
+      "scenario": "Permission denied",
+      "status": "UI_AND_OS_PERMISSION_STATE_OBSERVED",
+      "evidence": [
+        "notification-denied-observation.json",
+        "progressstack-notification-reprompt.png"
+      ],
+      "scope": "Limited observation; see report for remaining acceptance"
+    },
+    {
+      "scenario": "Daily recurrence",
+      "status": "NOT_ACCEPTED",
+      "evidence": [],
+      "scope": "API/unit coverage does not establish this OS scenario"
+    },
+    {
+      "scenario": "Selected-weekday recurrence",
+      "status": "NOT_ACCEPTED",
+      "evidence": [],
+      "scope": "API/unit coverage does not establish this OS scenario"
+    },
+    {
+      "scenario": "Snooze",
+      "status": "NOT_ACCEPTED",
+      "evidence": [],
+      "scope": "API/unit coverage does not establish this OS scenario"
+    },
+    {
+      "scenario": "Reminder edits",
+      "status": "NOT_ACCEPTED",
+      "evidence": [],
+      "scope": "API/unit coverage does not establish this OS scenario"
+    },
+    {
+      "scenario": "Reminder cancellation",
+      "status": "NOT_ACCEPTED",
+      "evidence": [],
+      "scope": "API/unit coverage does not establish this OS scenario"
+    },
+    {
+      "scenario": "Background behavior",
+      "status": "NOT_ACCEPTED",
+      "evidence": [],
+      "scope": "API/unit coverage does not establish this OS scenario"
+    },
+    {
+      "scenario": "Foreground behavior",
+      "status": "NOT_ACCEPTED",
+      "evidence": [],
+      "scope": "API/unit coverage does not establish this OS scenario"
+    },
+    {
+      "scenario": "App restart",
+      "status": "NOT_ACCEPTED",
+      "evidence": [],
+      "scope": "API/unit coverage does not establish this OS scenario"
+    },
+    {
+      "scenario": "Device reboot",
+      "status": "NOT_ACCEPTED",
+      "evidence": [],
+      "scope": "API/unit coverage does not establish this OS scenario"
+    },
+    {
+      "scenario": "Quiet hours",
+      "status": "NOT_ACCEPTED",
+      "evidence": [],
+      "scope": "API/unit coverage does not establish this OS scenario"
+    },
+    {
+      "scenario": "Timezone changes",
+      "status": "NOT_ACCEPTED",
+      "evidence": [],
+      "scope": "API/unit coverage does not establish this OS scenario"
+    },
+    {
+      "scenario": "Daylight-saving edges",
+      "status": "NOT_ACCEPTED",
+      "evidence": [],
+      "scope": "API/unit coverage does not establish this OS scenario"
+    },
+    {
+      "scenario": "Duplicate-delivery prevention",
+      "status": "NOT_ACCEPTED",
+      "evidence": [],
+      "scope": "API/unit coverage does not establish this OS scenario"
+    },
+    {
+      "scenario": "Notification tap navigation",
+      "status": "NOT_ACCEPTED",
+      "evidence": [],
+      "scope": "API/unit coverage does not establish this OS scenario"
+    }
+  ]
+}

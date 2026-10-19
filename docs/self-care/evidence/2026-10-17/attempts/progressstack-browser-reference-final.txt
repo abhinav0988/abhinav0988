@@ -1,0 +1,58 @@
+
+> progressstack@0.1.0 test:e2e /home/abhinav/Videos/MyProjects/personalProject3/ProgressStack
+> pnpm --filter web test:e2e --project=chromium --no-deps self-care-reference-flows.spec.ts
+
+
+> web@0.1.0 test:e2e /home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/apps/web
+> playwright test --project=chromium --no-deps self-care-reference-flows.spec.ts
+
+
+Running 3 tests using 1 worker
+
+(node:32907) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  1 [chromium] › e2e/smoke/self-care-reference-flows.spec.ts:3:1 › ordered skincare routine persists its products, quantities and calculated completion (4.5s)
+(node:33016) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  2 [chromium] › e2e/smoke/self-care-reference-flows.spec.ts:33:1 › vaccination library retains dose dates and follow-up appointments retain schedule history (5.9s)
+  ✓  3 [chromium] › e2e/smoke/self-care-reference-flows.spec.ts:69:1 › medicine refill updates remaining stock and retains its reason in history (3.7s)
+
+
+  1) [chromium] › e2e/smoke/self-care-reference-flows.spec.ts:3:1 › ordered skincare routine persists its products, quantities and calculated completion 
+
+    Error: locator.click: Error: strict mode violation: getByRole('button', { name: /QA morning routine 1792216670713/ }) resolved to 4 elements:
+        1) <button class="care-row-title">…</button> aka getByRole('button', { name: 'QA morning routine 1792216670713 11:27 · 1 steps' })
+        2) <button class="care-check checked" aria-label="Mark QA morning routine 1792216670713 planned">…</button> aka getByRole('button', { name: 'Mark QA morning routine 1792216670713 planned' })
+        3) <button aria-label="Edit QA morning routine 1792216670713">…</button> aka getByRole('button', { name: 'Edit QA morning routine 1792216670713' })
+        4) <button aria-label="Details for QA morning routine 1792216670713">…</button> aka getByRole('button', { name: 'Details for QA morning routine 1792216670713' })
+
+    Call log:
+      - waiting for getByRole('button', { name: /QA morning routine 1792216670713/ })
+
+
+      24 |   await expect(dialog).not.toBeVisible();
+      25 |   await page.reload();
+    > 26 |   await page.getByRole('button', { name: new RegExp(routine) }).click();
+         |                                                                 ^
+      27 |   await expect(dialog).toContainText(serum);
+      28 |   await expect(dialog).toContainText('2 drops');
+      29 |   await expect(dialog).toContainText('1 steps');
+        at /home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/apps/web/e2e/smoke/self-care-reference-flows.spec.ts:26:65
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/smoke-self-care-reference--b08d8-s-and-calculated-completion-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/smoke-self-care-reference--b08d8-s-and-calculated-completion-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/smoke-self-care-reference--b08d8-s-and-calculated-completion-chromium/error-context.md
+
+  1 failed
+    [chromium] › e2e/smoke/self-care-reference-flows.spec.ts:3:1 › ordered skincare routine persists its products, quantities and calculated completion 
+  2 passed (15.3s)
+/home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/apps/web:
+ ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL  web@0.1.0 test:e2e: `playwright test --project=chromium --no-deps self-care-reference-flows.spec.ts`
+Exit status 1
+ ELIFECYCLE  Command failed with exit code 1.

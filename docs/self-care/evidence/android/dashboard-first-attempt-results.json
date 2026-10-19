@@ -1,0 +1,11 @@
+[
+  {
+    "scenario": "Sign in on Android with the same synthetic web account",
+    "status": "PASS"
+  },
+  {
+    "scenario": "Android quick water write persists through the local shared API",
+    "status": "FAIL",
+    "error": "UI element missing: + 250 ml"
+  }
+]

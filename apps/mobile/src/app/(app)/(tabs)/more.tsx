@@ -29,6 +29,7 @@ export default function More() {
           </View>
         </Row>
       </Card>
+      <HubList title="Self-Care & Wellness" links={[{ label: 'Self-Care', description: 'Health, meals, fitness, habits and learning', icon: 'heart-outline', href: '/self-care', testID: 'more-self-care' }]} />
       <HubList
         title="Insights"
         links={[

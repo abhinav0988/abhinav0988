@@ -1,0 +1,11 @@
+PASS: Sign in on Android with the same synthetic web account
+Traceback (most recent call last):
+  File "/home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/apps/mobile/scripts/self-care-e2e.py", line 99, in <module>
+    if not any(flag in sys.argv for flag in ['--notifications-only','--verify-web-deletion','--module-parity','--verify-module-deletion','--workout-only']): record('Android quick water write persists through the local shared API',water)
+  File "/home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/apps/mobile/scripts/self-care-e2e.py", line 45, in record
+    fn()
+  File "/home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/apps/mobile/scripts/self-care-e2e.py", line 86, in water
+    find('Water Tracking')
+  File "/home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/apps/mobile/scripts/self-care-e2e.py", line 32, in find
+    raise AssertionError('UI element missing: ' + label)
+AssertionError: UI element missing: Water Tracking

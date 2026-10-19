@@ -1,4 +1,7 @@
+import { CARE, CARE_MODULES } from '@progressstack/shared';
 import {
+  Heart,
+  Pill, Droplets, Utensils, Dumbbell, Sparkles, Moon, HeartPulse, Leaf,
   AlertTriangle,
   BarChart3,
   BookOpen,
@@ -87,3 +90,10 @@ export const ENTITY_ICONS: Record<string, LucideIcon> = {
   code_change: Code2,
   journal_entry: NotebookPen,
 };
+
+const careIcons = { medicine: Pill, water: Droplets, food: Utensils, fitness: Dumbbell, skincare: Sparkles, sleep: Moon, reading: BookOpen, study: GraduationCap, health: HeartPulse, appointments: CalendarDays, habits: Leaf };
+export const NAV_CARE: NavItem[] = [
+  { to: '/self-care', label: 'Overview', icon: Heart },
+  ...CARE_MODULES.map(module => ({ to: `/self-care/${module}`, label: CARE[module].label, icon: careIcons[module] })),
+  { to: '/self-care/reports', label: 'Reports', icon: BarChart3 },
+];

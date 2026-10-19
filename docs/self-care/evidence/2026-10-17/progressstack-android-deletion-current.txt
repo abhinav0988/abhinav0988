@@ -1,0 +1,10 @@
+PASS: Android observes web deletion: medicine
+PASS: Android observes web deletion: water
+PASS: Android observes web deletion: food
+PASS: Android observes web deletion: fitness
+PASS: Android observes web deletion: skincare
+PASS: Android observes web deletion: sleep
+PASS: Android observes web deletion: reading
+PASS: Android observes web deletion: health
+PASS: Android observes web deletion: appointments
+PASS: Android observes web deletion: habits

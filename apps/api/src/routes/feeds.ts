@@ -1,3 +1,4 @@
+import { careScheduleItems } from '../lib/careSchedule';
 import { Hono } from 'hono';
 import { and, desc, eq, isNull, sql } from 'drizzle-orm';
 import { isValidDate, labelOf, type CalendarItem } from '@progressstack/shared';
@@ -61,6 +62,10 @@ calendarRoutes.get('/', async (c) => {
   ]);
 
   const items: CalendarItem[] = [];
+  if (want('self_care')) for (const item of await careScheduleItems(DB, userId, from, to, tz)) items.push({
+    id: item.id, source: 'self-care', sourceId: item.sourceId, type: 'self_care', title: item.title,
+    subtitle: `${item.module} · ${item.state}`, date: item.date, time: item.time, startsAt: null, endsAt: null, done: item.status === 'completed',
+  });
   type R = Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
 
   if (want('interview')) {

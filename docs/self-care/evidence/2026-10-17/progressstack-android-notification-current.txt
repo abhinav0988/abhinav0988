@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "/home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/apps/mobile/scripts/self-care-e2e.py", line 160, in <module>
+    if not any(flag in sys.argv for flag in ['--verify-web-deletion','--module-parity','--verify-module-deletion','--workout-only']): record('Android notification permission and actual scheduled OS delivery',notifications)
+  File "/home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/apps/mobile/scripts/self-care-e2e.py", line 45, in record
+    fn()
+  File "/home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/apps/mobile/scripts/self-care-e2e.py", line 143, in notifications
+    find('Allow',3)
+  File "/home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/apps/mobile/scripts/self-care-e2e.py", line 26, in find
+    tree = ui()
+  File "/home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/apps/mobile/scripts/self-care-e2e.py", line 20, in ui
+    return ET.fromstring(adb('shell','cat','/data/local/tmp/sc-live.xml'))
+  File "/home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/apps/mobile/scripts/self-care-e2e.py", line 12, in adb
+    output = subprocess.check_output(['adb', *args], stderr=subprocess.STDOUT, timeout=25).decode()
+  File "/usr/lib/python3.10/subprocess.py", line 421, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+  File "/usr/lib/python3.10/subprocess.py", line 526, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['adb', 'shell', 'cat', '/data/local/tmp/sc-live.xml']' returned non-zero exit status 1.

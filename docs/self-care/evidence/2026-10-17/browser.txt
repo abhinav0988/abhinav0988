@@ -1,0 +1,27 @@
+
+> progressstack@0.1.0 test:e2e /home/abhinav/Videos/MyProjects/personalProject3/ProgressStack
+> pnpm --filter web test:e2e --project=chromium self-care-reference-flows.spec.ts self-care-dashboard.spec.ts self-care-workflows.spec.ts self-care.spec.ts
+
+
+> web@0.1.0 test:e2e /home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/apps/web
+> playwright test --project=chromium self-care-reference-flows.spec.ts self-care-dashboard.spec.ts self-care-workflows.spec.ts self-care.spec.ts
+
+
+Running 10 tests using 1 worker
+
+(node:18719) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [setup] › e2e/auth.setup.ts:11:1 › authenticate (4.9s)
+(node:19028) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   2 [chromium] › e2e/smoke/self-care-dashboard.spec.ts:2:1 › dedicated appointment types prefill a persisted appointment and calendar date filters history (1.9s)
+  ✓   3 [chromium] › e2e/smoke/self-care-dashboard.spec.ts:13:1 › category reports switch to recorded data and insights failures offer retry (3.9s)
+  ✓   4 [chromium] › e2e/smoke/self-care-reference-flows.spec.ts:3:1 › ordered skincare routine persists its products, quantities and calculated completion (3.5s)
+  ✓   5 [chromium] › e2e/smoke/self-care-reference-flows.spec.ts:32:1 › vaccination library retains dose dates and follow-up appointments retain schedule history (4.8s)
+  ✓   6 [chromium] › e2e/smoke/self-care-workflows.spec.ts:3:1 › manual meal portions persist, calculate totals and can be removed (4.6s)
+  ✓   7 [chromium] › e2e/smoke/self-care-workflows.spec.ts:27:1 › workout lifecycle survives a page reload and schedule opens its source (4.6s)
+  ✓   8 [chromium] › e2e/smoke/self-care-workflows.spec.ts:50:1 › workout set completion and rest deadline survive reload (3.8s)
+  ✓   9 [chromium] › e2e/smoke/self-care.spec.ts:3:1 › self-care log, edit, library, goals, reminders and reports persist (8.2s)
+  ✓  10 [chromium] › e2e/smoke/self-care.spec.ts:49:1 › self-care dashboards fit desktop and phone viewports (1.6m)
+
+  10 passed (2.3m)

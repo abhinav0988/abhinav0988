@@ -1,3 +1,4 @@
+import { CARE_MODULES } from '@progressstack/shared';
 import type { Href } from 'expo-router';
 
 /** API `entity_type` (activities, search index) → generic resource key. */
@@ -74,6 +75,14 @@ export function webLinkToHref(link: string | null | undefined): Href | null {
   if (segment === 'salary-intelligence') {
     const tab = params.get('tab') ?? '';
     if (SALARY_TABS.has(tab)) return `/salary/${tab}` as Href;
+  }
+  if (segment === 'self-care') {
+    const entry = params.get('entry');
+    if (entry) return `/self-care/detail?id=${encodeURIComponent(entry)}` as Href;
+    const tracker = path.split('/').filter(Boolean)[1];
+    if (!tracker) return '/self-care' as Href;
+    if (tracker === 'reports' || CARE_MODULES.some(m => m === tracker)) return `${path}${params.get('view') === 'reminders' ? '?view=reminders' : ''}` as Href;
+    return null;
   }
   const screen = WEB_SCREEN[segment];
   return screen ? (screen as Href) : null;

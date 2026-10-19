@@ -1,0 +1,2 @@
+Android permission granted; waiting for real scheduled notification
+PASS: Android notification permission and actual scheduled OS delivery

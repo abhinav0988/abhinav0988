@@ -1062,3 +1062,21 @@ export const salaryPracticeAttempts = sqliteTable(
   },
   (t) => [index('idx_practice_user').on(t.userId, t.createdAt)],
 );
+
+// Self-care uses the same validated contract on web and mobile.
+export const careEntries = sqliteTable('care_entries', {
+  id: id(), userId: userId(), module: text('module').notNull(), kind: text('kind').notNull(), repeat: text('repeat').notNull().default('none'),
+  title: text('title').notNull(), date: text('date').notNull(), time: text('time').notNull(),
+  amount: real('amount').notNull(), status: text('status').notNull(), parentId: text('parent_id'),
+  fileKey: text('file_key'), fileName: text('file_name'),
+  notes: text('notes').notNull().default(''), details: text('details', { mode: 'json' }).$type<Record<string, string | number>>().notNull(),
+  createdAt: createdAt(), updatedAt: updatedAt(),
+}, t => [index('idx_care_user_module_date').on(t.userId, t.module, t.date), index('idx_care_parent').on(t.parentId)]);
+export const careGoals = sqliteTable('care_goals', {
+  userId: userId(), module: text('module').notNull(), target: real('target').notNull(), updatedAt: updatedAt(),
+}, t => [primaryKey({ columns: [t.userId, t.module] })]);
+export const careReminders = sqliteTable('care_reminders', {
+  id: id(), userId: userId(), module: text('module').notNull(), title: text('title').notNull(),
+  date: text('date').notNull(), time: text('time').notNull(), repeat: text('repeat').notNull(),
+  enabled: bool('enabled'), weekdays: text('weekdays').notNull().default(''), timezone: text('timezone').notNull(), createdAt: createdAt(), updatedAt: updatedAt(),
+}, t => [index('idx_care_reminder_user').on(t.userId)]);

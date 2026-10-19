@@ -1,0 +1,49 @@
+{
+  "date": "2026-10-16",
+  "overall": "PARTIAL",
+  "featureAcceptanceRows": 128,
+  "fullyCertifiedRows": 0,
+  "certifiedPercent": 0,
+  "webSelfCareRouteTargets": 12,
+  "studyRedirectPaths": 1,
+  "nativeReusableRouteTypes": 5,
+  "selfCareApiContractsExercised": 19,
+  "integrationContractsExercised": 2,
+  "apiTests": {
+    "passed": 217,
+    "failed": 0
+  },
+  "mobileUnitTests": {
+    "passed": 248,
+    "failed": 0
+  },
+  "fullBrowserScenarios": {
+    "passed": 94,
+    "failed": 0
+  },
+  "focusedBrowserRerun": {
+    "passed": 5,
+    "failed": 0
+  },
+  "nativeScenarios": {
+    "passed": 6,
+    "failed": 0
+  },
+  "additionalRenderedWebParityScenario": {
+    "passed": 1,
+    "failed": 0
+  },
+  "focusedWebControlActions": 36,
+  "focusedWebRecordedOperations": 48,
+  "additionalWebParityOperations": 7,
+  "webRecordedOperationsTotal": 55,
+  "androidRecordedOperations": 29,
+  "routeViewportChecks": 91,
+  "productBugsFixed": 10,
+  "physicalDevice": "BLOCKED: none connected",
+  "referenceDesignParity": "REFERENCES LOCATED in progressDesign; implementation comparison pending",
+  "productionMutations": false,
+  "deployed": false,
+  "committed": false,
+  "pushed": false
+}

@@ -20,6 +20,7 @@ import { PageHeader } from '@/components/shared/StatCard';
 import { useAuth } from '@/features/auth/AuthProvider';
 
 export const EVENT_COLORS: Record<string, string> = {
+  self_care: '#0d9488',
   interview: '#8b5cf6',
   application: '#3b82f6',
   study: '#10b981',
@@ -159,6 +160,8 @@ export function CalendarPage() {
 
   const open = async (it: CalendarItem) => {
     switch (it.source) {
+      case 'self-care':
+        return navigate(`/self-care?entry=${encodeURIComponent(it.sourceId)}`);
       case 'interview':
         return navigate(`/interviews?id=${it.sourceId}`);
       case 'application':

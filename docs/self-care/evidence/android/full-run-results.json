@@ -1,0 +1,22 @@
+[
+  {
+    "scenario": "Sign in on Android with the same synthetic web account",
+    "status": "PASS"
+  },
+  {
+    "scenario": "Android quick water write persists through the local shared API",
+    "status": "PASS"
+  },
+  {
+    "scenario": "Android app restart retains login and reloads water history",
+    "status": "PASS"
+  },
+  {
+    "scenario": "Read browser-created water record and edit amount on Android",
+    "status": "PASS"
+  },
+  {
+    "scenario": "Android notification permission and actual scheduled OS delivery",
+    "status": "PASS"
+  }
+]

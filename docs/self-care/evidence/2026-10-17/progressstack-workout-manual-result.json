@@ -1,0 +1,13 @@
+{
+  "scenario": "Native set completion, rest deadline, app restart and UI undo",
+  "status": "PASS_WITH_MANUAL_UI_ASSISTANCE",
+  "sourceId": "1d772cfe-b1ef-4097-a1b1-657f72254f74",
+  "checks": [
+    "Driver completed a set and confirmed completed=true and future rest deadline",
+    "App was force-stopped and reopened",
+    "Saved completed set was visible as Undo set 1 after restart",
+    "Manual tap used observed live bounds [132,1520][950,1646]",
+    "API confirmed completed=false and restUntil=0 after UI undo"
+  ],
+  "automationLimitation": "Automated post-restart locator timed out; failed attempts retained. Manual UI assistance completed this scenario."
+}

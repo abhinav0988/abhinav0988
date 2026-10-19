@@ -142,7 +142,7 @@ export const RESOURCE_CATEGORIES = [
 export const CALENDAR_EVENT_TYPES = ['application', 'interview', 'study', 'personal', 'follow_up', 'task'] as const;
 export type CalendarEventType = (typeof CALENDAR_EVENT_TYPES)[number];
 /** Calendar filter types: user event types plus derived deadlines (targets, study topics). */
-export const CALENDAR_FILTER_TYPES = [...CALENDAR_EVENT_TYPES, 'deadline'] as const;
+export const CALENDAR_FILTER_TYPES = [...CALENDAR_EVENT_TYPES, 'deadline', 'self_care'] as const;
 export type CalendarItemType = (typeof CALENDAR_FILTER_TYPES)[number];
 
 export const ENVIRONMENTS = ['dev', 'uat', 'prod'] as const;

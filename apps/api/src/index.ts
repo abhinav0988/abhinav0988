@@ -1,3 +1,4 @@
+import { selfCareRoutes } from './routes/selfCare';
 import { Hono } from 'hono';
 import { HTTPException } from 'hono/http-exception';
 import { secureHeaders } from 'hono/secure-headers';
@@ -41,6 +42,7 @@ app.onError((err, c) => {
     if ('message' in cur && typeof (cur as Error).message === 'string') parts.push((cur as Error).message);
   }
   const message = parts.join(' ') || String(err);
+  if (message.includes('CARE_DUPLICATE_DOSE')) return c.json({ error: 'A dose already exists for this medicine, date and time. Correct the existing dose instead.' }, 409);
   if (/UNIQUE constraint failed/i.test(message)) return c.json({ error: 'Duplicate value' }, 409);
   if (/FOREIGN KEY constraint failed/i.test(message)) return c.json({ error: 'Related record not found' }, 400);
   console.error(err);
@@ -53,6 +55,7 @@ app.route('/api/auth', authRoutes);
 const api = new Hono<AppEnv>();
 api.use('*', authMiddleware);
 api.route('/me', meRoutes);
+api.route('/self-care', selfCareRoutes);
 api.route('/companies', companyRoutes);
 api.route('/applications', applicationRoutes);
 api.route('/interviews', interviewRoutes);

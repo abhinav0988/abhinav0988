@@ -1,0 +1,105 @@
+{
+  "scope": "Ten basic log CRUD round trips: rendered web create/reload, native read/edit, rendered web read/delete, native deletion read. Dedicated module acceptance remains separate.",
+  "rows": [
+    {
+      "module": "medicine",
+      "id": "operation:02c28c16-c7f8-4113-a862-e3fab4b41255:mvbzkv50-st8ut16xje-g71ls3vwz0r",
+      "title": "QA platform parity medicine",
+      "webCreatedAmount": 10,
+      "nativeReadEdit": "PASS",
+      "webReadNativeEdit": "PASS",
+      "webDeletion": "PASS",
+      "nativeDeletionRead": "PASS"
+    },
+    {
+      "module": "water",
+      "id": "operation:02c28c16-c7f8-4113-a862-e3fab4b41255:mvbzl470-rvrkjbinofj-mvgnp623zv",
+      "title": "QA platform parity water",
+      "webCreatedAmount": 10,
+      "nativeReadEdit": "PASS",
+      "webReadNativeEdit": "PASS",
+      "webDeletion": "PASS",
+      "nativeDeletionRead": "PASS"
+    },
+    {
+      "module": "food",
+      "id": "operation:02c28c16-c7f8-4113-a862-e3fab4b41255:mvbzldbg-2c5hfdjfm9a-5kbh5kpstcx",
+      "title": "QA platform parity food",
+      "webCreatedAmount": 10,
+      "nativeReadEdit": "PASS",
+      "webReadNativeEdit": "PASS",
+      "webDeletion": "PASS",
+      "nativeDeletionRead": "PASS"
+    },
+    {
+      "module": "fitness",
+      "id": "operation:02c28c16-c7f8-4113-a862-e3fab4b41255:mvbzllv8-4ba099n7ffe-ljtzfa2d9r",
+      "title": "QA platform parity fitness",
+      "webCreatedAmount": 10,
+      "nativeReadEdit": "PASS",
+      "webReadNativeEdit": "PASS",
+      "webDeletion": "PASS",
+      "nativeDeletionRead": "PASS"
+    },
+    {
+      "module": "skincare",
+      "id": "operation:02c28c16-c7f8-4113-a862-e3fab4b41255:mvbzlqfr-kkmp41qfz7-yojl7w64vr",
+      "title": "QA platform parity skincare",
+      "webCreatedAmount": 10,
+      "nativeReadEdit": "PASS",
+      "webReadNativeEdit": "PASS",
+      "webDeletion": "PASS",
+      "nativeDeletionRead": "PASS"
+    },
+    {
+      "module": "sleep",
+      "id": "operation:02c28c16-c7f8-4113-a862-e3fab4b41255:mvbzlu2v-kglpvezdxt-xadppz5xrah",
+      "title": "QA platform parity sleep",
+      "webCreatedAmount": 10,
+      "nativeReadEdit": "PASS",
+      "webReadNativeEdit": "PASS",
+      "webDeletion": "PASS",
+      "nativeDeletionRead": "PASS"
+    },
+    {
+      "module": "reading",
+      "id": "operation:02c28c16-c7f8-4113-a862-e3fab4b41255:mvbzlwuw-8ugbve9n8hr-hsll15zt7vv",
+      "title": "QA platform parity reading",
+      "webCreatedAmount": 10,
+      "nativeReadEdit": "PASS",
+      "webReadNativeEdit": "PASS",
+      "webDeletion": "PASS",
+      "nativeDeletionRead": "PASS"
+    },
+    {
+      "module": "health",
+      "id": "operation:02c28c16-c7f8-4113-a862-e3fab4b41255:mvbzm09i-rbtersnnctn-9749g2avk5g",
+      "title": "QA platform parity health",
+      "webCreatedAmount": 10,
+      "nativeReadEdit": "PASS",
+      "webReadNativeEdit": "PASS",
+      "webDeletion": "PASS",
+      "nativeDeletionRead": "PASS"
+    },
+    {
+      "module": "appointments",
+      "id": "operation:02c28c16-c7f8-4113-a862-e3fab4b41255:mvbzm3jx-e16ncpbczb9-qssbn4fwan",
+      "title": "QA platform parity appointments",
+      "webCreatedAmount": 10,
+      "nativeReadEdit": "PASS",
+      "webReadNativeEdit": "PASS",
+      "webDeletion": "PASS",
+      "nativeDeletionRead": "PASS"
+    },
+    {
+      "module": "habits",
+      "id": "operation:02c28c16-c7f8-4113-a862-e3fab4b41255:mvbzm6xi-jxtou7kzlj-3wojanfujtv",
+      "title": "QA platform parity habits",
+      "webCreatedAmount": 10,
+      "nativeReadEdit": "PASS",
+      "webReadNativeEdit": "PASS",
+      "webDeletion": "PASS",
+      "nativeDeletionRead": "PASS"
+    }
+  ]
+}

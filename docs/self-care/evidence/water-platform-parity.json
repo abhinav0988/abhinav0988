@@ -1,0 +1,13 @@
+{
+  "sourceId": "operation:28cf39f0-86fa-488c-b128-81725d561949:mvb6xcu1-0a7isxr5on4c-pn7afdwrwu",
+  "webReadOfAndroidEdit": "PASS",
+  "amount": 875,
+  "webDeletion": "PASS",
+  "nativeDeletionRead": "PASS",
+  "webOperations": {
+    "click": 4,
+    "keypress": 1,
+    "reload": 1,
+    "navigation": 1
+  }
+}

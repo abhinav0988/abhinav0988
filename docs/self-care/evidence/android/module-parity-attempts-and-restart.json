@@ -1,0 +1,117 @@
+[
+  {
+    "scenario": "Sign in on Android with the same synthetic web account",
+    "status": "PASS"
+  },
+  {
+    "scenario": "Android quick water write persists through the local shared API",
+    "status": "FAIL",
+    "error": "UI element missing: + 250 ml"
+  },
+  {
+    "scenario": "Sign in for module parity with the current synthetic web account",
+    "status": "PASS"
+  },
+  {
+    "scenario": "Android reads web record and persists edit: medicine",
+    "status": "PASS"
+  },
+  {
+    "scenario": "Android reads web record and persists edit: water",
+    "status": "FAIL",
+    "error": "UI element missing: QA platform parity water"
+  },
+  {
+    "scenario": "Sign in for module parity with the current synthetic web account",
+    "status": "PASS"
+  },
+  {
+    "scenario": "Android reads web record and persists edit: medicine",
+    "status": "PASS"
+  },
+  {
+    "scenario": "Android reads web record and persists edit: water",
+    "status": "PASS"
+  },
+  {
+    "scenario": "Android reads web record and persists edit: food",
+    "status": "PASS"
+  },
+  {
+    "scenario": "Android reads web record and persists edit: fitness",
+    "status": "PASS"
+  },
+  {
+    "scenario": "Android reads web record and persists edit: skincare",
+    "status": "PASS"
+  },
+  {
+    "scenario": "Android reads web record and persists edit: sleep",
+    "status": "PASS"
+  },
+  {
+    "scenario": "Android reads web record and persists edit: reading",
+    "status": "PASS"
+  },
+  {
+    "scenario": "Android reads web record and persists edit: health",
+    "status": "PASS"
+  },
+  {
+    "scenario": "Android reads web record and persists edit: appointments",
+    "status": "PASS"
+  },
+  {
+    "scenario": "Android reads web record and persists edit: habits",
+    "status": "PASS"
+  },
+  {
+    "scenario": "Native workout set and rest deadline persist through restart and undo",
+    "status": "FAIL",
+    "error": "UI element missing: Undo set 1"
+  },
+  {
+    "scenario": "Android observes web deletion: medicine",
+    "status": "PASS"
+  },
+  {
+    "scenario": "Android observes web deletion: water",
+    "status": "PASS"
+  },
+  {
+    "scenario": "Android observes web deletion: food",
+    "status": "PASS"
+  },
+  {
+    "scenario": "Android observes web deletion: fitness",
+    "status": "PASS"
+  },
+  {
+    "scenario": "Android observes web deletion: skincare",
+    "status": "PASS"
+  },
+  {
+    "scenario": "Android observes web deletion: sleep",
+    "status": "PASS"
+  },
+  {
+    "scenario": "Android observes web deletion: reading",
+    "status": "PASS"
+  },
+  {
+    "scenario": "Android observes web deletion: health",
+    "status": "PASS"
+  },
+  {
+    "scenario": "Android observes web deletion: appointments",
+    "status": "PASS"
+  },
+  {
+    "scenario": "Android observes web deletion: habits",
+    "status": "PASS"
+  },
+  {
+    "scenario": "Native workout set and rest deadline persist through restart and undo",
+    "status": "PASS"
+  }
+]

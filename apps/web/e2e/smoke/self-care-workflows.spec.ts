@@ -1,0 +1,73 @@
+import { test, expect } from '@playwright/test';
+
+test('manual meal portions persist, calculate totals and can be removed', async ({ page }) => {
+  await page.goto('/self-care/food');
+  await page.getByRole('button', { name: 'Add Activity', exact: true }).first().click();
+  const form = page.getByRole('dialog');
+  await form.getByLabel('Name', { exact: true }).fill('QA structured meal');
+  await form.getByRole('button', { name: 'Add food item', exact: true }).click();
+  await form.getByLabel('Food name', { exact: true }).fill('Manual label food');
+  await form.getByLabel('Portion quantity', { exact: true }).fill('150');
+  await form.getByLabel('Reference quantity', { exact: true }).fill('100');
+  await form.getByLabel('calories (kcal per reference quantity)', { exact: true }).fill('200');
+  await expect(form).toContainText('Calculated meal: 300.0 kcal');
+  await form.getByRole('button', { name: 'Save Log', exact: true }).click();
+  await expect(form).not.toBeVisible();
+  await page.reload();
+  await page.getByRole('button', { name: /QA structured meal/ }).first().click();
+  await expect(form).toContainText('Manual label food');
+  await expect(form).toContainText('300');
+  await form.getByRole('button', { name: 'Delete', exact: true }).click();
+  await page.getByRole('dialog', { name: 'Are you sure?' }).getByRole('button', { name: 'Delete', exact: true }).click();
+  await expect(form).not.toBeVisible();
+  await page.reload();
+  await expect(page.getByRole('button', { name: /QA structured meal/ })).toHaveCount(0);
+});
+
+test('workout lifecycle survives a page reload and schedule opens its source', async ({ page }) => {
+  const date = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' });
+  const saved = await page.request.post('/api/self-care/entries', { data: { module: 'fitness', kind: 'log', title: 'QA workout lifecycle', date, time: '09:00', amount: 0, status: 'planned', details: {} } });
+  expect(saved.status()).toBe(201);
+  const row = await saved.json();
+  await page.goto(`/self-care/fitness?entry=${encodeURIComponent(row.id)}`);
+  const dialog = page.getByRole('dialog');
+  await dialog.getByRole('button', { name: 'start', exact: true }).click();
+  await expect(dialog).toContainText('in_progress');
+  await page.reload();
+  await expect(dialog).toContainText('in_progress');
+  await dialog.getByRole('button', { name: 'pause', exact: true }).click();
+  await expect(dialog).toContainText('paused');
+  await dialog.getByRole('button', { name: 'complete', exact: true }).click();
+  await expect(dialog).toContainText('completed');
+  await page.goto('/schedule');
+  await expect(page.getByRole('link', { name: /Self-Care: QA workout lifecycle/ })).toBeVisible();
+  await page.getByRole('link', { name: /Self-Care: QA workout lifecycle/ }).click();
+  await expect(dialog).toContainText('QA workout lifecycle');
+  await expect(dialog).toContainText('completed');
+  await page.request.delete(`/api/self-care/entries/${encodeURIComponent(row.id)}`);
+});
+
+test('workout set completion and rest deadline survive reload',async({page})=>{
+  const title=`QA saved set countdown ${Date.now()}`;
+  await page.goto('/self-care/fitness');
+  await page.getByRole('button',{name:'Add Activity',exact:true}).first().click();
+  const dialog=page.getByRole('dialog');
+  await dialog.getByLabel('Name',{exact:true}).fill(title);
+  await dialog.getByLabel('Status',{exact:true}).selectOption('planned');
+  await dialog.getByRole('button',{name:'Add set',exact:true}).click();
+  await dialog.getByLabel('Exercise',{exact:true}).fill('Squat');
+  await dialog.getByLabel('Repetitions',{exact:true}).fill('10');
+  await dialog.getByRole('button',{name:'Save Log',exact:true}).click();
+  await expect(dialog).not.toBeVisible();
+  await page.getByRole('button',{name:new RegExp(title)}).first().click();
+  await dialog.getByRole('button',{name:'start',exact:true}).click();
+  await dialog.getByRole('button',{name:'Complete set 1',exact:true}).click();
+  await expect(dialog.getByRole('button',{name:'Undo set 1',exact:true})).toBeVisible();
+  await expect(dialog.getByRole('timer')).toContainText('Rest:');
+  await page.reload();
+  await page.getByRole('button',{name:new RegExp(title)}).first().click();
+  await expect(dialog.getByRole('button',{name:'Undo set 1',exact:true})).toBeVisible();
+  await expect(dialog.getByRole('timer')).toContainText('Rest:');
+  await dialog.getByRole('button',{name:'Undo set 1',exact:true}).click();
+  await expect(dialog.getByRole('timer')).toHaveCount(0);
+});

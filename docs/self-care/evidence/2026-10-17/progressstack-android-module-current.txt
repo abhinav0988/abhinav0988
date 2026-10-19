@@ -1,0 +1,21 @@
+PASS: Sign in for module parity with the current synthetic web account
+PASS: Android reads web record and persists edit: medicine
+PASS: Android reads web record and persists edit: water
+PASS: Android reads web record and persists edit: food
+PASS: Android reads web record and persists edit: fitness
+PASS: Android reads web record and persists edit: skincare
+PASS: Android reads web record and persists edit: sleep
+PASS: Android reads web record and persists edit: reading
+PASS: Android reads web record and persists edit: health
+PASS: Android reads web record and persists edit: appointments
+PASS: Android reads web record and persists edit: habits
+Traceback (most recent call last):
+  File "/home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/apps/mobile/scripts/self-care-e2e.py", line 246, in <module>
+    record('Native workout set and rest deadline persist through restart and undo',workout_set_roundtrip)
+  File "/home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/apps/mobile/scripts/self-care-e2e.py", line 49, in record
+    fn()
+  File "/home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/apps/mobile/scripts/self-care-e2e.py", line 229, in workout_set_roundtrip
+    find('Undo set 1')
+  File "/home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/apps/mobile/scripts/self-care-e2e.py", line 36, in find
+    raise AssertionError('UI element missing: ' + label)
+AssertionError: UI element missing: Undo set 1

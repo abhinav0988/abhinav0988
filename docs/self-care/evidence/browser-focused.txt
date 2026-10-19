@@ -1,0 +1,14 @@
+
+Running 5 tests using 1 worker
+
+(node:25221) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [setup] › e2e/auth.setup.ts:11:1 › authenticate (5.1s)
+(node:25521) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  2 [chromium] › e2e/smoke/self-care-workflows.spec.ts:3:1 › manual meal portions persist, calculate totals and can be removed (4.9s)
+  ✓  3 [chromium] › e2e/smoke/self-care-workflows.spec.ts:27:1 › workout lifecycle survives a page reload and schedule opens its source (5.0s)
+  ✓  4 [chromium] › e2e/smoke/self-care.spec.ts:3:1 › self-care log, edit, library, goals, reminders and reports persist (8.1s)
+  ✓  5 [chromium] › e2e/smoke/self-care.spec.ts:49:1 › self-care dashboards fit desktop and phone viewports (1.6m)
+
+  5 passed (2.0m)

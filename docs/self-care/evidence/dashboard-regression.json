@@ -1,0 +1,24 @@
+{
+  "date": "2026-10-16",
+  "api": {
+    "passed": 223,
+    "failed": 0,
+    "files": 17
+  },
+  "nativeUnit": {
+    "passed": 249,
+    "failed": 0,
+    "files": 16
+  },
+  "fullBrowser": {
+    "passed": 95,
+    "failed": 1,
+    "total": 96,
+    "failure": "Exact-label locator for Appointment type; selected value was correct; explicit aria-label added and focused scenario subsequently passed"
+  },
+  "focusedBrowser": "RUNNING",
+  "emulator": "RUNNING",
+  "acceptanceRows": 128,
+  "certifiedRows": 0,
+  "productionMutations": false
+}

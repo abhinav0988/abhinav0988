@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "scope": "Focused Self-Care browser tests plus synthetic auth setup; successful executed operations only",
+  "operations": {
+    "click": 18
+  },
+  "tests": [
+    {
+      "title": "verify native edits on rendered web details and delete parity records",
+      "status": "passed"
+    }
+  ]
+}

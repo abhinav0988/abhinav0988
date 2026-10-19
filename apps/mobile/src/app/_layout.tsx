@@ -1,3 +1,4 @@
+import { useCareNotifications } from '@/features/selfCare/notifications';
 import '@/features/resources/registry';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { SplashScreen, Stack } from 'expo-router';
@@ -20,6 +21,7 @@ function RootStack() {
   const status = useSession((s) => s.status);
   const { colors, scheme } = useTheme();
   usePreferenceSync();
+  useCareNotifications();
   useEffect(() => {
     SystemUI.setBackgroundColorAsync(colors.background).catch(() => {});
   }, [colors.background]);

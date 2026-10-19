@@ -20,6 +20,7 @@ type Preset = 'today' | 'week' | 'month';
 const STUDY = STUDY_KINDS.join(',');
 
 type Entry =
+  | { type: 'care'; at: number; label: string; id: string }
   | { type: 'task'; at: number; item: ScheduleItem }
   | { type: 'block'; at: number; end: number; label: string; office: boolean }
   | { type: 'interview'; at: number; label: string; id: string };
@@ -30,6 +31,7 @@ function timeline(day: DayInfo | undefined, data: ItemsResponse, date: string): 
   for (const b of day?.blocks ?? []) out.push({ type: 'block', at: minutesOf(b.start), end: minutesOf(b.end), label: b.label, office: false });
   for (const i of data.items.filter((x) => x.dueDate === date)) out.push({ type: 'task', at: i.dueTime ? minutesOf(i.dueTime) : 1440, item: i });
   for (const iv of data.interviews.filter((x) => x.date === date)) out.push({ type: 'interview', at: minutesOf(iv.time), label: `${iv.company} – ${labelOf(iv.round)}`, id: iv.id });
+  for (const item of data.care ?? []) if (item.date === date) out.push({ type: 'care', at: minutesOf(item.time), label: `${item.title} · ${item.state}`, id: item.sourceId });
   return out.sort((a, b) => a.at - b.at);
 }
 
@@ -210,6 +212,8 @@ function Today({ today }: { today: string }) {
                       {fmtTime(clockOf(e.at))} – {fmtTime(clockOf(e.end))}
                     </Text>
                   </Row>
+                ) : e.type === 'care' ? (
+                  <Card onPress={() => router.push(`/self-care/detail?id=${encodeURIComponent(e.id)}` as Href)} accessibilityLabel={`Self-Care: ${e.label}`}><Text>Self-Care: {e.label} · {fmtTime(clockOf(e.at))}</Text></Card>
                 ) : (
                   <Card style={{ padding: space.md, borderLeftWidth: 4, borderLeftColor: '#F59E0B' }} onPress={() => router.push(`/r/interviews/${e.id}`)} accessibilityLabel={`Interview: ${e.label}`}>
                     <Row>

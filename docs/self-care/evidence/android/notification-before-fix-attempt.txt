@@ -1,0 +1,9 @@
+Android permission granted; waiting for real scheduled notification
+Traceback (most recent call last):
+  File "/home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/apps/mobile/scripts/self-care-e2e.py", line 143, in <module>
+    record('Android notification permission and actual scheduled OS delivery',notifications)
+  File "/home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/apps/mobile/scripts/self-care-e2e.py", line 35, in record
+    fn()
+  File "/home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/apps/mobile/scripts/self-care-e2e.py", line 139, in notifications
+    else: raise AssertionError('OS notification was not observed within 150 seconds')
+AssertionError: OS notification was not observed within 150 seconds

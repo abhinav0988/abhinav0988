@@ -1,3 +1,4 @@
+import { careScheduleItems } from '../lib/careSchedule';
 import { Hono } from 'hono';
 import {
   STUDY_KINDS,
@@ -127,6 +128,7 @@ scheduleRoutes.get('/items', async (c) => {
     items: filtered,
     interviews,
     events,
+    care: await careScheduleItems(DB, userId, from, to, tz),
     days,
     overdueTotal: (overdue.results[0] as { n: number }).n,
   });

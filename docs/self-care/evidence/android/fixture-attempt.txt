@@ -1,0 +1,11 @@
+PASS: Sign in on Android with the same synthetic web account
+PASS: Android quick water write persists through the local shared API
+PASS: Android app restart retains login and reloads water history
+Traceback (most recent call last):
+  File "/home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/apps/mobile/scripts/self-care-e2e.py", line 115, in <module>
+    record('Read browser-created water record and edit amount on Android',edit_web_record)
+  File "/home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/apps/mobile/scripts/self-care-e2e.py", line 35, in record
+    fn()
+  File "/home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/apps/mobile/scripts/self-care-e2e.py", line 94, in edit_web_record
+    row=next(r for r in rows if r['title']=='E2E morning water')
+StopIteration

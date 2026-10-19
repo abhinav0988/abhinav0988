@@ -1,0 +1,4 @@
+
+> progressstack@0.1.0 lint /home/abhinav/Videos/MyProjects/personalProject3/ProgressStack
+> eslint apps/web/src apps/web/e2e apps/api/src apps/api/test packages/shared/src
+

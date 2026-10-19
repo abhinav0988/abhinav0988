@@ -1,0 +1,11 @@
+{
+  "operations": {
+    "navigation": 9,
+    "text": 3,
+    "keyevent": 6,
+    "tap": 10,
+    "swipe": 1
+  },
+  "total": 29,
+  "scope": "Five-scenario complete emulator run plus subsequent web-deletion read; adb inputs and deep-link navigations"
+}

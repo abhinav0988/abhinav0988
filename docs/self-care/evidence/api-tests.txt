@@ -1,0 +1,41 @@
+
+> api@0.1.0 test /home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/apps/api
+> vitest run
+
+
+ RUN  v3.2.7 /home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/apps/api
+
+[vpw:debug] Adding `enable_nodejs_tty_module` compatibility flag during tests as this feature is needed to support the Vitest runner.
+[vpw:debug] Adding `enable_nodejs_fs_module` compatibility flag during tests as this feature is needed to support the Vitest runner.
+[vpw:debug] Adding `enable_nodejs_http_modules` compatibility flag during tests as this feature is needed to support the Vitest runner.
+[vpw:debug] Adding `enable_nodejs_perf_hooks_module` compatibility flag during tests as this feature is needed to support the Vitest runner.
+[vpw:info] Starting single runtime for vitest.config.ts...
+workerd/io/worker.c++:1150: info: console warning; message = Called .text() on an HTTP body which does not appear to be text. The body's Content-Type is "application/pdf". The result will probably be corrupted. Consider checking the Content-Type header before interpreting entities as text.
+ ✓ test/qa-modules.test.ts (32 tests) 2296ms
+stdout | test/qa-master.test.ts
+
+ ✓ test/qa-master.test.ts (9 tests) 1523ms
+   ✓ QA AUTH > AUTH-010..015 login/logout/session  342ms
+ ✓ test/auth.test.ts (11 tests) 1439ms
+   ✓ login throttling > limits a single IP across many emails  411ms
+ ✓ test/account.test.ts (17 tests) 1147ms
+ ✓ test/release-final.test.ts (21 tests) 954ms
+ ✓ test/care-workflows.test.ts (14 tests) 1008ms
+ ✓ test/dynamic.test.ts (12 tests) 862ms
+ ✓ test/self-care.test.ts (14 tests) 847ms
+ ✓ test/schedule.test.ts (13 tests) 874ms
+ ✓ test/salary.test.ts (22 tests) 749ms
+ ✓ test/ownership.test.ts (3 tests) 291ms
+ ✓ test/learning-loop.test.ts (5 tests) 541ms
+ ✓ test/mockup-fidelity.test.ts (5 tests) 476ms
+ ✓ test/lib.test.ts (25 tests) 236ms
+ ✓ test/token-auth.test.ts (7 tests) 341ms
+ ✓ test/validation.test.ts (7 tests) 187ms
+
+ Test Files  16 passed (16)
+      Tests  217 passed (217)
+   Start at  19:34:41
+   Duration  19.49s (transform 613ms, setup 4.47s, collect 322ms, tests 13.77s, environment 0ms, prepare 127ms)
+
+[vpw:debug] Shutting down runtimes...
+[vpw:debug] Disposing remote proxy sessions...

@@ -238,6 +238,10 @@ const EXPORTABLE: Record<string, string> = {
   calendar_events: 'calendar_events',
   code_changes: 'code_changes',
   journal_entries: 'journal_entries',
+  self_care: 'care_entries',
+  self_care_audit: 'care_audit_events',
+  self_care_reminders: 'care_reminders',
+  self_care_goals: 'care_goals',
   weak_points: 'weak_points',
 };
 
@@ -273,7 +277,7 @@ meRoutes.get('/export', async (c) => {
   const table = EXPORTABLE[entity];
   if (!table) throw notFound('Export entity');
   const { results } = await c.env.DB.prepare(
-    `SELECT * FROM ${table} WHERE user_id = ? ORDER BY created_at DESC LIMIT ?`,
+    `SELECT * FROM ${table} WHERE user_id = ? ORDER BY ${entity === 'self_care_goals' ? 'updated_at' : 'created_at'} DESC LIMIT ?`,
   )
     .bind(userId, EXPORT_ROW_CAP)
     .all<Record<string, unknown>>();

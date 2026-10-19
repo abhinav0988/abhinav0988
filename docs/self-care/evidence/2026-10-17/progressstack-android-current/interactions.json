@@ -1,0 +1,9 @@
+{
+  "scope": "Executed adb input events and deep-link navigations in this run; UI query attempts excluded",
+  "operations": {
+    "navigation": 3,
+    "tap": 3,
+    "text": 2,
+    "keyevent": 1
+  }
+}

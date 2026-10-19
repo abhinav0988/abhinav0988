@@ -239,7 +239,7 @@ export interface CalendarEventRow extends Owned {
 /** Unified calendar item returned by GET /api/calendar. */
 export interface CalendarItem {
   id: string;
-  source: 'interview' | 'application' | 'task' | 'study' | 'event' | 'target' | 'study_topic';
+  source: 'interview' | 'application' | 'task' | 'study' | 'event' | 'target' | 'study_topic' | 'self-care';
   sourceId: string;
   type: CalendarItemType;
   title: string;

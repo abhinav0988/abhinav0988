@@ -1,0 +1,4 @@
+
+> mobile@0.1.0 lint /home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/apps/mobile
+> expo lint
+

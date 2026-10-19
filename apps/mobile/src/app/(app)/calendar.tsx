@@ -14,6 +14,7 @@ import { EmptyState, ErrorState } from '@/ui/states';
 
 /** Same palette as the website calendar. */
 const TYPE_COLOR: Record<string, string> = {
+  self_care: '#0D9488',
   interview: '#8B5CF6',
   application: '#3B82F6',
   study: '#10B981',
@@ -34,6 +35,8 @@ const shiftMonth = (first: string, n: number) => {
 
 function hrefFor(it: CalendarItem): Href | null {
   switch (it.source) {
+    case 'self-care':
+      return `/self-care/detail?id=${encodeURIComponent(it.sourceId)}` as Href;
     case 'interview':
       return `/r/interviews/${it.sourceId}`;
     case 'application':

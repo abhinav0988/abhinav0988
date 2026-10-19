@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/apps/mobile/scripts/self-care-e2e.py", line 255, in <module>
+    record('Native workout set and rest deadline persist through restart and undo',workout_set_roundtrip)
+  File "/home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/apps/mobile/scripts/self-care-e2e.py", line 57, in record
+    fn()
+  File "/home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/apps/mobile/scripts/self-care-e2e.py", line 244, in workout_set_roundtrip
+    scroll_tap('Undo set 1')
+  File "/home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/apps/mobile/scripts/self-care-e2e.py", line 233, in scroll_tap
+    raise AssertionError('Workout control missing: '+label)
+AssertionError: Workout control missing: Undo set 1

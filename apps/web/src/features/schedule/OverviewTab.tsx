@@ -11,6 +11,7 @@ import { ItemRow, KIND_META, StateBadge, TaskActions, dayLabel, plannedMin, shif
 import { STUDY_KINDS } from '@progressstack/shared';
 
 type Entry =
+  | { type: 'care'; at: number; label: string; link: string }
   | { type: 'task'; at: number; item: ScheduleItem }
   | { type: 'block'; at: number; end: number; label: string; office: boolean }
   | { type: 'interview'; at: number; label: string; id: string };
@@ -26,6 +27,7 @@ function timeline(day: DayInfo | undefined, data: ItemsResponse, date: string): 
   for (const b of day?.blocks ?? []) out.push({ type: 'block', at: toMin(b.start), end: toMin(b.end), label: b.label, office: false });
   for (const i of data.items.filter((x) => x.dueDate === date)) out.push({ type: 'task', at: i.dueTime ? toMin(i.dueTime) : 1440, item: i });
   for (const iv of data.interviews.filter((x) => x.date === date)) out.push({ type: 'interview', at: toMin(iv.time), label: `${iv.company} – ${iv.round}`, id: iv.id });
+  for (const item of data.care ?? []) if (item.date === date) out.push({ type: 'care', at: toMin(item.time), label: `${item.title} · ${item.state}`, link: item.link });
   return out.sort((a, b) => a.at - b.at);
 }
 
@@ -92,6 +94,8 @@ export function OverviewTab({ today, onEdit, onDelete }: { today: string; onEdit
                         {fmtTime(`${String(Math.floor(e.end / 60) % 24).padStart(2, '0')}:${String(e.end % 60).padStart(2, '0')}`)}
                       </span>
                     </div>
+                  ) : e.type === 'care' ? (
+                    <Link to={e.link} className="flex items-center gap-2 rounded-xl border border-l-4 border-l-teal-500 px-3 py-2 text-sm hover:bg-muted/40">Self-Care: {e.label} · {fmtTime(`${String(Math.floor(e.at / 60)).padStart(2, '0')}:${String(e.at % 60).padStart(2, '0')}`)}</Link>
                   ) : (
                     <Link to={`/interviews?id=${e.id}`} className="flex items-center gap-2 rounded-xl border border-l-4 border-l-amber-500 px-3 py-2 text-sm hover:bg-muted/40">
                       <Users className="size-4 text-amber-500" />

@@ -1,3 +1,4 @@
+import type { CareScheduleItem } from '@progressstack/shared';
 import type { ScheduleKind, ScheduleState, ScheduleTemplateKey, Task } from '@progressstack/shared';
 
 /** Response shapes of `/api/schedule/*` (mirrors apps/web/src/features/schedule/api.ts). */
@@ -32,6 +33,7 @@ export type DayInfo = Template & { date: string; template: ScheduleTemplateKey }
 type TimedEntry = { id: string; date: string; time: string; at: number };
 
 export type ItemsResponse = {
+  care?: CareScheduleItem[];
   today: string;
   nowMinutes: number;
   timezone: string;

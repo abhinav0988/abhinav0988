@@ -34,6 +34,8 @@ export const router = createBrowserRouter([
     element: <AppShell />,
     children: [
       { index: true, element: page(() => import('@/features/dashboard/DashboardPage'), 'DashboardPage') },
+      { path: 'self-care', element: page(() => import('@/features/selfCare/SelfCarePage'), 'SelfCarePage') },
+      { path: 'self-care/:module', element: page(() => import('@/features/selfCare/SelfCarePage'), 'SelfCarePage') },
       { path: 'companies', element: page(() => import('@/features/jobs/CompaniesPage'), 'CompaniesPage') },
       { path: 'applications', element: page(() => import('@/features/jobs/ApplicationsPage'), 'ApplicationsPage') },
       { path: 'interviews', element: page(() => import('@/features/jobs/InterviewsPage'), 'InterviewsPage') },

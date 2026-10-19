@@ -17,6 +17,13 @@ describe('webLinkToHref (server notification links → mobile routes)', () => {
     expect(webLinkToHref('/salary-intelligence?tab=nope')).toBe('/salary');
   });
 
+  it('opens self-care reminder notifications', () => {
+    expect(webLinkToHref('/self-care/water?view=reminders')).toBe('/self-care/water?view=reminders');
+    expect(webLinkToHref('/self-care/water?entry=routine%3Aqa')).toBe('/self-care/detail?id=routine%3Aqa');
+    expect(webLinkToHref('/self-care/reports')).toBe('/self-care/reports');
+    expect(webLinkToHref('/self-care/invalid')).toBeNull();
+  });
+
   it('rejects unknown, external and empty links', () => {
     expect(webLinkToHref('/unknown-page')).toBeNull();
     expect(webLinkToHref('https://evil.example/applications')).toBeNull();

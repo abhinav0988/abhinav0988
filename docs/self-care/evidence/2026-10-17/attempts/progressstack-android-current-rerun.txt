@@ -1,0 +1,16 @@
+PASS: Sign in on Android with the same synthetic web account
+PASS: Android quick water write persists through the local shared API
+PASS: Android app restart retains login and reloads water history
+PASS: Read browser-created water record and edit amount on Android
+Traceback (most recent call last):
+  File "/home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/apps/mobile/scripts/self-care-e2e.py", line 159, in <module>
+    if not any(flag in sys.argv for flag in ['--verify-web-deletion','--module-parity','--verify-module-deletion','--workout-only']): record('Android notification permission and actual scheduled OS delivery',notifications)
+  File "/home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/apps/mobile/scripts/self-care-e2e.py", line 45, in record
+    fn()
+  File "/home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/apps/mobile/scripts/self-care-e2e.py", line 140, in notifications
+    tap('Enable Android notifications')
+  File "/home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/apps/mobile/scripts/self-care-e2e.py", line 34, in tap
+    n = find(label, timeout)
+  File "/home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/apps/mobile/scripts/self-care-e2e.py", line 32, in find
+    raise AssertionError('UI element missing: ' + label)
+AssertionError: UI element missing: Enable Android notifications

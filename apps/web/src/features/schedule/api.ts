@@ -1,3 +1,4 @@
+import type { CareScheduleItem } from '@progressstack/shared';
 import { keepPreviousData, useMutation, useQuery } from '@tanstack/react-query';
 import { toast } from 'sonner';
 import type { ScheduleKind, ScheduleState, ScheduleTemplateKey, Task } from '@progressstack/shared';
@@ -35,6 +36,7 @@ export type DayInfo = Template & { date: string; template: ScheduleTemplateKey }
 export type TimedEntry = { id: string; date: string; time: string; at: number };
 
 export type ItemsResponse = {
+  care?: CareScheduleItem[];
   today: string;
   nowMinutes: number;
   timezone: string;

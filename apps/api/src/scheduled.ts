@@ -1,3 +1,5 @@
+import { syncCareRoutines } from './lib/selfCareRoutines';
+import { selfCareReminders } from './lib/selfCareReminders';
 import type { Bindings } from './env';
 import { addDays } from './lib/dates';
 import { rescheduleMissedTasks } from './lib/learningLoop';
@@ -33,6 +35,7 @@ export async function runScheduled(env: Bindings, nowMs = Date.now(), opts: { ho
   await clearStaleStartReminders(DB);
   await taskStartReminders(DB, nowMs);
   if (opts.hourly !== false) await hourlyJobs(DB, nowMs);
+  await selfCareReminders(DB, nowMs);
   await applyDeliveryWindows(DB, nowMs);
 }
 
@@ -40,6 +43,7 @@ export async function runScheduled(env: Bindings, nowMs = Date.now(), opts: { ho
 export const isHourlyTick = (scheduledTime: number) => new Date(scheduledTime).getUTCMinutes() < 5;
 
 async function hourlyJobs(DB: D1Database, nowMs: number) {
+  await syncCareRoutines(DB, nowMs);
   await extendRecurrences(DB, nowMs);
   await rescheduleMissedTasks(DB, nowMs);
   await scheduleReminders(DB, nowMs);

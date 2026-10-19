@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/apps/mobile/scripts/self-care-e2e.py", line 247, in <module>
+    record('Native workout set and rest deadline persist through restart and undo',workout_set_roundtrip)
+  File "/home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/apps/mobile/scripts/self-care-e2e.py", line 49, in record
+    fn()
+  File "/home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/apps/mobile/scripts/self-care-e2e.py", line 228, in workout_set_roundtrip
+    find('pause')
+  File "/home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/apps/mobile/scripts/self-care-e2e.py", line 36, in find
+    raise AssertionError('UI element missing: ' + label)
+AssertionError: UI element missing: pause

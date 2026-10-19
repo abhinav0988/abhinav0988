@@ -1,0 +1,6 @@
+PASS: Sign in on Android with the same synthetic web account
+PASS: Android quick water write persists through the local shared API
+PASS: Android app restart retains login and reloads water history
+PASS: Read browser-created water record and edit amount on Android
+Android permission granted; waiting for real scheduled notification
+PASS: Android notification permission and actual scheduled OS delivery

@@ -4,3 +4,6 @@ export * from './types';
 export * from './salary';
 export * from './negotiation';
 export * from './language';
+export * from './selfCare';
+export * from './careWorkflows';
+export * from './careInsights';

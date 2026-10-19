@@ -1,0 +1,13 @@
+{
+  "scope": "Manual emulator observation, separate from automated scenario certification",
+  "scenario": "Notification permission denied",
+  "status": "OBSERVED",
+  "evidence": "progressstack-notification-reprompt.png",
+  "checks": [
+    "Android POST_NOTIFICATIONS granted=false with USER_SET after tapping Don\u2019t allow",
+    "Native app displayed permission-denied guidance"
+  ],
+  "notEstablished": [
+    "Full denied-delivery recurrence matrix"
+  ]
+}

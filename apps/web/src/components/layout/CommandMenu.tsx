@@ -6,7 +6,7 @@ import * as DialogPrimitive from '@radix-ui/react-dialog';
 import { FileSearch, Plus, Search } from 'lucide-react';
 import { labelOf, type SearchHit } from '@progressstack/shared';
 import { api } from '@/lib/api';
-import { ENTITY_ICONS, ENTITY_ROUTES, NAV_DEV, NAV_MAIN, NAV_SETTINGS } from './nav';
+import { ENTITY_ICONS, ENTITY_ROUTES, NAV_CARE, NAV_DEV, NAV_MAIN, NAV_SETTINGS } from './nav';
 
 const QUICK_ACTIONS = [
   { label: 'Add Application', to: '/applications?new=1' },
@@ -58,7 +58,7 @@ export function CommandMenu({ open, onOpenChange }: { open: boolean; onOpenChang
     navigate(to);
   };
 
-  const pages = [...NAV_MAIN, ...NAV_DEV, NAV_SETTINGS];
+  const pages = [...NAV_MAIN, ...NAV_DEV, ...NAV_CARE.map(item => ({ ...item, label: `Self-Care · ${item.label}` })), NAV_SETTINGS];
 
   return (
     <DialogPrimitive.Root open={open} onOpenChange={onOpenChange}>

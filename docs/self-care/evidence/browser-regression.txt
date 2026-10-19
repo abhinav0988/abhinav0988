@@ -1,0 +1,159 @@
+
+> progressstack@0.1.0 test:e2e /home/abhinav/Videos/MyProjects/personalProject3/ProgressStack
+> pnpm --filter web test:e2e
+
+
+> web@0.1.0 test:e2e /home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/apps/web
+> playwright test
+
+
+Running 94 tests using 1 worker
+
+(node:15117) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [setup] › e2e/auth.setup.ts:11:1 › authenticate (5.2s)
+(node:15367) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   2 [chromium] › e2e/a11y/accessibility.spec.ts:11:3 › Accessibility A11Y-001..008 › A11Y-001/002 keyboard nav + visible focus on login and dashboard (3.7s)
+  ✓   3 [chromium] › e2e/a11y/accessibility.spec.ts:48:3 › Accessibility A11Y-001..008 › A11Y-003 modal focus trap + Escape + return focus (3.2s)
+  ✓   4 [chromium] › e2e/a11y/accessibility.spec.ts:75:3 › Accessibility A11Y-001..008 › A11Y-004 icon buttons have accessible names (1.8s)
+  ✓   5 [chromium] › e2e/a11y/accessibility.spec.ts:97:3 › Accessibility A11Y-001..008 › A11Y-005 tabs use tablist/tab semantics (2.2s)
+  ✓   6 [chromium] › e2e/a11y/accessibility.spec.ts:106:3 › Accessibility A11Y-001..008 › A11Y-006 form controls have labels (1.1s)
+  ✓   7 [chromium] › e2e/a11y/accessibility.spec.ts:119:3 › Accessibility A11Y-001..008 › A11Y-007 basic contrast / theme attributes present (1.6s)
+  ✓   8 [chromium] › e2e/a11y/accessibility.spec.ts:131:3 › Accessibility A11Y-001..008 › A11Y-008 validation errors are announced / associated (952ms)
+  ✓   9 [chromium] › e2e/a11y/accessibility.spec.ts:141:3 › Accessibility A11Y-001..008 › keyboard: command menu Escape (7.0s)
+  ✓  10 [chromium] › e2e/a11y/axe.spec.ts:37:3 › axe WCAG 2.1 AA › login and signup pages (2.7s)
+  ✓  11 [chromium] › e2e/a11y/axe.spec.ts:48:5 › axe WCAG 2.1 AA › app pages (light) (29.8s)
+  ✓  12 [chromium] › e2e/a11y/axe.spec.ts:48:5 › axe WCAG 2.1 AA › app pages (dark) (30.8s)
+  ✓  13 [chromium] › e2e/error/error-offline.spec.ts:5:3 › ERR-E2E Error / Offline / Retry / 404 › ERR-E2E-001 API 500 shows QueryError with retry (3.3s)
+  ✓  14 [chromium] › e2e/error/error-offline.spec.ts:34:3 › ERR-E2E Error / Offline / Retry / 404 › ERR-E2E-002 OfflineBanner appears offline and recovers online (2.4s)
+  ✓  15 [chromium] › e2e/error/error-offline.spec.ts:49:3 › ERR-E2E Error / Offline / Retry / 404 › ERR-E2E-003 Retry recovers after first failure (4.2s)
+  ✓  16 [chromium] › e2e/error/error-offline.spec.ts:72:3 › ERR-E2E Error / Offline / Retry / 404 › ERR-E2E-004 Invalid entity id shows clean not-found (2.5s)
+[PERF-001] {
+  "homeTotal": 19833298,
+  "totalAfter": 19833298,
+  "largest": [
+    [
+      "lucide-react.js",
+      5521796
+    ],
+    [
+      "recharts.js",
+      5160395
+    ],
+    [
+      "react-dom_client.js",
+      3132804
+    ],
+    [
+      "react-router.js",
+      1382058
+    ],
+    [
+      "date-fns.js",
+      1371529
+    ],
+    [
+      "@tanstack_react-query.js",
+      552951
+    ],
+    [
+      "zod.js",
+      409574
+    ],
+    [
+      "tailwind-merge.js",
+      288720
+    ],
+    [
+      "dist-cUlKcXnm.js",
+      264803
+    ],
+    [
+      "es2015-B0_hS6gX.js",
+      212956
+    ]
+  ]
+}
+  ✓  17 [chromium] › e2e/perf/perf.spec.ts:6:3 › PERF-001 / PERF-005 › PERF-001 record transfer sizes for main, notes, analytics (4.8s)
+  ✓  18 [chromium] › e2e/perf/perf.spec.ts:51:3 › PERF-001 / PERF-005 › PERF-005 company typeahead uses server search with small limit (10.5s)
+  ✓  19 [chromium] › e2e/responsive/dashboard.spec.ts:55:7 › Main Dashboard mobile responsiveness › 320x700 detailed › RESP-DASH topbar KPIs schedule (320x700) (3.3s)
+  ✓  20 [chromium] › e2e/responsive/dashboard.spec.ts:55:7 › Main Dashboard mobile responsiveness › 355x879 detailed › RESP-DASH topbar KPIs schedule (355x879) (3.0s)
+  ✓  21 [chromium] › e2e/responsive/dashboard.spec.ts:89:7 › Main Dashboard mobile responsiveness › 360x800 › dashboard fits 360x800 (2.9s)
+  ✓  22 [chromium] › e2e/responsive/dashboard.spec.ts:89:7 › Main Dashboard mobile responsiveness › 375x667 › dashboard fits 375x667 (3.5s)
+  ✓  23 [chromium] › e2e/responsive/dashboard.spec.ts:89:7 › Main Dashboard mobile responsiveness › 390x844 › dashboard fits 390x844 (3.0s)
+  ✓  24 [chromium] › e2e/responsive/dashboard.spec.ts:89:7 › Main Dashboard mobile responsiveness › 430x932 › dashboard fits 430x932 (2.9s)
+  ✓  25 [chromium] › e2e/responsive/dashboard.spec.ts:110:9 › Main Dashboard mobile responsiveness › desktop regression › 1024x768 › desktop dashboard layout intact (2.6s)
+  ✓  26 [chromium] › e2e/responsive/dashboard.spec.ts:110:9 › Main Dashboard mobile responsiveness › desktop regression › 1366x768 › desktop dashboard layout intact (2.3s)
+  ✓  27 [chromium] › e2e/responsive/dashboard.spec.ts:110:9 › Main Dashboard mobile responsiveness › desktop regression › 1440x900 › desktop dashboard layout intact (2.4s)
+  ✓  28 [chromium] › e2e/responsive/dev-dashboard.spec.ts:50:5 › Dev Dashboard mobile responsiveness › 320x879 full checks › RESP-DEV no overflow, topbar, CTAs, stats, charts (3.0s)
+  ✓  29 [chromium] › e2e/responsive/dev-dashboard.spec.ts:84:7 › Dev Dashboard mobile responsiveness › 355x879 › dev dashboard fits 355x879 (3.0s)
+  ✓  30 [chromium] › e2e/responsive/dev-dashboard.spec.ts:84:7 › Dev Dashboard mobile responsiveness › 375x667 › dev dashboard fits 375x667 (3.3s)
+  ✓  31 [chromium] › e2e/responsive/dev-dashboard.spec.ts:84:7 › Dev Dashboard mobile responsiveness › 390x844 › dev dashboard fits 390x844 (3.6s)
+  ✓  32 [chromium] › e2e/responsive/dev-dashboard.spec.ts:84:7 › Dev Dashboard mobile responsiveness › 430x932 › dev dashboard fits 430x932 (4.3s)
+  ✓  33 [chromium] › e2e/responsive/dev-dashboard.spec.ts:84:7 › Dev Dashboard mobile responsiveness › 768x1024 › dev dashboard fits 768x1024 (4.8s)
+  ✓  34 [chromium] › e2e/responsive/dev-dashboard.spec.ts:107:9 › Dev Dashboard mobile responsiveness › desktop regression › 1024x768 › desktop quick actions stay on one row band (3.0s)
+  ✓  35 [chromium] › e2e/responsive/dev-dashboard.spec.ts:107:9 › Dev Dashboard mobile responsiveness › desktop regression › 1366x768 › desktop quick actions stay on one row band (2.5s)
+  ✓  36 [chromium] › e2e/responsive/dev-dashboard.spec.ts:107:9 › Dev Dashboard mobile responsiveness › desktop regression › 1440x900 › desktop quick actions stay on one row band (2.0s)
+  ✓  37 [chromium] › e2e/responsive/mobile-sidebar.spec.ts:37:5 › Mobile sidebar overlay drawer › 320x879 full flow › RESP-MOBILE-SIDEBAR overlay width, overflow, backdrop, close (2.8s)
+  ✓  38 [chromium] › e2e/responsive/mobile-sidebar.spec.ts:78:7 › Mobile sidebar overlay drawer › 375x667 basic checks › drawer fits viewport (375x667) (2.0s)
+  ✓  39 [chromium] › e2e/responsive/mobile-sidebar.spec.ts:78:7 › Mobile sidebar overlay drawer › 390x844 basic checks › drawer fits viewport (390x844) (2.1s)
+  ✓  40 [chromium] › e2e/responsive/mobile-sidebar.spec.ts:78:7 › Mobile sidebar overlay drawer › 430x932 basic checks › drawer fits viewport (430x932) (2.1s)
+  ✓  41 [chromium] › e2e/responsive/mobile-sidebar.spec.ts:101:9 › Mobile sidebar overlay drawer › desktop unchanged › 1024x768 › desktop sidebar visible, no mobile drawer/backdrop (1.8s)
+  ✓  42 [chromium] › e2e/responsive/mobile-sidebar.spec.ts:101:9 › Mobile sidebar overlay drawer › desktop unchanged › 1366x768 › desktop sidebar visible, no mobile drawer/backdrop (2.0s)
+  ✓  43 [chromium] › e2e/responsive/mobile-sidebar.spec.ts:101:9 › Mobile sidebar overlay drawer › desktop unchanged › 1440x900 › desktop sidebar visible, no mobile drawer/backdrop (2.0s)
+  ✓  44 [chromium] › e2e/responsive/viewport-matrix.spec.ts:15:7 › Responsive viewport matrix › 1920x1080 1920x1080 › RESP-001..009 core pages (6.7s)
+  ✓  45 [chromium] › e2e/responsive/viewport-matrix.spec.ts:15:7 › Responsive viewport matrix › 1440x900 1440x900 › RESP-001..009 core pages (6.9s)
+  ✓  46 [chromium] › e2e/responsive/viewport-matrix.spec.ts:15:7 › Responsive viewport matrix › 1366x768 1366x768 › RESP-001..009 core pages (6.1s)
+  ✓  47 [chromium] › e2e/responsive/viewport-matrix.spec.ts:15:7 › Responsive viewport matrix › 1280x800 1280x800 › RESP-001..009 core pages (6.6s)
+  ✓  48 [chromium] › e2e/responsive/viewport-matrix.spec.ts:15:7 › Responsive viewport matrix › 1024x768 1024x768 › RESP-001..009 core pages (6.9s)
+  ✓  49 [chromium] › e2e/responsive/viewport-matrix.spec.ts:15:7 › Responsive viewport matrix › 768x1024 768x1024 › RESP-001..009 core pages (21.8s)
+  ✓  50 [chromium] › e2e/responsive/viewport-matrix.spec.ts:15:7 › Responsive viewport matrix › 430x932 430x932 › RESP-001..009 core pages (21.9s)
+  ✓  51 [chromium] › e2e/responsive/viewport-matrix.spec.ts:15:7 › Responsive viewport matrix › 390x844 390x844 › RESP-001..009 core pages (22.1s)
+  ✓  52 [chromium] › e2e/responsive/viewport-matrix.spec.ts:15:7 › Responsive viewport matrix › 375x667 375x667 › RESP-001..009 core pages (21.6s)
+  ✓  53 [chromium] › e2e/smoke/communication.spec.ts:7:3 › SMOKE-005 Communication › CRUD kinds persist after reload and stats update (5.0s)
+  ✓  54 [chromium] › e2e/smoke/jobs.spec.ts:7:3 › SMOKE-002 Company → Application → Interview › seeded job flow appears on companies, applications, interviews, dashboard, calendar (6.0s)
+  ✓  55 [chromium] › e2e/smoke/jobs.spec.ts:35:3 › SMOKE-002 Company → Application → Interview › UI create company+application (5.0s)
+  ✓  56 [chromium] › e2e/smoke/mockup-forms.spec.ts:7:3 › SMOKE mockup fidelity forms › Add Code Change dialog opens and API-backed expanded create shows in list (3.5s)
+  ✓  57 [chromium] › e2e/smoke/mockup-forms.spec.ts:36:3 › SMOKE mockup fidelity forms › Add Journal dialog with reflection field (2.8s)
+  ✓  58 [chromium] › e2e/smoke/mockup-forms.spec.ts:51:3 › SMOKE mockup fidelity forms › Communication dialog tabs expose kind-specific fields (3.7s)
+  ✓  59 [chromium] › e2e/smoke/mockup-forms.spec.ts:75:3 › SMOKE mockup fidelity forms › Weak Point stepper dialog and expanded API create (3.3s)
+  ✓  60 [chromium] › e2e/smoke/mockup-forms.spec.ts:100:3 › SMOKE mockup fidelity forms › Dev Dashboard shows empty CTAs and populated aggregates (3.5s)
+  ✓  61 [chromium] › e2e/smoke/qa-modules-ui.spec.ts:45:5 › QA-UI My Schedule + Salary Intelligence › renders without overflow or runtime errors at every viewport (light) (15.3s)
+  ✓  62 [chromium] › e2e/smoke/qa-modules-ui.spec.ts:45:5 › QA-UI My Schedule + Salary Intelligence › renders without overflow or runtime errors at every viewport (dark) (14.9s)
+  ✓  63 [chromium] › e2e/smoke/qa-modules-ui.spec.ts:66:3 › QA-UI My Schedule + Salary Intelligence › calculator shows exact percentages and never NaN/Infinity (2.9s)
+  ✓  64 [chromium] › e2e/smoke/qa-modules-ui.spec.ts:101:3 › QA-UI My Schedule + Salary Intelligence › tabs on both pages are reachable and switchable by keyboard (3.9s)
+  ✓  65 [chromium] › e2e/smoke/qa-modules-ui.spec.ts:124:3 › QA-UI My Schedule + Salary Intelligence › hostile text in offers and tasks renders as text, never as markup (3.6s)
+  ✓  66 [chromium] › e2e/smoke/qa-modules-ui.spec.ts:155:3 › QA-UI My Schedule + Salary Intelligence › shows an error state instead of fake data when the API fails (8.0s)
+  ✓  67 [chromium] › e2e/smoke/release-final.spec.ts:28:3 › Resume PDF upload › valid, wrong type, empty, oversized, fake, corrupt and scanned PDFs (7.0s)
+  ✓  68 [chromium] › e2e/smoke/release-final.spec.ts:62:3 › Resume PDF upload › network interruption shows an error, and retry uploads exactly once (5.4s)
+  ✓  69 [chromium] › e2e/smoke/release-final.spec.ts:76:3 › Resume PDF upload › an expired session cannot upload and is sent to login (5.2s)
+  ✓  70 [chromium] › e2e/smoke/release-final.spec.ts:84:3 › Resume PDF upload › the server rejects fake and wrong-type files even without the browser checks (2.9s)
+  ✓  71 [chromium] › e2e/smoke/release-final.spec.ts:103:3 › My Schedule reminders and timezone › a reminder chosen in the task sheet is saved, using label-linked form controls (4.5s)
+  ✓  72 [chromium] › e2e/smoke/release-final.spec.ts:121:3 › My Schedule reminders and timezone › the header date follows the account timezone (3.6s)
+  ✓  73 [chromium] › e2e/smoke/release-final.spec.ts:139:3 › Salary Intelligence market filters and language coach › role chips drive the estimate through the URL, and list filters narrow the benchmarks (5.7s)
+  ✓  74 [chromium] › e2e/smoke/release-final.spec.ts:191:3 › Salary Intelligence market filters and language coach › grammar coaching, polished retry and comparison with the previous attempt (4.3s)
+  ✓  75 [chromium] › e2e/smoke/release-final.spec.ts:222:3 › Slow network, offline and duplicate submissions › double-clicking a slow submit sends one request (8.9s)
+  ✓  76 [chromium] › e2e/smoke/release-final.spec.ts:255:3 › Slow network, offline and duplicate submissions › offline submit shows a clear error and succeeds after reconnecting (4.1s)
+  ✓  77 [chromium] › e2e/smoke/release-final.spec.ts:270:3 › Slow network, offline and duplicate submissions › a request that times out can be retried from the error state (5.3s)
+  ✓  78 [chromium] › e2e/smoke/salary.spec.ts:16:3 › SMOKE-011 Salary Intelligence › sidebar route, profile, insufficient data, scenarios, practice feedback and mobile layout (4.9s)
+  ✓  79 [chromium] › e2e/smoke/salary.spec.ts:115:3 › SMOKE-011 Salary Intelligence › every tab fits without horizontal overflow from desktop to small phones (34.7s)
+  ✓  80 [chromium] › e2e/smoke/schedule.spec.ts:12:3 › SMOKE-010 My Schedule › sidebar route, timeline actions, missed recovery and routines (5.0s)
+  ✓  81 [chromium] › e2e/smoke/self-care-workflows.spec.ts:3:1 › manual meal portions persist, calculate totals and can be removed (5.4s)
+  ✓  82 [chromium] › e2e/smoke/self-care-workflows.spec.ts:27:1 › workout lifecycle survives a page reload and schedule opens its source (4.9s)
+  ✓  83 [chromium] › e2e/smoke/self-care.spec.ts:3:1 › self-care log, edit, library, goals, reminders and reports persist (8.8s)
+  ✓  84 [chromium] › e2e/smoke/self-care.spec.ts:49:1 › self-care dashboards fit desktop and phone viewports (1.6m)
+  ✓  85 [chromium] › e2e/smoke/settings.spec.ts:7:3 › SMOKE-006 Profile / Settings › profile fields and appearance prefs persist across reload (4.4s)
+  ✓  86 [chromium] › e2e/smoke/study.spec.ts:7:3 › SMOKE-003 Study flow › topic + daily log update study plan and dashboard KPIs (5.1s)
+  ✓  87 [chromium] › e2e/smoke/targets-tasks.spec.ts:7:3 › SMOKE-004 Tasks / Targets › create target + linked task, complete task, visible on UI/calendar (4.6s)
+  ✓  88 [chromium] › e2e/smoke/weak-code.spec.ts:7:3 › SMOKE-007 / SMOKE-008 Weak points + Code changes › weak point with progress/history (2.6s)
+  ✓  89 [chromium] › e2e/smoke/weak-code.spec.ts:26:3 › SMOKE-007 / SMOKE-008 Weak points + Code changes › microservice + code change with files persists (3.3s)
+  ✓  90 [chromium] › e2e/visual/fullstack-audit.spec.ts:32:7 › Visual regression — key pages › 1920x1080 › capture + no overflow (5.7s)
+  ✓  91 [chromium] › e2e/visual/fullstack-audit.spec.ts:32:7 › Visual regression — key pages › 1366x768 › capture + no overflow (5.9s)
+  ✓  92 [chromium] › e2e/visual/fullstack-audit.spec.ts:32:7 › Visual regression — key pages › 390x844 › capture + no overflow (4.4s)
+(node:23941) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  93 [chromium-auth] › e2e/smoke/auth.spec.ts:6:3 › SMOKE-001 Authentication › signup → logout → login → invalid login → forgot-password (5.7s)
+  ✓  94 [chromium-auth] › e2e/smoke/auth.spec.ts:50:3 › SMOKE-001 Authentication › API signup establishes browser session (2.6s)
+
+  94 passed (10.9m)

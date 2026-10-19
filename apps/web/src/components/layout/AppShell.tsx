@@ -2,7 +2,7 @@ import { lazy, Suspense, useEffect, useRef, useState, type RefObject } from 'rea
 import { Link, NavLink, Navigate, Outlet, useLocation, useNavigate } from 'react-router';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { format } from 'date-fns';
-import { Bell, CalendarDays, ChevronDown, ChevronRight, LogOut, Menu, Search, Settings, Terminal, X } from 'lucide-react';
+import { Heart, Bell, CalendarDays, ChevronDown, ChevronRight, LogOut, Menu, Search, Settings, Terminal, X } from 'lucide-react';
 import type { Notification } from '@progressstack/shared';
 import { api } from '@/lib/api';
 import { cn } from '@/lib/utils';
@@ -14,7 +14,7 @@ import { OfflineBanner } from '@/components/shared/QueryState';
 import { Button } from '@/components/ui/button';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/misc';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/overlay';
-import { NAV_DEV, NAV_MAIN, type NavItem } from './nav';
+import { NAV_CARE, NAV_DEV, NAV_MAIN, type NavItem } from './nav';
 
 const CommandMenu = lazy(() => import('./CommandMenu').then((m) => ({ default: m.CommandMenu })));
 
@@ -22,7 +22,7 @@ function NavEntry({ item, onNavigate, collapsed }: { item: NavItem; onNavigate?:
   return (
     <NavLink
       to={item.to}
-      end={item.to === '/'}
+      end={item.to === '/' || item.to === '/self-care'}
       onClick={onNavigate}
       title={collapsed ? item.label : undefined}
       className={({ isActive }) =>
@@ -55,6 +55,7 @@ function Sidebar({
   // Mobile drawer is always expanded; desktop respects the collapse preference.
   const collapsed = !mobile && preferences?.sidebarStyle === 'collapsed';
   const inDev = NAV_DEV.some((i) => pathname.startsWith(i.to));
+  const [careOpen, setCareOpen] = useState(pathname.startsWith('/self-care'));
   const [devOpen, setDevOpen] = useState(inDev);
   return (
     <aside
@@ -121,6 +122,10 @@ function Sidebar({
             ))}
           </div>
         )}
+        <button type="button" onClick={() => setCareOpen(!careOpen)} aria-expanded={careOpen} title="Self-Care" className="mt-3 flex w-full items-center gap-3 rounded-xl px-3 py-2 text-sm text-sidebar-foreground hover:bg-white/10">
+          <Heart className="size-[18px] shrink-0" />{!collapsed && <><span className="flex-1 text-left">Self-Care</span><ChevronDown className="size-4" /></>}
+        </button>
+        {careOpen && <div className={cn('space-y-1', !collapsed && 'ml-4 border-l border-white/10 pl-2')}>{NAV_CARE.map(item => <NavEntry key={item.to} item={item} onNavigate={onNavigate} collapsed={collapsed} />)}</div>}
       </nav>
       <div className={cn('shrink-0 pb-4', collapsed ? 'px-2' : 'px-3')}>
         {user && (
