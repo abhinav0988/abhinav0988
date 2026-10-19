@@ -1,21 +1,54 @@
+import { useState } from 'react';
 import type { CareModule } from '@progressstack/shared';
-// Display only the supplied illustration region. Source reference images remain unchanged.
-const illustrations = {
-  overview: { src: new URL('../../../../../progressDesign/Pastel Self-Care Wellness Dashboard.png', import.meta.url).href, box: '1080 55 570 115', width:1672,height:941 },
-  medicine: { src:new URL('../../../../../progressDesign/ProgressStack Medicine Tracker UI Wireframes.png',import.meta.url).href,box:'740 65 277 73' },
-  water: { src:new URL('../../../../../progressDesign/ProgressStack Water Tracking UI Suite.png',import.meta.url).href,box:'800 66 319 73' },
-  food: { src:new URL('../../../../../progressDesign/ProgressStack Food Tracker UI Mockup.png',import.meta.url).href,box:'740 68 277 65' },
-  fitness: { src:new URL('../../../../../progressDesign/Gym & Fitness Dashboard UI Wireframe.png',import.meta.url).href,box:'738 70 277 67' },
-  skincare: { src:new URL('../../../../../progressDesign/Skincare Tracker UI Dashboard Mockup.png',import.meta.url).href,box:'740 65 300 70' },
-  sleep: { src:new URL('../../../../../progressDesign/Sleep Tracker Dashboard Wireframe Collage.png',import.meta.url).href,box:'850 51 296 93' },
-  reading: { src:new URL('../../../../../progressDesign/Reading Tracker Dashboard Montage.png',import.meta.url).href,box:'800 52 344 68' },
-  study: { src:new URL('../../../../../progressDesign/Study Tracker Dashboard and Mobile App Mockup.png',import.meta.url).href,box:'840 50 350 75' },
-  health: { src:new URL('../../../../../progressDesign/ProgressStack Health Records Dashboard.png',import.meta.url).href,box:'870 50 332 70' },
-  appointments: { src:new URL('../../../../../progressDesign/Modern Appointments Dashboard UI.png',import.meta.url).href,box:'850 52 420 75' },
-  habits: { src:new URL('../../../../../progressDesign/Pastel Habits and Reminders Dashboard.png',import.meta.url).href,box:'820 52 390 70' },
-  reports: { src:new URL('../../../../../progressDesign/ProgressStack Health Analytics Dashboard.png',import.meta.url).href,box:'870 50 330 66' },
+
+const MODULES = [
+  'overview',
+  'medicine',
+  'water',
+  'food',
+  'fitness',
+  'skincare',
+  'sleep',
+  'reading',
+  'study',
+  'health',
+  'appointments',
+  'habits',
+  'reports',
+] as const;
+
+type ArtKey = (typeof MODULES)[number];
+
+const sources: Record<ArtKey, string> = {
+  overview: new URL('../../assets/illustrations/care/overview.svg', import.meta.url).href,
+  medicine: new URL('../../assets/illustrations/care/medicine.svg', import.meta.url).href,
+  water: new URL('../../assets/illustrations/care/water.svg', import.meta.url).href,
+  food: new URL('../../assets/illustrations/care/food.svg', import.meta.url).href,
+  fitness: new URL('../../assets/illustrations/care/fitness.svg', import.meta.url).href,
+  skincare: new URL('../../assets/illustrations/care/skincare.svg', import.meta.url).href,
+  sleep: new URL('../../assets/illustrations/care/sleep.svg', import.meta.url).href,
+  reading: new URL('../../assets/illustrations/care/reading.svg', import.meta.url).href,
+  study: new URL('../../assets/illustrations/care/study.svg', import.meta.url).href,
+  health: new URL('../../assets/illustrations/care/health.svg', import.meta.url).href,
+  appointments: new URL('../../assets/illustrations/care/appointments.svg', import.meta.url).href,
+  habits: new URL('../../assets/illustrations/care/habits.svg', import.meta.url).href,
+  reports: new URL('../../assets/illustrations/care/reports.svg', import.meta.url).href,
 };
-export function ReferenceArt({module}:{module:CareModule|'overview'|'reports'}) {
-  const art=illustrations[module];
-  return <svg className="care-reference-art" viewBox={art.box} preserveAspectRatio="xMidYMid slice" aria-hidden="true"><image href={art.src} width={'width' in art?art.width:1536} height={'height' in art?art.height:1024}/></svg>;
+
+/** Standalone module illustrations — no cropped mockup UI chrome. */
+export function ReferenceArt({ module }: { module: CareModule | 'overview' | 'reports' }) {
+  const [failed, setFailed] = useState(false);
+  const key: ArtKey = MODULES.includes(module as ArtKey) ? (module as ArtKey) : 'overview';
+  const src = failed ? sources.overview : sources[key];
+  return (
+    <img
+      className="care-reference-art"
+      src={src}
+      alt=""
+      aria-hidden="true"
+      width={480}
+      height={200}
+      onError={() => setFailed(true)}
+    />
+  );
 }

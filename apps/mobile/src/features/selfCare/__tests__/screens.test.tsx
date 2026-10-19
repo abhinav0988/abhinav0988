@@ -22,7 +22,7 @@ beforeEach(() => {
 });
 it('renders server totals and submits quick water logs to the shared API', async () => {
   await renderScreen(<CareDashboard />);
-  expect(await screen.findByText('750 ml')).toBeTruthy();
+  expect((await screen.findAllByText('750 ml')).length).toBeGreaterThan(0);
   await fireEvent.press(screen.getByText('+ 250 ml'));
   await waitFor(() => expect(post).toHaveBeenCalledWith('/self-care/records', expect.objectContaining({ operationId: expect.any(String), input: expect.objectContaining({ module: 'water', amount: 250, status: 'completed' }) })));
 });

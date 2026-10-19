@@ -1,24 +1,27 @@
-import { RecordedInsights } from './RecordedInsights';
 import { WorkflowDetail } from './WorkflowDetail';
 import { requestCareNotificationPermission } from './notifications';
 import { WorkflowFields } from './WorkflowFields';
-import { WaterInsights } from './WaterInsights';
+import { WaterModule } from './modules/WaterModule';
+import { MedicineModule } from './modules/MedicineModule';
+import { FoodModule } from './modules/FoodModule';
+import { PremiumModule } from './modules/PremiumModule';
+import { CareHeroBanner } from './ui/CarePrimitives';
 import { useState } from 'react';
 import { View } from 'react-native';
 import { Redirect, Stack as RouterStack, useLocalSearchParams, useRouter, type Href } from 'expo-router';
 import { useQuery } from '@tanstack/react-query';
-import { CARE, CARE_MODULES, CARE_STARTERS, careCsv, careStreak, careEntrySchema, careFields, careGoalSchema, careProgress, careRange, careReminderSchema, validateCareDetails, type CareEntry, type CareInput, type CareModule, type CareReminder, type CareSummary } from '@progressstack/shared';
+import { CARE, CARE_MODULES, CARE_STARTERS, careCsv, careEntrySchema, careFields, careProgress, careRange, careReminderSchema, validateCareDetails, type CareEntry, type CareInput, type CareModule, type CareReminder, type CareSummary } from '@progressstack/shared';
 import { api } from '@/core/api/client';
 import { useSession } from '@/core/auth/session';
 import { pickFile, fileForm, openStoredFile, shareTextFile, MAX_UPLOAD_BYTES } from '@/core/files';
 import { todayIn } from '@/core/format';
 import { Screen } from '@/ui/Screen';
-import { Badge, Button, Card, Icon, Row, SectionHeader, Segmented, Stack, Text, type IconName } from '@/ui/primitives';
+import { Badge, Button, Card, Icon, Row, Segmented, Stack, Text, type IconName } from '@/ui/primitives';
 import { DateField, SelectField, SwitchField, TextField, TimeField } from '@/ui/fields';
 import { BarChart, Ring } from '@/ui/charts';
 import { EmptyState, ErrorState, LoadingState } from '@/ui/states';
 import { confirm } from '@/ui/confirm';
-import { useCareEntries, useCareMutation, useCareReminders, useCareSummary } from './api';
+import { useCareMutation, useCareSummary } from './api';
 
 const ICONS: Record<CareModule, IconName> = { medicine: 'medical-outline', water: 'water-outline', food: 'restaurant-outline', fitness: 'barbell-outline', skincare: 'sparkles-outline', sleep: 'moon-outline', reading: 'book-outline', study: 'school-outline', health: 'heart-outline', appointments: 'calendar-outline', habits: 'leaf-outline' };
 const careToday = () => todayIn(useSession.getState().preferences?.timezone);
@@ -32,46 +35,115 @@ function Trend({ summary, module }: { summary: CareSummary; module: CareModule }
   const data = Array.from({ length: summary.days }, (_, i) => { const date = new Date(`${summary.from}T12:00:00Z`); date.setUTCDate(date.getUTCDate() + i); const key = date.toISOString().slice(0, 10); return { label: summary.days <= 7 ? key.slice(5) : '', value: summary.daily.find(d => d.module === module && d.date === key)?.total ?? 0, color: CARE[module].color }; });
   return <BarChart title={`${CARE[module].label} trend`} data={data} />;
 }
-function Goal({ module, target }: { module: CareModule; target: number }) {
-  const [value, setValue] = useState(String(target)); const mutation = useCareMutation(); const [error, setError] = useState('');
-  return <Card><SectionHeader title="Daily goal" /><Stack><TextField label={`Target (${CARE[module].unit})`} value={value} keyboardType="decimal-pad" onChangeText={setValue} />{error && <Text tone="danger">{error}</Text>}{mutation.isError && <ErrorState compact error={mutation.error} />}<Button title={mutation.isSuccess ? 'Goal saved' : 'Save Goal'} loading={mutation.isPending} onPress={async () => { const parsed = careGoalSchema.safeParse({ target: Number(value) }); if (!parsed.success) { setError(parsed.error.issues[0].message); return; } setError(''); try { await mutation.mutateAsync({ action: 'goal', module, target: parsed.data.target }); } catch { /* Error displayed above. */ } }} /></Stack></Card>;
-}
 export function CareDashboard() {
-  const { module: rawModule, view: initialView } = useLocalSearchParams<{ module?: string; view?: string }>(); const router = useRouter();
-  const module = CARE_MODULES.includes(rawModule as CareModule) ? rawModule as CareModule : undefined; const reports = rawModule === 'reports';
+  const { module: rawModule } = useLocalSearchParams<{ module?: string; view?: string }>();
+  const router = useRouter();
+  const module = CARE_MODULES.includes(rawModule as CareModule) ? (rawModule as CareModule) : undefined;
+  const reports = rawModule === 'reports';
+  if (module === 'study') return <Redirect href="/(app)/(tabs)/study" />;
+  if (rawModule && !module && !reports) {
+    return (
+      <Screen>
+        <EmptyState title="Tracker not found" actionLabel="Self-Care" onAction={() => router.replace('/self-care' as Href)} />
+      </Screen>
+    );
+  }
+  if (module === 'water') return <WaterModule />;
+  if (module === 'medicine') return <MedicineModule />;
+  if (module === 'food') return <FoodModule />;
+  if (module) return <PremiumModule module={module} />;
+  return <CareOverview reports={reports} />;
+}
+
+function CareOverview({ reports }: { reports: boolean }) {
+  const router = useRouter();
   const [customFrom, setCustomFrom] = useState('');
   const [exportError, setExportError] = useState('');
-  const [period, setPeriod] = useState(reports ? '30' : '1'); const [date, setDate] = useState(careToday()); const [view, setView] = useState(initialView === 'reminders' ? 'reminders' : module === 'appointments' ? 'upcoming' : 'today'); const [search, setSearch] = useState(''); const [page, setPage] = useState(1);
-  const recentRange = careRange(date, 30); const recent = useCareSummary(recentRange.from, recentRange.to);
-  const range = customFrom ? { from: customFrom, to: date } : careRange(date, view === 'history' && period === '1' ? 30 : Number(period)); const summary = useCareSummary(range.from, range.to); const records = useCareEntries({ module, kind: view === 'library' ? 'item' : 'log', ...(view === 'library' ? {} : view === 'upcoming' ? { from: date, to: new Date(Date.parse(date) + 90 * 86400000).toISOString().slice(0, 10), status: 'planned' } : range), q: search, page, limit: 25 }); const reminders = useCareReminders(module); const mutation = useCareMutation();
-  const add = (kind = 'log', m = module ?? 'water') => router.push(`/self-care/edit?module=${m}&kind=${kind}` as Href);
-  if (module === 'study') return <Redirect href="/(app)/(tabs)/study" />;
-  if (rawModule && !module && !reports) return <Screen><EmptyState title="Tracker not found" actionLabel="Self-Care" onAction={() => router.replace('/self-care' as Href)} /></Screen>;
-  return <Screen onRefresh={async () => { await Promise.all([summary.refetch(), records.refetch(), reminders.refetch()]); }} testID="self-care-screen"><RouterStack.Screen options={{ title: module ? CARE[module].label : reports ? 'Self-Care Reports' : 'Self-Care' }} />
-    <Card><Row>{module ? <CareIcon module={module} /> : <Icon name="heart-outline" size={30} />}<View style={{ flex: 1 }}><Text variant="heading">{module ? CARE[module].title : reports ? 'Reports & Analytics' : 'Take care of yourself'}</Text><Text variant="caption" tone="muted">{module ? CARE[module].subtitle : 'Small steps every day. Track your health, habits and learning.'}</Text></View></Row></Card>
-    <Segmented value={period} options={[{ value: '1', label: 'Today' }, { value: '7', label: 'Week' }, { value: '30', label: 'Month' }, { value: '365', label: 'Year' }]} onChange={v => { setPeriod(v); setCustomFrom(''); setPage(1); }} /><DateField label="Through date" value={date} onChange={v => { setDate(v); setCustomFrom(''); setPage(1); }} />
-    {reports && <DateField label="From date (custom range, up to 366 days)" value={customFrom || range.from} onChange={v => { setCustomFrom(v); setPage(1); }} />}
-    {summary.isPending ? <LoadingState /> : summary.isError ? <ErrorState error={summary.error} onRetry={() => summary.refetch()} /> : summary.data && <>
-      {reports && <Button title="Export Report" icon="share-outline" onPress={async () => { try { await shareTextFile(`self-care-${summary.data.from}-${summary.data.to}.csv`, careCsv(summary.data), 'text/csv'); } catch (e) { setExportError((e as Error).message); } }} />}{exportError && <Text tone="danger">{exportError}</Text>}
-      {!module ? <Stack>{CARE_MODULES.map(m => { const p = careProgress(summary.data, m); return <Card key={m} onPress={() => router.push(`/self-care/${m}` as Href)} accessibilityLabel={`Open ${CARE[m].label}`}><Row><CareIcon module={m} /><View style={{ flex: 1 }}><Text weight="700">{CARE[m].label}</Text><Text variant="caption" tone="muted">{fmt(p.total)} / {fmt(p.target * summary.data.days)} {CARE[m].unit}</Text></View><Ring percent={p.percent} size={54} stroke={5} label={`${p.percent}%`} /></Row>{reports && <Trend summary={summary.data} module={m} />}</Card>; })}{!reports && <Button title="Reports & Analytics" icon="stats-chart-outline" variant="secondary" onPress={() => router.push('/self-care/reports' as Href)} />}</Stack> : <><Card><View style={{ alignItems: 'center', padding: 10 }}><Ring percent={careProgress(summary.data, module).percent} size={170} color={CARE[module].color} label={`${fmt(careProgress(summary.data, module).total)} ${CARE[module].unit}`} sublabel={`of ${fmt(careProgress(summary.data, module).target * summary.data.days)} ${CARE[module].unit}`} /></View><Row style={{ justifyContent: 'space-around' }}><Text variant="small">{careProgress(summary.data, module).completed} completed</Text><Text variant="small">{careProgress(summary.data, module).planned} planned</Text></Row></Card>
-        {module === 'water' && <Row wrap>{[100, 250, 500, 750].map(amount => <Button key={amount} small title={`+ ${amount} ml`} variant="secondary" disabled={mutation.isPending} style={{ flex: 1 }} onPress={() => mutation.mutate({ action: 'save', data: { ...base('water'), title: 'Water', amount } })} />)}</Row>}
-        <Button title={module === 'appointments' ? 'Book Appointment' : 'Add Activity'} icon="add" onPress={() => add()} />
-        <RecordedInsights module={module} summary={summary.data} />
-        <Segmented value={view} options={[{ value: module === 'appointments' ? 'upcoming' : 'today', label: module === 'appointments' ? 'Upcoming' : 'Plan' }, { value: 'history', label: 'History' }, { value: 'library', label: 'Library' }, { value: 'reminders', label: 'Remind' }]} onChange={v => { setView(v); setPage(1); }} />
-        {view === 'reminders' ? <><Button title="Add Reminder" variant="secondary" onPress={() => router.push(`/self-care/reminder?module=${module}` as Href)} />{reminders.isPending ? <LoadingState /> : reminders.isError ? <ErrorState error={reminders.error} /> : !reminders.data.items.length ? <EmptyState compact title="No reminders yet" body="Create a reminder for your in-app inbox." /> : reminders.data.items.map(r => <Card key={r.id}><Stack><SwitchField label={r.title} hint={`${r.repeat} · ${r.time} · ${r.timezone}`} value={r.enabled} onChange={enabled => { if (!mutation.isPending) mutation.mutate({ action: 'reminder', id: r.id, data: { enabled } }); }} /><Button title="Edit reminder" variant="ghost" onPress={() => router.push(`/self-care/reminder?module=${module}&id=${r.id}` as Href)} /></Stack></Card>)}</> : <>
-          <TextField label="Search" value={search} onChangeText={s => { setSearch(s); setPage(1); }} placeholder="Search your records…" />{view === 'library' && <Button title={`Add ${CARE[module].item}`} variant="secondary" onPress={() => add('item')} />}
-          {records.isPending ? <LoadingState /> : records.isError ? <ErrorState error={records.error} onRetry={() => records.refetch()} /> : !records.data.items.length ? <EmptyState title="Your next small step starts here" body="Add a record to begin tracking your progress." actionLabel="Add record" onAction={() => add(view === 'library' ? 'item' : 'log')} /> : records.data.items.map(entry => <Card key={entry.id}><Stack><Row><CareIcon module={entry.module} /><View style={{ flex: 1 }}><Text weight="700">{entry.title}</Text><Text variant="caption" tone="muted">{entry.date} · {entry.time} · {fmt(entry.amount)} {CARE[entry.module].unit}</Text></View><Badge label={entry.status} tone={entry.status === 'completed' || entry.status === 'active' ? 'success' : 'neutral'} /></Row><Row><Button small title="Details" variant="ghost" style={{ flex: 1 }} onPress={() => router.push(`/self-care/detail?id=${entry.id}` as Href)} />{entry.kind === 'item' ? <Button small title="Log" style={{ flex: 1 }} onPress={() => router.push(`/self-care/edit?module=${module}&parentId=${entry.id}` as Href)} /> : <Button small title={entry.status === 'completed' ? 'Undo' : 'Mark Done'} variant="secondary" style={{ flex: 1 }} disabled={mutation.isPending} onPress={() => mutation.mutate({ action: 'save', id: entry.id, data: { status: entry.status === 'completed' ? 'planned' : 'completed' } })} />}</Row></Stack></Card>)}
-          {records.data && records.data.total > 25 && <Row><Button small title="Previous" disabled={page === 1} onPress={() => setPage(page - 1)} /><Text variant="caption">{page} / {Math.ceil(records.data.total / 25)}</Text><Button small title="Next" disabled={page * 25 >= records.data.total} onPress={() => setPage(page + 1)} /></Row>}
-        </>}
-        <Card><SectionHeader title="Activity trend" /><Trend module={module} summary={summary.data} /></Card>
-        {module === 'water' && <WaterInsights from={range.from} to={range.to} />}
-        {module === 'food' && <Card><SectionHeader title="Nutrition summary" /><Row wrap>{Object.entries(summary.data.nutrition).map(([key, value]) => <View key={key} style={{ width: '45%', padding: 8 }}><Text weight="700">{fmt(value)} g</Text><Text variant="caption" tone="muted">{key}</Text></View>)}</Row></Card>}
-        {['reading', 'fitness'].includes(module) && <Card><SectionHeader title="Timed session" /><Text variant="caption" tone="muted">Plan a session, then start its timer from Details. Timer state is saved to your account.</Text><Button title="Plan timed session" disabled={mutation.isPending} onPress={async () => { try { const saved = await mutation.mutateAsync({ action: 'save', data: { ...base(module), title: module === 'reading' ? 'Reading session' : 'Workout session', amount: 0, status: 'planned' } }) as CareEntry; router.push(`/self-care/detail?id=${encodeURIComponent(saved.id)}` as Href); } catch { /* Display mutation error. */ } }} /></Card>}
-        {recent.data && <Card><SectionHeader title="Consistency" /><Text>{careStreak(recent.data, module).current} day streak</Text><Text variant="caption" tone="muted">{careStreak(recent.data, module).activeDays} active days · Longest streak {careStreak(recent.data, module).longest} days in this 30-day window</Text></Card>}
-        <Goal key={`${module}-${careProgress(summary.data, module).target}`} module={module} target={careProgress(summary.data, module).target} />
-      </>}
-    </>}{mutation.isError && <ErrorState compact error={mutation.error} />}
-  </Screen>;
+  const [period, setPeriod] = useState(reports ? '30' : '1');
+  const [date, setDate] = useState(careToday());
+  const range = customFrom ? { from: customFrom, to: date } : careRange(date, Number(period));
+  const summary = useCareSummary(range.from, range.to);
+  const mutation = useCareMutation();
+  return (
+    <Screen onRefresh={async () => { await summary.refetch(); }} testID="self-care-screen">
+      <RouterStack.Screen options={{ title: reports ? 'Self-Care Reports' : 'Self-Care' }} />
+      <CareHeroBanner
+        module={reports ? 'reports' : 'overview'}
+        title={reports ? 'Reports & Analytics' : 'Take care of yourself'}
+        subtitle={reports ? 'Category trends from your recorded activity.' : 'Small steps every day. Track your health, habits and learning.'}
+      />
+      <Segmented
+        value={period}
+        options={[
+          { value: '1', label: 'Today' },
+          { value: '7', label: 'Week' },
+          { value: '30', label: 'Month' },
+          { value: '365', label: 'Year' },
+        ]}
+        onChange={(v) => {
+          setPeriod(v);
+          setCustomFrom('');
+        }}
+      />
+      <DateField
+        label="Through date"
+        value={date}
+        onChange={(v) => {
+          setDate(v);
+          setCustomFrom('');
+        }}
+      />
+      {reports ? (
+        <DateField label="From date (custom range, up to 366 days)" value={customFrom || range.from} onChange={(v) => { setCustomFrom(v); }} />
+      ) : null}
+      {summary.isPending ? (
+        <LoadingState />
+      ) : summary.isError ? (
+        <ErrorState error={summary.error} onRetry={() => summary.refetch()} />
+      ) : summary.data ? (
+        <>
+          {reports ? (
+            <Button
+              title="Export Report"
+              icon="share-outline"
+              onPress={async () => {
+                try {
+                  await shareTextFile(`self-care-${summary.data.from}-${summary.data.to}.csv`, careCsv(summary.data), 'text/csv');
+                } catch (e) {
+                  setExportError((e as Error).message);
+                }
+              }}
+            />
+          ) : null}
+          {exportError ? <Text tone="danger">{exportError}</Text> : null}
+          <Stack>
+            {CARE_MODULES.map((m) => {
+              const p = careProgress(summary.data, m);
+              return (
+                <Card key={m} onPress={() => router.push(`/self-care/${m}` as Href)} accessibilityLabel={`Open ${CARE[m].label}`}>
+                  <Row>
+                    <CareIcon module={m} />
+                    <View style={{ flex: 1 }}>
+                      <Text weight="700">{CARE[m].label}</Text>
+                      <Text variant="caption" tone="muted">
+                        {fmt(p.total)} / {fmt(p.target * summary.data.days)} {CARE[m].unit}
+                      </Text>
+                    </View>
+                    <Ring percent={p.percent} size={54} stroke={5} label={`${p.percent}%`} />
+                  </Row>
+                  {reports ? <Trend summary={summary.data} module={m} /> : null}
+                </Card>
+              );
+            })}
+            {!reports ? (
+              <Button title="Reports & Analytics" icon="stats-chart-outline" variant="secondary" onPress={() => router.push('/self-care/reports' as Href)} />
+            ) : null}
+          </Stack>
+        </>
+      ) : null}
+      {mutation.isError ? <ErrorState compact error={mutation.error} /> : null}
+    </Screen>
+  );
 }
 
 function EditForm({ initial, id }: { initial: CareInput; id?: string }) {
