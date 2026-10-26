@@ -4,35 +4,35 @@
  */
 
 export const ACCENTS = {
-  blue: { primary: '#2563EB', soft: '#EFF4FF', darkSoft: '#13235A' },
-  violet: { primary: '#7C3AED', soft: '#F3EDFF', darkSoft: '#25174F' },
-  pink: { primary: '#DB2777', soft: '#FDF0F6', darkSoft: '#3A1630' },
-  orange: { primary: '#EA580C', soft: '#FFF4EC', darkSoft: '#3A2010' },
-  green: { primary: '#16A34A', soft: '#EEFBF2', darkSoft: '#0F2E1C' },
+  blue: { primary: '#345CFF', soft: '#EEF0FF', darkSoft: '#13235A' },
+  violet: { primary: '#8137F5', soft: '#F3EDFF', darkSoft: '#25174F' },
+  pink: { primary: '#F43F5E', soft: '#FFF1F3', darkSoft: '#3A1630' },
+  orange: { primary: '#F59E0B', soft: '#FFF7E8', darkSoft: '#3A2010' },
+  green: { primary: '#10B981', soft: '#E8F8F1', darkSoft: '#0F2E1C' },
   teal: { primary: '#0D9488', soft: '#ECFBF9', darkSoft: '#0C2E2C' },
 } as const;
 export type AccentName = keyof typeof ACCENTS;
 export const DEFAULT_ACCENT: AccentName = 'violet';
 
 const light = {
-  background: '#F7F8FF',
+  background: '#F7F9FF',
   card: '#FFFFFF',
   elevated: '#FFFFFF',
-  text: '#101828',
-  textMuted: '#667085',
-  textFaint: '#8A94A6',
-  border: '#E6EAF2',
-  input: '#DFE4EE',
-  muted: '#F1F4F9',
-  success: '#16A34A',
-  successSoft: '#E8F8EE',
-  warning: '#B45309',
-  warningSoft: '#FEF4E2',
-  danger: '#DC2626',
-  dangerSoft: '#FDECEC',
-  info: '#0369A1',
-  infoSoft: '#E6F4FB',
-  overlay: 'rgba(15, 23, 42, 0.45)',
+  text: '#11183F',
+  textMuted: '#6674A6',
+  textFaint: '#8A94B8',
+  border: '#D8DEF5',
+  input: '#D8DEF5',
+  muted: '#EEF0FF',
+  success: '#10B981',
+  successSoft: '#E8F8F1',
+  warning: '#F59E0B',
+  warningSoft: '#FFF7E8',
+  danger: '#F43F5E',
+  dangerSoft: '#FFF1F3',
+  info: '#345CFF',
+  infoSoft: '#EEF0FF',
+  overlay: 'rgba(16, 23, 68, 0.45)',
   onPrimary: '#FFFFFF',
 };
 
@@ -62,7 +62,7 @@ export type Palette = typeof light & { primary: string; primarySoft: string; pri
 
 // Text accents are separate from filled controls so every saved accent stays legible.
 const accentText = {
-  light: { blue: '#1D4ED8', violet: '#6D28D9', pink: '#BE185D', orange: '#C2410C', green: '#15803D', teal: '#0F766E' },
+  light: { blue: '#345CFF', violet: '#8137F5', pink: '#E11D48', orange: '#D97706', green: '#059669', teal: '#0F766E' },
   dark: { blue: '#93C5FD', violet: '#C4B5FD', pink: '#F9A8D4', orange: '#FDBA74', green: '#86EFAC', teal: '#5EEAD4' },
 } as const;
 
@@ -109,7 +109,7 @@ export const typeScale = {
   body: 15,
   bodyLg: 16,
   title: 18,
-  heading: 22,
+  heading: 24,
   display: 28,
 } as const;
 

@@ -1,27 +1,63 @@
 import { loginSchema } from '@progressstack/shared';
-import { Link } from 'expo-router';
+import { Link, useRouter } from 'expo-router';
+import { useState } from 'react';
+import { Pressable, View } from 'react-native';
 import { useSession } from '@/core/auth/session';
-import { AuthLayout, FormError } from '@/features/auth/AuthLayout';
+import {
+  FormError,
+  GradientButton,
+  PasswordInput,
+  PremiumAuthLayout,
+  PremiumTextInput,
+  premium,
+} from '@/features/auth/premium';
 import { useAuthForm } from '@/features/auth/useAuthForm';
-import { PasswordField, TextField } from '@/ui/fields';
-import { Button, Row, Stack, Text } from '@/ui/primitives';
+import { Text } from '@/ui/primitives';
+import Ionicons from '@expo/vector-icons/Ionicons';
 
 export default function Login() {
+  const router = useRouter();
   const login = useSession((s) => s.login);
   const notice = useSession((s) => s.notice);
   const f = useAuthForm(loginSchema, { email: '', password: '', remember: true });
+  const [showPw, setShowPw] = useState(false);
+  const remember = Boolean(f.values.remember);
+
   return (
-    <AuthLayout title="Welcome back" subtitle="Sign in to continue your progress." testID="login-screen">
-      <Stack>
+    <PremiumAuthLayout
+      title="Welcome Back!"
+      subtitle="Sign in to continue your progress."
+      art="workspace"
+      artHeight={130}
+      showBack
+      onBack={() => (router.canGoBack() ? router.back() : router.replace('/'))}
+      footer={
+        <View style={{ alignItems: 'center', gap: 8, paddingTop: 4 }}>
+          <Text variant="small" style={{ color: premium.muted }}>
+            Don&apos;t have an account?{' '}
+            <Link href="/signup">
+              <Text variant="small" weight="700" style={{ color: premium.purple }}>
+                Create Account
+              </Text>
+            </Link>
+          </Text>
+          <Text variant="caption" style={{ color: premium.muted, textAlign: 'center', opacity: 0.85 }}>
+            Social sign-in is available on the website. Mobile uses email and password.
+          </Text>
+        </View>
+      }
+    >
+      <View testID="login-screen" style={{ gap: 14 }}>
         {notice ? (
-          <Text variant="small" tone="warning" center accessibilityRole="alert">
+          <Text variant="small" style={{ color: '#B45309', textAlign: 'center' }} accessibilityRole="alert">
             {notice}
           </Text>
         ) : null}
         <FormError message={f.formError} />
-        <TextField
+        <PremiumTextInput
           testID="login-email"
-          label="Email"
+          label="Email address"
+          leftIcon="mail-outline"
           value={String(f.values.email)}
           onChangeText={f.set('email')}
           error={f.errors.email}
@@ -29,28 +65,41 @@ export default function Login() {
           autoCapitalize="none"
           autoComplete="email"
           textContentType="emailAddress"
+          placeholder="you@example.com"
         />
-        <PasswordField testID="login-password" label="Password" value={String(f.values.password)} onChangeText={f.set('password')} error={f.errors.password} autoComplete="current-password" />
-        <Link href="/forgot-password" style={{ alignSelf: 'flex-end' }}>
-          <Text variant="small" tone="primary" weight="600">
-            Forgot password?
-          </Text>
-        </Link>
-        <Button testID="login-submit" title="Sign in" loading={f.busy} onPress={() => f.submit((d) => login(d))} />
-        <Row style={{ justifyContent: 'center' }}>
-          <Text variant="small" tone="muted">
-            New here?
-          </Text>
-          <Link href="/signup">
-            <Text variant="small" tone="primary" weight="600">
-              Create an account
+        <PasswordInput
+          testID="login-password"
+          label="Password"
+          value={String(f.values.password)}
+          onChangeText={f.set('password')}
+          error={f.errors.password}
+          visible={showPw}
+          onToggleVisible={() => setShowPw((v) => !v)}
+          autoComplete="current-password"
+          placeholder="Enter your password"
+        />
+        <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+          <Pressable
+            accessibilityRole="checkbox"
+            accessibilityState={{ checked: remember }}
+            accessibilityLabel="Remember me"
+            onPress={() => f.set('remember')(!remember)}
+            style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}
+            hitSlop={6}
+          >
+            <Ionicons name={remember ? 'checkbox' : 'square-outline'} size={22} color={remember ? premium.purple : premium.muted} />
+            <Text variant="small" style={{ color: premium.text }}>
+              Remember me
+            </Text>
+          </Pressable>
+          <Link href="/forgot-password">
+            <Text variant="small" weight="600" style={{ color: premium.purple }}>
+              Forgot password?
             </Text>
           </Link>
-        </Row>
-        <Text variant="caption" tone="faint" center>
-          Google and GitHub sign-in are available on the website; mobile uses email and password.
-        </Text>
-      </Stack>
-    </AuthLayout>
+        </View>
+        <GradientButton testID="login-submit" label="Sign In →" loading={f.busy} onPress={() => f.submit((d) => login(d))} />
+      </View>
+    </PremiumAuthLayout>
   );
 }

@@ -3,6 +3,7 @@ import type { ComponentProps, ReactNode } from 'react';
 import {
   ActivityIndicator,
   Pressable,
+  StyleSheet,
   Text as RNText,
   View,
   type PressableProps,
@@ -11,8 +12,10 @@ import {
   type TextStyle,
   type ViewStyle,
 } from 'react-native';
+import { PREMIUM } from '@/theme/premium';
 import { useTheme } from '@/theme/ThemeProvider';
 import { radius, space, TOUCH, typeScale } from '@/theme/tokens';
+import { Gradient } from '@/ui/Gradient';
 
 export type IconName = ComponentProps<typeof Ionicons>['name'];
 
@@ -55,8 +58,19 @@ export function Icon({ name, size = 20, color, style }: { name: IconName; size?:
 }
 
 export function Card({ children, style, onPress, accessibilityLabel, testID }: { children: ReactNode; style?: StyleProp<ViewStyle>; onPress?: () => void; accessibilityLabel?: string; testID?: string }) {
-  const { colors } = useTheme();
-  const base: ViewStyle = { backgroundColor: colors.card, borderRadius: radius.lg, borderWidth: 1, borderColor: colors.border, padding: space.lg, shadowColor: colors.text, shadowOpacity: 0.045, shadowRadius: 10, shadowOffset: { width: 0, height: 3 }, elevation: 1 };
+  const { colors, scheme } = useTheme();
+  const base: ViewStyle = {
+    backgroundColor: colors.card,
+    borderRadius: radius.xl,
+    borderWidth: 1,
+    borderColor: colors.border,
+    padding: space.lg,
+    shadowColor: scheme === 'dark' ? '#000' : PREMIUM.navy,
+    shadowOpacity: scheme === 'dark' ? 0.25 : 0.06,
+    shadowRadius: 14,
+    shadowOffset: { width: 0, height: 6 },
+    elevation: 2,
+  };
   if (!onPress) return <View testID={testID} style={[base, style]}>{children}</View>;
   return (
     <Pressable
@@ -64,7 +78,7 @@ export function Card({ children, style, onPress, accessibilityLabel, testID }: {
       onPress={onPress}
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel}
-      style={({ pressed }) => [base, pressed && { opacity: 0.85, transform: [{ scale: 0.99 }] }, style]}
+      style={({ pressed }) => [base, pressed && { opacity: 0.9, transform: [{ scale: 0.985 }] }, style]}
     >
       {children}
     </Pressable>
@@ -94,11 +108,25 @@ export function Button({ title, variant = 'primary', icon, loading, small, disab
   const { colors } = useTheme();
   const palette = {
     primary: { bg: colors.primary, fg: colors.onPrimary, border: colors.primary },
-    secondary: { bg: colors.primarySoft, fg: colors.primaryText, border: colors.primarySoft },
+    secondary: { bg: colors.card, fg: colors.primaryText, border: colors.border },
     ghost: { bg: 'transparent', fg: colors.text, border: colors.border },
     danger: { bg: colors.danger, fg: '#FFFFFF', border: colors.danger },
   }[variant];
   const isDisabled = disabled || loading;
+  const shell: ViewStyle = {
+    minHeight: small ? 40 : 54,
+    paddingHorizontal: small ? space.md : space.lg,
+    paddingVertical: small ? space.sm : 14,
+    borderRadius: 14,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: space.sm,
+    overflow: 'hidden',
+    backgroundColor: variant === 'primary' ? 'transparent' : palette.bg,
+    borderWidth: variant === 'primary' ? 0 : 1.5,
+    borderColor: palette.border,
+  };
   return (
     <Pressable
       accessibilityRole="button"
@@ -106,26 +134,17 @@ export function Button({ title, variant = 'primary', icon, loading, small, disab
       accessibilityState={{ disabled: !!isDisabled, busy: !!loading }}
       disabled={isDisabled}
       style={({ pressed }) => [
-        {
-          minHeight: TOUCH,
-          paddingHorizontal: small ? space.md : space.lg,
-          paddingVertical: space.sm,
-          borderRadius: radius.md,
-          backgroundColor: palette.bg,
-          borderWidth: 1,
-          borderColor: palette.border,
-          flexDirection: 'row',
-          alignItems: 'center',
-          justifyContent: 'center',
-          gap: space.sm,
-          opacity: isDisabled ? 0.55 : pressed ? 0.85 : 1,
-        },
+        shell,
+        { opacity: isDisabled ? 0.55 : pressed ? 0.9 : 1, transform: [{ scale: pressed && !isDisabled ? 0.98 : 1 }] },
         style,
       ]}
       {...rest}
     >
+      {variant === 'primary' ? (
+        <Gradient colors={PREMIUM.gradient} start={{ x: 0, y: 0.5 }} end={{ x: 1, y: 0.5 }} style={StyleSheet.absoluteFill} />
+      ) : null}
       {loading ? <ActivityIndicator color={palette.fg} /> : icon ? <Ionicons name={icon} size={small ? 16 : 18} color={palette.fg} /> : null}
-      <Text weight="600" variant={small ? 'small' : 'body'} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75} style={{ color: palette.fg, flexShrink: 1 }}>
+      <Text weight="700" variant={small ? 'small' : 'body'} numberOfLines={1} style={{ color: palette.fg }}>
         {title}
       </Text>
     </Pressable>
@@ -158,20 +177,25 @@ export function Chip({ label, selected, onPress, color, testID }: { label: strin
       disabled={!onPress}
       accessibilityRole={onPress ? 'button' : 'text'}
       accessibilityState={{ selected: !!selected }}
-      style={({ pressed }) => ({
-        minHeight: TOUCH,
-        paddingHorizontal: space.md,
-        borderRadius: radius.md,
-        justifyContent: 'center',
-        backgroundColor: selected ? colors.primary : colors.card,
-        borderWidth: 1,
-        borderColor: selected ? colors.primary : colors.border,
-        opacity: pressed ? 0.8 : 1,
-      })}
+      style={({ pressed }) => ({ opacity: pressed ? 0.85 : 1, alignSelf: 'flex-start' })}
     >
-      <Text variant="small" weight="600" style={{ color: fg }}>
-        {label}
-      </Text>
+      <View
+        style={{
+          minHeight: TOUCH,
+          paddingHorizontal: 16,
+          paddingVertical: 12,
+          borderRadius: 14,
+          justifyContent: 'center',
+          alignItems: 'center',
+          backgroundColor: selected ? colors.primary : colors.card,
+          borderWidth: selected ? 0 : 1.5,
+          borderColor: colors.border,
+        }}
+      >
+        <Text variant="small" weight={selected ? '700' : '600'} style={{ color: fg }}>
+          {label}
+        </Text>
+      </View>
     </Pressable>
   );
 }
@@ -242,19 +266,24 @@ export function SectionHeader({ title, action, onAction }: { title: string; acti
 /** Place directly inside a wrapping row. `alignSelf: 'stretch'` matters: under `Row`'s centred alignment Yoga inflates the card height on Android. */
 export function StatCard({ label, value, hint, icon, color, onPress, testID }: { label: string; value: string | number; hint?: string; icon?: IconName; color?: string; onPress?: () => void; testID?: string }) {
   const { colors } = useTheme();
+  const accent = color ?? colors.primary;
   return (
-    <Card testID={testID} style={{ flex: 1, minWidth: 140, alignSelf: 'stretch', padding: space.md }} onPress={onPress} accessibilityLabel={`${label}: ${value}`}>
-      <Row gap={6}>
-        {icon ? <Icon name={icon} size={16} color={color ?? colors.primary} /> : null}
-        <Text variant="caption" tone="muted" style={{ flex: 1 }}>
+    <Card testID={testID} style={{ flex: 1, minWidth: 140, alignSelf: 'stretch', padding: space.md, gap: 6 }} onPress={onPress} accessibilityLabel={`${label}: ${value}`}>
+      <Row gap={8}>
+        {icon ? (
+          <View style={{ width: 34, height: 34, borderRadius: 10, backgroundColor: `${accent}18`, alignItems: 'center', justifyContent: 'center' }}>
+            <Icon name={icon} size={18} color={accent} />
+          </View>
+        ) : null}
+        <Text variant="caption" tone="muted" style={{ flex: 1 }} numberOfLines={2}>
           {label}
         </Text>
       </Row>
-      <Text variant="heading" style={{ marginTop: 4 }}>
+      <Text weight="800" style={{ fontSize: 24, letterSpacing: -0.4, color: colors.text }}>
         {value}
       </Text>
       {hint ? (
-        <Text variant="caption" tone="muted">
+        <Text variant="caption" tone="muted" numberOfLines={1}>
           {hint}
         </Text>
       ) : null}
@@ -281,11 +310,12 @@ export function Fab({ onPress, label, icon = 'add', testID }: { onPress: () => v
         alignItems: 'center',
         justifyContent: 'center',
         elevation: 6,
-        shadowColor: '#000',
-        shadowOpacity: 0.2,
-        shadowRadius: 8,
+        shadowColor: PREMIUM.navy,
+        shadowOpacity: 0.22,
+        shadowRadius: 10,
         shadowOffset: { width: 0, height: 4 },
-        opacity: pressed ? 0.85 : 1,
+        opacity: pressed ? 0.9 : 1,
+        transform: [{ scale: pressed ? 0.96 : 1 }],
       })}
     >
       <Ionicons name={icon} size={28} color={colors.onPrimary} />

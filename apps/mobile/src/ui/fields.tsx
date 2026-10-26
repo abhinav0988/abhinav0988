@@ -31,10 +31,10 @@ function FieldShell({ label, error, hint, required, children }: { label: string;
 function useInputStyle(error?: string, multiline?: boolean) {
   const { colors, fontScale } = useTheme();
   return {
-    minHeight: multiline ? 110 : TOUCH,
-    borderWidth: 1,
-    borderColor: error ? colors.danger : colors.input,
-    borderRadius: radius.md,
+    minHeight: multiline ? 110 : 52,
+    borderWidth: 1.5,
+    borderColor: error ? colors.danger : colors.border,
+    borderRadius: 14,
     paddingHorizontal: space.md,
     paddingVertical: multiline ? space.md : 0,
     backgroundColor: colors.card,

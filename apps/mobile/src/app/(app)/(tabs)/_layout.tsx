@@ -1,6 +1,7 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Tabs } from 'expo-router/js-tabs';
 import type { ComponentProps } from 'react';
+import { premium } from '@/features/auth/premium';
 import { useTheme } from '@/theme/ThemeProvider';
 
 type IconName = ComponentProps<typeof Ionicons>['name'];
@@ -14,16 +15,23 @@ const TABS: { name: string; title: string; icon: IconName; active: IconName }[] 
 ];
 
 export default function TabsLayout() {
-  const { colors } = useTheme();
+  const { colors, scheme } = useTheme();
+  const active = scheme === 'dark' ? colors.primary : premium.purple;
+  const inactive = scheme === 'dark' ? colors.textMuted : premium.muted;
   return (
     <Tabs
       screenOptions={{
         headerShown: false,
-        tabBarActiveTintColor: colors.primary,
-        tabBarInactiveTintColor: colors.textMuted,
-        tabBarStyle: { backgroundColor: colors.card, borderTopColor: colors.border },
-        tabBarLabelStyle: { fontSize: 11, fontWeight: '600' },
-        sceneStyle: { backgroundColor: colors.background },
+        tabBarActiveTintColor: active,
+        tabBarInactiveTintColor: inactive,
+        tabBarStyle: {
+          backgroundColor: colors.card,
+          borderTopColor: scheme === 'dark' ? colors.border : premium.border,
+          paddingTop: 4,
+          height: 62,
+        },
+        tabBarLabelStyle: { fontSize: 11, fontWeight: '600', marginBottom: 4 },
+        sceneStyle: { backgroundColor: scheme === 'dark' ? colors.background : premium.background },
       }}
     >
       {TABS.map((t) => (

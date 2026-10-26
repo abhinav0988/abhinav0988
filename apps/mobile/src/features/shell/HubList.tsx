@@ -1,7 +1,7 @@
 import { useRouter, type Href } from 'expo-router';
 import { Pressable, View } from 'react-native';
 import { useTheme } from '@/theme/ThemeProvider';
-import { radius, space } from '@/theme/tokens';
+import { space } from '@/theme/tokens';
 import { Card, Icon, Text, type IconName } from '@/ui/primitives';
 
 export interface HubLink {
@@ -44,8 +44,8 @@ export function HubList({ title, links }: { title?: string; links: HubLink[] }) 
               backgroundColor: pressed ? colors.muted : 'transparent',
             })}
           >
-            <View style={{ width: 36, height: 36, borderRadius: radius.md, backgroundColor: colors.primarySoft, alignItems: 'center', justifyContent: 'center' }}>
-              <Icon name={l.icon} size={19} color={colors.primary} />
+            <View style={{ width: 40, height: 40, borderRadius: 12, backgroundColor: colors.primarySoft, alignItems: 'center', justifyContent: 'center' }}>
+              <Icon name={l.icon} size={20} color={colors.primary} />
             </View>
             <View style={{ flex: 1 }}>
               <Text weight="600">{l.label}</Text>

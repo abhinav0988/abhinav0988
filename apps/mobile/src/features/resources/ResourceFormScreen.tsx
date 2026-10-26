@@ -103,10 +103,10 @@ function FormBody({ config, id, start, item, onSaved }: { config: ResourceConfig
       ) : null}
       <Row>
         <View style={{ flex: 1 }}>
-          <Button title="Cancel" variant="ghost" onPress={() => navigation.goBack()} />
+          <Button title="Cancel" variant="ghost" onPress={() => navigation.goBack()} style={{ alignSelf: 'stretch' }} />
         </View>
         <View style={{ flex: 1 }}>
-          <Button testID="form-save" title={id ? 'Save' : `Create ${config.singular.toLowerCase()}`} loading={save.isPending} onPress={submit} />
+          <Button testID="form-save" title={id ? 'Save' : `Create ${config.singular.toLowerCase()}`} loading={save.isPending} onPress={submit} style={{ alignSelf: 'stretch' }} />
         </View>
       </Row>
       {config.noDetail && id && config.canDelete !== false ? (

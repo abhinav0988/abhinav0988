@@ -61,20 +61,52 @@ export function EmptyState({
   const size = compact ? 48 : 64;
   const category = illustrationCategory ? artworkCategory(illustrationCategory) : icon.includes('business') ? 'companies' : icon.includes('book') ? 'study-plan' : icon.includes('calendar') ? 'calendar' : icon.includes('chat') ? 'communication' : icon.includes('flag') ? 'targets' : 'tasks';
   return (
-    <View style={{ alignItems: 'center', padding: compact ? space.md : space.xxl, gap: compact ? space.sm : space.md }}>
-      {!compact ? <View pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ width: 220, maxWidth: '100%', height: 92, opacity: scheme === 'dark' ? 0.65 : 1 }}><SvgXml xml={illustrationArtwork[category] ?? illustrationArtwork.tasks} width="100%" height="100%" /></View> : null}
-      <View style={{ width: size, height: size, borderRadius: compact ? 16 : 26, borderWidth: 1, borderColor: colors.border, transform: [{ rotate: '-6deg' }], backgroundColor: colors.primarySoft, alignItems: 'center', justifyContent: 'center' }}>
-        <Icon name={icon} size={compact ? 22 : 38} color={colors.primary} />
+    <View style={{ alignItems: 'center', padding: compact ? space.md : space.xl, gap: compact ? space.sm : space.md }}>
+      {!compact ? (
+        <View
+          pointerEvents="none"
+          accessibilityElementsHidden
+          importantForAccessibility="no-hide-descendants"
+          style={{
+            width: '100%',
+            maxWidth: 280,
+            height: 120,
+            borderRadius: radius.lg,
+            overflow: 'hidden',
+            backgroundColor: scheme === 'dark' ? colors.muted : colors.primarySoft,
+            opacity: scheme === 'dark' ? 0.75 : 1,
+          }}
+        >
+          <SvgXml xml={illustrationArtwork[category] ?? illustrationArtwork.tasks} width="100%" height="100%" />
+        </View>
+      ) : null}
+      <View
+        style={{
+          width: size,
+          height: size,
+          borderRadius: compact ? 14 : 20,
+          borderWidth: 1,
+          borderColor: colors.border,
+          backgroundColor: colors.primarySoft,
+          alignItems: 'center',
+          justifyContent: 'center',
+        }}
+      >
+        <Icon name={icon} size={compact ? 22 : 32} color={colors.primary} />
       </View>
-      <Text variant="title" center>
+      <Text weight="800" center style={{ fontSize: compact ? 16 : 20, color: colors.text }}>
         {title}
       </Text>
       {body ? (
-        <Text tone="muted" center>
+        <Text tone="muted" center style={{ lineHeight: 20, maxWidth: 320 }}>
           {body}
         </Text>
       ) : null}
-      {actionLabel && onAction ? <Button title={actionLabel} onPress={onAction} icon="add" /> : null}
+      {actionLabel && onAction ? (
+        <View style={{ alignSelf: 'stretch', paddingHorizontal: space.lg, maxWidth: 360, width: '100%' }}>
+          <Button title={actionLabel} onPress={onAction} icon="add" style={{ alignSelf: 'stretch', width: '100%' }} />
+        </View>
+      ) : null}
     </View>
   );
 }

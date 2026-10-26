@@ -20,10 +20,10 @@ import type { ItemsResponse } from '@/features/schedule/types';
 import { TabHeader } from '@/features/shell/TabHeader';
 import { useTheme } from '@/theme/ThemeProvider';
 import { Screen } from '@/ui/Screen';
-import { Card, Text, Row, Stack, Button, SectionHeader, ProgressBar, Icon, type IconName } from '@/ui/primitives';
+import { Card, Text, Row, Stack, Button, Chip, SectionHeader, ProgressBar, Icon, type IconName } from '@/ui/primitives';
 import { TextField, SelectField, DateField, TimeField, SwitchField } from '@/ui/fields';
 import { Ring, GroupedBarChart } from '@/ui/charts';
-import { ErrorState } from '@/ui/states';
+import { EmptyState, ErrorState } from '@/ui/states';
 import { toMarkdown, fromMarkdown, noteText } from '@/features/learning/noteContent';
 function Subject({ category }: { category: string }) {
   const { colors } = useTheme();
@@ -56,9 +56,9 @@ function Subject({ category }: { category: string }) {
 function Heading({ title, children }: { title: string; children?: ReactNode }) {
   const r = useRouter();
   return (
-    <Row>
+    <Row style={{ alignItems: 'center', gap: 8 }}>
       <Button small variant="ghost" title="Back" onPress={() => r.back()} />
-      <Text variant="title" numberOfLines={1} style={{ flex: 1 }}>
+      <Text variant="title" numberOfLines={1} style={{ flex: 1, minWidth: 0 }}>
         {title}
       </Text>
       {children}
@@ -215,15 +215,25 @@ export function StudyTopicsScreen() {
         <Button small title="Add" onPress={() => r.push('/r/study-topics/edit')} />
       </Heading>
       <TextField label="Search topics" value={search} onChangeText={setSearch} />
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 6 }}>
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8, paddingVertical: 4 }}>
         {['All', ...new Set(ts.map((t) => t.category))].map((value) => (
-          <Button key={value} small title={value.replaceAll('_', ' ')}
-            variant={category === value ? 'primary' : 'secondary'} onPress={() => setCategory(value)} />
+          <Chip
+            key={value}
+            label={value.replaceAll('_', ' ')}
+            selected={category === value}
+            onPress={() => setCategory(value)}
+          />
         ))}
       </ScrollView>
       {q.error && <ErrorState error={q.error} onRetry={() => q.refetch()} />}
       {!q.isLoading && !q.error && !ts.some((t) => (category === 'All' || t.category === category) && t.name.toLowerCase().includes(search.toLowerCase())) && (
-        <Card><Text tone="muted">{ts.length ? 'No topics match your search.' : 'Add your first topic to begin.'}</Text></Card>
+        <EmptyState
+          icon="book-outline"
+          title={ts.length ? 'No matching topics' : 'No topics yet'}
+          body={ts.length ? 'No topics match your search.' : 'Add your first topic to begin tracking study progress.'}
+          actionLabel={ts.length ? undefined : 'Add topic'}
+          onAction={ts.length ? undefined : () => r.push('/r/study-topics/edit')}
+        />
       )}
       {ts
         .filter((t) => (category === 'All' || t.category === category) && t.name.toLowerCase().includes(search.toLowerCase()))

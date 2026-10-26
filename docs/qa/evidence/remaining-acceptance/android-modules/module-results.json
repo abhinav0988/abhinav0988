@@ -1,0 +1,170 @@
+[
+  {
+    "route": "dashboard",
+    "url": "progressstack:///",
+    "crash": false,
+    "sample": "Mon, Oct 26 Gmail Photos YouTube Phone Messages Chrome ProgressStack"
+  },
+  {
+    "route": "companies",
+    "url": "progressstack:///r/companies",
+    "crash": false,
+    "sample": "\uf451 ProgressStack \uf47f Good morning, QA! &#128075; Track your job applications, learning progress and daily goals. \uf103 Add Application \uf1a6 Add Topic Welcome to ProgressS"
+  },
+  {
+    "route": "applications",
+    "url": "progressstack:///r/applications",
+    "crash": false,
+    "sample": "\uf451 ProgressStack \uf47f Good morning, QA! &#128075; Track your job applications, learning progress and daily goals. \uf103 Add Application \uf1a6 Add Topic Welcome to ProgressS"
+  },
+  {
+    "route": "interviews",
+    "url": "progressstack:///r/interviews",
+    "crash": false,
+    "sample": "\uf451 ProgressStack \uf47f Good morning, QA! &#128075; Track your job applications, learning progress and daily goals. \uf103 Add Application \uf1a6 Add Topic Welcome to ProgressS"
+  },
+  {
+    "route": "salary",
+    "url": "progressstack:///salary",
+    "crash": false,
+    "sample": "\uf451 ProgressStack \uf47f Good morning, QA! &#128075; Track your job applications, learning progress and daily goals. \uf103 Add Application \uf1a6 Add Topic Welcome to ProgressS"
+  },
+  {
+    "route": "study",
+    "url": "progressstack:///study/topics",
+    "crash": false,
+    "sample": "\uf451 ProgressStack \uf47f Good morning, QA! &#128075; Track your job applications, learning progress and daily goals. \uf103 Add Application \uf1a6 Add Topic Welcome to ProgressS"
+  },
+  {
+    "route": "daily-logs",
+    "url": "progressstack:///r/daily-logs",
+    "crash": false,
+    "sample": "\uf451 ProgressStack \uf47f Good morning, QA! &#128075; Track your job applications, learning progress and daily goals. \uf103 Add Application \uf1a6 Add Topic Welcome to ProgressS"
+  },
+  {
+    "route": "targets",
+    "url": "progressstack:///r/targets",
+    "crash": false,
+    "sample": "\uf451 ProgressStack \uf47f Good morning, QA! &#128075; Track your job applications, learning progress and daily goals. \uf103 Add Application \uf1a6 Add Topic Welcome to ProgressS"
+  },
+  {
+    "route": "schedule",
+    "url": "progressstack:///schedule",
+    "crash": false,
+    "sample": "\uf451 ProgressStack \uf47f Good morning, QA! &#128075; Track your job applications, learning progress and daily goals. \uf103 Add Application \uf1a6 Add Topic Welcome to ProgressS"
+  },
+  {
+    "route": "tasks",
+    "url": "progressstack:///r/tasks",
+    "crash": false,
+    "sample": "\uf451 ProgressStack \uf47f Good morning, QA! &#128075; Track your job applications, learning progress and daily goals. \uf103 Add Application \uf1a6 Add Topic Welcome to ProgressS"
+  },
+  {
+    "route": "analytics",
+    "url": "progressstack:///analytics",
+    "crash": false,
+    "sample": "\uf451 ProgressStack \uf47f Good morning, QA! &#128075; Track your job applications, learning progress and daily goals. \uf103 Add Application \uf1a6 Add Topic Welcome to ProgressS"
+  },
+  {
+    "route": "calendar",
+    "url": "progressstack:///calendar",
+    "crash": false,
+    "sample": "\uf451 ProgressStack \uf47f Good morning, QA! &#128075; Track your job applications, learning progress and daily goals. \uf103 Add Application \uf1a6 Add Topic Welcome to ProgressS"
+  },
+  {
+    "route": "notes",
+    "url": "progressstack:///r/notes",
+    "crash": false,
+    "sample": "\uf451 ProgressStack \uf47f Good morning, QA! &#128075; Track your job applications, learning progress and daily goals. \uf103 Add Application \uf1a6 Add Topic Welcome to ProgressS"
+  },
+  {
+    "route": "resources",
+    "url": "progressstack:///r/resources",
+    "crash": false,
+    "sample": "\uf451 ProgressStack \uf47f Good morning, QA! &#128075; Track your job applications, learning progress and daily goals. \uf103 Add Application \uf1a6 Add Topic Welcome to ProgressS"
+  },
+  {
+    "route": "journal",
+    "url": "progressstack:///r/journal",
+    "crash": false,
+    "sample": "\uf451 ProgressStack \uf47f Good morning, QA! &#128075; Track your job applications, learning progress and daily goals. \uf103 Add Application \uf1a6 Add Topic Welcome to ProgressS"
+  },
+  {
+    "route": "communication",
+    "url": "progressstack:///r/communication",
+    "crash": false,
+    "sample": "\uf451 ProgressStack \uf47f Good morning, QA! &#128075; Track your job applications, learning progress and daily goals. \uf103 Add Application \uf1a6 Add Topic Welcome to ProgressS"
+  },
+  {
+    "route": "weak-points",
+    "url": "progressstack:///r/weak-points",
+    "crash": false,
+    "sample": "\uf451 ProgressStack \uf47f Good morning, QA! &#128075; Track your job applications, learning progress and daily goals. \uf103 Add Application \uf1a6 Add Topic Welcome to ProgressS"
+  },
+  {
+    "route": "self-care",
+    "url": "progressstack:///self-care",
+    "crash": false,
+    "sample": "\uf451 ProgressStack \uf47f Good morning, QA! &#128075; Track your job applications, learning progress and daily goals. \uf103 Add Application \uf1a6 Add Topic Welcome to ProgressS"
+  },
+  {
+    "route": "self-care-medicine",
+    "url": "progressstack:///self-care/medicine",
+    "crash": false,
+    "sample": "\uf451 ProgressStack \uf47f Good morning, QA! &#128075; Track your job applications, learning progress and daily goals. \uf103 Add Application \uf1a6 Add Topic Welcome to ProgressS"
+  },
+  {
+    "route": "self-care-food",
+    "url": "progressstack:///self-care/food",
+    "crash": false,
+    "sample": "\uf451 ProgressStack \uf47f Good morning, QA! &#128075; Track your job applications, learning progress and daily goals. \uf103 Add Application \uf1a6 Add Topic Welcome to ProgressS"
+  },
+  {
+    "route": "self-care-water",
+    "url": "progressstack:///self-care/water",
+    "crash": false,
+    "sample": "\uf451 ProgressStack \uf47f Good morning, QA! &#128075; Track your job applications, learning progress and daily goals. \uf103 Add Application \uf1a6 Add Topic Welcome to ProgressS"
+  },
+  {
+    "route": "self-care-fitness",
+    "url": "progressstack:///self-care/fitness",
+    "crash": false,
+    "sample": "\uf451 ProgressStack \uf47f Good morning, QA! &#128075; Track your job applications, learning progress and daily goals. \uf103 Add Application \uf1a6 Add Topic Welcome to ProgressS"
+  },
+  {
+    "route": "self-care-sleep",
+    "url": "progressstack:///self-care/sleep",
+    "crash": false,
+    "sample": "\uf451 ProgressStack \uf47f Good morning, QA! &#128075; Track your job applications, learning progress and daily goals. \uf103 Add Application \uf1a6 Add Topic Welcome to ProgressS"
+  },
+  {
+    "route": "self-care-reading",
+    "url": "progressstack:///self-care/reading",
+    "crash": false,
+    "sample": "\uf451 ProgressStack \uf47f Good morning, QA! &#128075; Track your job applications, learning progress and daily goals. \uf103 Add Application \uf1a6 Add Topic Welcome to ProgressS"
+  },
+  {
+    "route": "self-care-habits",
+    "url": "progressstack:///self-care/habits",
+    "crash": false,
+    "sample": "\uf451 ProgressStack \uf47f Good morning, QA! &#128075; Track your job applications, learning progress and daily goals. \uf103 Add Application \uf1a6 Add Topic Welcome to ProgressS"
+  },
+  {
+    "route": "self-care-appointments",
+    "url": "progressstack:///self-care/appointments",
+    "crash": false,
+    "sample": "\uf451 ProgressStack \uf47f Good morning, QA! &#128075; Track your job applications, learning progress and daily goals. \uf103 Add Application \uf1a6 Add Topic Welcome to ProgressS"
+  },
+  {
+    "route": "self-care-health",
+    "url": "progressstack:///self-care/health",
+    "crash": false,
+    "sample": "\uf451 ProgressStack \uf47f Good morning, QA! &#128075; Track your job applications, learning progress and daily goals. \uf103 Add Application \uf1a6 Add Topic Welcome to ProgressS"
+  },
+  {
+    "route": "self-care-skincare",
+    "url": "progressstack:///self-care/skincare",
+    "crash": false,
+    "sample": "\uf451 ProgressStack \uf47f Good morning, QA! &#128075; Track your job applications, learning progress and daily goals. \uf103 Add Application \uf1a6 Add Topic Welcome to ProgressS"
+  }
+]

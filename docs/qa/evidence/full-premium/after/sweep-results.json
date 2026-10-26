@@ -1,0 +1,161 @@
+{
+  "logged": true,
+  "routes": [
+    {
+      "route": "companies-fab",
+      "crash": false,
+      "sample": "Companies Companies \uf55f Search companies All statuses Applied OA Round Technical \uf1c7 No companies yet Companies are added automatically when you track an application, or add one here. "
+    },
+    {
+      "route": "applications",
+      "crash": false,
+      "sample": "Applications Applications \uf2b4 Total 0 \uf105 New this month 0 \uf386 In progress 0 \uf602 Offers 0 \uf55f Search applications All statuses Wishlist Applied OA Round \uf1b2 No applications yet Track every job"
+    },
+    {
+      "route": "interviews",
+      "crash": false,
+      "sample": "Interviews Interviews \uf4a3 Total 0 \uf1d6 Next 7 days 0 \uf225 Completed 0 \uf602 Selected 0 \uf55f Search interviews All statuses Upcoming Completed Selected \uf4a3 No interviews scheduled Schedule interview"
+    },
+    {
+      "route": "salary",
+      "crash": false,
+      "sample": "Salary Intelligence Salary Intelligence Understand your market value, prepare for HR discussions and plan the skills behind your next raise. Compare Fixed Total cash Total comp Tot"
+    },
+    {
+      "route": "study-topics",
+      "crash": false,
+      "sample": "Back Search topics All Add your first topic to begin."
+    },
+    {
+      "route": "daily-logs",
+      "crash": false,
+      "sample": "Daily log Daily log \uf55f Search daily log All categories Study Job Search Interview Prep \uf5de Nothing logged yet Log study and job-search time to see daily totals and streaks. \uf103 Add log "
+    },
+    {
+      "route": "targets",
+      "crash": false,
+      "sample": "Goals Goals \uf55f Search goals All categories Job Search Study Interview \uf311 No goals yet Set measurable goals with a deadline and track progress automatically. \uf103 Add goal \uf103"
+    },
+    {
+      "route": "tasks",
+      "crash": false,
+      "sample": "Tasks Tasks \uf55f Search tasks All statuses Pending Complete Cancel \uf21b No tasks Add tasks with a due time to see them on My Schedule. \uf103 Add task \uf103"
+    },
+    {
+      "route": "notes",
+      "crash": false,
+      "sample": "Notes Notes \uf55f Search notes All categories Study Interview Company \uf2b4 No notes yet Capture interview learnings, study notes and ideas. \uf103 Add note \uf103"
+    },
+    {
+      "route": "resources",
+      "crash": false,
+      "sample": "Resources Resources \uf3b6 All resources 0 \uf55f Search resources All types Video Article PDF Link All categories Backend System Design DevOps &amp; Cloud \uf3b6 No resources saved Save videos, "
+    },
+    {
+      "route": "journal",
+      "crash": false,
+      "sample": "Journal Journal \uf3a1 Entries this month 0 \uf55f Search journal All categories Work Learning Personal \uf3a1 No journal entries Reflect on what you learned, what was hard and what comes next. \uf103"
+    },
+    {
+      "route": "weak-points",
+      "crash": false,
+      "sample": "Weak points Weak points \uf55f Search weak points All statuses Not Started In Progress Improving \uf4f7 No weak points Record a scored interview or communication attempt and weak points are "
+    },
+    {
+      "route": "communication",
+      "crash": false,
+      "sample": "Communication Communication \uf218 Total 0 \uf225 Practiced 0 \uf518 Due for review 0 \uf55d Words learned 0 \uf55f Search communication All kinds Sentence Thought Vocabulary \uf218 No practice yet Save better "
+    },
+    {
+      "route": "analytics",
+      "crash": false,
+      "sample": "Analytics \uf2ba CSV Analytics Overview Applications Interviews Study 7 days 30 days 90 days 12 months Custom Sep 27, 2026 \u2013 Oct 26, 2026 \uf1c7 Companies applied 0 No change \uf4a3 Interviews 0 "
+    },
+    {
+      "route": "calendar",
+      "crash": false,
+      "sample": "Calendar Calendar Job Application Interview Study Personal Follow-up Task Deadline Self Care \uf229 October 2026 \uf23b Mon Tue Wed Thu Fri Sat Sun 28 29 30 1 2"
+    },
+    {
+      "route": "schedule-route",
+      "crash": false,
+      "sample": "My Schedule Plan around office hours, track what happened, recover missed work. \uf105 \uf55f \uf47f RIGHT NOW No task is running and nothing else is timed for today. STUDY TIME TODAY 0m / 2h tar"
+    },
+    {
+      "route": "self-care",
+      "crash": false,
+      "sample": "Self-Care \uf377 SELF-CARE &amp; WELLNESS Take Care of Yourself! Small steps every day. Build healthier habits and brighter days. Today Week Month Year Through date \uf1d6 Oct 26, 2026 Clear"
+    },
+    {
+      "route": "sc-medicine",
+      "crash": false,
+      "sample": "Medicine \uf103 Add medicine SELF-CARE &amp; WELLNESS Medicine Tracker Track your medicines, doses and health routine. All Active Completed Paused Today's medicines History Inventory Re"
+    },
+    {
+      "route": "sc-food",
+      "crash": false,
+      "sample": "Food SELF-CARE &amp; WELLNESS Food Tracker Track your meals, nutrition and eating habits. Food search &amp; scanning Food database search and barcode scanning are unavailable. Ente"
+    },
+    {
+      "route": "sc-water",
+      "crash": false,
+      "sample": "Water SELF-CARE &amp; WELLNESS Water Tracking Stay hydrated. Build a consistent daily routine. Today Week Month Through date \uf1d6 Oct 26, 2026 Clear 0 ml of 2,500 ml \uf21f Completed 0 log"
+    },
+    {
+      "route": "sc-fitness",
+      "crash": false,
+      "sample": "Gym &amp; Fitness Today Week Month 0 Workouts \u00b7 no goal 0 min Total Time Not recorded Calories 0 days Streak Today's Workout Start Workout Quick Actions \uf554 Log Weight \uf1a0 Log Body Sta"
+    },
+    {
+      "route": "sc-sleep",
+      "crash": false,
+      "sample": "Sleep Today Week Month No sleep logs yet. Record your actual bed and wake times. Log Sleep Today's Plan No sleep plan configured. Add your own activity or reminder. Add Plan Activi"
+    },
+    {
+      "route": "sc-reading",
+      "crash": false,
+      "sample": "Reading Today Week Month 0 / \u2014 Books \u00b7 year goal 0h 0m Reading time \u00b7 range 0 days Streak 0 Pages \u00b7 range Today's Plan No reading planned or logged today. Log Reading Add Book Take"
+    },
+    {
+      "route": "sc-skincare",
+      "crash": false,
+      "sample": "Skincare Today Week Month 0 / 0 Routine steps 0 days Streak Not recorded Skin mood Not rated Self rating Today's Routine No routine for this date. Add your actual products and step"
+    },
+    {
+      "route": "sc-habits",
+      "crash": false,
+      "sample": "Habits &amp; Reminders Today Week Month 0% 0 / 0 0 0 0 Current streak Active habits Reminders Today's Habits Reminders No habits scheduled for this date. \uf103 \uf383 Home \uf1d6 Calendar \uf105 Add "
+    },
+    {
+      "route": "sc-appointments",
+      "crash": false,
+      "sample": "Appointments SELF-CARE &amp; WELLNESS Your next appointment Plan your visits. Keep every detail together. Search appointments Provider, hospital or appointment Upcoming Past No app"
+    },
+    {
+      "route": "sc-health",
+      "crash": false,
+      "sample": "Health Records SELF-CARE &amp; WELLNESS Health Records Your records, vitals and care. All together. Overview Vitals Medicines Recorded Health Summary 0 Saved health records \uf377 Blood"
+    },
+    {
+      "route": "settings",
+      "crash": false,
+      "sample": "Profile &amp; settings QV QA Visual qa.ui.1792997898@progressstack.test Member since Oct 26, 2026 \uf1b2 Applications 0 \uf4a3 Interviews 0 \uf1a6 Study topics 0 \uf5de Study this month 0m Study strea"
+    },
+    {
+      "route": "jobs-tab",
+      "crash": false,
+      "sample": "Job Tracker Companies, applications, interviews and offers. \uf55f \uf47f \uf1c7 Companies applied 0 \uf4a3 Upcoming interviews 0 \uf602 Offers / selected 0 \uf24c Rejected 0 PIPELINE \uf1c7 Companies Targets, ratin"
+    },
+    {
+      "route": "study-tab",
+      "crash": false,
+      "sample": "Study Consistent learning. Bigger opportunities. \uf55f \uf47f Today Week Month 0 min of 6h 0m goal 0 0/0 0% Study streak Topics Overall Today's Plan Add Task 2026-10-26 No study tasks sched"
+    },
+    {
+      "route": "more-tab",
+      "crash": false,
+      "sample": "More \uf55f \uf47f QV QA Visual qa.ui.1792997898@progressstack.test SELF-CARE &amp; WELLNESS \uf377 Self-Care Health, meals, fitness, habits and learning \uf23b INSIGHTS \uf59c Analytics Applications, inte"
+    }
+  ],
+  "crashes": 0
+}

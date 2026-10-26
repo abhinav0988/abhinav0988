@@ -6,13 +6,20 @@ import { useGet } from '@/core/api/useGet';
 import { useSession } from '@/core/auth/session';
 import { fmtDate, fmtDateTime, fmtMinutes, fmtTime, greeting, pct, relativeTime } from '@/core/format';
 import { entityHref } from '@/core/navigation';
+import {
+  DashboardHero,
+  DashboardQuickActions,
+  DashboardTopBar,
+  PremiumEmptyState,
+  PremiumKpiCard,
+  ScheduleTaskCard,
+} from '@/features/dashboard/PremiumHome';
 import { useApiMutation } from '@/features/resources/hooks';
 import { toneOf } from '@/features/resources/tones';
-import { TabHeader } from '@/features/shell/TabHeader';
 import { useTheme } from '@/theme/ThemeProvider';
 import { categoryColor, radius, space } from '@/theme/tokens';
 import { Ring, ShareBar } from '@/ui/charts';
-import { Badge, Button, Card, Dot, Icon, IconButton, ProgressBar, Row, SectionHeader, Stack, StatCard, Text, type IconName } from '@/ui/primitives';
+import { Badge, Button, Card, Dot, Icon, ProgressBar, Row, SectionHeader, Stack, Text, type IconName } from '@/ui/primitives';
 import { Screen } from '@/ui/Screen';
 import { ErrorState, LoadingState } from '@/ui/states';
 import { STATUS_GROUPS, TIME_CATEGORIES, type DashboardData, type DashTask } from './types';
@@ -30,32 +37,19 @@ const newHref = (resource: string): Href => ({ pathname: '/r/[resource]/edit', p
 
 function TaskRow({ task }: { task: DashTask }) {
   const router = useRouter();
-  const { colors } = useTheme();
   const toggle = useApiMutation((done: boolean) => api.patch(`/tasks/${task.id}`, { done }));
   const done = task.done || task.status === 'complete';
   return (
-    <Row style={{ borderLeftWidth: 3, borderLeftColor: categoryColor(task.category), paddingLeft: space.sm, minHeight: 48 }}>
-      <Pressable
-        testID={`dash-task-toggle-${task.id}`}
-        accessibilityRole="checkbox"
-        accessibilityState={{ checked: done, busy: toggle.isPending }}
-        accessibilityLabel={`Mark ${task.title} ${done ? 'not done' : 'done'}`}
-        hitSlop={8}
-        disabled={toggle.isPending}
-        onPress={() => toggle.mutate(!done)}
-      >
-        <Icon name={done ? 'checkbox' : 'square-outline'} size={24} color={done ? colors.success : colors.textMuted} />
-      </Pressable>
-      <Pressable style={{ flex: 1 }} onPress={() => router.push(`/schedule/task/${task.id}`)} accessibilityRole="button">
-        <Text weight="600" numberOfLines={1} style={done ? { textDecorationLine: 'line-through', color: colors.textMuted } : undefined}>
-          {task.title}
-        </Text>
-        <Text variant="caption" tone="muted">
-          {[task.dueTime ? fmtTime(task.dueTime) : 'Any time', task.durationMin ? fmtMinutes(task.durationMin) : null, task.category ? labelOf(task.category) : null].filter(Boolean).join(' · ')}
-        </Text>
-      </Pressable>
-      {task.priority ? <Badge label={labelOf(task.priority)} tone={task.priority === 'high' ? 'danger' : task.priority === 'medium' ? 'warning' : 'neutral'} /> : null}
-    </Row>
+    <ScheduleTaskCard
+      time={task.dueTime ? fmtTime(task.dueTime) : 'Any time'}
+      title={task.title}
+      meta={[task.durationMin ? fmtMinutes(task.durationMin) : null, task.category ? labelOf(task.category) : null].filter(Boolean).join(' · ')}
+      color={categoryColor(task.category)}
+      done={done}
+      busy={toggle.isPending}
+      onToggle={() => toggle.mutate(!done)}
+      onPress={() => router.push(`/schedule/task/${task.id}`)}
+    />
   );
 }
 
@@ -77,11 +71,18 @@ export function DashboardScreen() {
   const firstName = user?.fullName?.split(' ')[0] ?? '';
 
   const header = (
-    <TabHeader
-      title={`${greeting()}${firstName ? `, ${firstName}` : ''}!`}
-      subtitle="Track your job applications, learning progress and daily goals."
-      actions={<IconButton testID="dashboard-customise" icon="options-outline" label="Customise dashboard" onPress={() => router.push('/dashboard/customise')} />}
-    />
+    <>
+      <DashboardTopBar onMenu={() => router.push('/dashboard/customise')} />
+      <DashboardHero
+        greeting={greeting()}
+        name={firstName || undefined}
+        subtitle="Track your job applications, learning progress and daily goals."
+      />
+      <DashboardQuickActions
+        onAddApplication={() => router.push(newHref('applications'))}
+        onAddTopic={() => router.push(newHref('study-topics'))}
+      />
+    </>
   );
 
   if (!q.data) {
@@ -115,50 +116,67 @@ export function DashboardScreen() {
           <Text tone="muted" style={{ marginVertical: space.sm }}>
             Start by adding your first application or study topic.
           </Text>
-          <Row>
-            <Button small title="Add Application" icon="add" onPress={() => router.push(newHref('applications'))} />
-            <Button small variant="ghost" title="Add Topic" icon="book-outline" onPress={() => router.push(newHref('study-topics'))} />
-          </Row>
         </Card>
       ) : null}
 
       {show('kpis') ? (
-        <View testID="dashboard-kpis" style={{ flexDirection: 'row', flexWrap: 'wrap', gap: space.sm }}>
-          <StatCard
+        <View testID="dashboard-kpis" style={{ flexDirection: 'row', flexWrap: 'wrap', gap: space.sm, marginBottom: space.sm }}>
+          <PremiumKpiCard
             icon="business-outline"
             color="#3B82F6"
             label="Companies Applied"
             value={k.companiesApplied}
-            hint={k.companiesThisWeek > 0 ? `+${k.companiesThisWeek} this week` : 'No change this week'}
+            hint={k.companiesThisWeek > 0 ? `↑ ${k.companiesThisWeek} this week` : 'No change this week'}
             onPress={() => router.push('/r/companies')}
           />
-          <StatCard icon="people-outline" color="#8B5CF6" label="Interviews" value={k.interviews} hint={`${k.upcomingInterviews} upcoming`} onPress={() => router.push('/r/interviews')} />
-          <StatCard
+          <PremiumKpiCard
+            icon="people-outline"
+            color="#8B5CF6"
+            label="Interviews"
+            value={k.interviews}
+            hint={`${k.upcomingInterviews} upcoming`}
+            onPress={() => router.push('/r/interviews')}
+          />
+          <PremiumKpiCard
             icon="trophy-outline"
             color="#F59E0B"
             label="Offers / Selected"
             value={k.offers}
-            hint={k.offersThisMonth > 0 ? `+${k.offersThisMonth} this month` : 'No new offers this month'}
+            hint={k.offersThisMonth > 0 ? `+${k.offersThisMonth} this month` : 'View details'}
           />
-          <StatCard
+          <PremiumKpiCard
             icon="close-circle-outline"
             color="#EF4444"
             label="Rejected"
             value={k.rejected}
-            hint="View all"
+            hint="View details"
             onPress={() => router.push({ pathname: '/r/[resource]', params: { resource: 'applications', query: JSON.stringify({ status: 'rejected' }) } })}
           />
-          <StatCard icon="book-outline" color="#10B981" label="Study Goal (Today)" value={`${fmtMinutes(k.studyTodayMin)} / ${fmtMinutes(k.studyGoalMin)}`} hint={`${pct(k.studyTodayMin, k.studyGoalMin)}% of goal`} />
-          <StatCard icon="time-outline" color="#64748B" label="Total Study Time" value={fmtMinutes(k.studyMonthMin)} hint="This month" />
+          <PremiumKpiCard
+            icon="book-outline"
+            color="#10B981"
+            label="Study Goal (Today)"
+            value={`${pct(k.studyTodayMin, k.studyGoalMin)}%`}
+            hint={`${fmtMinutes(k.studyTodayMin)} / ${fmtMinutes(k.studyGoalMin)}`}
+          />
+          <PremiumKpiCard icon="time-outline" color="#64748B" label="Total Study Time" value={fmtMinutes(k.studyMonthMin)} hint="This month" />
         </View>
       ) : null}
 
       {show('schedule') ? (
         <Card testID="dashboard-schedule">
-          <SectionHeader title="Today's Schedule & Tasks" action="Open schedule" onAction={() => router.push('/schedule')} />
+          <SectionHeader title="Today's Schedule & Tasks" action="See All" onAction={() => router.push('/schedule')} />
           <Stack gap={space.sm} style={{ marginTop: space.sm }}>
-            {d.todayTasks.length ? d.todayTasks.slice(0, 6).map((t) => <TaskRow key={t.id} task={t} />) : <Empty>Nothing scheduled today.</Empty>}
-            <Button small variant="secondary" icon="add" title="Add Task" onPress={() => router.push(newHref('tasks'))} />
+            {d.todayTasks.length ? (
+              d.todayTasks.slice(0, 6).map((t) => <TaskRow key={t.id} task={t} />)
+            ) : (
+              <PremiumEmptyState
+                title="Nothing scheduled"
+                body="Add a task to plan your day."
+                action={<Button small variant="secondary" icon="add" title="Add Task" onPress={() => router.push(newHref('tasks'))} />}
+              />
+            )}
+            {d.todayTasks.length ? <Button small variant="secondary" icon="add" title="Add Task" onPress={() => router.push(newHref('tasks'))} /> : null}
           </Stack>
         </Card>
       ) : null}

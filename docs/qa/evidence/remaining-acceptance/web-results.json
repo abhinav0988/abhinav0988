@@ -1,0 +1,379 @@
+{
+  "mweb": [
+    {
+      "route": "/login",
+      "width": 320,
+      "overflow": {
+        "docOverflow": false,
+        "scrollW": 320,
+        "clientW": 320
+      },
+      "consoleErrs": []
+    },
+    {
+      "route": "/signup",
+      "width": 320,
+      "overflow": {
+        "docOverflow": false,
+        "scrollW": 320,
+        "clientW": 320
+      },
+      "consoleErrs": []
+    },
+    {
+      "route": "/forgot-password",
+      "width": 320,
+      "overflow": {
+        "docOverflow": false,
+        "scrollW": 320,
+        "clientW": 320
+      },
+      "consoleErrs": []
+    },
+    {
+      "route": "/login",
+      "width": 360,
+      "overflow": {
+        "docOverflow": false,
+        "scrollW": 360,
+        "clientW": 360
+      },
+      "consoleErrs": []
+    },
+    {
+      "route": "/signup",
+      "width": 360,
+      "overflow": {
+        "docOverflow": false,
+        "scrollW": 360,
+        "clientW": 360
+      },
+      "consoleErrs": []
+    },
+    {
+      "route": "/forgot-password",
+      "width": 360,
+      "overflow": {
+        "docOverflow": false,
+        "scrollW": 360,
+        "clientW": 360
+      },
+      "consoleErrs": []
+    },
+    {
+      "route": "/login",
+      "width": 375,
+      "overflow": {
+        "docOverflow": false,
+        "scrollW": 375,
+        "clientW": 375
+      },
+      "consoleErrs": []
+    },
+    {
+      "route": "/signup",
+      "width": 375,
+      "overflow": {
+        "docOverflow": false,
+        "scrollW": 375,
+        "clientW": 375
+      },
+      "consoleErrs": []
+    },
+    {
+      "route": "/forgot-password",
+      "width": 375,
+      "overflow": {
+        "docOverflow": false,
+        "scrollW": 375,
+        "clientW": 375
+      },
+      "consoleErrs": []
+    },
+    {
+      "route": "/login",
+      "width": 390,
+      "overflow": {
+        "docOverflow": false,
+        "scrollW": 390,
+        "clientW": 390
+      },
+      "consoleErrs": []
+    },
+    {
+      "route": "/signup",
+      "width": 390,
+      "overflow": {
+        "docOverflow": false,
+        "scrollW": 390,
+        "clientW": 390
+      },
+      "consoleErrs": []
+    },
+    {
+      "route": "/forgot-password",
+      "width": 390,
+      "overflow": {
+        "docOverflow": false,
+        "scrollW": 390,
+        "clientW": 390
+      },
+      "consoleErrs": []
+    },
+    {
+      "route": "/login",
+      "width": 414,
+      "overflow": {
+        "docOverflow": false,
+        "scrollW": 414,
+        "clientW": 414
+      },
+      "consoleErrs": []
+    },
+    {
+      "route": "/signup",
+      "width": 414,
+      "overflow": {
+        "docOverflow": false,
+        "scrollW": 414,
+        "clientW": 414
+      },
+      "consoleErrs": []
+    },
+    {
+      "route": "/forgot-password",
+      "width": 414,
+      "overflow": {
+        "docOverflow": false,
+        "scrollW": 414,
+        "clientW": 414
+      },
+      "consoleErrs": []
+    }
+  ],
+  "desktop": [],
+  "interactions": 17,
+  "mwebLogin": {
+    "logged": true,
+    "url": "http://127.0.0.1:5173/",
+    "body": "Q\nGood Afternoon, QA! 👋\n\nTrack your job applications, learning progress and daily goals.\n\nCompanies Applied\n\n0\n\nNo change this week\n\nInterviews\n\n0\n\n0 upcoming\n\nOffers / Selected\n\n0\n\nNo new offers thi"
+  },
+  "desktopLogin": {
+    "logged": true,
+    "url": "http://127.0.0.1:5173/"
+  },
+  "authenticated": {
+    "mweb": [
+      {
+        "route": "/login",
+        "note": "short+keyboard",
+        "overflow": false
+      },
+      {
+        "route": "/",
+        "overflow": false,
+        "h1": "Good Afternoon, QA! 👋",
+        "errs": []
+      },
+      {
+        "route": "/companies",
+        "overflow": false,
+        "h1": "Companies",
+        "errs": []
+      },
+      {
+        "route": "/applications",
+        "overflow": false,
+        "h1": "Applications",
+        "errs": []
+      },
+      {
+        "route": "/interviews",
+        "overflow": false,
+        "h1": "Interviews",
+        "errs": []
+      },
+      {
+        "route": "/study-plan",
+        "overflow": false,
+        "h1": "Study Tracker",
+        "errs": []
+      },
+      {
+        "route": "/schedule",
+        "overflow": false,
+        "h1": "My Schedule",
+        "errs": []
+      },
+      {
+        "route": "/analytics",
+        "overflow": false,
+        "h1": "Analytics",
+        "errs": []
+      },
+      {
+        "route": "/calendar",
+        "overflow": false,
+        "h1": "Calendar",
+        "errs": []
+      },
+      {
+        "route": "/self-care",
+        "overflow": false,
+        "h1": "Take care of yourself",
+        "errs": []
+      },
+      {
+        "route": "/settings",
+        "overflow": false,
+        "h1": "Profile",
+        "errs": []
+      },
+      {
+        "route": "/targets",
+        "overflow": false,
+        "h1": "Targets",
+        "errs": []
+      },
+      {
+        "route": "/notes",
+        "overflow": false,
+        "h1": "Notes",
+        "errs": []
+      },
+      {
+        "route": "/resources",
+        "overflow": false,
+        "h1": "Resources",
+        "errs": []
+      }
+    ],
+    "desktop": [
+      {
+        "route": "/",
+        "overflow": false,
+        "h1": "",
+        "errs": []
+      },
+      {
+        "route": "/companies",
+        "overflow": false,
+        "h1": "",
+        "errs": []
+      },
+      {
+        "route": "/applications",
+        "overflow": false,
+        "h1": "",
+        "errs": []
+      },
+      {
+        "route": "/interviews",
+        "overflow": false,
+        "h1": "",
+        "errs": []
+      },
+      {
+        "route": "/salary",
+        "overflow": false,
+        "h1": "",
+        "errs": []
+      },
+      {
+        "route": "/study-plan",
+        "overflow": false,
+        "h1": "",
+        "errs": []
+      },
+      {
+        "route": "/daily-log",
+        "overflow": false,
+        "h1": "",
+        "errs": []
+      },
+      {
+        "route": "/targets",
+        "overflow": false,
+        "h1": "",
+        "errs": []
+      },
+      {
+        "route": "/schedule",
+        "overflow": false,
+        "h1": "",
+        "errs": []
+      },
+      {
+        "route": "/tasks",
+        "overflow": false,
+        "h1": "",
+        "errs": []
+      },
+      {
+        "route": "/analytics",
+        "overflow": false,
+        "h1": "",
+        "errs": []
+      },
+      {
+        "route": "/calendar",
+        "overflow": false,
+        "h1": "",
+        "errs": []
+      },
+      {
+        "route": "/notes",
+        "overflow": false,
+        "h1": "",
+        "errs": []
+      },
+      {
+        "route": "/resources",
+        "overflow": false,
+        "h1": "",
+        "errs": []
+      },
+      {
+        "route": "/journal",
+        "overflow": false,
+        "h1": "",
+        "errs": []
+      },
+      {
+        "route": "/communication",
+        "overflow": false,
+        "h1": "",
+        "errs": []
+      },
+      {
+        "route": "/weak-points",
+        "overflow": false,
+        "h1": "",
+        "errs": []
+      },
+      {
+        "route": "/self-care",
+        "overflow": false,
+        "h1": "",
+        "errs": []
+      },
+      {
+        "route": "/settings",
+        "overflow": false,
+        "h1": "",
+        "errs": []
+      }
+    ],
+    "interactions": 87,
+    "defects": [],
+    "mwebLogin": {
+      "logged": true,
+      "url": "http://127.0.0.1:5173/",
+      "body": "Q\nGood Afternoon, QA! 👋\n\nTrack your job applications, learning progress and daily goals.\n\nCompanies Applied\n\n0\n\nNo change this week\n\nInterviews\n\n0\n\n0 upcoming\n\nOffers / Selected\n\n0\n\nNo new offers thi"
+    },
+    "desktopLogin": {
+      "logged": true,
+      "url": "http://127.0.0.1:5173/"
+    }
+  }
+}
