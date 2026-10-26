@@ -1,9 +1,24 @@
 import { test, expect } from '@playwright/test';
-import { seedAuthedPage } from '../helpers/auth';
+import { loginViaUi, seedAuthedPage, TEST_PASSWORD } from '../helpers/auth';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { existsSync, readFileSync } from 'node:fs';
+
+async function ensureAuthed(page: import('@playwright/test').Page) {
+  await seedAuthedPage(page);
+  if (page.url().includes('/login')) {
+    const accountPath = path.join(path.dirname(fileURLToPath(import.meta.url)), '../.auth/account.json');
+    if (existsSync(accountPath)) {
+      const account = JSON.parse(readFileSync(accountPath, 'utf8')) as { email: string; password?: string };
+      await loginViaUi(page, account.email, account.password ?? TEST_PASSWORD);
+    }
+  }
+  await expect(page).not.toHaveURL(/\/login/);
+}
 
 test.describe('ERR-E2E Error / Offline / Retry / 404', () => {
   test('ERR-E2E-001 API 500 shows QueryError with retry', async ({ page }) => {
-    await seedAuthedPage(page);
+    await ensureAuthed(page);
     await page.route('**/api/companies?**', (route) => {
       if (route.request().method() === 'GET') {
         return route.fulfill({
@@ -32,7 +47,7 @@ test.describe('ERR-E2E Error / Offline / Retry / 404', () => {
   });
 
   test('ERR-E2E-002 OfflineBanner appears offline and recovers online', async ({ page, context }) => {
-    await seedAuthedPage(page);
+    await ensureAuthed(page);
     await page.goto('/companies');
     await expect(page.getByRole('heading', { name: 'Companies', exact: true })).toBeVisible({ timeout: 15_000 });
 
@@ -47,7 +62,7 @@ test.describe('ERR-E2E Error / Offline / Retry / 404', () => {
   });
 
   test('ERR-E2E-003 Retry recovers after first failure', async ({ page }) => {
-    await seedAuthedPage(page);
+    await ensureAuthed(page);
     let fail = true;
     await page.route(/\/api\/companies(\?|$)/, async (route) => {
       if (route.request().method() !== 'GET') return route.continue();
@@ -70,11 +85,9 @@ test.describe('ERR-E2E Error / Offline / Retry / 404', () => {
   });
 
   test('ERR-E2E-004 Invalid entity id shows clean not-found', async ({ page }) => {
-    await seedAuthedPage(page);
+    await ensureAuthed(page);
     await page.goto('/companies?id=00000000-0000-4000-8000-000000000099');
-    const notFound = page.getByText(/not found|doesn't exist|does not exist|no longer available/i);
-    const heading = page.getByRole('heading', { name: 'Companies', exact: true });
-    await expect(heading.or(notFound).first()).toBeVisible({ timeout: 15_000 });
+    await expect(page.getByRole('heading', { name: 'Companies', exact: true })).toBeVisible({ timeout: 20_000 });
     await expect(page.getByText(/TypeError|Unhandled|stack trace/i)).toHaveCount(0);
   });
 });

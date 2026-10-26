@@ -173,25 +173,54 @@ function AuthInput({
   label,
   error,
   type = 'text',
+  id,
   ...props
 }: { icon: ReactNode; label: string; error?: string } & React.InputHTMLAttributes<HTMLInputElement>) {
   const [show, setShow] = useState(false);
   const isPassword = type === 'password';
+  const autoId = `auth-${label.toLowerCase().replace(/\s+/g, '-')}`;
+  const inputId = id ?? autoId;
+  const errorId = `${inputId}-error`;
   return (
-    <div>
-      <label className="flex items-center gap-3 rounded-xl border border-input bg-card px-4 py-2 focus-within:border-ring focus-within:ring-2 focus-within:ring-ring/20">
-        <span className="text-muted-foreground [&_svg]:size-4.5">{icon}</span>
-        <span className="flex flex-1 flex-col">
-          <span className="text-xs font-medium">{label}</span>
-          <input type={isPassword && show ? 'text' : type} className="bg-transparent text-sm outline-none placeholder:text-muted-foreground/70" {...props} />
+    <div className="flex flex-col gap-2">
+      <label htmlFor={inputId} className="text-sm font-medium text-foreground/90">
+        {label}
+      </label>
+      <div
+        className={cn(
+          'flex min-h-12 items-center gap-3 rounded-xl border border-input bg-card px-4 transition duration-200',
+          'hover:border-muted-foreground/40',
+          'focus-within:border-ring focus-within:ring-4 focus-within:ring-ring/10',
+          error && 'border-destructive/60 focus-within:border-destructive focus-within:ring-destructive/10',
+        )}
+      >
+        <span className="shrink-0 text-muted-foreground [&_svg]:size-4.5" aria-hidden>
+          {icon}
         </span>
+        <input
+          id={inputId}
+          type={isPassword && show ? 'text' : type}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={error ? errorId : undefined}
+          className="h-12 min-w-0 flex-1 bg-transparent py-3 text-sm leading-normal outline-none placeholder:text-muted-foreground/65"
+          {...props}
+        />
         {isPassword && (
-          <button type="button" onClick={() => setShow(!show)} className="text-muted-foreground" aria-label={show ? 'Hide password' : 'Show password'}>
+          <button
+            type="button"
+            onClick={() => setShow(!show)}
+            className="shrink-0 rounded-md p-1.5 text-muted-foreground hover:bg-muted hover:text-foreground"
+            aria-label={show ? 'Hide password' : 'Show password'}
+          >
             {show ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
           </button>
         )}
-      </label>
-      {error && <p className="mt-1 text-xs text-destructive">{error}</p>}
+      </div>
+      {error && (
+        <p id={errorId} role="alert" className="text-xs text-destructive">
+          {error}
+        </p>
+      )}
     </div>
   );
 }

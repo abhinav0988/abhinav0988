@@ -1,0 +1,609 @@
+{
+  "startedAt": "2026-10-26T12:59:34.052Z",
+  "base": "http://127.0.0.1:5173",
+  "auth": [
+    {
+      "id": "login",
+      "url": "/login",
+      "overflow": {
+        "docOverflow": 0,
+        "clipped": []
+      },
+      "consoleDelta": [
+        "console: Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "signup",
+      "url": "/signup",
+      "overflow": {
+        "docOverflow": 0,
+        "clipped": []
+      },
+      "consoleDelta": [
+        "console: Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "forgot-password",
+      "url": "/forgot-password",
+      "overflow": {
+        "docOverflow": 0,
+        "clipped": []
+      },
+      "consoleDelta": [
+        "console: Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "status": "PASS"
+    }
+  ],
+  "routes": [
+    {
+      "id": "dashboard",
+      "url": "/",
+      "title": "Good Evening, QA! 👋",
+      "finalUrl": "http://127.0.0.1:5173/",
+      "overflow": {
+        "docOverflow": 0,
+        "clipped": []
+      },
+      "consoleDelta": [],
+      "status": "PASS"
+    },
+    {
+      "id": "companies",
+      "url": "/companies",
+      "title": "Companies",
+      "finalUrl": "http://127.0.0.1:5173/companies",
+      "overflow": {
+        "docOverflow": 0,
+        "clipped": []
+      },
+      "consoleDelta": [],
+      "status": "PASS"
+    },
+    {
+      "id": "applications",
+      "url": "/applications",
+      "title": "Applications",
+      "finalUrl": "http://127.0.0.1:5173/applications",
+      "overflow": {
+        "docOverflow": 0,
+        "clipped": []
+      },
+      "consoleDelta": [],
+      "status": "PASS"
+    },
+    {
+      "id": "interviews",
+      "url": "/interviews",
+      "title": "Interviews",
+      "finalUrl": "http://127.0.0.1:5173/interviews",
+      "overflow": {
+        "docOverflow": 0,
+        "clipped": []
+      },
+      "consoleDelta": [],
+      "status": "PASS"
+    },
+    {
+      "id": "salary",
+      "url": "/salary-intelligence",
+      "title": "Salary Intelligence",
+      "finalUrl": "http://127.0.0.1:5173/salary-intelligence",
+      "overflow": {
+        "docOverflow": 0,
+        "clipped": []
+      },
+      "consoleDelta": [],
+      "status": "PASS"
+    },
+    {
+      "id": "salary-market",
+      "url": "/salary-intelligence?tab=market",
+      "title": "Salary Intelligence",
+      "finalUrl": "http://127.0.0.1:5173/salary-intelligence?tab=market",
+      "overflow": {
+        "docOverflow": 0,
+        "clipped": []
+      },
+      "consoleDelta": [],
+      "status": "PASS"
+    },
+    {
+      "id": "salary-offers",
+      "url": "/salary-intelligence?tab=offers",
+      "title": "Salary Intelligence",
+      "finalUrl": "http://127.0.0.1:5173/salary-intelligence?tab=offers",
+      "overflow": {
+        "docOverflow": 0,
+        "clipped": []
+      },
+      "consoleDelta": [],
+      "status": "PASS"
+    },
+    {
+      "id": "study-plan",
+      "url": "/study-plan",
+      "title": "Study Tracker",
+      "finalUrl": "http://127.0.0.1:5173/study-plan",
+      "overflow": {
+        "docOverflow": 0,
+        "clipped": []
+      },
+      "consoleDelta": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "daily-log",
+      "url": "/daily-log",
+      "title": "Daily Log",
+      "finalUrl": "http://127.0.0.1:5173/daily-log",
+      "overflow": {
+        "docOverflow": 0,
+        "clipped": []
+      },
+      "consoleDelta": [],
+      "status": "PASS"
+    },
+    {
+      "id": "targets",
+      "url": "/targets",
+      "title": "Targets",
+      "finalUrl": "http://127.0.0.1:5173/targets",
+      "overflow": {
+        "docOverflow": 0,
+        "clipped": []
+      },
+      "consoleDelta": [],
+      "status": "PASS"
+    },
+    {
+      "id": "schedule",
+      "url": "/schedule",
+      "title": "My Schedule",
+      "finalUrl": "http://127.0.0.1:5173/schedule",
+      "overflow": {
+        "docOverflow": 0,
+        "clipped": []
+      },
+      "consoleDelta": [],
+      "status": "PASS"
+    },
+    {
+      "id": "schedule-calendar",
+      "url": "/schedule?tab=calendar",
+      "title": "My Schedule",
+      "finalUrl": "http://127.0.0.1:5173/schedule?tab=calendar",
+      "overflow": {
+        "docOverflow": 0,
+        "clipped": []
+      },
+      "consoleDelta": [],
+      "status": "PASS"
+    },
+    {
+      "id": "tasks",
+      "url": "/tasks",
+      "title": "Tasks",
+      "finalUrl": "http://127.0.0.1:5173/tasks",
+      "overflow": {
+        "docOverflow": 0,
+        "clipped": []
+      },
+      "consoleDelta": [],
+      "status": "PASS"
+    },
+    {
+      "id": "analytics",
+      "url": "/analytics",
+      "title": "Analytics",
+      "finalUrl": "http://127.0.0.1:5173/analytics",
+      "overflow": {
+        "docOverflow": 0,
+        "clipped": []
+      },
+      "consoleDelta": [],
+      "status": "PASS"
+    },
+    {
+      "id": "calendar",
+      "url": "/calendar",
+      "title": "Calendar",
+      "finalUrl": "http://127.0.0.1:5173/calendar",
+      "overflow": {
+        "docOverflow": 0,
+        "clipped": []
+      },
+      "consoleDelta": [],
+      "status": "PASS"
+    },
+    {
+      "id": "notes",
+      "url": "/notes",
+      "title": "Notes",
+      "finalUrl": "http://127.0.0.1:5173/notes",
+      "overflow": {
+        "docOverflow": 0,
+        "clipped": []
+      },
+      "consoleDelta": [],
+      "status": "PASS"
+    },
+    {
+      "id": "resources",
+      "url": "/resources",
+      "title": "Resources",
+      "finalUrl": "http://127.0.0.1:5173/resources",
+      "overflow": {
+        "docOverflow": 0,
+        "clipped": []
+      },
+      "consoleDelta": [],
+      "status": "PASS"
+    },
+    {
+      "id": "settings",
+      "url": "/settings",
+      "title": "Profile",
+      "finalUrl": "http://127.0.0.1:5173/settings",
+      "overflow": {
+        "docOverflow": 0,
+        "clipped": []
+      },
+      "consoleDelta": [],
+      "status": "PASS"
+    },
+    {
+      "id": "dev",
+      "url": "/dev",
+      "title": "Good Evening, QA",
+      "finalUrl": "http://127.0.0.1:5173/dev",
+      "overflow": {
+        "docOverflow": 0,
+        "clipped": []
+      },
+      "consoleDelta": [],
+      "status": "PASS"
+    },
+    {
+      "id": "code-changes",
+      "url": "/code-changes",
+      "title": "Code Change Log",
+      "finalUrl": "http://127.0.0.1:5173/code-changes",
+      "overflow": {
+        "docOverflow": 0,
+        "clipped": []
+      },
+      "consoleDelta": [],
+      "status": "PASS"
+    },
+    {
+      "id": "journal",
+      "url": "/journal",
+      "title": "Daily Journal",
+      "finalUrl": "http://127.0.0.1:5173/journal",
+      "overflow": {
+        "docOverflow": 0,
+        "clipped": []
+      },
+      "consoleDelta": [],
+      "status": "PASS"
+    },
+    {
+      "id": "weak-points",
+      "url": "/weak-points",
+      "title": "Weak Points",
+      "finalUrl": "http://127.0.0.1:5173/weak-points",
+      "overflow": {
+        "docOverflow": 0,
+        "clipped": []
+      },
+      "consoleDelta": [],
+      "status": "PASS"
+    },
+    {
+      "id": "communication",
+      "url": "/communication",
+      "title": "Communication",
+      "finalUrl": "http://127.0.0.1:5173/communication",
+      "overflow": {
+        "docOverflow": 0,
+        "clipped": []
+      },
+      "consoleDelta": [],
+      "status": "PASS"
+    },
+    {
+      "id": "self-care",
+      "url": "/self-care",
+      "title": "Take care of yourself",
+      "finalUrl": "http://127.0.0.1:5173/self-care",
+      "overflow": {
+        "docOverflow": 0,
+        "clipped": []
+      },
+      "consoleDelta": [],
+      "status": "PASS"
+    },
+    {
+      "id": "sc-medicine",
+      "url": "/self-care/medicine",
+      "title": "Medicine Tracker",
+      "finalUrl": "http://127.0.0.1:5173/self-care/medicine",
+      "overflow": {
+        "docOverflow": 0,
+        "clipped": []
+      },
+      "consoleDelta": [],
+      "status": "PASS"
+    },
+    {
+      "id": "sc-water",
+      "url": "/self-care/water",
+      "title": "Water Tracking",
+      "finalUrl": "http://127.0.0.1:5173/self-care/water",
+      "overflow": {
+        "docOverflow": 0,
+        "clipped": []
+      },
+      "consoleDelta": [],
+      "status": "PASS"
+    },
+    {
+      "id": "sc-food",
+      "url": "/self-care/food",
+      "title": "Food Tracker",
+      "finalUrl": "http://127.0.0.1:5173/self-care/food",
+      "overflow": {
+        "docOverflow": 0,
+        "clipped": []
+      },
+      "consoleDelta": [],
+      "status": "PASS"
+    },
+    {
+      "id": "sc-fitness",
+      "url": "/self-care/fitness",
+      "title": "Gym & Fitness",
+      "finalUrl": "http://127.0.0.1:5173/self-care/fitness",
+      "overflow": {
+        "docOverflow": 0,
+        "clipped": []
+      },
+      "consoleDelta": [],
+      "status": "PASS"
+    },
+    {
+      "id": "sc-skincare",
+      "url": "/self-care/skincare",
+      "title": "Skincare Tracker",
+      "finalUrl": "http://127.0.0.1:5173/self-care/skincare",
+      "overflow": {
+        "docOverflow": 0,
+        "clipped": []
+      },
+      "consoleDelta": [],
+      "status": "PASS"
+    },
+    {
+      "id": "sc-sleep",
+      "url": "/self-care/sleep",
+      "title": "Sleep Tracker",
+      "finalUrl": "http://127.0.0.1:5173/self-care/sleep",
+      "overflow": {
+        "docOverflow": 0,
+        "clipped": []
+      },
+      "consoleDelta": [],
+      "status": "PASS"
+    },
+    {
+      "id": "sc-reading",
+      "url": "/self-care/reading",
+      "title": "Reading Tracker",
+      "finalUrl": "http://127.0.0.1:5173/self-care/reading",
+      "overflow": {
+        "docOverflow": 0,
+        "clipped": []
+      },
+      "consoleDelta": [],
+      "status": "PASS"
+    },
+    {
+      "id": "sc-health",
+      "url": "/self-care/health",
+      "title": "Health Records",
+      "finalUrl": "http://127.0.0.1:5173/self-care/health",
+      "overflow": {
+        "docOverflow": 0,
+        "clipped": []
+      },
+      "consoleDelta": [],
+      "status": "PASS"
+    },
+    {
+      "id": "sc-appointments",
+      "url": "/self-care/appointments",
+      "title": "Appointments",
+      "finalUrl": "http://127.0.0.1:5173/self-care/appointments",
+      "overflow": {
+        "docOverflow": 0,
+        "clipped": []
+      },
+      "consoleDelta": [],
+      "status": "PASS"
+    },
+    {
+      "id": "sc-habits",
+      "url": "/self-care/habits",
+      "title": "Habits & Reminders",
+      "finalUrl": "http://127.0.0.1:5173/self-care/habits",
+      "overflow": {
+        "docOverflow": 0,
+        "clipped": []
+      },
+      "consoleDelta": [],
+      "status": "PASS"
+    },
+    {
+      "id": "sc-reports",
+      "url": "/self-care/reports",
+      "title": "Reports & Analytics",
+      "finalUrl": "http://127.0.0.1:5173/self-care/reports",
+      "overflow": {
+        "docOverflow": 0,
+        "clipped": []
+      },
+      "consoleDelta": [],
+      "status": "PASS"
+    },
+    {
+      "id": "sc-study-redirect",
+      "url": "/self-care/study",
+      "title": "Study Tracker",
+      "finalUrl": "http://127.0.0.1:5173/study-plan",
+      "overflow": {
+        "docOverflow": 0,
+        "clipped": []
+      },
+      "consoleDelta": [
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "not-found",
+      "url": "/this-route-does-not-exist-xyz",
+      "title": "",
+      "finalUrl": "http://127.0.0.1:5173/this-route-does-not-exist-xyz",
+      "overflow": {
+        "docOverflow": 0,
+        "clipped": []
+      },
+      "consoleDelta": [],
+      "status": "PASS"
+    }
+  ],
+  "nav": [
+    {
+      "label": "Dashboard",
+      "ok": true,
+      "url": "http://127.0.0.1:5173/"
+    },
+    {
+      "label": "Companies",
+      "ok": true,
+      "url": "http://127.0.0.1:5173/companies"
+    },
+    {
+      "label": "Applications",
+      "ok": true,
+      "url": "http://127.0.0.1:5173/applications"
+    },
+    {
+      "label": "Interviews",
+      "ok": true,
+      "url": "http://127.0.0.1:5173/interviews"
+    },
+    {
+      "label": "Salary Intelligence",
+      "ok": true,
+      "url": "http://127.0.0.1:5173/salary-intelligence"
+    },
+    {
+      "label": "Study Plan",
+      "ok": true,
+      "url": "http://127.0.0.1:5173/study-plan"
+    },
+    {
+      "label": "Daily Log",
+      "ok": true,
+      "url": "http://127.0.0.1:5173/daily-log"
+    },
+    {
+      "label": "Targets",
+      "ok": true,
+      "url": "http://127.0.0.1:5173/targets"
+    },
+    {
+      "label": "My Schedule",
+      "ok": true,
+      "url": "http://127.0.0.1:5173/schedule"
+    },
+    {
+      "label": "Tasks",
+      "ok": true,
+      "url": "http://127.0.0.1:5173/tasks"
+    },
+    {
+      "label": "Analytics",
+      "ok": true,
+      "url": "http://127.0.0.1:5173/analytics"
+    },
+    {
+      "label": "Calendar",
+      "ok": true,
+      "url": "http://127.0.0.1:5173/calendar"
+    },
+    {
+      "label": "Notes",
+      "ok": true,
+      "url": "http://127.0.0.1:5173/notes"
+    },
+    {
+      "label": "Resources",
+      "ok": true,
+      "url": "http://127.0.0.1:5173/resources"
+    },
+    {
+      "label": "care:Overview",
+      "ok": true,
+      "url": "http://127.0.0.1:5173/self-care"
+    },
+    {
+      "label": "care:Medicine",
+      "ok": true,
+      "url": "http://127.0.0.1:5173/self-care/medicine"
+    },
+    {
+      "label": "care:Water",
+      "ok": true,
+      "url": "http://127.0.0.1:5173/self-care/water"
+    },
+    {
+      "label": "care:Gym & Fitness",
+      "ok": true,
+      "url": "http://127.0.0.1:5173/self-care/fitness"
+    },
+    {
+      "label": "care:Reports",
+      "ok": true,
+      "url": "http://127.0.0.1:5173/self-care/reports"
+    }
+  ],
+  "defects": [],
+  "summary": {
+    "login": true,
+    "authChecked": 3,
+    "routesChecked": 37,
+    "navChecked": 19,
+    "navOk": 19,
+    "defects": 0,
+    "routeFails": 0
+  },
+  "consoleErrors": [
+    "console: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "console: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "console: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "console: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+    "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+    "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+  ],
+  "finishedAt": "2026-10-26T13:01:43.797Z"
+}

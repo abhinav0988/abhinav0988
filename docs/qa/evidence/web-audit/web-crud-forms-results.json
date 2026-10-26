@@ -1,0 +1,145 @@
+{
+  "crud": [
+    {
+      "resource": "companies",
+      "create": false,
+      "name": "WebAudit Co 1793019743377"
+    },
+    {
+      "resource": "tasks",
+      "create": false
+    },
+    {
+      "resource": "water",
+      "action": true
+    }
+  ],
+  "forms": [
+    {
+      "sheet": "companies-add",
+      "labels": [
+        {
+          "text": "Company Name *",
+          "nestedInput": 0,
+          "gapParent": "6px"
+        },
+        {
+          "text": "Logo (Optional)",
+          "nestedInput": 0,
+          "gapParent": "6px"
+        },
+        {
+          "text": "Role / Position *",
+          "nestedInput": 0,
+          "gapParent": "6px"
+        },
+        {
+          "text": "Location",
+          "nestedInput": 0,
+          "gapParent": "6px"
+        },
+        {
+          "text": "Application Status *",
+          "nestedInput": 0,
+          "gapParent": "6px"
+        },
+        {
+          "text": "Applied Date",
+          "nestedInput": 0,
+          "gapParent": "6px"
+        },
+        {
+          "text": "Work Mode",
+          "nestedInput": 0,
+          "gapParent": "6px"
+        },
+        {
+          "text": "Job Type",
+          "nestedInput": 0,
+          "gapParent": "6px"
+        },
+        {
+          "text": "Next Step  (Optional)",
+          "nestedInput": 0,
+          "gapParent": "6px"
+        },
+        {
+          "text": "Next Step / Follow-up Date",
+          "nestedInput": 0,
+          "gapParent": "6px"
+        },
+        {
+          "text": "Job URL  (Optional)",
+          "nestedInput": 0,
+          "gapParent": "6px"
+        },
+        {
+          "text": "Company Website  (Optional)",
+          "nestedInput": 0,
+          "gapParent": "6px"
+        }
+      ],
+      "inputs": [
+        {
+          "type": "INPUT",
+          "name": null,
+          "h": 40,
+          "ph": "Search companies..."
+        },
+        {
+          "type": "SELECT",
+          "name": null,
+          "h": 40,
+          "ph": null
+        },
+        {
+          "type": "INPUT",
+          "name": null,
+          "h": 16,
+          "ph": null
+        },
+        {
+          "type": "INPUT",
+          "name": null,
+          "h": 16,
+          "ph": null
+        },
+        {
+          "type": "INPUT",
+          "name": null,
+          "h": 16,
+          "ph": null
+        },
+        {
+          "type": "INPUT",
+          "name": null,
+          "h": 16,
+          "ph": null
+        },
+        {
+          "type": "INPUT",
+          "name": null,
+          "h": 16,
+          "ph": null
+        },
+        {
+          "type": "SELECT",
+          "name": null,
+          "h": 32,
+          "ph": null
+        }
+      ],
+      "title": "ProgressStack\nDashboard\nCompanies\nApplications\nInterviews\nSalary Intelligence\nStudy Plan\nDaily Log\nTargets\nMy Schedule\nTasks\nAnalytics\nCalendar\nNotes\nResources\nDev Journal\nSelf-Care\nQ\n\nQA Visual\n\nqa.u"
+    }
+  ],
+  "defects": [],
+  "navExtra": [
+    {
+      "mobileNav": "Companies",
+      "url": "http://127.0.0.1:5173/companies",
+      "ok": true
+    }
+  ],
+  "sidebarFooter": "es\nApplications\nInterviews\nSalary Intelligence\nStudy Plan\nDaily Log\nTargets\nMy Schedule\nTasks\nAnalytics\nCalendar\nNotes\nResources\nDev Journal\nSelf-Care\nQ\n\nQA Visual\n\nqa.ui.1792997898@progressstack.test",
+  "pageErrors": []
+}
