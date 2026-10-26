@@ -1,0 +1,386 @@
+{
+  "routes": [
+    {
+      "id": "home",
+      "anr": false,
+      "populated": false,
+      "sample": "\uf451 ProgressStack \uf47f Good afternoon, QA! &#128075; Track your job applications, learning progress and daily goals. \uf103 Add Application \uf1a6 Add Topic \uf1c7 Companies Applied 2 \u2191 2 this week \uf4a3 ",
+      "path": "docs/qa/evidence/final-acceptance/populated-ok/home.png"
+    },
+    {
+      "id": "companies",
+      "anr": false,
+      "populated": true,
+      "sample": "Companies (2) Companies \uf55f Search companies All statuses Applied OA Round Technical \uf1c7 Orbit Health \uf23b Applied 1 application \u00b7 Mobile Developer \uf1c7 Nova Labs \uf23b Technical 1 application \u00b7",
+      "path": "docs/qa/evidence/final-acceptance/populated-ok/companies.png"
+    },
+    {
+      "id": "applications",
+      "anr": false,
+      "populated": true,
+      "sample": "Applications (2) Applications \uf2b4 Total 2 \uf105 New this month 2 \uf386 In progress 2 \uf602 Offers 0 \uf55f Search applications All statuses Wishlist Applied OA Round \uf1b2 Orbit Health \u00b7 Mobile Developer",
+      "path": "docs/qa/evidence/final-acceptance/populated-ok/applications.png"
+    },
+    {
+      "id": "interviews",
+      "anr": false,
+      "populated": true,
+      "sample": "Interviews (1) Interviews \uf4a3 Total 1 \uf1d6 Next 7 days 1 \uf225 Completed 0 \uf602 Selected 0 \uf55f Search interviews All statuses Upcoming Completed Selected \uf4a3 Nova Labs \u00b7 Technical \uf23b Upcoming Andro",
+      "path": "docs/qa/evidence/final-acceptance/populated-ok/interviews.png"
+    },
+    {
+      "id": "study-topics",
+      "anr": false,
+      "populated": true,
+      "sample": "Back Study Topics Add Search topics All frontend \uf26f React Native Patterns 0 subtopics \u00b7 0% complete \uf23b ! Open debugger to view warnings.",
+      "path": "docs/qa/evidence/final-acceptance/populated-ok/study-topics.png"
+    },
+    {
+      "id": "analytics",
+      "anr": false,
+      "populated": false,
+      "sample": "Analytics \uf2ba CSV Analytics Overview Applications Interviews Study 7 days 30 days 90 days 12 months Custom Sep 27, 2026 \u2013 Oct 26, 2026 \uf1c7 Companies applied 2 \u25b2 100% vs previous \uf4a3 Inte",
+      "path": "docs/qa/evidence/final-acceptance/populated-ok/analytics.png"
+    },
+    {
+      "id": "tasks",
+      "anr": false,
+      "populated": false,
+      "sample": "Tasks (1) Tasks \uf55f Search tasks All statuses Pending Complete Cancel \uf21b Polish Companies empty CTA \uf23b Pending Medium priority Oct 26, 2026 \uf103 ! Open debugger to view warnings.",
+      "path": "docs/qa/evidence/final-acceptance/populated-ok/tasks.png"
+    },
+    {
+      "id": "targets",
+      "anr": false,
+      "populated": true,
+      "sample": "Goals (1) Goals \uf55f Search goals All categories Job Search Study Interview \uf311 Apply to 5 companies \uf23b In Progress Job Search \u00b7 2/5 Due Nov 2, 2026 \uf103 ! Open debugger to view warnings.",
+      "path": "docs/qa/evidence/final-acceptance/populated-ok/targets.png"
+    },
+    {
+      "id": "notes",
+      "anr": false,
+      "populated": false,
+      "sample": "Notes (1) Notes \uf55f Search notes All categories Study Interview Company \uf2b4 Interview prep notes \uf23b System design refresh Interview \u00b7 updated Oct 26, 2026 \u00b7 12:45 PM \uf103 ! Open debugger t",
+      "path": "docs/qa/evidence/final-acceptance/populated-ok/notes.png"
+    },
+    {
+      "id": "journal",
+      "anr": false,
+      "populated": false,
+      "sample": "Journal (1) Journal \uf3a1 Entries this month 1 Work 1 \uf55f Search journal All categories Work Learning Personal \uf3a1 QA day \uf23b Synthetic journal for populated UI Oct 26, 2026 \u00b7 Work \u00b7 Good \uf103 ",
+      "path": "docs/qa/evidence/final-acceptance/populated-ok/journal.png"
+    },
+    {
+      "id": "daily-logs",
+      "anr": false,
+      "populated": false,
+      "sample": "Daily log (1) Daily log \uf55f Search daily log All categories Study Job Search Interview Prep \uf5de Synthetic study block for charts \uf23b 1h 30m Study Oct 26, 2026 \u00b7 9:00 AM\u201310:30 AM \uf103 ! Open",
+      "path": "docs/qa/evidence/final-acceptance/populated-ok/daily-logs.png"
+    },
+    {
+      "id": "resources",
+      "anr": false,
+      "populated": true,
+      "sample": "Resources (1) Resources \uf3b6 All resources 1 Others 1 \uf55f Search resources All types Video Article PDF Link All categories Backend System Design DevOps &amp; Cloud \uf3b6 Expo Router docs \uf23b ",
+      "path": "docs/qa/evidence/final-acceptance/populated-ok/resources.png"
+    },
+    {
+      "id": "weak-points",
+      "anr": false,
+      "populated": true,
+      "sample": "Weak points (1) Weak points \uf55f Search weak points All statuses Not Started In Progress Improving \uf4f7 GraphQL caching \uf23b In Progress Backend \u00b7 Medium priority \uf103 ! Open debugger to view ",
+      "path": "docs/qa/evidence/final-acceptance/populated-ok/weak-points.png"
+    },
+    {
+      "id": "communication",
+      "anr": false,
+      "populated": true,
+      "sample": "Communication (1) Communication \uf218 Total 1 \uf225 Practiced 0 \uf518 Due for review 0 \uf55d Words learned 0 \uf55f Search communication All kinds Sentence Thought Vocabulary \uf218 Thanks for the interview",
+      "path": "docs/qa/evidence/final-acceptance/populated-ok/communication.png"
+    },
+    {
+      "id": "code-changes",
+      "anr": false,
+      "populated": false,
+      "sample": "Code changes (1) Code changes \uf33e Total changes 1 \uf1d6 This week 1 0 files \uf569 Last 14 days 1 1 services \uf548 Deployed 0 \uf55f Search code changes All environments DEV UAT PROD \uf33b Premium Button ",
+      "path": "docs/qa/evidence/final-acceptance/populated-ok/code-changes.png"
+    },
+    {
+      "id": "self-care",
+      "anr": false,
+      "populated": false,
+      "sample": "Self-Care \uf377 SELF-CARE &amp; WELLNESS Take Care of Yourself! Small steps every day. Build healthier habits and brighter days. Today Week Month Year Through date \uf1d6 Oct 26, 2026 Clear",
+      "path": "docs/qa/evidence/final-acceptance/populated-ok/self-care.png"
+    },
+    {
+      "id": "sc-water",
+      "anr": false,
+      "populated": false,
+      "sample": "Water SELF-CARE &amp; WELLNESS Water Tracking Stay hydrated. Build a consistent daily routine. Today Week Month Through date \uf1d6 Oct 26, 2026 Clear 900 ml of 2,500 ml \uf21f Completed 2 l",
+      "path": "docs/qa/evidence/final-acceptance/populated-ok/sc-water.png"
+    },
+    {
+      "id": "sc-food",
+      "anr": false,
+      "populated": false,
+      "sample": "Food SELF-CARE &amp; WELLNESS Food Tracker Track your meals, nutrition and eating habits. Food search &amp; scanning Food database search and barcode scanning are unavailable. Ente",
+      "path": "docs/qa/evidence/final-acceptance/populated-ok/sc-food.png"
+    },
+    {
+      "id": "sc-fitness",
+      "anr": false,
+      "populated": true,
+      "sample": "Gym &amp; Fitness Today Week Month 1 Workouts \u00b7 no goal 45 min Total Time Not recorded Calories 1 day Streak Today's Workout Push day 0 exercises \u00b7 45.0 min completed Start Workout",
+      "path": "docs/qa/evidence/final-acceptance/populated-ok/sc-fitness.png"
+    },
+    {
+      "id": "sc-sleep",
+      "anr": false,
+      "populated": false,
+      "sample": "Sleep Today Week Month 7h 30m Total Sleep Good Last recorded: 2026-10-26 11:00 PM Bed Time 6:30 AM Wake Time Not recorded Reported Deep Sleep 1 days Logged night streak Sleep Detai",
+      "path": "docs/qa/evidence/final-acceptance/populated-ok/sc-sleep.png"
+    },
+    {
+      "id": "sc-reading",
+      "anr": false,
+      "populated": false,
+      "sample": "Reading Today Week Month 0 / \u2014 Books \u00b7 year goal 0h 0m Reading time \u00b7 range 0 days Streak 0 Pages \u00b7 range Today's Plan No reading planned or logged today. Log Reading Add Book Take",
+      "path": "docs/qa/evidence/final-acceptance/populated-ok/sc-reading.png"
+    },
+    {
+      "id": "sc-medicine",
+      "anr": false,
+      "populated": false,
+      "sample": "Medicine SELF-CARE &amp; WELLNESS Medicine Tracker Track your medicines, doses and health routine. All Active Completed Paused Today's medicines History Inventory Reminders Vitamin",
+      "path": "docs/qa/evidence/final-acceptance/populated-ok/sc-medicine.png"
+    },
+    {
+      "id": "sc-habits",
+      "anr": false,
+      "populated": true,
+      "sample": "Habits &amp; Reminders Today Week Month 0% 0 / 1 0 1 0 Current streak Active habits Reminders Today's Habits Reminders Morning stretch 07:30 \u00b7 Pending Mark Done \uf103 \uf383 Home \uf1d6 Calendar",
+      "path": "docs/qa/evidence/final-acceptance/populated-ok/sc-habits.png"
+    },
+    {
+      "id": "sc-health",
+      "anr": false,
+      "populated": false,
+      "sample": "Health Records SELF-CARE &amp; WELLNESS Health Records Your records, vitals and care. All together. Overview Vitals Medicines Recorded Health Summary 1 Saved health records \uf377 Blood",
+      "path": "docs/qa/evidence/final-acceptance/populated-ok/sc-health.png"
+    },
+    {
+      "id": "sc-appointments",
+      "anr": false,
+      "populated": false,
+      "sample": "Appointments SELF-CARE &amp; WELLNESS Your next appointment Plan your visits. Keep every detail together. Search appointments Provider, hospital or appointment Upcoming Past Dental",
+      "path": "docs/qa/evidence/final-acceptance/populated-ok/sc-appointments.png"
+    },
+    {
+      "id": "salary",
+      "anr": false,
+      "populated": false,
+      "sample": "Salary Intelligence Salary Intelligence Understand your market value, prepare for HR discussions and plan the skills behind your next raise. Compare Fixed Total cash Total comp Tot",
+      "path": "docs/qa/evidence/final-acceptance/populated-ok/salary.png"
+    },
+    {
+      "id": "calendar",
+      "anr": false,
+      "populated": false,
+      "sample": "Calendar Calendar Job Application Interview Study Personal Follow-up Task Deadline Self Care \uf229 October 2026 \uf23b Mon Tue Wed Thu Fri Sat Sun 28 29 30 1 2 3 4 5 6 7 8 9 10 11 12 13 14 ",
+      "path": "docs/qa/evidence/final-acceptance/populated-ok/calendar.png"
+    },
+    {
+      "id": "dev",
+      "anr": false,
+      "populated": false,
+      "sample": "Dev dashboard Developer Dashboard \uf33e Code changes this week 1 \uf569 Services touched 1 \uf21b Tasks today 0/1 \uf1a6 Study today 1h 30m Today at a glance Code changes 1 Study 1h 30m Tasks 0 / 1 J",
+      "path": "docs/qa/evidence/final-acceptance/populated-ok/dev.png"
+    },
+    {
+      "id": "settings",
+      "anr": false,
+      "populated": false,
+      "sample": "Profile &amp; settings QV QA Visual qa.ui.1792997898@progressstack.test Member since Oct 26, 2026 \uf1b2 Applications 2 \uf4a3 Interviews 1 \uf1a6 Study topics 1 \uf5de Study this month 1h 30m Study s",
+      "path": "docs/qa/evidence/final-acceptance/leaves-ok/settings.png"
+    },
+    {
+      "id": "settings-profile",
+      "anr": false,
+      "populated": false,
+      "sample": "Profile information QV \uf1dc Upload photo How you appear in the app. Full name * QA Visual Headline e.g. Backend engineer Location e.g. Bangalore Experience Not set \uf232 Current role Targ",
+      "path": "docs/qa/evidence/final-acceptance/leaves-ok/settings-profile.png"
+    },
+    {
+      "id": "study-timer",
+      "anr": false,
+      "populated": false,
+      "sample": "Back Study Timer No open study task. Add a session to begin. Add Study Task ! Open debugger to view warnings.",
+      "path": "docs/qa/evidence/final-acceptance/leaves-ok/study-timer.png"
+    },
+    {
+      "id": "study-progress",
+      "anr": false,
+      "populated": false,
+      "sample": "Back Progress &amp; Goals Hours Topics Tests Goals Daily Weekly Monthly Recorded Study Hours 1h 30m this week 10-20 10-21 10-22 10-23 10-24 10-25 10-26 Recorded hours Daily goal St",
+      "path": "docs/qa/evidence/final-acceptance/leaves-ok/study-progress.png"
+    },
+    {
+      "id": "study-practice",
+      "anr": false,
+      "populated": false,
+      "sample": "Back Practice Test Create Test Practice storage is unavailable. The Study practice migration must be approved and applied before tests can be saved. Retry Use your saved questions.",
+      "path": "docs/qa/evidence/final-acceptance/leaves-ok/study-practice.png"
+    },
+    {
+      "id": "schedule-agenda",
+      "anr": false,
+      "populated": false,
+      "sample": "Calendar &amp; agenda \uf229 Oct 26, 2026 \u2013 Nov 1, 2026 \uf23b Today Next 7 days Next 14 days All states Pending In Progress Paused All kinds Office Study DSA System Design Mon, Oct 26 \u00b7 Tod",
+      "path": "docs/qa/evidence/final-acceptance/leaves-ok/schedule-agenda.png"
+    },
+    {
+      "id": "sc-medicine-today",
+      "anr": false,
+      "populated": true,
+      "sample": "Today's Medicines Date \uf1d6 Oct 26, 2026 Clear 0 / 1 doses completed 09:00 Vitamin D 1000 IU \u00b7 Pending Take ! Open debugger to view warnings.",
+      "path": "docs/qa/evidence/final-acceptance/leaves-ok/sc-medicine-today.png"
+    },
+    {
+      "id": "sc-gym-today",
+      "anr": false,
+      "populated": false,
+      "sample": "self-care/[module] \uf58d Tracker not found \uf103 Self-Care ! Open debugger to view warnings.",
+      "path": "docs/qa/evidence/final-acceptance/leaves-ok/sc-gym-today.png"
+    },
+    {
+      "id": "sc-reading-library",
+      "anr": false,
+      "populated": true,
+      "sample": "Book Library Search books Clean Code No cover uploaded Clean Code Robert C. Martin \u203a Engineering Add Book Home Library Log Insights Goals Notes ! Open debugger to view warnings.",
+      "path": "docs/qa/evidence/final-acceptance/leaves-ok/sc-reading-library.png"
+    },
+    {
+      "id": "sc-report-health",
+      "anr": false,
+      "populated": false,
+      "sample": "Health Report Report period Last 30 days \uf232 2026-09-27 \u2014 2026-10-26 \u00b7 Asia/Kolkata Reset range \uf572 Export CSV Vitals Weight Body Composition \uf377 Systolic 118 mmHg Min 118 \u00b7 Max 118 \u00b7 Av",
+      "path": "docs/qa/evidence/final-acceptance/leaves-ok/sc-report-health.png"
+    },
+    {
+      "id": "sc-habit-calendar",
+      "anr": false,
+      "populated": true,
+      "sample": "Habit Calendar Previous October 2026 Next Today M T W T F S S 1 2 3 4 5 12 6 13 7 14 8 15 9 16 10 17 11 18 19 26 20 27 21 28 22 29 23 30 24 31 25 Habits on 2026-10-26 Morning stret",
+      "path": "docs/qa/evidence/final-acceptance/leaves-ok/sc-habit-calendar.png"
+    },
+    {
+      "id": "dashboard-customise",
+      "anr": false,
+      "populated": false,
+      "sample": "Customise dashboard Turn widgets on or off. Changes save to your account and also apply to the website dashboard. Key metrics Today's schedule Study goal Daily study goal: 6 hours ",
+      "path": "docs/qa/evidence/final-acceptance/leaves-ok/dashboard-customise.png"
+    }
+  ],
+  "nav": [
+    {
+      "tab": "My Schedule",
+      "ok": true,
+      "ui": [
+        "\uf451",
+        "ProgressStack",
+        "\uf47f",
+        "Good afternoon, QA! &#128075;",
+        "Track your job applications, learning progress and daily goals.",
+        "\uf103",
+        "Add Application",
+        "\uf1a6"
+      ]
+    },
+    {
+      "tab": "Job Tracker",
+      "ok": true,
+      "ui": [
+        "\uf451",
+        "ProgressStack",
+        "\uf47f",
+        "Good afternoon, QA! &#128075;",
+        "Track your job applications, learning progress and daily goals.",
+        "\uf103",
+        "Add Application",
+        "\uf1a6"
+      ]
+    },
+    {
+      "tab": "Study",
+      "ok": true,
+      "ui": [
+        "\uf451",
+        "ProgressStack",
+        "\uf47f",
+        "Good afternoon, QA! &#128075;",
+        "Track your job applications, learning progress and daily goals.",
+        "\uf103",
+        "Add Application",
+        "\uf1a6"
+      ]
+    },
+    {
+      "tab": "More",
+      "ok": true,
+      "ui": [
+        "\uf451",
+        "ProgressStack",
+        "\uf47f",
+        "Good afternoon, QA! &#128075;",
+        "Track your job applications, learning progress and daily goals.",
+        "\uf103",
+        "Add Application",
+        "\uf1a6"
+      ]
+    },
+    {
+      "tab": "Home",
+      "ok": true,
+      "ui": [
+        "\uf451",
+        "ProgressStack",
+        "\uf47f",
+        "Good afternoon, QA! &#128075;",
+        "Track your job applications, learning progress and daily goals.",
+        "\uf103",
+        "Add Application",
+        "\uf1a6"
+      ]
+    }
+  ],
+  "interactions": [
+    {
+      "action": "more-settings-back",
+      "ok": false
+    },
+    {
+      "action": "company-flow",
+      "ok": true,
+      "edit": false
+    },
+    {
+      "action": "applications-fab",
+      "ok": true,
+      "fab": true
+    },
+    {
+      "action": "session-restore",
+      "ok": true,
+      "sample": "\uf451 ProgressStack \uf47f Good afternoon, QA! &#128075; Track your job applications, learning progress and daily goals. \uf103 Add Application \uf1a6 Add Topi"
+    }
+  ],
+  "login": true,
+  "summary": {
+    "routes": 40,
+    "anr": 0,
+    "populated": 13,
+    "nav_ok": 5,
+    "interactions_ok": 3,
+    "login": true
+  }
+}

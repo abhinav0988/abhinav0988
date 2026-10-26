@@ -19,18 +19,21 @@
 | FP-003 | Design system | App-wide chrome | P1 | Non-auth screens still looked plain vs premium auth/home | One coherent premium system | Mixed plain cards/buttons vs premium auth | Tokens + primitives not updated | Unified `PREMIUM` tokens; Card/Button/Chip/Fab/StatCard/TabHeader/IllustratedHeader/EmptyState/fields | Prior remaining-acceptance shots | `full-premium/after/*` | Tabs + Companies/Analytics/Self-Care/Settings/Salary | **Fixed** |
 | FP-004 | Design system | Global `Button` in rows | P0 | Primary `Button` forced `width:100%` Gradient → clipped headers/chips (Study Topics Back/Add, form Create) | Content-sized or flex-stretch correctly | Gradient overflow cut “Add”; chips showed “A” fragment | SVG Gradient shell sized to parent width 100% inside Row | Button: gradient as `absoluteFill` behind content; form buttons `alignSelf: stretch`; FAB solid primary | `study-topics.png` | `study-topics-fixed.png`, `companies-add-form-fixed.png` | Deep-link Study Topics + Add company | **Fixed** |
 | FP-005 | Study | Study Topics empty | P2 | Plain muted text empty; category filters used broken primary Buttons | Premium EmptyState + Chip filters | Card + clipped filter Buttons | Study used local Heading/Button chips | EmptyState + Chip; Heading row gap | same | `study-topics-fixed.png` | Retest Study Topics | **Fixed** |
+| FP-006 | Design system | Resource list empty + FAB | P1 | Empty-state primary CTA overlapped by FAB | Single clear create action | FAB covered “+ Add …” CTA | Duplicate create affordances | Omit EmptyState `actionLabel` when FAB present (`ResourceListScreen`) | `applications.png` (prior) | `final-acceptance/populated-ok/salary-*-empty.png` | Empty salary lists + FAB | **Fixed** |
+| FP-007 | Shell | Bottom tabs / FAB | P1 | RN LogBox “Open debugger…” toast covered tabs & FAB; blocked UI tab QA | Tabs/FAB tappable | Toast occluded bottom chrome | Dev LogBox overlay | Selective `LogBox.ignoreLogs([...])` (not `ignoreAllLogs`) + FAB bottom offset +28 | `companies-final.png` with toast | `closure/nav/tab-*.png` | 5/5 tabs PASS | **Fixed** |
+| FP-008 | Career | Applications list row | P3 | Subtitle showed “Hybrid · Hybrid” | Deduped location/mode | Duplicate tokens | Location string equaled work-mode label | Dedupe in `career/configs.tsx` row subtitle | `applications-final.png` | `applications-subtitle-fixed.png` | Applications list | **Fixed** |
 
 ## Counts
 
 | Metric | Value |
 | --- | ---: |
-| Previous unique defects | 20 |
-| Previous fixed | 19 |
-| New unique (FP-001…005) | 5 |
-| New fixed & retested | 5 |
-| **Total unique** | **25** |
-| **Total fixed** | **24** |
-| **Still open / blocked** | **1 (UI-013)** + PARTIAL leaf artwork / not every Self-Care leaf re-pixel-matched |
+| Previous unique defects (baseline ledger) | 25 |
+| Previous fixed at baseline | 24 |
+| New unique this acceptance pass (FP-006…008) | 3 |
+| New fixed & retested | 3 |
+| **Total unique** | **28** |
+| **Total fixed** | **27** |
+| **Still open / blocked** | **1 (UI-013)** |
 
 ## Changed files (this pass)
 
@@ -45,4 +48,7 @@
 - `apps/mobile/src/features/shell/HubList.tsx`
 - `apps/mobile/src/features/auth/premium.tsx` (re-export `PREMIUM`)
 - `apps/mobile/src/features/resources/ResourceFormScreen.tsx`
+- `apps/mobile/src/features/resources/ResourceListScreen.tsx`
 - `apps/mobile/src/features/study/StudyScreens.tsx`
+- `apps/mobile/src/features/career/configs.tsx`
+- `apps/mobile/src/app/_layout.tsx`

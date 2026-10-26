@@ -1,0 +1,323 @@
+{
+  "results": [
+    {
+      "id": "self-care-medicine-log",
+      "url": "progressstack:///self-care/medicine-log",
+      "bad": false,
+      "sample": "Log Dose Medicine Select\u2026 \uf232 Continue to dose ! Open debugger to view warnings."
+    },
+    {
+      "id": "self-care-medicine-history",
+      "url": "progressstack:///self-care/medicine-history",
+      "bad": false,
+      "sample": "Dose History \uf229 Previous month October 2026 \uf23b Next month S M T W T F S 1 2 3 4 5 6 7 8 9 10 11 12"
+    },
+    {
+      "id": "self-care-medicine-inventory",
+      "url": "progressstack:///self-care/medicine-inventory",
+      "bad": false,
+      "sample": "Inventory Vitamin D Good 30 doses Update stock Vitamin D ! Open debugger to view warnings."
+    },
+    {
+      "id": "self-care-medicine-settings",
+      "url": "progressstack:///self-care/medicine-settings",
+      "bad": false,
+      "sample": "Reminder Settings Medicine Select\u2026 \uf232 Choose a saved medicine to configure reminders. ! Open debugger to view warnings."
+    },
+    {
+      "id": "self-care-gym-log",
+      "url": "progressstack:///self-care/gym-log",
+      "bad": false,
+      "sample": "self-care/[module] \uf58d Tracker not found \uf103 Self-Care ! Open debugger to view warnings."
+    },
+    {
+      "id": "self-care-gym-history",
+      "url": "progressstack:///self-care/gym-history",
+      "bad": false,
+      "sample": "Workout History From date \uf1d6 Sep 27, 2026 Clear To date \uf1d6 Oct 26, 2026 Clear All Strength Cardio Custom 2026-10-26 \u00b7 Push day Strength \u00b7 0 ex"
+    },
+    {
+      "id": "self-care-gym-exercises",
+      "url": "progressstack:///self-care/gym-exercises",
+      "bad": false,
+      "sample": "self-care/[module] \uf58d Tracker not found \uf103 Self-Care ! Open debugger to view warnings."
+    },
+    {
+      "id": "self-care-gym-goals",
+      "url": "progressstack:///self-care/gym-goals",
+      "bad": false,
+      "sample": "Gym Goals Active Completed Add Goal \uf58d No active goals Set your own workout or measurement target. ! Open debugger to view warnings."
+    },
+    {
+      "id": "self-care-skin-today",
+      "url": "progressstack:///self-care/skin-today",
+      "bad": false,
+      "sample": "self-care/[module] \uf58d Tracker not found \uf103 Self-Care ! Open debugger to view warnings."
+    },
+    {
+      "id": "self-care-skin-routine",
+      "url": "progressstack:///self-care/skin-routine",
+      "bad": false,
+      "sample": "Today's Routine Routine date \uf1d6 Oct 26, 2026 Clear Morning Night No routine for this date. Add your actual products and steps. Add Step Home "
+    },
+    {
+      "id": "self-care-skin-products",
+      "url": "progressstack:///self-care/skin-products",
+      "bad": false,
+      "sample": "self-care/[module] \uf58d Tracker not found \uf103 Self-Care ! Open debugger to view warnings."
+    },
+    {
+      "id": "self-care-skin-history",
+      "url": "progressstack:///self-care/skin-history",
+      "bad": false,
+      "sample": "self-care/[module] \uf58d Tracker not found \uf103 Self-Care ! Open debugger to view warnings."
+    },
+    {
+      "id": "self-care-sleep-history",
+      "url": "progressstack:///self-care/sleep-history",
+      "bad": false,
+      "sample": "Sleep History Day Week Month \u2039 2026-10 \u203a History Through Date \uf1d6 Oct 26, 2026 Clear \uf461 2026-10-26 \u00b7 Night sleep Good 7h 30m \uf461 Home \uf5de History \uf103"
+    },
+    {
+      "id": "self-care-reading-goals",
+      "url": "progressstack:///self-care/reading-goals",
+      "bad": false,
+      "sample": "Reading Goals Daily Reading Minutes 30 Monthly Book Goal 0 Yearly Book Goal 0 This month: 0 completed books This year: 0 completed books Sav"
+    },
+    {
+      "id": "self-care-reading-history",
+      "url": "progressstack:///self-care/reading-history",
+      "bad": false,
+      "sample": "Reading History Day Week Month Year History Through Date \uf1d6 Oct 26, 2026 Clear No reading sessions in this range. Home Library Log Insights G"
+    },
+    {
+      "id": "self-care-reading-insights",
+      "url": "progressstack:///self-care/reading-insights",
+      "bad": false,
+      "sample": "Reading Insights Overview Categories Streak Time Week Month Year Recorded Reading Time (minutes) No reading sessions in this range. Recorded"
+    },
+    {
+      "id": "self-care-habit-insights",
+      "url": "progressstack:///self-care/habit-insights",
+      "bad": false,
+      "sample": "Habit Insights Weekly Monthly Yearly 0% Completion 0 completed \u00b7 0 missed \u00b7 1 scheduled Bars show completed / scheduled occurrences. No acti"
+    },
+    {
+      "id": "self-care-habit-reminders",
+      "url": "progressstack:///self-care/habit-reminders",
+      "bad": false,
+      "sample": "Reminders All Today Upcoming Overdue Saved reminder preferences are separate from Android delivery. Notification permission is blocked. Refr"
+    },
+    {
+      "id": "self-care-habit-settings",
+      "url": "progressstack:///self-care/habit-settings",
+      "bad": false,
+      "sample": "Habits Settings Saved reminder preferences are separate from Android delivery. Notification permission is blocked. Refresh Android Schedule "
+    },
+    {
+      "id": "self-care-appointment-calendar",
+      "url": "progressstack:///self-care/appointment-calendar",
+      "bad": false,
+      "sample": "Appointment Calendar \uf229 October 2026 \uf23b Today S M T W T F S 1 2 3 4 11 5 12 6 13 7 14 8 15"
+    },
+    {
+      "id": "self-care-appointment-history",
+      "url": "progressstack:///self-care/appointment-history",
+      "bad": false,
+      "sample": "\uf451 ProgressStack \uf47f Good afternoon, QA! &#128075; Track your job applications, learning progress and daily goals. \uf103 Add Application \uf1a6 Add Topi"
+    },
+    {
+      "id": "self-care-appointment-reminders",
+      "url": "progressstack:///self-care/appointment-reminders",
+      "bad": false,
+      "sample": "Appointment Reminders Choose a planned appointment to configure its reminders. Dental checkup \uf23b ! Open debugger to view warnings."
+    },
+    {
+      "id": "self-care-health-timeline",
+      "url": "progressstack:///self-care/health-timeline",
+      "bad": false,
+      "sample": "Health Timeline Month containing date \uf1d6 Oct 1, 2026 Clear All Reports Vitals Medicines Appointments 2026-10 \uf449 Vitamin D 1000 IU \uf23b 2026-10-31"
+    },
+    {
+      "id": "self-care-health-add",
+      "url": "progressstack:///self-care/health-add",
+      "bad": false,
+      "sample": "Add Health Record \uf2b4 Upload Medical Report PDF or image \uf23b \uf4f7 Log Vitals BP, weight, heart rate, temperature \uf23b \uf449 Add Medicine Track medication "
+    },
+    {
+      "id": "self-care-health-insights",
+      "url": "progressstack:///self-care/health-insights",
+      "bad": false,
+      "sample": "Health Insights Blood Pressure Heart Rate Weight Body Temperature 7 days 30 days 90 days 365 days Through date \uf1d6 Oct 26, 2026 Clear Weight \u00b7"
+    },
+    {
+      "id": "self-care-report-nutrition",
+      "url": "progressstack:///self-care/report-nutrition",
+      "bad": false,
+      "sample": "Nutrition &amp; Water Report Report period Last 30 days \uf232 2026-09-27 \u2014 2026-10-26 \u00b7 Asia/Kolkata Reset range \uf572 Export CSV Food Water Calorie"
+    },
+    {
+      "id": "self-care-report-fitness",
+      "url": "progressstack:///self-care/report-fitness",
+      "bad": false,
+      "sample": "Fitness Report Report period Last 30 days \uf232 2026-09-27 \u2014 2026-10-26 \u00b7 Asia/Kolkata Reset range \uf572 Export CSV Workouts Steps Calories \uf377 Workou"
+    },
+    {
+      "id": "self-care-report-sleep",
+      "url": "progressstack:///self-care/report-sleep",
+      "bad": false,
+      "sample": "Sleep Report Report period Last 30 days \uf232 2026-09-27 \u2014 2026-10-26 \u00b7 Asia/Kolkata Reset range \uf572 Export CSV \uf377 Sleep entries 1 entries Selected"
+    },
+    {
+      "id": "self-care-report-habits",
+      "url": "progressstack:///self-care/report-habits",
+      "bad": false,
+      "sample": "Habits Report Report period Last 30 days \uf232 2026-09-27 \u2014 2026-10-26 \u00b7 Asia/Kolkata Reset range \uf572 Export CSV Overview Categories Streaks 0 % S"
+    },
+    {
+      "id": "self-care-report-study",
+      "url": "progressstack:///self-care/report-study",
+      "bad": false,
+      "sample": "Study &amp; Reading Report Report period Last 30 days \uf232 2026-09-27 \u2014 2026-10-26 \u00b7 Asia/Kolkata Reset range \uf572 Export CSV Study Reading Topics"
+    },
+    {
+      "id": "self-care-report-appointments",
+      "url": "progressstack:///self-care/report-appointments",
+      "bad": false,
+      "sample": "Appointments Report Report period Last 30 days \uf232 2026-09-27 \u2014 2026-10-26 \u00b7 Asia/Kolkata Reset range \uf572 Export CSV \uf377 Appointments 0 visits Sel"
+    },
+    {
+      "id": "salary-market",
+      "url": "progressstack:///salary/market",
+      "bad": false,
+      "sample": "Market research \uf399 How market data works here ProgressStack does not scrape salary sites. Open a source yourself, then record what it shows w"
+    },
+    {
+      "id": "salary-offers",
+      "url": "progressstack:///salary/offers",
+      "bad": false,
+      "sample": "Offers &amp; history Offer comparison Add offer Guaranteed cash is kept separate from variable, retention and equity. The highest CTC is not"
+    },
+    {
+      "id": "salary-practice",
+      "url": "progressstack:///salary/practice",
+      "bad": false,
+      "sample": "HR negotiation practice \uf629 Add your salary profile so the coach can check your answers against your real figures and experience. Until then, "
+    },
+    {
+      "id": "salary-profile",
+      "url": "progressstack:///salary/profile",
+      "bad": false,
+      "sample": "My profile &amp; resume My salary profile Private to your account. Amounts are annual, in lakhs per annum (LPA). \uf399 Nothing saved yet Enter o"
+    },
+    {
+      "id": "salary-roadmap",
+      "url": "progressstack:///salary/roadmap",
+      "bad": false,
+      "sample": "Growth roadmap \uf399 Skill-to-salary roadmap Gaps combine your resume evidence, ProgressStack assessments, open weak points and the core Node.js"
+    },
+    {
+      "id": "schedule-plans",
+      "url": "progressstack:///schedule/plans",
+      "bad": false,
+      "sample": "Study plans Goals (1) Study topics (1) Apply to 5 companies Oct 26, 2026 \u2192 Nov 2, 2026 \u00b7 7 days left In Progress No tasks are linked to this"
+    },
+    {
+      "id": "schedule-routines",
+      "url": "progressstack:///schedule/routines",
+      "bad": false,
+      "sample": "Routine templates Office hours, study windows and daily limits. Recovery and conflict checks use these. Automatic recovery When on, the hour"
+    },
+    {
+      "id": "schedule-missed",
+      "url": "progressstack:///schedule/missed",
+      "bad": false,
+      "sample": "Missed &amp; overdue Tasks from the last 60 days whose time passed without a start, completion or skip. Future tasks are never marked missed"
+    },
+    {
+      "id": "schedule-review",
+      "url": "progressstack:///schedule/review",
+      "bad": false,
+      "sample": "Daily review Review date * \uf1d6 Oct 26, 2026 Today or an earlier day The day in tasks Mon, Oct 26 Study time tracked: 0m STILL OPEN (1) Polish "
+    },
+    {
+      "id": "schedule-report",
+      "url": "progressstack:///schedule/report",
+      "bad": false,
+      "sample": "Reports Weekly Monthly \uf229 Oct 26, 2026 \u2013 Nov 1, 2026 \uf23b Completion (to date) 0% 0/1 tasks Missed 0 0 skipped Study hours 0m of 0m planned DSA "
+    },
+    {
+      "id": "schedule-insights",
+      "url": "progressstack:///schedule/insights",
+      "bad": false,
+      "sample": "Progress Weak points Open Progress only changes through recorded assessments. 1 Total 1 Active 0 Improving 0 Resolved 0 Reassess (7d) 0 Revi"
+    },
+    {
+      "id": "study-notes",
+      "url": "progressstack:///study/notes",
+      "bad": false,
+      "sample": "Back Study Notes Notes Title Topic React Native Patterns Markdown \u00b7 # headings \u00b7 **bold** \u00b7 *italic* \u00b7 - lists Notes Content Save Note Notes"
+    },
+    {
+      "id": "study-board",
+      "url": "progressstack:///study/board",
+      "bad": false,
+      "sample": "Task board \uf1d6 Due today 1 \uf114 Overdue 0 \uf3bf Upcoming 0 \uf225 Completed 0 \uf103 Quick add a task for today \uf55f Search tasks Category Priority All \uf232 Low Medi"
+    },
+    {
+      "id": "study-productivity",
+      "url": "progressstack:///study/productivity",
+      "bad": false,
+      "sample": "Weekly productivity 25% of daily goal Today 1h 30m of 6h Streak 1 day \uf1d6 This week 1h 30m \uf59c This month 1h 30m \uf225 Topics done 0/1 \uf4ce In progress"
+    },
+    {
+      "id": "notifications",
+      "url": "progressstack:///notifications",
+      "bad": false,
+      "sample": "Notifications Notifications \uf47d You're all caught up Interview, follow-up, target and task reminders will show up here. ! Open debugger to vie"
+    },
+    {
+      "id": "search",
+      "url": "progressstack:///search",
+      "bad": false,
+      "sample": "Search Search \uf55f Companies, applications, notes, topics\u2026 \uf563 Search everything Type at least 2 characters to search across your job search, stu"
+    },
+    {
+      "id": "settings-appearance",
+      "url": "progressstack:///settings/appearance",
+      "bad": false,
+      "sample": "Appearance Theme \uf5ae Light Clean and bright \uf461 Dark Easy in low light \uf4b5 System Follow the device Primary colour \uf21d Font size * Small Medium Larg"
+    },
+    {
+      "id": "settings-preferences",
+      "url": "progressstack:///settings/preferences",
+      "bad": false,
+      "sample": "Preferences Language &amp; region Language * English \uf232 Stored on your account; the app interface is English for now. Time zone * Asia/Kolkat"
+    },
+    {
+      "id": "settings-notifications",
+      "url": "progressstack:///settings/notifications",
+      "bad": false,
+      "sample": "Notifications In-app reminders from the hourly job. Quiet hours and digest frequency are enforced by the server, so they apply on the websit"
+    },
+    {
+      "id": "settings-account",
+      "url": "progressstack:///settings/account",
+      "bad": false,
+      "sample": "Email &amp; password Email address Confirm with your current password. Other devices will be signed out. Email qa.ui.1792997898@progressstac"
+    },
+    {
+      "id": "settings-connections",
+      "url": "progressstack:///settings/connections",
+      "bad": false,
+      "sample": "Connected accounts G Google Website Not enabled on this server GH GitHub Website Not enabled on this server To connect Google or GitHub, ope"
+    },
+    {
+      "id": "settings-data",
+      "url": "progressstack:///settings/data",
+      "bad": false,
+      "sample": "Data &amp; privacy Privacy There is no public profile. Your applications, study logs and journal are visible only to you. Download my data A"
+    }
+  ],
+  "bad": 0
+}

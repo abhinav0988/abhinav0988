@@ -78,8 +78,9 @@ export function ResourceListScreen({ config, fixedQuery, headerShown = true }: {
               icon={config.icon}
               title={config.empty.title}
               body={config.empty.body}
-              actionLabel={config.canCreate === false ? undefined : `Add ${config.singular.toLowerCase()}`}
-              onAction={() => router.push({ pathname: '/r/[resource]/edit', params: { resource: config.key, ...(fixedQuery ? { prefill: JSON.stringify(fixedQuery) } : {}) } })}
+              // FAB already provides create — omit duplicate CTA so it cannot be covered by the FAB.
+              actionLabel={undefined}
+              onAction={undefined}
             />
           )
         }

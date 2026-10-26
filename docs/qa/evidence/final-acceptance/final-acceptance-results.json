@@ -1,0 +1,1265 @@
+{
+  "startedAt": "2026-10-26T09:45:10.646848+00:00",
+  "seed": [
+    {
+      "label": "company",
+      "status": 201,
+      "ok": true,
+      "sample": "{'id': '4fd8189f-27bd-477a-9c50-48253d4dae7c', 'userId': '60420bb1-a2c5-43ae-a34e-a5cf6bacef78', 'name': 'Nova Labs', 'l"
+    },
+    {
+      "label": "application",
+      "status": 201,
+      "ok": true,
+      "sample": "{'id': '81b67ab5-e41e-4c5c-bd0c-aaaab83a9759', 'userId': '60420bb1-a2c5-43ae-a34e-a5cf6bacef78', 'companyId': '4fd8189f-"
+    },
+    {
+      "label": "application2",
+      "status": 201,
+      "ok": true,
+      "sample": "{'id': '556605a9-6545-43e1-b031-b6e2eed03bac', 'userId': '60420bb1-a2c5-43ae-a34e-a5cf6bacef78', 'companyId': 'e7edd1d0-"
+    },
+    {
+      "label": "interview",
+      "status": 201,
+      "ok": true,
+      "sample": "{'id': 'e28ecc5a-9c28-4c12-ac29-6b3602317e43', 'userId': '60420bb1-a2c5-43ae-a34e-a5cf6bacef78', 'applicationId': '81b67"
+    },
+    {
+      "label": "study-topic",
+      "status": 201,
+      "ok": true,
+      "sample": "{'id': '40b405ed-072e-4841-ad71-1a516163100b', 'userId': '60420bb1-a2c5-43ae-a34e-a5cf6bacef78', 'name': 'React Native P"
+    },
+    {
+      "label": "daily-log",
+      "status": 201,
+      "ok": true,
+      "sample": "{'id': '39466df8-2916-4a62-8f02-c5da3f8b93f4', 'userId': '60420bb1-a2c5-43ae-a34e-a5cf6bacef78', 'logDate': '2026-10-26'"
+    },
+    {
+      "label": "target",
+      "status": 201,
+      "ok": true,
+      "sample": "{'id': '262ee0d3-0de5-46c6-9ce6-c9ce9f9d89e9', 'userId': '60420bb1-a2c5-43ae-a34e-a5cf6bacef78', 'title': 'Apply to 5 co"
+    },
+    {
+      "label": "task",
+      "status": 201,
+      "ok": true,
+      "sample": "{'id': '126851bf-a8ab-4d94-84d4-f0b5fccc7cfd', 'userId': '60420bb1-a2c5-43ae-a34e-a5cf6bacef78', 'title': 'Polish Compan"
+    },
+    {
+      "label": "note",
+      "status": 201,
+      "ok": true,
+      "sample": "{'id': '5e606c19-d3a7-4b2e-a3c9-6905f7333853', 'userId': '60420bb1-a2c5-43ae-a34e-a5cf6bacef78', 'title': 'Interview pre"
+    },
+    {
+      "label": "resource",
+      "status": 201,
+      "ok": true,
+      "sample": "{'id': '41562d01-ed62-4482-8479-6967b5ebb154', 'userId': '60420bb1-a2c5-43ae-a34e-a5cf6bacef78', 'title': 'Expo Router d"
+    },
+    {
+      "label": "journal",
+      "status": 201,
+      "ok": true,
+      "sample": "{'id': '9b78ef92-137e-489d-9402-6032467afdfd', 'userId': '60420bb1-a2c5-43ae-a34e-a5cf6bacef78', 'entryDate': '2026-10-2"
+    },
+    {
+      "label": "weak-point",
+      "status": 201,
+      "ok": true,
+      "sample": "{'id': 'b105ca38-141f-4c6d-b35c-c57edba03ede', 'userId': '60420bb1-a2c5-43ae-a34e-a5cf6bacef78', 'title': 'GraphQL cachi"
+    },
+    {
+      "label": "communication",
+      "status": 201,
+      "ok": true,
+      "sample": "{'id': 'a530c6b9-0f6b-4d79-be9d-a1fd9c209e29', 'userId': '60420bb1-a2c5-43ae-a34e-a5cf6bacef78', 'kind': 'sentence', 'ti"
+    },
+    {
+      "label": "microservice",
+      "status": 201,
+      "ok": true,
+      "sample": "{'id': '3cc47a90-0ef0-42e9-b50d-2b735714f50e', 'userId': '60420bb1-a2c5-43ae-a34e-a5cf6bacef78', 'name': 'progressstack-"
+    },
+    {
+      "label": "code-change",
+      "status": 400,
+      "ok": false,
+      "sample": "{\"error\":\"Validation failed\",\"fields\":{\"status\":[\"Invalid enum value. Expected 'in_progress' | 'in_review' | 'completed'"
+    },
+    {
+      "label": "water",
+      "status": 201,
+      "ok": true,
+      "sample": "{'id': 'b8444ea2-ce97-48c2-89e2-8e751726d504', 'userId': '60420bb1-a2c5-43ae-a34e-a5cf6bacef78', 'module': 'water', 'kin"
+    },
+    {
+      "label": "water2",
+      "status": 201,
+      "ok": true,
+      "sample": "{'id': '33096c81-bd24-42c4-8579-ea4441475af0', 'userId': '60420bb1-a2c5-43ae-a34e-a5cf6bacef78', 'module': 'water', 'kin"
+    },
+    {
+      "label": "food",
+      "status": 201,
+      "ok": true,
+      "sample": "{'id': '36a7ef5c-87ee-4f21-8496-53630e85c6eb', 'userId': '60420bb1-a2c5-43ae-a34e-a5cf6bacef78', 'module': 'food', 'kind"
+    },
+    {
+      "label": "fitness",
+      "status": 201,
+      "ok": true,
+      "sample": "{'id': '9b2b4a8b-42be-41fb-b948-37d89b841cb7', 'userId': '60420bb1-a2c5-43ae-a34e-a5cf6bacef78', 'module': 'fitness', 'k"
+    },
+    {
+      "label": "sleep",
+      "status": 201,
+      "ok": true,
+      "sample": "{'id': '8f0377bd-7dfe-4203-a7f2-e2875172ebf1', 'userId': '60420bb1-a2c5-43ae-a34e-a5cf6bacef78', 'module': 'sleep', 'kin"
+    },
+    {
+      "label": "book",
+      "status": 201,
+      "ok": true,
+      "sample": "{'id': 'bc526e1d-e46c-4a7b-b606-45beb54a4cf3', 'userId': '60420bb1-a2c5-43ae-a34e-a5cf6bacef78', 'module': 'reading', 'k"
+    },
+    {
+      "label": "medicine-item",
+      "status": 201,
+      "ok": true,
+      "sample": "{'id': 'c0a72255-db57-456e-a9eb-372ca19f8bcf', 'userId': '60420bb1-a2c5-43ae-a34e-a5cf6bacef78', 'module': 'medicine', '"
+    },
+    {
+      "label": "habit",
+      "status": 201,
+      "ok": true,
+      "sample": "{'id': '526288f5-ff72-440d-85a5-3d0c39b6e5df', 'userId': '60420bb1-a2c5-43ae-a34e-a5cf6bacef78', 'module': 'habits', 'ki"
+    },
+    {
+      "label": "health",
+      "status": 201,
+      "ok": true,
+      "sample": "{'id': '272f6f02-e91a-4da1-9b4d-0fbd1f812d40', 'userId': '60420bb1-a2c5-43ae-a34e-a5cf6bacef78', 'module': 'health', 'ki"
+    },
+    {
+      "label": "skincare",
+      "status": 400,
+      "ok": false,
+      "sample": "{\"error\":\"Choose a saved product\"}"
+    },
+    {
+      "label": "appointment",
+      "status": 201,
+      "ok": true,
+      "sample": "{'id': '3c9f2525-e9f1-44bd-81e4-933f65c553d7', 'userId': '60420bb1-a2c5-43ae-a34e-a5cf6bacef78', 'module': 'appointments"
+    }
+  ],
+  "login": {
+    "ok": false,
+    "note": "ProgressStack isn't responding Close app Wait"
+  },
+  "routes": [
+    {
+      "id": "home",
+      "url": "progressstack:///",
+      "crash": false,
+      "populated_hint": true,
+      "sample": "ProgressStack isn't responding Close app Wait",
+      "name": "home",
+      "bytes": 108784,
+      "path": "docs/qa/evidence/final-acceptance/populated/home.png"
+    },
+    {
+      "id": "jobs-tab",
+      "url": "progressstack:///jobs",
+      "crash": false,
+      "populated_hint": false,
+      "sample": "ProgressStack isn't responding Close app Wait",
+      "name": "jobs-tab",
+      "bytes": 108784,
+      "path": "docs/qa/evidence/final-acceptance/empty-or-chrome/jobs-tab.png"
+    },
+    {
+      "id": "study-tab",
+      "url": "progressstack:///study",
+      "crash": false,
+      "populated_hint": true,
+      "sample": "ProgressStack isn't responding Close app Wait",
+      "name": "study-tab",
+      "bytes": 108784,
+      "path": "docs/qa/evidence/final-acceptance/populated/study-tab.png"
+    },
+    {
+      "id": "schedule-tab",
+      "url": "progressstack:///schedule",
+      "crash": false,
+      "populated_hint": false,
+      "sample": "ProgressStack isn't responding Close app Wait",
+      "name": "schedule-tab",
+      "bytes": 108784,
+      "path": "docs/qa/evidence/final-acceptance/empty-or-chrome/schedule-tab.png"
+    },
+    {
+      "id": "more-tab",
+      "url": "progressstack:///more",
+      "crash": false,
+      "populated_hint": false,
+      "sample": "ProgressStack isn't responding Close app Wait",
+      "name": "more-tab",
+      "bytes": 108784,
+      "path": "docs/qa/evidence/final-acceptance/empty-or-chrome/more-tab.png"
+    },
+    {
+      "id": "companies",
+      "url": "progressstack:///r/companies",
+      "crash": false,
+      "populated_hint": true,
+      "sample": "ProgressStack isn't responding Close app Wait",
+      "name": "companies",
+      "bytes": 108435,
+      "path": "docs/qa/evidence/final-acceptance/populated/companies.png"
+    },
+    {
+      "id": "applications",
+      "url": "progressstack:///r/applications",
+      "crash": false,
+      "populated_hint": true,
+      "sample": "ProgressStack isn't responding Close app Wait",
+      "name": "applications",
+      "bytes": 108435,
+      "path": "docs/qa/evidence/final-acceptance/populated/applications.png"
+    },
+    {
+      "id": "interviews",
+      "url": "progressstack:///r/interviews",
+      "crash": false,
+      "populated_hint": true,
+      "sample": "ProgressStack isn't responding Close app Wait",
+      "name": "interviews",
+      "bytes": 108435,
+      "path": "docs/qa/evidence/final-acceptance/populated/interviews.png"
+    },
+    {
+      "id": "salary",
+      "url": "progressstack:///salary",
+      "crash": false,
+      "populated_hint": false,
+      "sample": "ProgressStack isn't responding Close app Wait",
+      "name": "salary",
+      "bytes": 108435,
+      "path": "docs/qa/evidence/final-acceptance/empty-or-chrome/salary.png"
+    },
+    {
+      "id": "salary-market",
+      "url": "progressstack:///salary/market",
+      "crash": false,
+      "populated_hint": false,
+      "sample": "ProgressStack isn't responding Close app Wait",
+      "name": "salary-market",
+      "bytes": 108435,
+      "path": "docs/qa/evidence/final-acceptance/empty-or-chrome/salary-market.png"
+    },
+    {
+      "id": "salary-offers",
+      "url": "progressstack:///salary/offers",
+      "crash": false,
+      "populated_hint": false,
+      "sample": "ProgressStack isn't responding Close app Wait",
+      "name": "salary-offers",
+      "bytes": 108435,
+      "path": "docs/qa/evidence/final-acceptance/empty-or-chrome/salary-offers.png"
+    },
+    {
+      "id": "salary-practice",
+      "url": "progressstack:///salary/practice",
+      "crash": false,
+      "populated_hint": false,
+      "sample": "ProgressStack isn't responding Close app Wait",
+      "name": "salary-practice",
+      "bytes": 108435,
+      "path": "docs/qa/evidence/final-acceptance/empty-or-chrome/salary-practice.png"
+    },
+    {
+      "id": "salary-profile",
+      "url": "progressstack:///salary/profile",
+      "crash": false,
+      "populated_hint": false,
+      "sample": "ProgressStack isn't responding Close app Wait",
+      "name": "salary-profile",
+      "bytes": 108435,
+      "path": "docs/qa/evidence/final-acceptance/empty-or-chrome/salary-profile.png"
+    },
+    {
+      "id": "salary-roadmap",
+      "url": "progressstack:///salary/roadmap",
+      "crash": false,
+      "populated_hint": false,
+      "sample": "ProgressStack isn't responding Close app Wait",
+      "name": "salary-roadmap",
+      "bytes": 108435,
+      "path": "docs/qa/evidence/final-acceptance/empty-or-chrome/salary-roadmap.png"
+    },
+    {
+      "id": "study-topics",
+      "url": "progressstack:///study/topics",
+      "crash": false,
+      "populated_hint": true,
+      "sample": "ProgressStack isn't responding Close app Wait",
+      "name": "study-topics",
+      "bytes": 108435,
+      "path": "docs/qa/evidence/final-acceptance/populated/study-topics.png"
+    },
+    {
+      "id": "study-timer",
+      "url": "progressstack:///study/timer",
+      "crash": false,
+      "populated_hint": false,
+      "sample": "ProgressStack isn't responding Close app Wait",
+      "name": "study-timer",
+      "bytes": 108435,
+      "path": "docs/qa/evidence/final-acceptance/empty-or-chrome/study-timer.png"
+    },
+    {
+      "id": "study-notes",
+      "url": "progressstack:///study/notes",
+      "crash": false,
+      "populated_hint": false,
+      "sample": "ProgressStack isn't responding Close app Wait",
+      "name": "study-notes",
+      "bytes": 108846,
+      "path": "docs/qa/evidence/final-acceptance/empty-or-chrome/study-notes.png"
+    },
+    {
+      "id": "study-practice",
+      "url": "progressstack:///study/practice",
+      "crash": false,
+      "populated_hint": false,
+      "sample": "ProgressStack isn't responding Close app Wait",
+      "name": "study-practice",
+      "bytes": 108846,
+      "path": "docs/qa/evidence/final-acceptance/empty-or-chrome/study-practice.png"
+    },
+    {
+      "id": "study-progress",
+      "url": "progressstack:///study/progress",
+      "crash": false,
+      "populated_hint": false,
+      "sample": "ProgressStack isn't responding Close app Wait",
+      "name": "study-progress",
+      "bytes": 108846,
+      "path": "docs/qa/evidence/final-acceptance/empty-or-chrome/study-progress.png"
+    },
+    {
+      "id": "study-board",
+      "url": "progressstack:///study/board",
+      "crash": false,
+      "populated_hint": false,
+      "sample": "ProgressStack isn't responding Close app Wait",
+      "name": "study-board",
+      "bytes": 108895,
+      "path": "docs/qa/evidence/final-acceptance/empty-or-chrome/study-board.png"
+    },
+    {
+      "id": "study-productivity",
+      "url": "progressstack:///study/productivity",
+      "crash": false,
+      "populated_hint": false,
+      "sample": "ProgressStack isn't responding Close app Wait",
+      "name": "study-productivity",
+      "bytes": 108895,
+      "path": "docs/qa/evidence/final-acceptance/empty-or-chrome/study-productivity.png"
+    },
+    {
+      "id": "daily-logs",
+      "url": "progressstack:///r/daily-logs",
+      "crash": false,
+      "populated_hint": true,
+      "sample": "ProgressStack isn't responding Close app Wait",
+      "name": "daily-logs",
+      "bytes": 108895,
+      "path": "docs/qa/evidence/final-acceptance/populated/daily-logs.png"
+    },
+    {
+      "id": "targets",
+      "url": "progressstack:///r/targets",
+      "crash": false,
+      "populated_hint": true,
+      "sample": "ProgressStack isn't responding Close app Wait",
+      "name": "targets",
+      "bytes": 108895,
+      "path": "docs/qa/evidence/final-acceptance/populated/targets.png"
+    },
+    {
+      "id": "tasks",
+      "url": "progressstack:///r/tasks",
+      "crash": false,
+      "populated_hint": true,
+      "sample": "ProgressStack isn't responding Close app Wait",
+      "name": "tasks",
+      "bytes": 108895,
+      "path": "docs/qa/evidence/final-acceptance/populated/tasks.png"
+    },
+    {
+      "id": "notes",
+      "url": "progressstack:///r/notes",
+      "crash": false,
+      "populated_hint": true,
+      "sample": "ProgressStack isn't responding Close app Wait",
+      "name": "notes",
+      "bytes": 108895,
+      "path": "docs/qa/evidence/final-acceptance/populated/notes.png"
+    },
+    {
+      "id": "resources",
+      "url": "progressstack:///r/resources",
+      "crash": false,
+      "populated_hint": true,
+      "sample": "ProgressStack isn't responding Close app Wait",
+      "name": "resources",
+      "bytes": 108846,
+      "path": "docs/qa/evidence/final-acceptance/populated/resources.png"
+    },
+    {
+      "id": "journal",
+      "url": "progressstack:///r/journal",
+      "crash": false,
+      "populated_hint": true,
+      "sample": "ProgressStack isn't responding Close app Wait",
+      "name": "journal",
+      "bytes": 108846,
+      "path": "docs/qa/evidence/final-acceptance/populated/journal.png"
+    },
+    {
+      "id": "weak-points",
+      "url": "progressstack:///r/weak-points",
+      "crash": false,
+      "populated_hint": true,
+      "sample": "ProgressStack isn't responding Close app Wait",
+      "name": "weak-points",
+      "bytes": 108846,
+      "path": "docs/qa/evidence/final-acceptance/populated/weak-points.png"
+    },
+    {
+      "id": "communication",
+      "url": "progressstack:///r/communication",
+      "crash": false,
+      "populated_hint": true,
+      "sample": "ProgressStack isn't responding Close app Wait",
+      "name": "communication",
+      "bytes": 108773,
+      "path": "docs/qa/evidence/final-acceptance/populated/communication.png"
+    },
+    {
+      "id": "code-changes",
+      "url": "progressstack:///r/code-changes",
+      "crash": false,
+      "populated_hint": true,
+      "sample": "ProgressStack isn't responding Close app Wait",
+      "name": "code-changes",
+      "bytes": 108773,
+      "path": "docs/qa/evidence/final-acceptance/populated/code-changes.png"
+    },
+    {
+      "id": "microservices",
+      "url": "progressstack:///r/microservices",
+      "crash": false,
+      "populated_hint": false,
+      "sample": "ProgressStack isn't responding Close app Wait",
+      "name": "microservices",
+      "bytes": 108773,
+      "path": "docs/qa/evidence/final-acceptance/empty-or-chrome/microservices.png"
+    },
+    {
+      "id": "analytics",
+      "url": "progressstack:///analytics",
+      "crash": false,
+      "populated_hint": true,
+      "sample": "ProgressStack isn't responding Close app Wait",
+      "name": "analytics",
+      "bytes": 108773,
+      "path": "docs/qa/evidence/final-acceptance/populated/analytics.png"
+    },
+    {
+      "id": "calendar",
+      "url": "progressstack:///calendar",
+      "crash": false,
+      "populated_hint": false,
+      "sample": "ProgressStack isn't responding Close app Wait",
+      "name": "calendar",
+      "bytes": 108773,
+      "path": "docs/qa/evidence/final-acceptance/empty-or-chrome/calendar.png"
+    },
+    {
+      "id": "dev",
+      "url": "progressstack:///dev",
+      "crash": false,
+      "populated_hint": false,
+      "sample": "ProgressStack isn't responding Close app Wait",
+      "name": "dev",
+      "bytes": 108773,
+      "path": "docs/qa/evidence/final-acceptance/empty-or-chrome/dev.png"
+    },
+    {
+      "id": "search",
+      "url": "progressstack:///search",
+      "crash": false,
+      "populated_hint": false,
+      "sample": "ProgressStack isn't responding Close app Wait",
+      "name": "search",
+      "bytes": 108773,
+      "path": "docs/qa/evidence/final-acceptance/empty-or-chrome/search.png"
+    },
+    {
+      "id": "notifications",
+      "url": "progressstack:///notifications",
+      "crash": false,
+      "populated_hint": false,
+      "sample": "ProgressStack isn't responding Close app Wait",
+      "name": "notifications",
+      "bytes": 108773,
+      "path": "docs/qa/evidence/final-acceptance/empty-or-chrome/notifications.png"
+    },
+    {
+      "id": "settings",
+      "url": "progressstack:///settings",
+      "crash": false,
+      "populated_hint": false,
+      "sample": "ProgressStack isn't responding Close app Wait",
+      "name": "settings",
+      "bytes": 108773,
+      "path": "docs/qa/evidence/final-acceptance/empty-or-chrome/settings.png"
+    },
+    {
+      "id": "settings-profile",
+      "url": "progressstack:///settings/profile",
+      "crash": false,
+      "populated_hint": false,
+      "sample": "ProgressStack isn't responding Close app Wait",
+      "name": "settings-profile",
+      "bytes": 108773,
+      "path": "docs/qa/evidence/final-acceptance/empty-or-chrome/settings-profile.png"
+    },
+    {
+      "id": "settings-appearance",
+      "url": "progressstack:///settings/appearance",
+      "crash": false,
+      "populated_hint": false,
+      "sample": "ProgressStack isn't responding Close app Wait",
+      "name": "settings-appearance",
+      "bytes": 108773,
+      "path": "docs/qa/evidence/final-acceptance/empty-or-chrome/settings-appearance.png"
+    },
+    {
+      "id": "settings-preferences",
+      "url": "progressstack:///settings/preferences",
+      "crash": false,
+      "populated_hint": false,
+      "sample": "ProgressStack isn't responding Close app Wait",
+      "name": "settings-preferences",
+      "bytes": 108883,
+      "path": "docs/qa/evidence/final-acceptance/empty-or-chrome/settings-preferences.png"
+    },
+    {
+      "id": "settings-notifications",
+      "url": "progressstack:///settings/notifications",
+      "crash": false,
+      "populated_hint": false,
+      "sample": "ProgressStack isn't responding Close app Wait",
+      "name": "settings-notifications",
+      "bytes": 108883,
+      "path": "docs/qa/evidence/final-acceptance/empty-or-chrome/settings-notifications.png"
+    },
+    {
+      "id": "settings-account",
+      "url": "progressstack:///settings/account",
+      "crash": false,
+      "populated_hint": false,
+      "sample": "ProgressStack isn't responding Close app Wait",
+      "name": "settings-account",
+      "bytes": 108883,
+      "path": "docs/qa/evidence/final-acceptance/empty-or-chrome/settings-account.png"
+    },
+    {
+      "id": "settings-connections",
+      "url": "progressstack:///settings/connections",
+      "crash": false,
+      "populated_hint": false,
+      "sample": "ProgressStack isn't responding Close app Wait",
+      "name": "settings-connections",
+      "bytes": 108883,
+      "path": "docs/qa/evidence/final-acceptance/empty-or-chrome/settings-connections.png"
+    },
+    {
+      "id": "settings-data",
+      "url": "progressstack:///settings/data",
+      "crash": false,
+      "populated_hint": false,
+      "sample": "ProgressStack isn't responding Close app Wait",
+      "name": "settings-data",
+      "bytes": 108883,
+      "path": "docs/qa/evidence/final-acceptance/empty-or-chrome/settings-data.png"
+    },
+    {
+      "id": "dashboard-customise",
+      "url": "progressstack:///dashboard/customise",
+      "crash": false,
+      "populated_hint": false,
+      "sample": "ProgressStack isn't responding Close app Wait",
+      "name": "dashboard-customise",
+      "bytes": 108948,
+      "path": "docs/qa/evidence/final-acceptance/empty-or-chrome/dashboard-customise.png"
+    },
+    {
+      "id": "schedule-agenda",
+      "url": "progressstack:///schedule/agenda",
+      "crash": false,
+      "populated_hint": false,
+      "sample": "ProgressStack isn't responding Close app Wait",
+      "name": "schedule-agenda",
+      "bytes": 108948,
+      "path": "docs/qa/evidence/final-acceptance/empty-or-chrome/schedule-agenda.png"
+    },
+    {
+      "id": "schedule-plans",
+      "url": "progressstack:///schedule/plans",
+      "crash": false,
+      "populated_hint": false,
+      "sample": "ProgressStack isn't responding Close app Wait",
+      "name": "schedule-plans",
+      "bytes": 108948,
+      "path": "docs/qa/evidence/final-acceptance/empty-or-chrome/schedule-plans.png"
+    },
+    {
+      "id": "schedule-routines",
+      "url": "progressstack:///schedule/routines",
+      "crash": false,
+      "populated_hint": false,
+      "sample": "ProgressStack isn't responding Close app Wait",
+      "name": "schedule-routines",
+      "bytes": 108948,
+      "path": "docs/qa/evidence/final-acceptance/empty-or-chrome/schedule-routines.png"
+    },
+    {
+      "id": "schedule-missed",
+      "url": "progressstack:///schedule/missed",
+      "crash": false,
+      "populated_hint": false,
+      "sample": "ProgressStack isn't responding Close app Wait",
+      "name": "schedule-missed",
+      "bytes": 108948,
+      "path": "docs/qa/evidence/final-acceptance/empty-or-chrome/schedule-missed.png"
+    },
+    {
+      "id": "schedule-review",
+      "url": "progressstack:///schedule/review",
+      "crash": false,
+      "populated_hint": false,
+      "sample": "ProgressStack isn't responding Close app Wait",
+      "name": "schedule-review",
+      "bytes": 108948,
+      "path": "docs/qa/evidence/final-acceptance/empty-or-chrome/schedule-review.png"
+    },
+    {
+      "id": "schedule-report",
+      "url": "progressstack:///schedule/report",
+      "crash": false,
+      "populated_hint": false,
+      "sample": "ProgressStack isn't responding Close app Wait",
+      "name": "schedule-report",
+      "bytes": 108883,
+      "path": "docs/qa/evidence/final-acceptance/empty-or-chrome/schedule-report.png"
+    },
+    {
+      "id": "schedule-insights",
+      "url": "progressstack:///schedule/insights",
+      "crash": false,
+      "populated_hint": false,
+      "sample": "ProgressStack isn't responding Close app Wait",
+      "name": "schedule-insights",
+      "bytes": 108272,
+      "path": "docs/qa/evidence/final-acceptance/empty-or-chrome/schedule-insights.png"
+    },
+    {
+      "id": "self-care",
+      "url": "progressstack:///self-care",
+      "crash": false,
+      "populated_hint": true,
+      "sample": "ProgressStack isn't responding Close app Wait",
+      "name": "self-care",
+      "bytes": 108272,
+      "path": "docs/qa/evidence/final-acceptance/populated/self-care.png"
+    },
+    {
+      "id": "sc-medicine",
+      "url": "progressstack:///self-care/medicine",
+      "crash": false,
+      "populated_hint": true,
+      "sample": "ProgressStack isn't responding Close app Wait",
+      "name": "sc-medicine",
+      "bytes": 108272,
+      "path": "docs/qa/evidence/final-acceptance/populated/sc-medicine.png"
+    },
+    {
+      "id": "sc-food",
+      "url": "progressstack:///self-care/food",
+      "crash": false,
+      "populated_hint": true,
+      "sample": "ProgressStack isn't responding Close app Wait",
+      "name": "sc-food",
+      "bytes": 108272,
+      "path": "docs/qa/evidence/final-acceptance/populated/sc-food.png"
+    },
+    {
+      "id": "sc-water",
+      "url": "progressstack:///self-care/water",
+      "crash": false,
+      "populated_hint": true,
+      "sample": "ProgressStack isn't responding Close app Wait",
+      "name": "sc-water",
+      "bytes": 108272,
+      "path": "docs/qa/evidence/final-acceptance/populated/sc-water.png"
+    },
+    {
+      "id": "sc-fitness",
+      "url": "progressstack:///self-care/fitness",
+      "crash": false,
+      "populated_hint": true,
+      "sample": "ProgressStack isn't responding Close app Wait",
+      "name": "sc-fitness",
+      "bytes": 108272,
+      "path": "docs/qa/evidence/final-acceptance/populated/sc-fitness.png"
+    },
+    {
+      "id": "sc-sleep",
+      "url": "progressstack:///self-care/sleep",
+      "crash": false,
+      "populated_hint": true,
+      "sample": "ProgressStack isn't responding Close app Wait",
+      "name": "sc-sleep",
+      "bytes": 108272,
+      "path": "docs/qa/evidence/final-acceptance/populated/sc-sleep.png"
+    },
+    {
+      "id": "sc-reading",
+      "url": "progressstack:///self-care/reading",
+      "crash": false,
+      "populated_hint": true,
+      "sample": "ProgressStack isn't responding Close app Wait",
+      "name": "sc-reading",
+      "bytes": 108272,
+      "path": "docs/qa/evidence/final-acceptance/populated/sc-reading.png"
+    },
+    {
+      "id": "sc-skincare",
+      "url": "progressstack:///self-care/skincare",
+      "crash": false,
+      "populated_hint": true,
+      "sample": "ProgressStack isn't responding Close app Wait",
+      "name": "sc-skincare",
+      "bytes": 108272,
+      "path": "docs/qa/evidence/final-acceptance/populated/sc-skincare.png"
+    },
+    {
+      "id": "sc-habits",
+      "url": "progressstack:///self-care/habits",
+      "crash": false,
+      "populated_hint": true,
+      "sample": "ProgressStack isn't responding Close app Wait",
+      "name": "sc-habits",
+      "bytes": 108272,
+      "path": "docs/qa/evidence/final-acceptance/populated/sc-habits.png"
+    },
+    {
+      "id": "sc-appointments",
+      "url": "progressstack:///self-care/appointments",
+      "crash": false,
+      "populated_hint": true,
+      "sample": "ProgressStack isn't responding Close app Wait",
+      "name": "sc-appointments",
+      "bytes": 108272,
+      "path": "docs/qa/evidence/final-acceptance/populated/sc-appointments.png"
+    },
+    {
+      "id": "sc-health",
+      "url": "progressstack:///self-care/health",
+      "crash": false,
+      "populated_hint": true,
+      "sample": "ProgressStack isn't responding Close app Wait",
+      "name": "sc-health",
+      "bytes": 108341,
+      "path": "docs/qa/evidence/final-acceptance/populated/sc-health.png"
+    },
+    {
+      "id": "sc-medicine-today",
+      "url": "progressstack:///self-care/medicine-today",
+      "crash": false,
+      "populated_hint": false,
+      "sample": "ProgressStack isn't responding Close app Wait",
+      "name": "sc-medicine-today",
+      "bytes": 108341,
+      "path": "docs/qa/evidence/final-acceptance/empty-or-chrome/sc-medicine-today.png"
+    },
+    {
+      "id": "sc-medicine-log",
+      "url": "progressstack:///self-care/medicine-log",
+      "crash": false,
+      "populated_hint": false,
+      "sample": "ProgressStack isn't responding Close app Wait",
+      "name": "sc-medicine-log",
+      "bytes": 108341,
+      "path": "docs/qa/evidence/final-acceptance/empty-or-chrome/sc-medicine-log.png"
+    },
+    {
+      "id": "sc-medicine-history",
+      "url": "progressstack:///self-care/medicine-history",
+      "crash": false,
+      "populated_hint": false,
+      "sample": "ProgressStack isn't responding Close app Wait",
+      "name": "sc-medicine-history",
+      "bytes": 108341,
+      "path": "docs/qa/evidence/final-acceptance/empty-or-chrome/sc-medicine-history.png"
+    },
+    {
+      "id": "sc-medicine-inventory",
+      "url": "progressstack:///self-care/medicine-inventory",
+      "crash": false,
+      "populated_hint": false,
+      "sample": "ProgressStack isn't responding Close app Wait",
+      "name": "sc-medicine-inventory",
+      "bytes": 108341,
+      "path": "docs/qa/evidence/final-acceptance/empty-or-chrome/sc-medicine-inventory.png"
+    },
+    {
+      "id": "sc-medicine-settings",
+      "url": "progressstack:///self-care/medicine-settings",
+      "crash": false,
+      "populated_hint": false,
+      "sample": "ProgressStack isn't responding Close app Wait",
+      "name": "sc-medicine-settings",
+      "bytes": 108341,
+      "path": "docs/qa/evidence/final-acceptance/empty-or-chrome/sc-medicine-settings.png"
+    },
+    {
+      "id": "sc-gym-today",
+      "url": "progressstack:///self-care/gym-today",
+      "crash": false,
+      "populated_hint": false,
+      "sample": "ProgressStack isn't responding Close app Wait",
+      "name": "sc-gym-today",
+      "bytes": 108341,
+      "path": "docs/qa/evidence/final-acceptance/empty-or-chrome/sc-gym-today.png"
+    },
+    {
+      "id": "sc-gym-log",
+      "url": "progressstack:///self-care/gym-log",
+      "crash": false,
+      "populated_hint": false,
+      "sample": "ProgressStack isn't responding Close app Wait",
+      "name": "sc-gym-log",
+      "bytes": 108394,
+      "path": "docs/qa/evidence/final-acceptance/empty-or-chrome/sc-gym-log.png"
+    },
+    {
+      "id": "sc-gym-history",
+      "url": "progressstack:///self-care/gym-history",
+      "crash": false,
+      "populated_hint": false,
+      "sample": "ProgressStack isn't responding Close app Wait",
+      "name": "sc-gym-history",
+      "bytes": 108394,
+      "path": "docs/qa/evidence/final-acceptance/empty-or-chrome/sc-gym-history.png"
+    },
+    {
+      "id": "sc-gym-exercises",
+      "url": "progressstack:///self-care/gym-exercises",
+      "crash": false,
+      "populated_hint": false,
+      "sample": "ProgressStack isn't responding Close app Wait",
+      "name": "sc-gym-exercises",
+      "bytes": 108394,
+      "path": "docs/qa/evidence/final-acceptance/empty-or-chrome/sc-gym-exercises.png"
+    },
+    {
+      "id": "sc-gym-goals",
+      "url": "progressstack:///self-care/gym-goals",
+      "crash": false,
+      "populated_hint": false,
+      "sample": "ProgressStack isn't responding Close app Wait",
+      "name": "sc-gym-goals",
+      "bytes": 108394,
+      "path": "docs/qa/evidence/final-acceptance/empty-or-chrome/sc-gym-goals.png"
+    },
+    {
+      "id": "sc-skin-today",
+      "url": "progressstack:///self-care/skin-today",
+      "crash": false,
+      "populated_hint": false,
+      "sample": "ProgressStack isn't responding Close app Wait",
+      "name": "sc-skin-today",
+      "bytes": 109027,
+      "path": "docs/qa/evidence/final-acceptance/empty-or-chrome/sc-skin-today.png"
+    },
+    {
+      "id": "sc-skin-routine",
+      "url": "progressstack:///self-care/skin-routine",
+      "crash": false,
+      "populated_hint": false,
+      "sample": "ProgressStack isn't responding Close app Wait",
+      "name": "sc-skin-routine",
+      "bytes": 108962,
+      "path": "docs/qa/evidence/final-acceptance/empty-or-chrome/sc-skin-routine.png"
+    },
+    {
+      "id": "sc-skin-products",
+      "url": "progressstack:///self-care/skin-products",
+      "crash": false,
+      "populated_hint": false,
+      "sample": "ProgressStack isn't responding Close app Wait",
+      "name": "sc-skin-products",
+      "bytes": 108962,
+      "path": "docs/qa/evidence/final-acceptance/empty-or-chrome/sc-skin-products.png"
+    },
+    {
+      "id": "sc-skin-history",
+      "url": "progressstack:///self-care/skin-history",
+      "crash": false,
+      "populated_hint": false,
+      "sample": "ProgressStack isn't responding Close app Wait",
+      "name": "sc-skin-history",
+      "bytes": 108962,
+      "path": "docs/qa/evidence/final-acceptance/empty-or-chrome/sc-skin-history.png"
+    },
+    {
+      "id": "sc-sleep-history",
+      "url": "progressstack:///self-care/sleep-history",
+      "crash": false,
+      "populated_hint": false,
+      "sample": "ProgressStack isn't responding Close app Wait",
+      "name": "sc-sleep-history",
+      "bytes": 108962,
+      "path": "docs/qa/evidence/final-acceptance/empty-or-chrome/sc-sleep-history.png"
+    },
+    {
+      "id": "sc-sleep-edit",
+      "url": "progressstack:///self-care/sleep-edit",
+      "crash": false,
+      "populated_hint": false,
+      "sample": "ProgressStack isn't responding Close app Wait",
+      "name": "sc-sleep-edit",
+      "bytes": 108962,
+      "path": "docs/qa/evidence/final-acceptance/empty-or-chrome/sc-sleep-edit.png"
+    },
+    {
+      "id": "sc-reading-library",
+      "url": "progressstack:///self-care/reading-library",
+      "crash": false,
+      "populated_hint": true,
+      "sample": "ProgressStack isn't responding Close app Wait",
+      "name": "sc-reading-library",
+      "bytes": 108962,
+      "path": "docs/qa/evidence/final-acceptance/populated/sc-reading-library.png"
+    },
+    {
+      "id": "sc-reading-goals",
+      "url": "progressstack:///self-care/reading-goals",
+      "crash": false,
+      "populated_hint": false,
+      "sample": "ProgressStack isn't responding Close app Wait",
+      "name": "sc-reading-goals",
+      "bytes": 108962,
+      "path": "docs/qa/evidence/final-acceptance/empty-or-chrome/sc-reading-goals.png"
+    },
+    {
+      "id": "sc-reading-history",
+      "url": "progressstack:///self-care/reading-history",
+      "crash": false,
+      "populated_hint": false,
+      "sample": "ProgressStack isn't responding Close app Wait",
+      "name": "sc-reading-history",
+      "bytes": 108962,
+      "path": "docs/qa/evidence/final-acceptance/empty-or-chrome/sc-reading-history.png"
+    },
+    {
+      "id": "sc-reading-insights",
+      "url": "progressstack:///self-care/reading-insights",
+      "crash": false,
+      "populated_hint": false,
+      "sample": "ProgressStack isn't responding Close app Wait",
+      "name": "sc-reading-insights",
+      "bytes": 108962,
+      "path": "docs/qa/evidence/final-acceptance/empty-or-chrome/sc-reading-insights.png"
+    },
+    {
+      "id": "sc-habit-calendar",
+      "url": "progressstack:///self-care/habit-calendar",
+      "crash": false,
+      "populated_hint": false,
+      "sample": "ProgressStack isn't responding Close app Wait",
+      "name": "sc-habit-calendar",
+      "bytes": 108962,
+      "path": "docs/qa/evidence/final-acceptance/empty-or-chrome/sc-habit-calendar.png"
+    },
+    {
+      "id": "sc-habit-insights",
+      "url": "progressstack:///self-care/habit-insights",
+      "crash": false,
+      "populated_hint": false,
+      "sample": "ProgressStack isn't responding Close app Wait",
+      "name": "sc-habit-insights",
+      "bytes": 108962,
+      "path": "docs/qa/evidence/final-acceptance/empty-or-chrome/sc-habit-insights.png"
+    },
+    {
+      "id": "sc-habit-reminders",
+      "url": "progressstack:///self-care/habit-reminders",
+      "crash": false,
+      "populated_hint": false,
+      "sample": "ProgressStack isn't responding Close app Wait",
+      "name": "sc-habit-reminders",
+      "bytes": 108654,
+      "path": "docs/qa/evidence/final-acceptance/empty-or-chrome/sc-habit-reminders.png"
+    },
+    {
+      "id": "sc-habit-settings",
+      "url": "progressstack:///self-care/habit-settings",
+      "crash": false,
+      "populated_hint": false,
+      "sample": "ProgressStack isn't responding Close app Wait",
+      "name": "sc-habit-settings",
+      "bytes": 108654,
+      "path": "docs/qa/evidence/final-acceptance/empty-or-chrome/sc-habit-settings.png"
+    },
+    {
+      "id": "sc-appointment-calendar",
+      "url": "progressstack:///self-care/appointment-calendar",
+      "crash": false,
+      "populated_hint": false,
+      "sample": "ProgressStack isn't responding Close app Wait",
+      "name": "sc-appointment-calendar",
+      "bytes": 108654,
+      "path": "docs/qa/evidence/final-acceptance/empty-or-chrome/sc-appointment-calendar.png"
+    },
+    {
+      "id": "sc-appointment-history",
+      "url": "progressstack:///self-care/appointment-history",
+      "crash": false,
+      "populated_hint": false,
+      "sample": "ProgressStack isn't responding Close app Wait",
+      "name": "sc-appointment-history",
+      "bytes": 108654,
+      "path": "docs/qa/evidence/final-acceptance/empty-or-chrome/sc-appointment-history.png"
+    },
+    {
+      "id": "sc-appointment-add",
+      "url": "progressstack:///self-care/appointment-add",
+      "crash": false,
+      "populated_hint": false,
+      "sample": "ProgressStack isn't responding Close app Wait",
+      "name": "sc-appointment-add",
+      "bytes": 108654,
+      "path": "docs/qa/evidence/final-acceptance/empty-or-chrome/sc-appointment-add.png"
+    },
+    {
+      "id": "sc-health-timeline",
+      "url": "progressstack:///self-care/health-timeline",
+      "crash": false,
+      "populated_hint": false,
+      "sample": "ProgressStack isn't responding Close app Wait",
+      "name": "sc-health-timeline",
+      "bytes": 108654,
+      "path": "docs/qa/evidence/final-acceptance/empty-or-chrome/sc-health-timeline.png"
+    },
+    {
+      "id": "sc-health-vitals",
+      "url": "progressstack:///self-care/health-vitals",
+      "crash": false,
+      "populated_hint": false,
+      "sample": "ProgressStack isn't responding Close app Wait",
+      "name": "sc-health-vitals",
+      "bytes": 108654,
+      "path": "docs/qa/evidence/final-acceptance/empty-or-chrome/sc-health-vitals.png"
+    },
+    {
+      "id": "sc-health-add",
+      "url": "progressstack:///self-care/health-add",
+      "crash": false,
+      "populated_hint": false,
+      "sample": "ProgressStack isn't responding Close app Wait",
+      "name": "sc-health-add",
+      "bytes": 108654,
+      "path": "docs/qa/evidence/final-acceptance/empty-or-chrome/sc-health-add.png"
+    },
+    {
+      "id": "sc-health-insights",
+      "url": "progressstack:///self-care/health-insights",
+      "crash": false,
+      "populated_hint": false,
+      "sample": "ProgressStack isn't responding Close app Wait",
+      "name": "sc-health-insights",
+      "bytes": 108713,
+      "path": "docs/qa/evidence/final-acceptance/empty-or-chrome/sc-health-insights.png"
+    },
+    {
+      "id": "sc-report-health",
+      "url": "progressstack:///self-care/report-health",
+      "crash": false,
+      "populated_hint": false,
+      "sample": "ProgressStack isn't responding Close app Wait",
+      "name": "sc-report-health",
+      "bytes": 108713,
+      "path": "docs/qa/evidence/final-acceptance/empty-or-chrome/sc-report-health.png"
+    },
+    {
+      "id": "sc-report-nutrition",
+      "url": "progressstack:///self-care/report-nutrition",
+      "crash": false,
+      "populated_hint": false,
+      "sample": "ProgressStack isn't responding Close app Wait",
+      "name": "sc-report-nutrition",
+      "bytes": 108713,
+      "path": "docs/qa/evidence/final-acceptance/empty-or-chrome/sc-report-nutrition.png"
+    },
+    {
+      "id": "sc-report-fitness",
+      "url": "progressstack:///self-care/report-fitness",
+      "crash": false,
+      "populated_hint": false,
+      "sample": "ProgressStack isn't responding Close app Wait",
+      "name": "sc-report-fitness",
+      "bytes": 108365,
+      "path": "docs/qa/evidence/final-acceptance/empty-or-chrome/sc-report-fitness.png"
+    },
+    {
+      "id": "sc-report-sleep",
+      "url": "progressstack:///self-care/report-sleep",
+      "crash": false,
+      "populated_hint": false,
+      "sample": "ProgressStack isn't responding Close app Wait",
+      "name": "sc-report-sleep",
+      "bytes": 108365,
+      "path": "docs/qa/evidence/final-acceptance/empty-or-chrome/sc-report-sleep.png"
+    },
+    {
+      "id": "sc-report-habits",
+      "url": "progressstack:///self-care/report-habits",
+      "crash": false,
+      "populated_hint": false,
+      "sample": "ProgressStack isn't responding Close app Wait",
+      "name": "sc-report-habits",
+      "bytes": 108365,
+      "path": "docs/qa/evidence/final-acceptance/empty-or-chrome/sc-report-habits.png"
+    },
+    {
+      "id": "sc-report-study",
+      "url": "progressstack:///self-care/report-study",
+      "crash": false,
+      "populated_hint": false,
+      "sample": "ProgressStack isn't responding Close app Wait",
+      "name": "sc-report-study",
+      "bytes": 108364,
+      "path": "docs/qa/evidence/final-acceptance/empty-or-chrome/sc-report-study.png"
+    },
+    {
+      "id": "sc-report-appointments",
+      "url": "progressstack:///self-care/report-appointments",
+      "crash": false,
+      "populated_hint": false,
+      "sample": "ProgressStack isn't responding Close app Wait",
+      "name": "sc-report-appointments",
+      "bytes": 108364,
+      "path": "docs/qa/evidence/final-acceptance/empty-or-chrome/sc-report-appointments.png"
+    }
+  ],
+  "nav": [
+    {
+      "action": "tab:My Schedule",
+      "ok": false,
+      "ui": [
+        "ProgressStack isn't responding",
+        "Close app",
+        "Wait"
+      ]
+    },
+    {
+      "action": "tab:Job Tracker",
+      "ok": false,
+      "ui": [
+        "ProgressStack isn't responding",
+        "Close app",
+        "Wait"
+      ]
+    },
+    {
+      "action": "tab:Study",
+      "ok": false,
+      "ui": [
+        "ProgressStack isn't responding",
+        "Close app",
+        "Wait"
+      ]
+    },
+    {
+      "action": "tab:More",
+      "ok": false,
+      "ui": [
+        "ProgressStack isn't responding",
+        "Close app",
+        "Wait"
+      ]
+    },
+    {
+      "action": "tab:Home",
+      "ok": false,
+      "ui": [
+        "ProgressStack isn't responding",
+        "Close app",
+        "Wait"
+      ]
+    }
+  ],
+  "interactions": [
+    {
+      "action": "more->settings",
+      "ok": false
+    },
+    {
+      "action": "settings-header-back",
+      "ok": false
+    },
+    {
+      "action": "open-company-detail",
+      "ok": false
+    },
+    {
+      "action": "company-edit",
+      "ok": false
+    },
+    {
+      "action": "hw-back-company",
+      "ok": true
+    },
+    {
+      "action": "applications-fab-add-cancel",
+      "ok": true,
+      "fab": false
+    },
+    {
+      "action": "session-restore",
+      "ok": false,
+      "sample": "ProgressStack Plan Today, Build Tomorrow. Track applications, learn, and achieve your goals \u2014 all in one place."
+    }
+  ],
+  "summary": {
+    "routes": 101,
+    "crashes": 0,
+    "seed_ok": 24,
+    "seed_fail": 2,
+    "nav_ok": 0,
+    "interactions_ok": 2,
+    "login": false
+  }
+}

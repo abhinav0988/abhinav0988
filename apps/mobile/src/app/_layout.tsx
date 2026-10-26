@@ -5,7 +5,7 @@ import { SplashScreen, Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import * as SystemUI from 'expo-system-ui';
 import { useEffect } from 'react';
-import { View } from 'react-native';
+import { LogBox, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { queryClient, wireQueryEnvironment } from '@/core/api/queryClient';
 import { useSession } from '@/core/auth/session';
@@ -13,6 +13,21 @@ import { usePreferenceSync } from '@/features/settings/usePreferenceSync';
 import { useAppearance } from '@/theme/appearance';
 import { ThemeProvider, useTheme } from '@/theme/ThemeProvider';
 import { OfflineBanner } from '@/ui/states';
+
+/**
+ * Selective LogBox filters only — do not blanket-suppress.
+ * Keep actionable warnings visible in the LogBox UI; ignore verified-benign Expo/RN noise
+ * that previously collapsed into a bottom toast covering tabs/FABs (FP-007).
+ */
+if (__DEV__) {
+  LogBox.ignoreLogs([
+    'SafeAreaView has been deprecated',
+    'Require cycle:',
+    'Non-serializable values were found in the navigation state',
+    'Sending `onAnimatedValueUpdate` with no listeners registered',
+    'ViewPropTypes will be removed',
+  ]);
+}
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
 wireQueryEnvironment();

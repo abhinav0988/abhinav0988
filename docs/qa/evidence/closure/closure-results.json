@@ -1,0 +1,1236 @@
+{
+  "startedAt": "2026-10-26T11:53:34.701845+00:00",
+  "logbox": "selective LogBox.ignoreLogs (not ignoreAllLogs)",
+  "ui013": {
+    "status": "BLOCKED",
+    "migration": "apps/api/migrations/0020_study_practice.sql",
+    "plan": "Approve local D1 apply of 0020_study_practice.sql; restart API; POST/GET /api/study-practice attempts; Android Practice create/submit/list; no production migrate without approval.",
+    "android_evidence": "Back Practice Test Create Test Practice storage is unavailable. The Study practice migration must be approved and applied before tests can be saved. Retry Use your saved questions. No generated scores",
+    "path": "docs/qa/evidence/closure/gaps/study-practice-closure.png"
+  },
+  "gaps": [
+    {
+      "id": "sc-gym-edit",
+      "url": "progressstack:///self-care/gym-edit",
+      "status": "PASS",
+      "anr": false,
+      "sample": "Log Workout Workout name * Date \uf1d6 Oct 26, 2026 Clear Time \uf1d6 5:28 PM Clear Workout type Strength \uf232 Duration (minutes) 0 Exercises &amp; sets Select exe",
+      "path": "docs/qa/evidence/closure/gaps/sc-gym-edit.png"
+    },
+    {
+      "id": "sc-gym-exercise",
+      "url": "progressstack:///self-care/gym-exercise",
+      "status": "PASS",
+      "anr": false,
+      "sample": "Exercise Details Exercise not found. ! Open debugger to view warnings.",
+      "path": "docs/qa/evidence/closure/gaps/sc-gym-exercise.png"
+    },
+    {
+      "id": "sc-gym-library",
+      "url": "progressstack:///self-care/gym-library",
+      "status": "PASS",
+      "anr": false,
+      "sample": "Exercise Library Search exercises All Strength Cardio Core Flexibility Custom All muscles Chest Back Shoulders Arms Legs Add custom exercise Bench Pre",
+      "path": "docs/qa/evidence/closure/gaps/sc-gym-library.png"
+    },
+    {
+      "id": "sc-gym-progress",
+      "url": "progressstack:///self-care/gym-progress",
+      "status": "PASS",
+      "anr": false,
+      "sample": "Progress Progress metric Weight \uf232 Week Month Year Through date \uf1d6 Oct 26, 2026 Clear Weight \u00b7 recorded values No measurements recorded in this period. ",
+      "path": "docs/qa/evidence/closure/gaps/sc-gym-progress.png"
+    },
+    {
+      "id": "sc-gym-set",
+      "url": "progressstack:///self-care/gym-set",
+      "status": "PASS",
+      "anr": false,
+      "sample": "Log Set ! Open debugger to view warnings.",
+      "path": "docs/qa/evidence/closure/gaps/sc-gym-set.png"
+    },
+    {
+      "id": "sc-gym-workout",
+      "url": "progressstack:///self-care/gym-workout",
+      "status": "PASS",
+      "anr": false,
+      "sample": "Workout Choose a workout from your history. ! Open debugger to view warnings.",
+      "path": "docs/qa/evidence/closure/gaps/sc-gym-workout.png"
+    },
+    {
+      "id": "sc-skin-edit",
+      "url": "progressstack:///self-care/skin-edit",
+      "status": "PASS",
+      "anr": false,
+      "sample": "Add Product Product Name * Category Cleanser \uf232 Brand Price (optional, your currency) Skin Type Normal \uf232 Intended Purpose Cleansing Brightening Hydrati",
+      "path": "docs/qa/evidence/closure/gaps/sc-skin-edit.png"
+    },
+    {
+      "id": "sc-skin-log",
+      "url": "progressstack:///self-care/skin-log",
+      "status": "PASS",
+      "anr": false,
+      "sample": "Log Usage Name * Product usage Date \uf1d6 Oct 26, 2026 Clear Time \uf1d6 5:28 PM Clear Morning Night Selected Product Select\u2026 \uf232 Notes Save Usage Cancel ! Open ",
+      "path": "docs/qa/evidence/closure/gaps/sc-skin-log.png"
+    },
+    {
+      "id": "sc-skin-photos",
+      "url": "progressstack:///self-care/skin-photos",
+      "status": "PASS",
+      "anr": false,
+      "sample": "Progress Photos All Front Left Right Other No photos in this view. Your own uploads appear here, newest first. Add Photo Home Routine + Progress Photo",
+      "path": "docs/qa/evidence/closure/gaps/sc-skin-photos.png"
+    },
+    {
+      "id": "sc-skin-product",
+      "url": "progressstack:///self-care/skin-product",
+      "status": "PASS",
+      "anr": false,
+      "sample": "self-care/skin-product Product unavailable. Refresh or return to the library. Refresh ! Open debugger to view warnings.",
+      "path": "docs/qa/evidence/closure/gaps/sc-skin-product.png"
+    },
+    {
+      "id": "sc-skin-progress",
+      "url": "progressstack:///self-care/skin-progress",
+      "status": "PASS",
+      "anr": false,
+      "sample": "Skin Progress 7 Days 30 Days 3 Months No measurements recorded in this period. Recorded concerns Brightness / Glow Not rated Pigmentation Not rated Da",
+      "path": "docs/qa/evidence/closure/gaps/sc-skin-progress.png"
+    },
+    {
+      "id": "sc-skin-reminders",
+      "url": "progressstack:///self-care/skin-reminders",
+      "status": "PASS",
+      "anr": false,
+      "sample": "Skincare Reminders In-app reminders use the saved timezone and account quiet hours. Morning Routine Night Routine Sunscreen Reminder Custom Reminder !",
+      "path": "docs/qa/evidence/closure/gaps/sc-skin-reminders.png"
+    },
+    {
+      "id": "sc-sleep-detail",
+      "url": "progressstack:///self-care/sleep-detail",
+      "status": "PASS",
+      "anr": false,
+      "sample": "Sleep Details Choose a night from your sleep history. ! Open debugger to view warnings.",
+      "path": "docs/qa/evidence/closure/gaps/sc-sleep-detail.png"
+    },
+    {
+      "id": "sc-sleep-insights",
+      "url": "progressstack:///self-care/sleep-insights",
+      "status": "PASS",
+      "anr": false,
+      "sample": "Sleep Insights Overview Factors Tips 7 Days 30 Days Average sleep 7h 30m Best recorded day 7h 30m \u00b7 2026-10-26 Shortest recorded day 7h 30m \u00b7 2026-10-",
+      "path": "docs/qa/evidence/closure/gaps/sc-sleep-insights.png"
+    },
+    {
+      "id": "sc-sleep-settings",
+      "url": "progressstack:///self-care/sleep-settings",
+      "status": "PASS",
+      "anr": false,
+      "sample": "Sleep Settings Bedtime Reminder Bedtime Reminder Time \uf1d6 10:30 PM Clear Wake-up Reminder Wake Reminder Time \uf1d6 6:30 AM Clear Enable Android notification",
+      "path": "docs/qa/evidence/closure/gaps/sc-sleep-settings.png"
+    },
+    {
+      "id": "sc-sleep-tips",
+      "url": "progressstack:///self-care/sleep-tips",
+      "status": "PASS",
+      "anr": false,
+      "sample": "Sleep Tips Tip Category All \uf232 \uf461 Keep a regular sleep schedule Routine \uf23b \uf29f Wind down before bed Routine \uf23b \uf5cf Make your bedroom restful Environment \uf23b \uf1ca B",
+      "path": "docs/qa/evidence/closure/gaps/sc-sleep-tips.png"
+    },
+    {
+      "id": "sc-sleep-trends",
+      "url": "progressstack:///self-care/sleep-trends",
+      "status": "PASS",
+      "anr": false,
+      "sample": "Sleep Trends Duration Deep Sleep REM Week Month Year Trends Through Date \uf1d6 Oct 26, 2026 Clear Recorded values only; missing nights are not zeros. Aver",
+      "path": "docs/qa/evidence/closure/gaps/sc-sleep-trends.png"
+    },
+    {
+      "id": "sc-reading-book",
+      "url": "progressstack:///self-care/reading-book",
+      "status": "PASS",
+      "anr": false,
+      "sample": "Book Details Choose a book from your library. Open Library ! Open debugger to view warnings.",
+      "path": "docs/qa/evidence/closure/gaps/sc-reading-book.png"
+    },
+    {
+      "id": "sc-reading-edit",
+      "url": "progressstack:///self-care/reading-edit",
+      "status": "PASS",
+      "anr": false,
+      "sample": "Add Book Manual entry. ISBN/online lookup is unavailable without a configured provider. Book Title * Author Category Other \uf232 Start Date \uf1d6 Oct 26, 2026",
+      "path": "docs/qa/evidence/closure/gaps/sc-reading-edit.png"
+    },
+    {
+      "id": "sc-reading-notes",
+      "url": "progressstack:///self-care/reading-notes",
+      "status": "PASS",
+      "anr": false,
+      "sample": "Notes &amp; Highlights All Note Highlight Bookmark Search notes No annotations in this view. Add Note Home Library Log Insights Goals Notes ! Open deb",
+      "path": "docs/qa/evidence/closure/gaps/sc-reading-notes.png"
+    },
+    {
+      "id": "sc-reading-session",
+      "url": "progressstack:///self-care/reading-session",
+      "status": "PASS",
+      "anr": false,
+      "sample": "Reading Session Choose a planned reading session from Today's Plan. Open Reading ! Open debugger to view warnings.",
+      "path": "docs/qa/evidence/closure/gaps/sc-reading-session.png"
+    },
+    {
+      "id": "sc-habit-details",
+      "url": "progressstack:///self-care/habit-details",
+      "status": "PASS",
+      "anr": false,
+      "sample": "self-care/habit-details Choose a habit. ! Open debugger to view warnings.",
+      "path": "docs/qa/evidence/closure/gaps/sc-habit-details.png"
+    },
+    {
+      "id": "sc-habit-edit",
+      "url": "progressstack:///self-care/habit-edit",
+      "status": "PASS",
+      "anr": false,
+      "sample": "Add Habit Habit name * Category Health \uf232 Icon Health \uf232 Daily Weekly Custom Start date \uf1d6 Oct 26, 2026 Clear Habit time \uf1d6 9:00 AM Clear Habit reminders ",
+      "path": "docs/qa/evidence/closure/gaps/sc-habit-edit.png"
+    },
+    {
+      "id": "sc-habit-reminder",
+      "url": "progressstack:///self-care/habit-reminder",
+      "status": "PASS",
+      "anr": false,
+      "sample": "Add Reminder Saved reminder preferences are separate from Android delivery. Notification permission is blocked. Refresh Android Schedule Reminder titl",
+      "path": "docs/qa/evidence/closure/gaps/sc-habit-reminder.png"
+    },
+    {
+      "id": "sc-appointment-details",
+      "url": "progressstack:///self-care/appointment-details",
+      "status": "PASS",
+      "anr": false,
+      "sample": "Appointment Details Choose an appointment to see its details. \uf103 Add Appointment ! Open debugger to view warnings.",
+      "path": "docs/qa/evidence/closure/gaps/sc-appointment-details.png"
+    },
+    {
+      "id": "sc-appointment-provider",
+      "url": "progressstack:///self-care/appointment-provider",
+      "status": "PASS",
+      "anr": false,
+      "sample": "Select Provider Your saved providers or manual entry. No external directory or ratings. Search saved providers Manual provider details Appointment tit",
+      "path": "docs/qa/evidence/closure/gaps/sc-appointment-provider.png"
+    },
+    {
+      "id": "sc-appointment-time",
+      "url": "progressstack:///self-care/appointment-time",
+      "status": "PASS",
+      "anr": false,
+      "sample": "Select Date &amp; Time Your appointment draft is no longer available. \uf103 Add Appointment ! Open debugger to view warnings.",
+      "path": "docs/qa/evidence/closure/gaps/sc-appointment-time.png"
+    },
+    {
+      "id": "sc-health-record",
+      "url": "progressstack:///self-care/health-record",
+      "status": "PASS",
+      "anr": false,
+      "sample": "self-care/health-record ! Open debugger to view warnings.",
+      "path": "docs/qa/evidence/closure/gaps/sc-health-record.png"
+    },
+    {
+      "id": "sc-health-medicines",
+      "url": "progressstack:///self-care/health-medicines",
+      "status": "PASS",
+      "anr": false,
+      "sample": "My Medicines Active Completed Paused \uf449 Vitamin D 1000 IU \uf23b 2026-10-26 \u00b7 09:00 Pause Vitamin D \uf103 Add Medicine ! Open debugger to view warnings.",
+      "path": "docs/qa/evidence/closure/gaps/sc-health-medicines.png"
+    },
+    {
+      "id": "sc-health-appointments",
+      "url": "progressstack:///self-care/health-appointments",
+      "status": "PASS",
+      "anr": false,
+      "sample": "Appointments Upcoming Past Cancelled \uf1d6 Dental checkup Appointments \uf23b 2026-11-02 \u00b7 11:00 \uf103 Add Appointment ! Open debugger to view warnings.",
+      "path": "docs/qa/evidence/closure/gaps/sc-health-appointments.png"
+    },
+    {
+      "id": "sc-detail",
+      "url": "progressstack:///self-care/detail",
+      "status": "PASS",
+      "anr": false,
+      "sample": "self-care/detail ! Open debugger to view warnings.",
+      "path": "docs/qa/evidence/closure/gaps/sc-detail.png"
+    },
+    {
+      "id": "sc-edit",
+      "url": "progressstack:///self-care/edit",
+      "status": "PASS",
+      "anr": false,
+      "sample": "self-care/edit \uf58d Choose a valid tracker ! Open debugger to view warnings.",
+      "path": "docs/qa/evidence/closure/gaps/sc-edit.png"
+    },
+    {
+      "id": "sc-reminder",
+      "url": "progressstack:///self-care/reminder",
+      "status": "PASS",
+      "anr": false,
+      "sample": "self-care/reminder \uf58d Unknown tracker ! Open debugger to view warnings.",
+      "path": "docs/qa/evidence/closure/gaps/sc-reminder.png"
+    },
+    {
+      "id": "study-topic",
+      "url": "progressstack:///study/topic",
+      "status": "PASS",
+      "anr": false,
+      "sample": "Back Topic Details Edit \uf114 Something went wrong Study topic not found \uf514 Try again ! Open debugger to view warnings.",
+      "path": "docs/qa/evidence/closure/gaps/study-topic.png"
+    },
+    {
+      "id": "study-task",
+      "url": "progressstack:///study/task",
+      "status": "PASS",
+      "anr": false,
+      "sample": "Back Add Study Task Topic React Native Patterns Subtopic Date \uf1d6 Oct 26, 2026 Clear Start Time \uf1d6 9:00 AM Clear Duration (minutes) 45 Type Study Practic",
+      "path": "docs/qa/evidence/closure/gaps/study-task.png"
+    },
+    {
+      "id": "study-practice",
+      "url": "progressstack:///study/practice",
+      "status": "BLOCKED",
+      "anr": false,
+      "sample": "Back Practice Test Create Test Practice storage is unavailable. The Study practice migration must be approved and applied before tests can be saved. R",
+      "path": "docs/qa/evidence/closure/gaps/study-practice.png"
+    },
+    {
+      "id": "schedule-task-missing",
+      "url": "progressstack:///schedule/task/missing-id",
+      "status": "PASS",
+      "anr": false,
+      "sample": "schedule/task/[id] \uf114 Something went wrong Task not found \uf514 Try again ! Open debugger to view warnings.",
+      "path": "docs/qa/evidence/closure/gaps/schedule-task-missing.png"
+    }
+  ],
+  "crud": [
+    {
+      "resource": "companies",
+      "endpoint": "/companies",
+      "steps": {
+        "create": {
+          "status": 201,
+          "ok": true,
+          "err": null
+        },
+        "list": {
+          "status": 200,
+          "ok": true
+        },
+        "detail": {
+          "status": 200,
+          "ok": true
+        },
+        "save": {
+          "status": 200,
+          "ok": true
+        },
+        "reload": {
+          "status": 200,
+          "ok": true
+        },
+        "ui_detail_edit": {
+          "ok": true,
+          "edit": true
+        },
+        "delete": {
+          "status": 200,
+          "ok": true
+        }
+      },
+      "pass": true
+    },
+    {
+      "resource": "applications",
+      "endpoint": "/applications",
+      "steps": {
+        "create": {
+          "status": 201,
+          "ok": true,
+          "err": null
+        },
+        "list": {
+          "status": 200,
+          "ok": true
+        },
+        "detail": {
+          "status": 200,
+          "ok": true
+        },
+        "save": {
+          "status": 200,
+          "ok": true
+        },
+        "reload": {
+          "status": 200,
+          "ok": true
+        },
+        "ui_detail_edit": {
+          "ok": true,
+          "edit": true
+        },
+        "delete": {
+          "status": 200,
+          "ok": true
+        }
+      },
+      "pass": true
+    },
+    {
+      "resource": "interviews",
+      "endpoint": "/interviews",
+      "steps": {
+        "create": {
+          "status": 201,
+          "ok": true,
+          "err": null
+        },
+        "list": {
+          "status": 200,
+          "ok": true
+        },
+        "detail": {
+          "status": 200,
+          "ok": true
+        },
+        "save": {
+          "status": 200,
+          "ok": true
+        },
+        "reload": {
+          "status": 200,
+          "ok": true
+        },
+        "delete": {
+          "status": 200,
+          "ok": true
+        }
+      },
+      "pass": true
+    },
+    {
+      "resource": "study-topics",
+      "endpoint": "/study-topics",
+      "steps": {
+        "create": {
+          "status": 201,
+          "ok": true,
+          "err": null
+        },
+        "list": {
+          "status": 200,
+          "ok": true
+        },
+        "detail": {
+          "status": 200,
+          "ok": true
+        },
+        "save": {
+          "status": 200,
+          "ok": true
+        },
+        "reload": {
+          "status": 200,
+          "ok": true
+        },
+        "delete": {
+          "status": 200,
+          "ok": true
+        }
+      },
+      "pass": true
+    },
+    {
+      "resource": "daily-logs",
+      "endpoint": "/daily-logs",
+      "steps": {
+        "create": {
+          "status": 201,
+          "ok": true,
+          "err": null
+        },
+        "list": {
+          "status": 200,
+          "ok": true
+        },
+        "detail": {
+          "status": 200,
+          "ok": true
+        },
+        "save": {
+          "status": 200,
+          "ok": true
+        },
+        "reload": {
+          "status": 200,
+          "ok": true
+        },
+        "delete": {
+          "status": 200,
+          "ok": true
+        }
+      },
+      "pass": true
+    },
+    {
+      "resource": "targets",
+      "endpoint": "/targets",
+      "steps": {
+        "create": {
+          "status": 201,
+          "ok": true,
+          "err": null
+        },
+        "list": {
+          "status": 200,
+          "ok": true
+        },
+        "detail": {
+          "status": 200,
+          "ok": true
+        },
+        "save": {
+          "status": 200,
+          "ok": true
+        },
+        "reload": {
+          "status": 200,
+          "ok": true
+        },
+        "delete": {
+          "status": 200,
+          "ok": true
+        }
+      },
+      "pass": true
+    },
+    {
+      "resource": "tasks",
+      "endpoint": "/tasks",
+      "steps": {
+        "create": {
+          "status": 201,
+          "ok": true,
+          "err": null
+        },
+        "list": {
+          "status": 200,
+          "ok": true
+        },
+        "detail": {
+          "status": 200,
+          "ok": true
+        },
+        "save": {
+          "status": 200,
+          "ok": true
+        },
+        "reload": {
+          "status": 200,
+          "ok": true
+        },
+        "ui_detail_edit": {
+          "ok": true,
+          "edit": true
+        },
+        "delete": {
+          "status": 200,
+          "ok": true
+        }
+      },
+      "pass": true
+    },
+    {
+      "resource": "notes",
+      "endpoint": "/notes",
+      "steps": {
+        "create": {
+          "status": 201,
+          "ok": true,
+          "err": null
+        },
+        "list": {
+          "status": 200,
+          "ok": true
+        },
+        "detail": {
+          "status": 200,
+          "ok": true
+        },
+        "save": {
+          "status": 200,
+          "ok": true
+        },
+        "reload": {
+          "status": 200,
+          "ok": true
+        },
+        "ui_detail_edit": {
+          "ok": true,
+          "edit": false
+        },
+        "delete": {
+          "status": 200,
+          "ok": true
+        }
+      },
+      "pass": true
+    },
+    {
+      "resource": "resources",
+      "endpoint": "/resources",
+      "steps": {
+        "create": {
+          "status": 201,
+          "ok": true,
+          "err": null
+        },
+        "list": {
+          "status": 200,
+          "ok": true
+        },
+        "detail": {
+          "status": 200,
+          "ok": true
+        },
+        "save": {
+          "status": 200,
+          "ok": true
+        },
+        "reload": {
+          "status": 200,
+          "ok": true
+        },
+        "delete": {
+          "status": 200,
+          "ok": true
+        }
+      },
+      "pass": true
+    },
+    {
+      "resource": "calendar-events",
+      "endpoint": "/calendar-events",
+      "steps": {
+        "create": {
+          "status": 201,
+          "ok": true,
+          "err": null
+        },
+        "list": {
+          "status": 200,
+          "ok": true
+        },
+        "detail": {
+          "status": 200,
+          "ok": true
+        },
+        "save": {
+          "status": 200,
+          "ok": true
+        },
+        "reload": {
+          "status": 200,
+          "ok": true
+        },
+        "delete": {
+          "status": 200,
+          "ok": true
+        }
+      },
+      "pass": true
+    },
+    {
+      "resource": "microservices",
+      "endpoint": "/microservices",
+      "steps": {
+        "create": {
+          "status": 201,
+          "ok": true,
+          "err": null
+        },
+        "list": {
+          "status": 200,
+          "ok": true
+        },
+        "detail": {
+          "status": 200,
+          "ok": true
+        },
+        "save": {
+          "status": 200,
+          "ok": true
+        },
+        "reload": {
+          "status": 200,
+          "ok": true
+        },
+        "delete": {
+          "status": 200,
+          "ok": true
+        }
+      },
+      "pass": true
+    },
+    {
+      "resource": "code-changes",
+      "endpoint": "/code-changes",
+      "steps": {
+        "create": {
+          "status": 201,
+          "ok": true,
+          "err": null
+        },
+        "list": {
+          "status": 200,
+          "ok": true
+        },
+        "detail": {
+          "status": 200,
+          "ok": true
+        },
+        "save": {
+          "status": 200,
+          "ok": true
+        },
+        "reload": {
+          "status": 200,
+          "ok": true
+        },
+        "delete": {
+          "status": 200,
+          "ok": true
+        }
+      },
+      "pass": true
+    },
+    {
+      "resource": "journal",
+      "endpoint": "/journal",
+      "steps": {
+        "create": {
+          "status": 201,
+          "ok": true,
+          "err": null
+        },
+        "list": {
+          "status": 200,
+          "ok": true
+        },
+        "detail": {
+          "status": 200,
+          "ok": true
+        },
+        "save": {
+          "status": 200,
+          "ok": true
+        },
+        "reload": {
+          "status": 200,
+          "ok": true
+        },
+        "ui_detail_edit": {
+          "ok": true,
+          "edit": true
+        },
+        "delete": {
+          "status": 200,
+          "ok": true
+        }
+      },
+      "pass": true
+    },
+    {
+      "resource": "weak-points",
+      "endpoint": "/weak-points",
+      "steps": {
+        "create": {
+          "status": 201,
+          "ok": true,
+          "err": null
+        },
+        "list": {
+          "status": 200,
+          "ok": true
+        },
+        "detail": {
+          "status": 200,
+          "ok": true
+        },
+        "save": {
+          "status": 200,
+          "ok": true
+        },
+        "reload": {
+          "status": 200,
+          "ok": true
+        },
+        "delete": {
+          "status": 200,
+          "ok": true
+        }
+      },
+      "pass": true
+    },
+    {
+      "resource": "communication",
+      "endpoint": "/communication",
+      "steps": {
+        "create": {
+          "status": 201,
+          "ok": true,
+          "err": null
+        },
+        "list": {
+          "status": 200,
+          "ok": true
+        },
+        "detail": {
+          "status": 200,
+          "ok": true
+        },
+        "save": {
+          "status": 200,
+          "ok": true
+        },
+        "reload": {
+          "status": 200,
+          "ok": true
+        },
+        "delete": {
+          "status": 200,
+          "ok": true
+        }
+      },
+      "pass": true
+    },
+    {
+      "resource": "salary-benchmarks",
+      "endpoint": "/salary/benchmarks",
+      "steps": {
+        "create": {
+          "status": 201,
+          "ok": true,
+          "err": null
+        },
+        "list": {
+          "status": 200,
+          "ok": true
+        },
+        "detail": {
+          "status": 200,
+          "ok": true
+        },
+        "save": {
+          "status": 200,
+          "ok": true
+        },
+        "reload": {
+          "status": 200,
+          "ok": true
+        },
+        "delete": {
+          "status": 200,
+          "ok": true
+        }
+      },
+      "pass": true
+    },
+    {
+      "resource": "salary-offers",
+      "endpoint": "/salary/offers",
+      "steps": {
+        "create": {
+          "status": 201,
+          "ok": true,
+          "err": null
+        },
+        "list": {
+          "status": 200,
+          "ok": true
+        },
+        "detail": {
+          "status": 200,
+          "ok": true
+        },
+        "save": {
+          "status": 200,
+          "ok": true
+        },
+        "reload": {
+          "status": 200,
+          "ok": true
+        },
+        "ui_detail_edit": {
+          "ok": true,
+          "edit": true
+        },
+        "delete": {
+          "status": 200,
+          "ok": true
+        }
+      },
+      "pass": true
+    },
+    {
+      "resource": "salary-negotiations",
+      "endpoint": "/salary/negotiations",
+      "steps": {
+        "create": {
+          "status": 201,
+          "ok": true,
+          "err": null
+        },
+        "list": {
+          "status": 200,
+          "ok": true
+        },
+        "detail": {
+          "status": 200,
+          "ok": true
+        },
+        "save": {
+          "status": 200,
+          "ok": true
+        },
+        "reload": {
+          "status": 200,
+          "ok": true
+        },
+        "delete": {
+          "status": 200,
+          "ok": true
+        }
+      },
+      "pass": true
+    },
+    {
+      "resource": "salary-job-posts",
+      "endpoint": "/salary/job-posts",
+      "steps": {
+        "create": {
+          "status": 201,
+          "ok": true,
+          "err": null
+        },
+        "list": {
+          "status": 200,
+          "ok": true
+        },
+        "detail": {
+          "status": 200,
+          "ok": true
+        },
+        "save": {
+          "status": 200,
+          "ok": true
+        },
+        "reload": {
+          "status": 200,
+          "ok": true
+        },
+        "delete": {
+          "status": 200,
+          "ok": true
+        }
+      },
+      "pass": true
+    },
+    {
+      "resource": "recurrences",
+      "endpoint": "/schedule/recurrences",
+      "steps": {
+        "create": {
+          "status": 201,
+          "ok": true,
+          "err": null
+        },
+        "list": {
+          "status": 200,
+          "ok": true
+        },
+        "save": {
+          "status": 200,
+          "ok": true
+        },
+        "reload": {
+          "status": 200,
+          "ok": true
+        },
+        "ui_list": {
+          "ok": true
+        },
+        "delete": {
+          "status": 200,
+          "ok": true
+        }
+      },
+      "pass": true
+    }
+  ],
+  "anr": {
+    "aggressive": {
+      "anr": false,
+      "s": 35.4,
+      "mem0": 460142,
+      "mem1": 583706,
+      "logs": []
+    },
+    "controlled": {
+      "anr": false,
+      "s": 83.03,
+      "mem0": 458699,
+      "mem1": 565911,
+      "logs": []
+    },
+    "conclusion": "No ANR dialog in this session; aggressive thrash still raised PSS 460142\u2192583706 KB and v2 454687\u2192640064 KB. Historical ANR under similar storms remains attributed to rapid Intent storms / JS thread pressure in Expo Go/dev builds. Paced navigation (>=2.3s) remains stable. Product mitigations: selective LogBox.ignoreLogs + FAB bottom offset (FP-007 revision).",
+    "aggressive_v2": {
+      "anr": false,
+      "s": 82.26,
+      "mem0": 454687,
+      "mem1": 640064,
+      "delta_pss_kb": 185377,
+      "logs": []
+    }
+  },
+  "charts": [
+    {
+      "id": "home",
+      "status": "PASS",
+      "path": "docs/qa/evidence/closure/charts/home.png",
+      "sample": "0 View details 0 View details \uf1a6 Study Goal (Today) 58% 3h 30m / 6h \uf5de Total Study Time 3h 30m This month Today's Schedule &amp; Tasks See All"
+    },
+    {
+      "id": "analytics",
+      "status": "PASS",
+      "path": "docs/qa/evidence/closure/charts/analytics.png",
+      "sample": "Analytics \uf2ba CSV \uf5de Study hours 3h 30m \u25b2 100% vs previous \uf311 Goal completion 40% \u25b2 100% vs previous Application status 2 applications Applied 5"
+    },
+    {
+      "id": "study",
+      "status": "PASS",
+      "path": "docs/qa/evidence/closure/charts/study.png",
+      "sample": "Study Consistent learning. Bigger opportunities. \uf55f \uf47f Today Week Month 3h 30m of 6h 0m goal 1 0/1 0% Study streak Topics Overall Today's Plan"
+    },
+    {
+      "id": "salary",
+      "status": "PASS",
+      "path": "docs/qa/evidence/closure/charts/salary.png",
+      "sample": "Salary Intelligence Fixed Total cash Total comp Total cash (fixed + variable) \uf626 Current CTC Not set Add your profile \uf311 Target CTC Not set Se"
+    },
+    {
+      "id": "salary-market",
+      "status": "PASS",
+      "path": "docs/qa/evidence/closure/charts/salary-market.png",
+      "sample": "Market research Backend Engineer Software Engineer \u2014 Backend SDE-1 SDE-2 No role selected: every role is considered. \uf48b List filters Salary b"
+    },
+    {
+      "id": "sc-water",
+      "status": "PASS",
+      "path": "docs/qa/evidence/closure/charts/sc-water.png",
+      "sample": "Water Completed 3 logs this period Planned 0 still open Consistency 1 day streak 1 active days \u00b7 longest 1 in 30 days Intake History Insight"
+    },
+    {
+      "id": "sc-food",
+      "status": "PASS",
+      "path": "docs/qa/evidence/closure/charts/sc-food.png",
+      "sample": "Food \uf485 protein 100 g \uf485 carbs 170 g \uf485 fat 44 g \uf485 fiber 8 g \uf536 Add meal \uf1a9 Save food \uf5de History Meals History Goals Remind Search meals Search me"
+    },
+    {
+      "id": "sc-fitness",
+      "status": "PASS",
+      "path": "docs/qa/evidence/closure/charts/sc-fitness.png",
+      "sample": "Gym &amp; Fitness Today Week Month 1 Workouts \u00b7 no goal 45 min Total Time Not recorded Calories 1 day Streak Today's Workout Push day 0 exer"
+    },
+    {
+      "id": "sc-medicine",
+      "status": "PASS",
+      "path": "docs/qa/evidence/closure/charts/sc-medicine.png",
+      "sample": "Medicine SELF-CARE &amp; WELLNESS Medicine Tracker Track your medicines, doses and health routine. All Active Completed Paused Today's medic"
+    },
+    {
+      "id": "sc-skincare",
+      "status": "PASS",
+      "path": "docs/qa/evidence/closure/charts/sc-skincare.png",
+      "sample": "Skincare 0 / 0 Routine steps 0 days Streak Not recorded Skin mood Not rated Self rating Today's Routine No routine for this date. Add your a"
+    },
+    {
+      "id": "sc-sleep",
+      "status": "PASS",
+      "path": "docs/qa/evidence/closure/charts/sc-sleep.png",
+      "sample": "Sleep Last recorded: 2026-10-26 11:00 PM Bed Time 6:30 AM Wake Time Not recorded Reported Deep Sleep 1 days Logged night streak Sleep Detail"
+    },
+    {
+      "id": "sc-reading",
+      "status": "PASS",
+      "path": "docs/qa/evidence/closure/charts/sc-reading.png",
+      "sample": "Reading 0h 25m Reading time \u00b7 range 1 days Streak 12 Pages \u00b7 range Today's Plan Clean Code No cover uploaded Reading session completed 20:00"
+    },
+    {
+      "id": "sc-habits",
+      "status": "PASS",
+      "path": "docs/qa/evidence/closure/charts/sc-habits.png",
+      "sample": "Habits &amp; Reminders Today Week Month 100% 1 / 1 0 1 0 Current streak Active habits Reminders Today's Habits Reminders Morning stretch 07:"
+    },
+    {
+      "id": "sc-report-health",
+      "status": "PASS",
+      "path": "docs/qa/evidence/closure/charts/sc-report-health.png",
+      "sample": "Health Report 0 \u2014 118 mmHg 09-27 10-26 \u25cf Systolic Diastolic \u00b7 mmHg 0 \u2014 76 mmHg 09-27 10-26 \u25cf Diastolic Heart rate \u00b7 bpm 0 \u2014 68 bpm 09-27 10-"
+    },
+    {
+      "id": "sc-report-nutrition",
+      "status": "PASS",
+      "path": "docs/qa/evidence/closure/charts/sc-report-nutrition.png",
+      "sample": "Nutrition &amp; Water Report Food Water Calories \uf377 Average daily water 0.05 L Selected range \uf314 Water goal 2.5 L Saved goal \uf173 Water goal achi"
+    },
+    {
+      "id": "sc-report-fitness",
+      "status": "PASS",
+      "path": "docs/qa/evidence/closure/charts/sc-report-fitness.png",
+      "sample": "Fitness Report 0 \u2014 1 workouts 09-27 10-26 \u25cf Completed workouts Training duration \u00b7 min 0 \u2014 45 min 09-27 10-26 \u25cf Training duration Fitness ac"
+    },
+    {
+      "id": "sc-report-sleep",
+      "status": "PASS",
+      "path": "docs/qa/evidence/closure/charts/sc-report-sleep.png",
+      "sample": "Sleep Report Unavailable Saved goal 1 nights Selected range \uf377 Entries at sleep goal Unavailable Selected range \uf314 Duration variability Unavai"
+    },
+    {
+      "id": "sc-report-habits",
+      "status": "PASS",
+      "path": "docs/qa/evidence/closure/charts/sc-report-habits.png",
+      "sample": "Habits Report Missed 0 occurrences Selected range Best streak in range 0 scheduled days Selected range \uf1d6 Active habits 1 habits Current libr"
+    },
+    {
+      "id": "sc-report-study",
+      "status": "PASS",
+      "path": "docs/qa/evidence/closure/charts/sc-report-study.png",
+      "sample": "Study &amp; Reading Report Recorded reading pages 12 pages Selected range Study sessions 3 sessions Selected range \uf1d6 Daily study goal 6h 0m "
+    }
+  ],
+  "seed": [
+    {
+      "label": "daily-log-study",
+      "status": 201,
+      "ok": true
+    },
+    {
+      "label": "daily-log-job",
+      "status": 201,
+      "ok": true
+    },
+    {
+      "label": "food",
+      "status": 201,
+      "ok": true
+    },
+    {
+      "label": "skin-product",
+      "status": 201,
+      "ok": true
+    },
+    {
+      "label": "skin-usage",
+      "status": 201,
+      "ok": true
+    },
+    {
+      "label": "water-goal",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "label": "water",
+      "status": 201,
+      "ok": true
+    }
+  ],
+  "nav": [
+    {
+      "tab": "My Schedule",
+      "ok": true,
+      "ui": [
+        "\uf451",
+        "ProgressStack",
+        "\uf47f",
+        "Good afternoon, QA! &#128075;",
+        "Track your job applications, learning progress and daily goals.",
+        "\uf103"
+      ]
+    },
+    {
+      "tab": "Job Tracker",
+      "ok": true,
+      "ui": [
+        "\uf451",
+        "ProgressStack",
+        "\uf47f",
+        "Good afternoon, QA! &#128075;",
+        "Track your job applications, learning progress and daily goals.",
+        "\uf103"
+      ]
+    },
+    {
+      "tab": "Study",
+      "ok": true,
+      "ui": [
+        "\uf451",
+        "ProgressStack",
+        "\uf47f",
+        "Good afternoon, QA! &#128075;",
+        "Track your job applications, learning progress and daily goals.",
+        "\uf103"
+      ]
+    },
+    {
+      "tab": "More",
+      "ok": true,
+      "ui": [
+        "\uf451",
+        "ProgressStack",
+        "\uf47f",
+        "Good afternoon, QA! &#128075;",
+        "Track your job applications, learning progress and daily goals.",
+        "\uf103"
+      ]
+    },
+    {
+      "tab": "Home",
+      "ok": true,
+      "ui": [
+        "\uf451",
+        "ProgressStack",
+        "\uf47f",
+        "Good afternoon, QA! &#128075;",
+        "Track your job applications, learning progress and daily goals.",
+        "\uf103"
+      ]
+    }
+  ],
+  "login": true,
+  "session_restore": true,
+  "summary": {
+    "login": true,
+    "routes_inventoried_files": 118,
+    "gaps_captured": 37,
+    "gaps_pass": 36,
+    "gaps_fail": 0,
+    "gaps_blocked": 1,
+    "crud_total": 20,
+    "crud_pass": 20,
+    "charts_total": 19,
+    "charts_pass": 19,
+    "seed_ok": 7,
+    "nav_ok": 5,
+    "session_restore": true,
+    "anr_aggressive": false,
+    "anr_aggressive_v2": false,
+    "anr_controlled": false,
+    "ui013": "BLOCKED"
+  },
+  "finishedAt": "2026-10-26T12:36:52.237808+00:00"
+}

@@ -91,7 +91,14 @@ export const applications: ResourceConfig<Application> = {
   ],
   row: (a) => ({
     title: `${a.companyName} · ${a.role}`,
-    subtitle: [a.location, labelOf(a.workMode ?? '')].filter(Boolean).join(' · ') || null,
+    subtitle: (() => {
+      const loc = (a.location || '').trim();
+      const mode = labelOf(a.workMode ?? '');
+      const parts = [loc, mode].filter(Boolean);
+      // Avoid "Hybrid · Hybrid" when location text equals the work-mode label.
+      if (parts.length === 2 && parts[0].toLowerCase() === parts[1].toLowerCase()) return parts[0];
+      return parts.join(' · ') || null;
+    })(),
     meta: a.appliedDate ? `Applied ${fmtDate(a.appliedDate)}` : null,
     badge: { label: labelOf(a.status), tone: toneOf(a.status) },
   }),

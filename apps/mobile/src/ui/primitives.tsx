@@ -302,7 +302,8 @@ export function Fab({ onPress, label, icon = 'add', testID }: { onPress: () => v
       style={({ pressed }) => ({
         position: 'absolute',
         right: space.xl,
-        bottom: space.xl,
+        // Clear gesture bar + occasional collapsed LogBox toast without hiding warnings.
+        bottom: space.xl + 28,
         width: 58,
         height: 58,
         borderRadius: 29,

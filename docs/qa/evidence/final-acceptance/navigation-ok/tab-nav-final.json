@@ -1,0 +1,82 @@
+[
+  {
+    "tab": "My Schedule",
+    "ok": true,
+    "ui": [
+      "My Schedule",
+      "Plan around office hours, track what happened, recover missed work.",
+      "\uf105",
+      "\uf55f",
+      "\uf47f",
+      "RIGHT NOW",
+      "No task is running and nothing else is timed for today.",
+      "STUDY TIME TODAY",
+      "0m / 2h target",
+      "Counts tracked time, or the planned length of study tasks you marked complete."
+    ]
+  },
+  {
+    "tab": "Job Tracker",
+    "ok": true,
+    "ui": [
+      "Job Tracker",
+      "Companies, applications, interviews and offers.",
+      "\uf55f",
+      "\uf47f",
+      "\uf1c7",
+      "Companies applied",
+      "2",
+      "\uf4a3",
+      "Upcoming interviews",
+      "1"
+    ]
+  },
+  {
+    "tab": "Study",
+    "ok": true,
+    "ui": [
+      "Study",
+      "Consistent learning. Bigger opportunities.",
+      "\uf55f",
+      "\uf47f",
+      "Today",
+      "Week",
+      "Month",
+      "1h 30m",
+      "of 6h 0m goal",
+      "1"
+    ]
+  },
+  {
+    "tab": "More",
+    "ok": true,
+    "ui": [
+      "More",
+      "\uf55f",
+      "\uf47f",
+      "QV",
+      "QA Visual",
+      "qa.ui.1792997898@progressstack.test",
+      "SELF-CARE &amp; WELLNESS",
+      "\uf377",
+      "Self-Care",
+      "Health, meals, fitness, habits and learning"
+    ]
+  },
+  {
+    "tab": "Home",
+    "ok": true,
+    "ui": [
+      "\uf451",
+      "ProgressStack",
+      "\uf47f",
+      "Good afternoon, QA! &#128075;",
+      "Track your job applications, learning progress and daily goals.",
+      "\uf103",
+      "Add Application",
+      "\uf1a6",
+      "Add Topic",
+      "\uf1c7"
+    ]
+  }
+]
