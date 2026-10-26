@@ -1,3 +1,4 @@
+import { AssetImage } from '@/components/shared/AssetImage';
 import { useEffect, useId, useRef, useState } from 'react';
 import { Controller, type UseFormReturn } from 'react-hook-form';
 import { useForm } from '@/lib/useSubmitOnce';
@@ -273,7 +274,7 @@ function ResourceDrawer({ id, onClose, onEdit }: { id: string | null; onClose: (
       ) : (
         <div className="space-y-5">
           <div className={cn('flex h-40 items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-br text-white', TYPE_BG[r.type])}>
-            {r.thumbnailUrl ? <img src={r.thumbnailUrl} alt="" className="size-full object-cover" /> : <Icon className="size-14 opacity-90" />}
+            <AssetImage src={r.thumbnailUrl ?? undefined} alt="" className="size-full object-cover" fallback={<Icon className="size-14 opacity-90" />} />
           </div>
           <div className="flex flex-wrap gap-2">
             <Button variant={r.isRead ? 'soft' : 'outline'} size="sm" onClick={() => save.mutate({ id: r.id, data: { isRead: !r.isRead } })}>
@@ -334,7 +335,7 @@ function ResourceCard({ r, onOpen }: { r: Resource; onOpen: () => void }) {
   return (
     <div onClick={onOpen} className="card-surface group flex cursor-pointer flex-col overflow-hidden transition hover:shadow-md">
       <div className={cn('relative flex h-28 items-center justify-center bg-gradient-to-br text-white', TYPE_BG[r.type])}>
-        {r.thumbnailUrl ? <img src={r.thumbnailUrl} alt="" className="size-full object-cover" /> : <Icon className="size-10 opacity-90" />}
+        <AssetImage src={r.thumbnailUrl ?? undefined} alt="" className="size-full object-cover" fallback={<Icon className="size-10 opacity-90" />} />
         <button
           className="absolute top-2 right-2 rounded-lg bg-black/25 p-1.5 backdrop-blur hover:bg-black/40"
           aria-label="Toggle bookmark"
@@ -396,13 +397,13 @@ export function ResourcesPage() {
           </Button>
         }
       />
-      <div className="mb-5 grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-7">
+      <div className="mb-5 grid grid-cols-1 gap-3 min-[360px]:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-7">
         <button
           onClick={() => setCategory('')}
           className={cn('card-surface flex items-center gap-3 p-3.5 text-left transition hover:shadow-md', !category && 'ring-2 ring-primary')}
         >
           <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-violet-100 text-violet-600 dark:bg-violet-500/15 dark:text-violet-300"><BookOpen className="size-5" /></span>
-          <span className="min-w-0"><span className="block truncate text-sm font-medium">All Resources</span><span className="text-xs text-muted-foreground">{stats?.total ?? 0} items</span></span>
+          <span className="min-w-0"><span className="block text-sm font-medium whitespace-normal break-words">All Resources</span><span className="text-xs text-muted-foreground">{stats?.total ?? 0} items</span></span>
         </button>
         {RESOURCE_CATEGORIES.map((c) => {
           const meta = CATEGORY_META[c];
@@ -417,7 +418,7 @@ export function ResourcesPage() {
                 <meta.icon className="size-5" />
               </span>
               <span className="min-w-0">
-                <span className="block truncate text-sm font-medium">{labelOf(c)}</span>
+                <span className="block text-sm font-medium whitespace-normal break-words">{labelOf(c)}</span>
                 <span className="text-xs text-muted-foreground">{stats?.byCategory[c] ?? 0} items</span>
               </span>
             </button>
@@ -427,8 +428,8 @@ export function ResourcesPage() {
 
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <PillTabs value={type} onChange={setType} items={[{ value: '', label: 'All' }, ...toOptions(RESOURCE_TYPES)]} />
-        <div className="flex gap-2">
-          <div className="w-36">
+        <div className="flex w-full min-w-0 flex-wrap gap-2 sm:w-auto sm:flex-nowrap">
+          <div className="min-w-0 basis-full sm:w-36 sm:basis-auto">
             <Select
               aria-label="Filter resources"
               options={[
@@ -441,7 +442,7 @@ export function ResourcesPage() {
               onChange={(e) => setView(e.target.value)}
             />
           </div>
-          <div className="w-56">
+          <div className="min-w-0 basis-full sm:w-56 sm:basis-auto">
             <Input icon={<Search />} placeholder="Search resources..." value={q} onChange={(e) => setQ(e.target.value)} />
           </div>
         </div>

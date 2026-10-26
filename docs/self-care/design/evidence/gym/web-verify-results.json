@@ -1,0 +1,22 @@
+[
+  {
+    "name": "Native edit, added exercise, atomic set values and paused timer persist on web",
+    "status": "PASS"
+  },
+  {
+    "name": "Web completes authoritative session",
+    "status": "PASS"
+  },
+  {
+    "name": "Native goal and measurement changes persisted",
+    "status": "PASS"
+  },
+  {
+    "name": "1440px actual Gym layouts and all 10 exercise photos",
+    "status": "PASS"
+  },
+  {
+    "name": "390px actual Gym layouts and all 10 exercise photos",
+    "status": "PASS"
+  }
+]

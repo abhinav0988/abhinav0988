@@ -1,0 +1,634 @@
+{
+  "verificationDate": "2026-10-22",
+  "timezone": "Asia/Riyadh",
+  "scope": "Local synthetic accounts; current run only; no deployment or persistent migrations",
+  "overall": "PARTIAL",
+  "reference": "progressDesign/Pastel Habits and Reminders Dashboard.png",
+  "referenceSha256": "f8e4c172642d8b9f48ce7c39488ab441306f2182de473b86887574c5b3c70071",
+  "checks": {
+    "backend": {
+      "status": "PASS",
+      "files": 27,
+      "tests": 294
+    },
+    "native": {
+      "status": "PASS",
+      "files": 25,
+      "tests": 434
+    },
+    "browserLifecycle": {
+      "status": "PASS",
+      "tests": 3
+    },
+    "browserRegression": {
+      "status": "PASS",
+      "passed": 6,
+      "skipped": 1
+    },
+    "typecheck": "PASS",
+    "repositoryLint": "PASS",
+    "expoLint": "PASS",
+    "webBuild": "PASS",
+    "visual": "PARTIAL"
+  },
+  "sources": [
+    {
+      "path": "apps/api/src/lib/selfCareReminders.ts",
+      "sha256": "3dd262c6fbb09c7d5626290427692f012802b978ec0cfbd27ea025aed6169ece"
+    },
+    {
+      "path": "apps/api/src/routes/selfCare.ts",
+      "sha256": "8323a0448ddaeeebfee4c289cf78700c1b0548e9ac78af1bdf6f9c7f3d1e65b2"
+    },
+    {
+      "path": "apps/api/test/habits-parity.test.ts",
+      "sha256": "2dff668e39fd4dcc1e170001e9217e9b80d76cd194e825d1fa83cfa300d8749d"
+    },
+    {
+      "path": "apps/mobile/src/features/selfCare/notifications.ts",
+      "sha256": "d2bbdf04b23c04b78df42c153eacca958e964ba4e883118ddc4d27877bda1a9d"
+    },
+    {
+      "path": "apps/mobile/src/features/selfCare/habits/HabitScreens.tsx",
+      "sha256": "63cda224794b8c93b8637898c34bc1ce24b2d46a8c5c42f97bd8bb4549c4a3aa"
+    },
+    {
+      "path": "apps/mobile/src/features/selfCare/__tests__/notifications.test.ts",
+      "sha256": "2de63644cb296e625cd228a1c1389759c2f7b46508377a1c06e53d65089ab69c"
+    },
+    {
+      "path": "apps/web/src/features/selfCare/HabitsDashboard.tsx",
+      "sha256": "0b080fa57df1e5b7cb5dfd73e0f32a2071bee034b6be376e407a9af3ac1f3939"
+    },
+    {
+      "path": "apps/web/src/features/selfCare/habits.css",
+      "sha256": "aecec5915d45608d79c6c9aba48f3b4ebc9c25ffebe5eca313c2907018d5220b"
+    },
+    {
+      "path": "apps/web/e2e/smoke/habits-lifecycle.spec.ts",
+      "sha256": "36e8110ec8acbbb12a7d0c33e6d46bd39927caa922c7c0f8d0f1850773e294b8"
+    },
+    {
+      "path": "apps/web/e2e/smoke/self-care-parity.spec.ts",
+      "sha256": "363739b45958c57612a59dbbbb0291ba176f91c583714db014dd544e2a43f3d4"
+    },
+    {
+      "path": "apps/web/scripts/habits-parity-qa.mjs",
+      "sha256": "b0d2fe6f124bfebe13927e2839febf1c269474c4e1076c40a706bbf0a7935415"
+    },
+    {
+      "path": "apps/mobile/scripts/habits-parity-qa.py",
+      "sha256": "894eec95d8312661bb284199ae29826b0fb976e59d51de4d82f042c36ea8f742"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "docs/self-care/design/evidence/habits/android-activate-results.json",
+      "modifiedUtc": "2026-10-22T12:49:20.119338+00:00",
+      "sha256": "431122741078d6018095ca7cbc294f45d9ec2d1f530a5aecc23137cfe5f4e3eb",
+      "results": [
+        {
+          "name": "Native activation persists enabled preference and schedules exactly the future canonical identities",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "path": "docs/self-care/design/evidence/habits/android-activated.png",
+      "modifiedUtc": "2026-10-22T12:49:20.114338+00:00",
+      "sha256": "d742e05883c69b5f9c697514f9740b2f7fb3b680098089e7de8c43e4dc78e78d"
+    },
+    {
+      "path": "docs/self-care/design/evidence/habits/android-add.png",
+      "modifiedUtc": "2026-10-22T13:18:11.739690+00:00",
+      "sha256": "b9aa1adc104194bff6c5e84bd2043430d3239e3ea14e8dc5e2022c99e41947af"
+    },
+    {
+      "path": "docs/self-care/design/evidence/habits/android-calendar.png",
+      "modifiedUtc": "2026-10-22T13:18:33.643060+00:00",
+      "sha256": "993acaa38cbcd8ddc84e196d099dbe046f6d8b317e322cc87254eb0ed134391b"
+    },
+    {
+      "path": "docs/self-care/design/evidence/habits/android-capture-results.json",
+      "modifiedUtc": "2026-10-22T13:18:44.371242+00:00",
+      "sha256": "ab6613d916d56a558b2c98e7d776a116c94f93d9d7083a161f0e63c63af1d6a5",
+      "results": [
+        {
+          "name": "All eight dedicated native Habits layouts captured on actual emulator",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "path": "docs/self-care/design/evidence/habits/android-delete-results.json",
+      "modifiedUtc": "2026-10-22T13:08:31.281881+00:00",
+      "sha256": "f88042cde763c0f2ff97bfb88bfff2dea9b017469c3a3300ad1c2948ef72e9d2",
+      "results": [
+        {
+          "name": "Actual native confirmed deletion removes backend rule and every matching source/snooze native identifier",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "path": "docs/self-care/design/evidence/habits/android-deleted.png",
+      "modifiedUtc": "2026-10-22T13:08:31.279881+00:00",
+      "sha256": "cc8fcaf3f6cc3def2b7089007ddef218bfff83bd7e7957c10fa316038cb8e915"
+    },
+    {
+      "path": "docs/self-care/design/evidence/habits/android-details.png",
+      "modifiedUtc": "2026-10-22T13:18:16.944778+00:00",
+      "sha256": "9ff3d0ed3dcf0f55b2246f7d0e95b7942fb2845957f1913af4587f58cfd9213f"
+    },
+    {
+      "path": "docs/self-care/design/evidence/habits/android-edit-reminder-pending-identifiers.json",
+      "modifiedUtc": "2026-10-22T13:07:16.380615+00:00",
+      "sha256": "40d62292031d27d095ca58c67c9f66b8ea1b197913d76e1e4a12016e51237de5"
+    },
+    {
+      "path": "docs/self-care/design/evidence/habits/android-edit-reminder-results.json",
+      "modifiedUtc": "2026-10-22T13:07:17.627636+00:00",
+      "sha256": "65a9254122e2d00070e8adae968a9e733feb995d2ea94b75b47a9519e2837a7d",
+      "results": [
+        {
+          "name": "Native refresh reads web edit-reminder and reconciles OS plan",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "path": "docs/self-care/design/evidence/habits/android-edit-results.json",
+      "modifiedUtc": "2026-10-22T12:47:58.754951+00:00",
+      "sha256": "5c1624666f474f29336e0672638991a5ce9be7575f79e35d952afbd0a3191f5f",
+      "results": [
+        {
+          "name": "Native habit edit/completion persists canonical source and survives restart",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "path": "docs/self-care/design/evidence/habits/android-edited-completed.png",
+      "modifiedUtc": "2026-10-22T12:47:48.055768+00:00",
+      "sha256": "1bd10ae6f61540e5c5fec8d3f8eace7845385d30534b8d2c9dcece87296eee56"
+    },
+    {
+      "path": "docs/self-care/design/evidence/habits/android-failure-login.png",
+      "modifiedUtc": "2026-10-22T12:43:17.804158+00:00",
+      "sha256": "b8bb86a416353d418adbbaa5b99de4dc4761bf902e837c7d9f056ab558092bbc"
+    },
+    {
+      "path": "docs/self-care/design/evidence/habits/android-failure-notification-prepare.png",
+      "modifiedUtc": "2026-10-22T12:52:32.398615+00:00",
+      "sha256": "2735531d988b811b3aa2000f4f2faaf023d560454533bda8b5ac385414562b92"
+    },
+    {
+      "path": "docs/self-care/design/evidence/habits/android-failure-notification-tap.png",
+      "modifiedUtc": "2026-10-22T12:59:28.845710+00:00",
+      "sha256": "72a1f0af415403695261e810728c59da9cd244e3ae1887193cbf2ee4c5bd2395"
+    },
+    {
+      "path": "docs/self-care/design/evidence/habits/android-failure-restart-alarms.png",
+      "modifiedUtc": "2026-10-22T13:06:36.410939+00:00",
+      "sha256": "791229459908b4a46017945ba5697047e69c0ada6d9883fe4169969a9d1a2f2a"
+    },
+    {
+      "path": "docs/self-care/design/evidence/habits/android-home.png",
+      "modifiedUtc": "2026-10-22T13:18:06.663604+00:00",
+      "sha256": "737e8f8e707234900588f2c1766d4a6c9f09d86370fe886a1dcb0ea487e6712f"
+    },
+    {
+      "path": "docs/self-care/design/evidence/habits/android-insights.png",
+      "modifiedUtc": "2026-10-22T13:18:39.229155+00:00",
+      "sha256": "3002ffa384b769f2b2beff5c3bbc4acff0b4a6594c2119fd6b2728d8432304cc"
+    },
+    {
+      "path": "docs/self-care/design/evidence/habits/android-login-results.json",
+      "modifiedUtc": "2026-10-22T12:45:08.939054+00:00",
+      "sha256": "65596d54c505a47b3dc8751d2854ed48574d635900d846870753fbcab53a10b8",
+      "results": [
+        {
+          "name": "Android reads actual browser-created habit in isolated account",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "path": "docs/self-care/design/evidence/habits/android-notification-check-results.json",
+      "modifiedUtc": "2026-10-22T12:56:09.725318+00:00",
+      "sha256": "f62444813690130b0dcd406d82d9fcd5537ddaf48ca000ceb002b765ba702b46",
+      "results": [
+        {
+          "name": "Actual background habit notification delivered exactly once",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "path": "docs/self-care/design/evidence/habits/android-notification-prepare-results.json",
+      "modifiedUtc": "2026-10-22T12:53:41.018785+00:00",
+      "sha256": "751d34b8f9a70f496fe4cb19a87cd813e527a6febb59e3ac25040c61368fb05b",
+      "results": [
+        {
+          "name": "Actual Android permission and alarm registration before background delivery",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "path": "docs/self-care/design/evidence/habits/android-notification-tap-results.json",
+      "modifiedUtc": "2026-10-22T13:04:25.192722+00:00",
+      "sha256": "dd3100b7aa40c4c6191a228f5401babc2d8ec8cb206623df4ae50471b9dd5662",
+      "results": [
+        {
+          "name": "Actual OS notification tap navigates to the matching native reminder details",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "path": "docs/self-care/design/evidence/habits/android-off-pending-identifiers.json",
+      "modifiedUtc": "2026-10-22T12:48:28.599459+00:00",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "docs/self-care/design/evidence/habits/android-off-results.json",
+      "modifiedUtc": "2026-10-22T12:48:29.635477+00:00",
+      "sha256": "144640688e71e442ee03acb59278bfacce235cd885bed493c8113f36395d00fa",
+      "results": [
+        {
+          "name": "Native refresh reads web off and reconciles OS plan",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "path": "docs/self-care/design/evidence/habits/android-os-delivered.png",
+      "modifiedUtc": "2026-10-22T12:56:09.681317+00:00",
+      "sha256": "4f1e1fc1c861b256b4784b54b0ea810b8d47ba475cf137786e25694c07ab1477"
+    },
+    {
+      "path": "docs/self-care/design/evidence/habits/android-os-notification-record.txt",
+      "modifiedUtc": "2026-10-22T12:56:08.576298+00:00",
+      "sha256": "d4714a7ebddf14e2a8e4c17701574e56cc84537fd0cce687f1e00d1d5644a6b9"
+    },
+    {
+      "path": "docs/self-care/design/evidence/habits/android-os-permission.png",
+      "modifiedUtc": "2026-10-22T12:53:40.968784+00:00",
+      "sha256": "6fe98e6a5070244d0e436b0a64c268a14505512f792c8f19de27fb248c6107bd"
+    },
+    {
+      "path": "docs/self-care/design/evidence/habits/android-os-tap-details.png",
+      "modifiedUtc": "2026-10-22T13:04:25.192722+00:00",
+      "sha256": "0314aa3061c9bdda7b2253c5924e19b94e926b88e3273e445eb0ad809e31cf82"
+    },
+    {
+      "path": "docs/self-care/design/evidence/habits/android-permission-restored.png",
+      "modifiedUtc": "2026-10-22T13:08:08.049488+00:00",
+      "sha256": "05d297e88eaa36f6718da28bfad63543b9e1886fd5718aa564fb12c429d76301"
+    },
+    {
+      "path": "docs/self-care/design/evidence/habits/android-permission-revoked-results.json",
+      "modifiedUtc": "2026-10-22T13:08:08.050488+00:00",
+      "sha256": "7c08fc70cbe617f6e8dc790fd4e572a77e8bc89892cff4f52bab60e72d3d6366",
+      "results": [
+        {
+          "name": "Revoked OS permission shows blocked warning despite saved enabled preference; real permission action restores scheduling",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "path": "docs/self-care/design/evidence/habits/android-permission-revoked.png",
+      "modifiedUtc": "2026-10-22T13:07:52.497225+00:00",
+      "sha256": "a104e020ea9d125bb553768dc5265291fb1366a7cbfe6ea390cb539b0a79133b"
+    },
+    {
+      "path": "docs/self-care/design/evidence/habits/android-reminder-details.png",
+      "modifiedUtc": "2026-10-22T13:18:28.043966+00:00",
+      "sha256": "79055b13196559f8677eb37f4ac19ea7f323eb3a94fac70eca2d250d0d4872df"
+    },
+    {
+      "path": "docs/self-care/design/evidence/habits/android-reminders.png",
+      "modifiedUtc": "2026-10-22T13:18:22.548873+00:00",
+      "sha256": "83be88d07992125b4b34aefc2b38edbad37173a72609aa38e89ad61600630537"
+    },
+    {
+      "path": "docs/self-care/design/evidence/habits/android-restart-alarm-records.txt",
+      "modifiedUtc": "2026-10-22T13:07:32.357885+00:00",
+      "sha256": "bfc7cc2833aa31def6f17e27ffa0b2f33a25c2b236e59ba763477b10086e3b72"
+    },
+    {
+      "path": "docs/self-care/design/evidence/habits/android-restart-alarms-results.json",
+      "modifiedUtc": "2026-10-22T13:07:33.471904+00:00",
+      "sha256": "3aa9b8f1e961613daf8ec75da654421571e3724a59de6b6a7c3e556595575949",
+      "results": [
+        {
+          "name": "App restart restores actual Android AlarmManager registrations, one per future source occurrence",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "path": "docs/self-care/design/evidence/habits/android-restart-alarms.png",
+      "modifiedUtc": "2026-10-22T13:07:33.471904+00:00",
+      "sha256": "3d39a6f86521b4bd6ea27948293d48d0211cf33b584e48a66b0ecd030ddd7bd8"
+    },
+    {
+      "path": "docs/self-care/design/evidence/habits/android-restart.png",
+      "modifiedUtc": "2026-10-22T12:47:58.738950+00:00",
+      "sha256": "28d83f6e1b78236937a8d1fadb2c154cfd4adbbb2a480a6cd657cc54a25b93f8"
+    },
+    {
+      "path": "docs/self-care/design/evidence/habits/android-settings.png",
+      "modifiedUtc": "2026-10-22T13:18:44.371242+00:00",
+      "sha256": "f97a5b62c41d45fbe603b7f88217d2fabea1a8b449dbd16278dfd661a3d2d5fa"
+    },
+    {
+      "path": "docs/self-care/design/evidence/habits/android-skip-results.json",
+      "modifiedUtc": "2026-10-22T13:04:51.972175+00:00",
+      "sha256": "772b9eed2ab549e54a125fd8b1459d5041c06a1650629049285a61112e1827a5",
+      "results": [
+        {
+          "name": "Actual native skip removes next reminder occurrence and leaves habit completion history unchanged",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "path": "docs/self-care/design/evidence/habits/android-skipped.png",
+      "modifiedUtc": "2026-10-22T13:04:51.969174+00:00",
+      "sha256": "0f45beced3054db8dcf8546883fbc56d8c73af43398cf1ff6dcb292a986daf7a"
+    },
+    {
+      "path": "docs/self-care/design/evidence/habits/android-snooze-results.json",
+      "modifiedUtc": "2026-10-22T12:51:13.870277+00:00",
+      "sha256": "6efa38e6858bf541d708b03880e707d50ace303772ee7c2b6be98146bc21cec0",
+      "results": [
+        {
+          "name": "Repeated native snooze produces one persisted snooze and one native scheduled identifier",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "path": "docs/self-care/design/evidence/habits/android-snoozed.png",
+      "modifiedUtc": "2026-10-22T12:51:13.862277+00:00",
+      "sha256": "70ac9248bcf28858d9b5180a1298358239ff71fe76e59f7982647316a67d3ad3"
+    },
+    {
+      "path": "docs/self-care/design/evidence/habits/android-undo-results.json",
+      "modifiedUtc": "2026-10-22T13:04:35.944904+00:00",
+      "sha256": "a582b11a1db384c5c692354896f8d269f40ded7ff6f6ad4e53c076e60361fb3b",
+      "results": [
+        {
+          "name": "Native restart reads web undo of the same canonical occurrence",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "path": "docs/self-care/design/evidence/habits/android-web-edit-reminder.png",
+      "modifiedUtc": "2026-10-22T13:07:17.627636+00:00",
+      "sha256": "1dc638939f4701a7804959246fbbccdc56a37c0b372c83f8943ab22568205842"
+    },
+    {
+      "path": "docs/self-care/design/evidence/habits/android-web-off.png",
+      "modifiedUtc": "2026-10-22T12:48:29.635477+00:00",
+      "sha256": "4acf93b9d8469f8672e3830877d12119544a4002ccd1945862b5c94f913ee037"
+    },
+    {
+      "path": "docs/self-care/design/evidence/habits/android-web-undo.png",
+      "modifiedUtc": "2026-10-22T13:04:35.942904+00:00",
+      "sha256": "4185e490ab125f78ea60acd0ebbdac0bef9be7262617cee4758c384d9f329bc4"
+    },
+    {
+      "path": "docs/self-care/design/evidence/habits/current-backend-regression.log",
+      "modifiedUtc": "2026-10-22T13:18:44.449243+00:00",
+      "sha256": "8cc538b5406c7247713e1bb610aad74ae5430a1cc5c0f1b895c3b99d95b0e856"
+    },
+    {
+      "path": "docs/self-care/design/evidence/habits/current-browser-lifecycle.log",
+      "modifiedUtc": "2026-10-22T13:09:55.785309+00:00",
+      "sha256": "65c95b95a8e2468139c087f848a783b4bc68e2ff6a2173ad43bfa11c892f2c75"
+    },
+    {
+      "path": "docs/self-care/design/evidence/habits/current-browser-regression-first.log",
+      "modifiedUtc": "2026-10-22T13:09:55.785309+00:00",
+      "sha256": "7849e59eba7454f38f368f50b93a1085a871e6038d31d7526d89955139288586"
+    },
+    {
+      "path": "docs/self-care/design/evidence/habits/current-browser-regression.log",
+      "modifiedUtc": "2026-10-22T13:09:55.785309+00:00",
+      "sha256": "6611f257249ed361248d7820ca8c0b78db969a987f18087909f6abaa60a9d554"
+    },
+    {
+      "path": "docs/self-care/design/evidence/habits/current-native-regression.log",
+      "modifiedUtc": "2026-10-22T13:18:44.449243+00:00",
+      "sha256": "71f28e75bdf4e5b74ba9598c34b049306664f512ca9a9f6d25d88f672a783a28"
+    },
+    {
+      "path": "docs/self-care/design/evidence/habits/current-web-build.log",
+      "modifiedUtc": "2026-10-22T13:18:44.449243+00:00",
+      "sha256": "51cd8aee9347a2b5503af94e1a581df4e38e89a6865f509d847bbbaedb2094ab"
+    },
+    {
+      "path": "docs/self-care/design/evidence/habits/failure-edit-reminder.png",
+      "modifiedUtc": "2026-10-22T13:05:52.482197+00:00",
+      "sha256": "e5ad2f4d67867bb9fe43bca84be0f3506bc9323ccb7c740b9d7b5c92abbdf4ce"
+    },
+    {
+      "path": "docs/self-care/design/evidence/habits/web-1440-dashboard-scroll-1.png",
+      "modifiedUtc": "2026-10-22T13:04:55.809239+00:00",
+      "sha256": "c31a6cd049cb620b1f3314721af871038596b9d0a72fad1de4706e1e007a744f"
+    },
+    {
+      "path": "docs/self-care/design/evidence/habits/web-1440-dashboard-scroll-2.png",
+      "modifiedUtc": "2026-10-22T13:04:56.071244+00:00",
+      "sha256": "c31a6cd049cb620b1f3314721af871038596b9d0a72fad1de4706e1e007a744f"
+    },
+    {
+      "path": "docs/self-care/design/evidence/habits/web-1440-dashboard-scroll-3.png",
+      "modifiedUtc": "2026-10-22T13:04:56.332248+00:00",
+      "sha256": "c31a6cd049cb620b1f3314721af871038596b9d0a72fad1de4706e1e007a744f"
+    },
+    {
+      "path": "docs/self-care/design/evidence/habits/web-1440-dashboard.png",
+      "modifiedUtc": "2026-10-22T13:04:55.544235+00:00",
+      "sha256": "e5ad2f4d67867bb9fe43bca84be0f3506bc9323ccb7c740b9d7b5c92abbdf4ce"
+    },
+    {
+      "path": "docs/self-care/design/evidence/habits/web-390-dashboard-scroll-1.png",
+      "modifiedUtc": "2026-10-22T13:04:56.601253+00:00",
+      "sha256": "1eb42792fe4fb3931b5ddffa4b70de706c670f387c6e805606201ed51213b603"
+    },
+    {
+      "path": "docs/self-care/design/evidence/habits/web-390-dashboard-scroll-2.png",
+      "modifiedUtc": "2026-10-22T13:04:56.818256+00:00",
+      "sha256": "688fab3ab568af607c092da1988113325479326102879f6e6dc32e2ce8e168c4"
+    },
+    {
+      "path": "docs/self-care/design/evidence/habits/web-390-dashboard-scroll-3.png",
+      "modifiedUtc": "2026-10-22T13:04:57.033260+00:00",
+      "sha256": "bf24eff66c282370fe46d15de7e25c18f25afeae5717fd7618022b953a643cf7"
+    },
+    {
+      "path": "docs/self-care/design/evidence/habits/web-390-dashboard.png",
+      "modifiedUtc": "2026-10-22T13:04:56.379249+00:00",
+      "sha256": "26f655a0c93cf446d5d437c92c8674ec792fdc728bad78fa909f6cea2cbed1f5"
+    },
+    {
+      "path": "docs/self-care/design/evidence/habits/web-edit-reminder-results.json",
+      "modifiedUtc": "2026-10-22T13:06:48.470143+00:00",
+      "sha256": "c9aa64b17845a21bb67d1cd82eafde88ea44600d1052825ca05691618276a013",
+      "results": [
+        {
+          "name": "edit-reminder",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "path": "docs/self-care/design/evidence/habits/web-edit-reminder.png",
+      "modifiedUtc": "2026-10-22T13:06:48.469143+00:00",
+      "sha256": "23bac553eefedc70539fdbc75684908de37aa2e291c97556afc0269f51a7eb74"
+    },
+    {
+      "path": "docs/self-care/design/evidence/habits/web-empty.png",
+      "modifiedUtc": "2026-10-22T12:42:14.569080+00:00",
+      "sha256": "4d176bcb0c1c75efebb79ccce87d6acc1e932e373471aab7ebe18e75ae084c4d"
+    },
+    {
+      "path": "docs/self-care/design/evidence/habits/web-error.png",
+      "modifiedUtc": "2026-10-22T13:05:17.690609+00:00",
+      "sha256": "2bd07d98cdd66bed9ac3b83e8bbbc339b3f80d826cd54527c41d5ee7f8630497"
+    },
+    {
+      "path": "docs/self-care/design/evidence/habits/web-errors-results.json",
+      "modifiedUtc": "2026-10-22T13:05:19.139634+00:00",
+      "sha256": "ad8a0b1ceeebcc7b669bcb894ca54c00510257f82245a563656f42c37852828e",
+      "results": [
+        {
+          "name": "errors",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "path": "docs/self-care/design/evidence/habits/web-errors.png",
+      "modifiedUtc": "2026-10-22T13:05:19.138633+00:00",
+      "sha256": "e5ad2f4d67867bb9fe43bca84be0f3506bc9323ccb7c740b9d7b5c92abbdf4ce"
+    },
+    {
+      "path": "docs/self-care/design/evidence/habits/web-final-results.json",
+      "modifiedUtc": "2026-10-22T13:04:57.034260+00:00",
+      "sha256": "2e224e90dcec1a35e8a2d08c792237a9b30318b2baeb75af61d6cf4980677d2f",
+      "results": [
+        {
+          "name": "final",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "path": "docs/self-care/design/evidence/habits/web-final.png",
+      "modifiedUtc": "2026-10-22T13:04:55.438233+00:00",
+      "sha256": "e5ad2f4d67867bb9fe43bca84be0f3506bc9323ccb7c740b9d7b5c92abbdf4ce"
+    },
+    {
+      "path": "docs/self-care/design/evidence/habits/web-habit-create.png",
+      "modifiedUtc": "2026-10-22T12:42:14.941086+00:00",
+      "sha256": "dd1b3b8561f8026a0ace6cb239ac984c50e77511ef8edc780957f8988c7dba85"
+    },
+    {
+      "path": "docs/self-care/design/evidence/habits/web-off-results.json",
+      "modifiedUtc": "2026-10-22T12:47:44.949715+00:00",
+      "sha256": "dd31fe4dd1178102b50157016a8b53d68ef87bbdb3bb6eb4394f6e0f8ae562ba",
+      "results": [
+        {
+          "name": "off",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "path": "docs/self-care/design/evidence/habits/web-off.png",
+      "modifiedUtc": "2026-10-22T12:47:44.948715+00:00",
+      "sha256": "22caa991c5ab270523abc2a55dbd7466aac9f2f2c5a4e5990f78f5e9329f8f8f"
+    },
+    {
+      "path": "docs/self-care/design/evidence/habits/web-reminder-create.png",
+      "modifiedUtc": "2026-10-22T12:42:17.027122+00:00",
+      "sha256": "46bdbfb41ef9a2bdc9491577711e090933fff3ae843610912e2d6f49fdd8ef78"
+    },
+    {
+      "path": "docs/self-care/design/evidence/habits/web-reminder-edit.png",
+      "modifiedUtc": "2026-10-22T13:06:48.105137+00:00",
+      "sha256": "2d6d1f7ae0a1ebf31e47a5bc358ab31bbf89f71e3a7ddc3ba3da92609c5efb3c"
+    },
+    {
+      "path": "docs/self-care/design/evidence/habits/web-seed-results.json",
+      "modifiedUtc": "2026-10-22T12:42:19.278160+00:00",
+      "sha256": "ca8a81b47ffceec27e349b9c5117cb412c24a527989ed0f8c109a730369b8077",
+      "results": [
+        {
+          "name": "seed",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "path": "docs/self-care/design/evidence/habits/web-seed.png",
+      "modifiedUtc": "2026-10-22T12:42:17.629132+00:00",
+      "sha256": "d8c12fba753aeeb3e12fb4fe095bcbc308cc7174473b6db16f52826f05dcfd97"
+    },
+    {
+      "path": "docs/self-care/design/evidence/habits/web-undo-results.json",
+      "modifiedUtc": "2026-10-22T12:49:15.199254+00:00",
+      "sha256": "20b61846eb99bc5b5576b1b4da00759dcd0b312b04dfa94a344ee719d62b772c",
+      "results": [
+        {
+          "name": "undo",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "path": "docs/self-care/design/evidence/habits/web-undo.png",
+      "modifiedUtc": "2026-10-22T12:49:15.198254+00:00",
+      "sha256": "aa222c78dd9f6116ae646d1c323855a1d44770536ce1f323ed137baa4b277752"
+    },
+    {
+      "path": "docs/self-care/design/evidence/habits/web-verify-forms-results.json",
+      "modifiedUtc": "2026-10-22T12:59:41.309922+00:00",
+      "sha256": "e028182df5d27c80e48c004a791d2a674a881cbfa752c7f467396f4c3d182ec4",
+      "results": [
+        {
+          "name": "verify-forms",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "path": "docs/self-care/design/evidence/habits/web-verify-forms.png",
+      "modifiedUtc": "2026-10-22T12:59:41.308922+00:00",
+      "sha256": "8da26058997a3f296189d7ae03a99ad32b33cf057a1ef46c95ef83cfabe59311"
+    },
+    {
+      "path": "docs/self-care/design/evidence/habits/web-verify-native-results.json",
+      "modifiedUtc": "2026-10-22T12:48:31.269505+00:00",
+      "sha256": "feeaf72d8693adac8cb8f7d58bf70c4d14b061b995bb6be9914fb362932d6433",
+      "results": [
+        {
+          "name": "verify-native",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "path": "docs/self-care/design/evidence/habits/web-verify-native.png",
+      "modifiedUtc": "2026-10-22T12:48:31.269505+00:00",
+      "sha256": "601cf9923424b4b90020a635f155a441b9b60acfea4f372eff4ed084f41a3f3a"
+    }
+  ]
+}

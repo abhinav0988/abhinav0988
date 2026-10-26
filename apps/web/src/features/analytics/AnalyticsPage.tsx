@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router';
 import { addDays, eachDayOfInterval, format, parseISO } from 'date-fns';
 import { ArrowDownRight, ArrowUpRight, Briefcase, Building2, CalendarDays, Clock, Download, Lightbulb, Sparkles, Target, Trophy, Users, XCircle, type LucideIcon } from 'lucide-react';
-import { APPLICATION_STATUSES, LOG_CATEGORIES, labelOf } from '@progressstack/shared';
+import { APPLICATION_STATUSES, LOG_CATEGORIES, labelOf, isValidDate } from '@progressstack/shared';
 import { api } from '@/lib/api';
 import { fmtDate, fmtHours, fmtMinutes, todayStr } from '@/lib/format';
 import { useApiQuery } from '@/lib/queries';
@@ -75,7 +75,7 @@ function ChangeLabel({ change, invert = false }: { change: number; invert?: bool
 
 function SectionSkeleton() {
   return (
-    <div className="grid gap-4 lg:grid-cols-3">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-3">
       {Array.from({ length: 6 }).map((_, i) => (
         <Skeleton key={i} className="h-64" />
       ))}
@@ -123,7 +123,7 @@ function OverviewSection({ range }: { range: Range }) {
           );
         })}
       </div>
-      <div className="grid gap-4 lg:grid-cols-3">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-3">
         <Card>
           <CardHeader title="Application Status Overview" />
           <div className="px-5 pb-5">
@@ -230,7 +230,7 @@ function ApplicationsSection({ range }: { range: Range }) {
   if (isLoading) return <SectionSkeleton />;
   if (isError || !data) return <SectionError error={error} onRetry={() => refetch()} />;
   return (
-    <div className="grid gap-4 lg:grid-cols-3">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-3">
       <Card>
         <CardHeader title="Status Breakdown" />
         <div className="px-5 pb-5">
@@ -277,7 +277,7 @@ function InterviewsSection({ range }: { range: Range }) {
         <StatCard icon={<Briefcase />} label="Online" value={data.byMode.online ?? 0} tone="blue" />
         <StatCard icon={<Building2 />} label="Onsite" value={data.byMode.onsite ?? 0} tone="orange" />
       </div>
-      <div className="grid gap-4 lg:grid-cols-3">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-3">
         <Card>
           <CardHeader title="By Round" />
           <div className="px-5 pb-5">
@@ -313,7 +313,7 @@ function StudySection({ range }: { range: Range }) {
         <StatCard icon={<Trophy />} label="Completed Topic Hours" value={`${data.statusHours.completed ?? 0} hrs`} tone="green" />
         <StatCard icon={<XCircle />} label="Overdue Topic Hours" value={`${data.statusHours.overdue ?? 0} hrs`} tone="red" />
       </div>
-      <div className="grid gap-4 lg:grid-cols-3">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-3">
         <Card className="lg:col-span-2">
           <CardHeader title="Daily Study Hours" />
           <div className="px-3 pb-4">
@@ -400,7 +400,7 @@ function TargetsSection({ range }: { range: Range }) {
   if (isLoading) return <SectionSkeleton />;
   if (isError || !data) return <SectionError error={error} onRetry={() => refetch()} />;
   return (
-    <div className="grid gap-4 lg:grid-cols-3">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-3">
       <Card>
         <CardHeader title="Targets by Status" />
         <div className="px-5 pb-5">
@@ -433,7 +433,7 @@ function TimeSection({ range }: { range: Range }) {
   if (isError || !data) return <SectionError error={error} onRetry={() => refetch()} />;
   const hours = data.hours.filter((h) => h.hour >= 6 || h.minutes > 0);
   return (
-    <div className="grid gap-4 lg:grid-cols-3">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-3">
       <Card className="lg:col-span-2">
         <CardHeader title="Most Productive Hours" subtitle="Hours logged by start time" />
         <div className="px-3 pb-4">
@@ -466,10 +466,12 @@ export function AnalyticsPage() {
     const s = searchParams.get('section');
     return SECTIONS.find((x) => x === s) ?? 'overview';
   });
-  const [days, setDays] = useState('30');
+  const incomingFrom=searchParams.get('from')??'',incomingTo=searchParams.get('to')??'';
+  const hasIncomingRange=isValidDate(incomingFrom)&&isValidDate(incomingTo)&&incomingFrom<=incomingTo;
+  const [days, setDays] = useState(hasIncomingRange?'custom':'30');
   const today = todayStr();
-  const [customFrom, setCustomFrom] = useState(() => format(addDays(parseISO(today), -29), 'yyyy-MM-dd'));
-  const [customTo, setCustomTo] = useState(today);
+  const [customFrom, setCustomFrom] = useState(() => hasIncomingRange?incomingFrom:format(addDays(parseISO(today), -29), 'yyyy-MM-dd'));
+  const [customTo, setCustomTo] = useState(hasIncomingRange?incomingTo:today);
   const [exporting, setExporting] = useState(false);
   const range = useMemo(() => {
     if (days === 'custom') {

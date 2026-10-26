@@ -1,0 +1,2747 @@
+{
+  "config": {
+    "argv": [
+      "/home/abhinav/.nvm/versions/node/v22.22.3/bin/node",
+      "/home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/apps/web/node_modules/@playwright/test/cli.js",
+      "test",
+      "--config=playwright.audit-mobile.config.ts",
+      "--reporter=json,./scripts/ui-audit-reporter.cjs"
+    ],
+    "configFile": "/home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/apps/web/playwright.audit-mobile.config.ts",
+    "rootDir": "/home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/apps/web/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/docs/qa/evidence/complete-audit/mobile-test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "setup",
+        "name": "setup",
+        "testDir": "/home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/apps/web/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "/auth\\.setup\\.ts/"
+        ],
+        "timeout": 90000
+      },
+      {
+        "outputDir": "/home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/docs/qa/evidence/complete-audit/mobile-test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "mweb",
+        "name": "mweb",
+        "testDir": "/home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/apps/web/e2e",
+        "testIgnore": [
+          "/auth\\.spec\\.ts/"
+        ],
+        "testMatch": [
+          "/smoke\\//"
+        ],
+        "timeout": 90000
+      },
+      {
+        "outputDir": "/home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/docs/qa/evidence/complete-audit/mobile-test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "mweb-auth",
+        "name": "mweb-auth",
+        "testDir": "/home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/apps/web/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "/smoke\\/auth\\.spec\\.ts/"
+        ],
+        "timeout": 90000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json"
+      ],
+      [
+        "/home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/apps/web/scripts/ui-audit-reporter.cjs"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "auth.setup.ts",
+      "file": "auth.setup.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "authenticate",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "setup",
+              "projectName": "setup",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3760,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-23T08:50:20.797Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "17e3fe6f4d9d8bd79c6b-60f085b113a677673906",
+          "file": "auth.setup.ts",
+          "line": 11,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "smoke/communication.spec.ts",
+      "file": "smoke/communication.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "SMOKE-005 Communication",
+          "file": "smoke/communication.spec.ts",
+          "line": 6,
+          "column": 6,
+          "specs": [
+            {
+              "title": "CRUD kinds persist after reload and stats update",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mweb",
+                  "projectName": "mweb",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4478,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-23T08:50:24.977Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9d03767fb89867e48dbd-f8be7e44b864fec8099c",
+              "file": "smoke/communication.spec.ts",
+              "line": 7,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "smoke/gym-parity.spec.ts",
+      "file": "smoke/gym-parity.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "Gym editor preserves stale conflict and recovers from failed network saves",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mweb",
+              "projectName": "mweb",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3027,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-23T08:50:29.536Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6d29c30ce7d581ecaeff-94862428ce56f4314fe2",
+          "file": "smoke/gym-parity.spec.ts",
+          "line": 3,
+          "column": 1
+        },
+        {
+          "title": "Gym custom exercises retain uploaded media and do not create workout history",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mweb",
+              "projectName": "mweb",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2083,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-23T08:50:32.570Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6d29c30ce7d581ecaeff-780b089a44cdf17719c4",
+          "file": "smoke/gym-parity.spec.ts",
+          "line": 9,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "smoke/habits-lifecycle.spec.ts",
+      "file": "smoke/habits-lifecycle.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "confirmed toggles survive reload and replace the notification plan without changing history",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mweb",
+              "projectName": "mweb",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3050,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-23T08:50:34.668Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ba50144f3c14270d1ef6-57316716bf6eab11338b",
+          "file": "smoke/habits-lifecycle.spec.ts",
+          "line": 25,
+          "column": 1
+        },
+        {
+          "title": "failed toggle preserves the saved enabled state and exposes the API error",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mweb",
+              "projectName": "mweb",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2501,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-23T08:50:37.774Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ba50144f3c14270d1ef6-54e7714a91e9dec0ebd2",
+          "file": "smoke/habits-lifecycle.spec.ts",
+          "line": 39,
+          "column": 1
+        },
+        {
+          "title": "concurrent edit is rejected and retains the local reminder draft",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mweb",
+              "projectName": "mweb",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1735,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-23T08:50:40.286Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ba50144f3c14270d1ef6-a2a3b5f65bbac7186362",
+          "file": "smoke/habits-lifecycle.spec.ts",
+          "line": 50,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "smoke/jobs.spec.ts",
+      "file": "smoke/jobs.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "SMOKE-002 Company \u2192 Application \u2192 Interview",
+          "file": "smoke/jobs.spec.ts",
+          "line": 6,
+          "column": 6,
+          "specs": [
+            {
+              "title": "seeded job flow appears on companies, applications, interviews, dashboard, calendar",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mweb",
+                  "projectName": "mweb",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 19634,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByText(/companies applied|interviews/i).first()\nExpected: visible\nReceived: hidden\nTimeout:  15000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText(/companies applied|interviews/i).first() with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for getByText(/companies applied|interviews/i).first()\u001b[22m\n\u001b[2m    32 \u00d7 locator resolved to <span class=\"min-w-0 truncate\">Interviews</span>\u001b[22m\n\u001b[2m       - unexpected value \"hidden\"\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByText(/companies applied|interviews/i).first()\nExpected: visible\nReceived: hidden\nTimeout:  15000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText(/companies applied|interviews/i).first() with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for getByText(/companies applied|interviews/i).first()\u001b[22m\n\u001b[2m    32 \u00d7 locator resolved to <span class=\"min-w-0 truncate\">Interviews</span>\u001b[22m\n\u001b[2m       - unexpected value \"hidden\"\u001b[22m\n\n    at /home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/apps/web/e2e/smoke/jobs.spec.ts:23:75",
+                        "location": {
+                          "file": "/home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/apps/web/e2e/smoke/jobs.spec.ts",
+                          "column": 75,
+                          "line": 23
+                        },
+                        "snippet": "  21 |\n  22 |     await page.goto('/');\n> 23 |     await expect(page.getByText(/companies applied|interviews/i).first()).toBeVisible();\n     |                                                                           ^\n  24 |\n  25 |     await page.goto('/calendar');\n  26 |     await expect(page.getByRole('heading', { name: /calendar/i })).toBeVisible();"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/apps/web/e2e/smoke/jobs.spec.ts",
+                            "column": 75,
+                            "line": 23
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByText(/companies applied|interviews/i).first()\nExpected: visible\nReceived: hidden\nTimeout:  15000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText(/companies applied|interviews/i).first() with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for getByText(/companies applied|interviews/i).first()\u001b[22m\n\u001b[2m    32 \u00d7 locator resolved to <span class=\"min-w-0 truncate\">Interviews</span>\u001b[22m\n\u001b[2m       - unexpected value \"hidden\"\u001b[22m\n\n\n  21 |\n  22 |     await page.goto('/');\n> 23 |     await expect(page.getByText(/companies applied|interviews/i).first()).toBeVisible();\n     |                                                                           ^\n  24 |\n  25 |     await page.goto('/calendar');\n  26 |     await expect(page.getByRole('heading', { name: /calendar/i })).toBeVisible();\n    at /home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/apps/web/e2e/smoke/jobs.spec.ts:23:75"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-23T08:50:42.101Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/docs/qa/evidence/complete-audit/mobile-test-results/smoke-jobs-SMOKE-002-Compa-b4c70-terviews-dashboard-calendar-mweb/test-failed-1.png"
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/docs/qa/evidence/complete-audit/mobile-test-results/smoke-jobs-SMOKE-002-Compa-b4c70-terviews-dashboard-calendar-mweb/video.webm"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/docs/qa/evidence/complete-audit/mobile-test-results/smoke-jobs-SMOKE-002-Compa-b4c70-terviews-dashboard-calendar-mweb/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/apps/web/e2e/smoke/jobs.spec.ts",
+                        "column": 75,
+                        "line": 23
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "2188914733962dfd5925-00505dce90f6b021b49e",
+              "file": "smoke/jobs.spec.ts",
+              "line": 7,
+              "column": 3
+            },
+            {
+              "title": "UI create company+application",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mweb",
+                  "projectName": "mweb",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2729,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-23T08:51:02.015Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2188914733962dfd5925-c58376fbc06694238944",
+              "file": "smoke/jobs.spec.ts",
+              "line": 35,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "smoke/medicine-parity.spec.ts",
+      "file": "smoke/medicine-parity.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "medicine editor rejects stale cross-device changes without losing the server record",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mweb",
+              "projectName": "mweb",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1627,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-23T08:51:04.821Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a88c598ad12c7635cde4-4a198e13c486303051e5",
+          "file": "smoke/medicine-parity.spec.ts",
+          "line": 4,
+          "column": 1
+        },
+        {
+          "title": "quick dose selection links inventory and Undo restores it",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mweb",
+              "projectName": "mweb",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1947,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-23T08:51:06.454Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a88c598ad12c7635cde4-db30ef6a438318e691b3",
+          "file": "smoke/medicine-parity.spec.ts",
+          "line": 12,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "smoke/mockup-forms.spec.ts",
+      "file": "smoke/mockup-forms.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "SMOKE mockup fidelity forms",
+          "file": "smoke/mockup-forms.spec.ts",
+          "line": 6,
+          "column": 6,
+          "specs": [
+            {
+              "title": "Add Code Change dialog opens and API-backed expanded create shows in list",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mweb",
+                  "projectName": "mweb",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3284,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-23T08:51:08.417Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a0562cc750c3d34a4e3a-b84aa2f4d7a0f3e931c9",
+              "file": "smoke/mockup-forms.spec.ts",
+              "line": 7,
+              "column": 3
+            },
+            {
+              "title": "Add Journal dialog with reflection field",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mweb",
+                  "projectName": "mweb",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2797,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-23T08:51:11.710Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a0562cc750c3d34a4e3a-454719ebd4473e621a56",
+              "file": "smoke/mockup-forms.spec.ts",
+              "line": 36,
+              "column": 3
+            },
+            {
+              "title": "Communication dialog tabs expose kind-specific fields",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mweb",
+                  "projectName": "mweb",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3423,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-23T08:51:14.516Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a0562cc750c3d34a4e3a-04405b01f258d8d6456e",
+              "file": "smoke/mockup-forms.spec.ts",
+              "line": 51,
+              "column": 3
+            },
+            {
+              "title": "Weak Point stepper dialog and expanded API create",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mweb",
+                  "projectName": "mweb",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3335,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-23T08:51:17.947Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a0562cc750c3d34a4e3a-9d3e9ec3daca5be9755d",
+              "file": "smoke/mockup-forms.spec.ts",
+              "line": 75,
+              "column": 3
+            },
+            {
+              "title": "Dev Dashboard shows empty CTAs and populated aggregates",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mweb",
+                  "projectName": "mweb",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3572,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-23T08:51:21.289Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a0562cc750c3d34a4e3a-1d7ab85c9113709aeee7",
+              "file": "smoke/mockup-forms.spec.ts",
+              "line": 100,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "smoke/qa-modules-ui.spec.ts",
+      "file": "smoke/qa-modules-ui.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "QA-UI My Schedule + Salary Intelligence",
+          "file": "smoke/qa-modules-ui.spec.ts",
+          "line": 39,
+          "column": 6,
+          "specs": [
+            {
+              "title": "renders without overflow or runtime errors at every viewport (light)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mweb",
+                  "projectName": "mweb",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 17860,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-23T08:51:24.878Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8c71183686df87a6012e-775e889702473ca3505c",
+              "file": "smoke/qa-modules-ui.spec.ts",
+              "line": 45,
+              "column": 5
+            },
+            {
+              "title": "renders without overflow or runtime errors at every viewport (dark)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mweb",
+                  "projectName": "mweb",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 18601,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-23T08:51:42.748Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8c71183686df87a6012e-8199d3cd3520d9614501",
+              "file": "smoke/qa-modules-ui.spec.ts",
+              "line": 45,
+              "column": 5
+            },
+            {
+              "title": "calculator shows exact percentages and never NaN/Infinity",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mweb",
+                  "projectName": "mweb",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4981,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-23T08:52:01.369Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8c71183686df87a6012e-eee5780318a0261989c5",
+              "file": "smoke/qa-modules-ui.spec.ts",
+              "line": 66,
+              "column": 3
+            },
+            {
+              "title": "tabs on both pages are reachable and switchable by keyboard",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mweb",
+                  "projectName": "mweb",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4776,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-23T08:52:06.377Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8c71183686df87a6012e-d70f27be5d3006729cdd",
+              "file": "smoke/qa-modules-ui.spec.ts",
+              "line": 101,
+              "column": 3
+            },
+            {
+              "title": "hostile text in offers and tasks renders as text, never as markup",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mweb",
+                  "projectName": "mweb",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4849,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-23T08:52:11.179Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8c71183686df87a6012e-8a8508ba8991fd6235c1",
+              "file": "smoke/qa-modules-ui.spec.ts",
+              "line": 124,
+              "column": 3
+            },
+            {
+              "title": "shows an error state instead of fake data when the API fails",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mweb",
+                  "projectName": "mweb",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 9081,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-23T08:52:16.051Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8c71183686df87a6012e-400de27add89bf6df7b7",
+              "file": "smoke/qa-modules-ui.spec.ts",
+              "line": 155,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "smoke/reading-parity.spec.ts",
+      "file": "smoke/reading-parity.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "Reading manual book and session persist once after lost response; notes do not create phantom sessions",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mweb",
+              "projectName": "mweb",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2887,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-23T08:52:25.149Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "966295935e820ab7ba9b-e93ebb230b312afcef20",
+          "file": "smoke/reading-parity.spec.ts",
+          "line": 2,
+          "column": 1
+        },
+        {
+          "title": "Reading stale edits retain input and unknown metadata lookup is not fabricated",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mweb",
+              "projectName": "mweb",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1964,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-23T08:52:28.047Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "966295935e820ab7ba9b-131cdf8d78058b6a066b",
+          "file": "smoke/reading-parity.spec.ts",
+          "line": 3,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "smoke/release-final.spec.ts",
+      "file": "smoke/release-final.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Resume PDF upload",
+          "file": "smoke/release-final.spec.ts",
+          "line": 27,
+          "column": 6,
+          "specs": [
+            {
+              "title": "valid, wrong type, empty, oversized, fake, corrupt and scanned PDFs",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mweb",
+                  "projectName": "mweb",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6159,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-23T08:52:30.029Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "788db918fd8c29e88be1-f0e52a0f87946fa5ce60",
+              "file": "smoke/release-final.spec.ts",
+              "line": 28,
+              "column": 3
+            },
+            {
+              "title": "network interruption shows an error, and retry uploads exactly once",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mweb",
+                  "projectName": "mweb",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4342,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-23T08:52:36.197Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "788db918fd8c29e88be1-46c6b6f26e4a0d7ac681",
+              "file": "smoke/release-final.spec.ts",
+              "line": 62,
+              "column": 3
+            },
+            {
+              "title": "an expired session cannot upload and is sent to login",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mweb",
+                  "projectName": "mweb",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3678,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-23T08:52:40.550Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "788db918fd8c29e88be1-f44dcb00e345ba0d924c",
+              "file": "smoke/release-final.spec.ts",
+              "line": 76,
+              "column": 3
+            },
+            {
+              "title": "the server rejects fake and wrong-type files even without the browser checks",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mweb",
+                  "projectName": "mweb",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2512,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-23T08:52:44.236Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "788db918fd8c29e88be1-c953f2581201ebfb3cae",
+              "file": "smoke/release-final.spec.ts",
+              "line": 84,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "My Schedule reminders and timezone",
+          "file": "smoke/release-final.spec.ts",
+          "line": 102,
+          "column": 6,
+          "specs": [
+            {
+              "title": "a reminder chosen in the task sheet is saved, using label-linked form controls",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mweb",
+                  "projectName": "mweb",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3694,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-23T08:52:46.757Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "788db918fd8c29e88be1-a4e36ca27d323d57fdba",
+              "file": "smoke/release-final.spec.ts",
+              "line": 103,
+              "column": 3
+            },
+            {
+              "title": "the header date follows the account timezone",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mweb",
+                  "projectName": "mweb",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3028,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-23T08:52:50.462Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "788db918fd8c29e88be1-8e1eb858b0b55337f906",
+              "file": "smoke/release-final.spec.ts",
+              "line": 121,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "Salary Intelligence market filters and language coach",
+          "file": "smoke/release-final.spec.ts",
+          "line": 138,
+          "column": 6,
+          "specs": [
+            {
+              "title": "role chips drive the estimate through the URL, and list filters narrow the benchmarks",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mweb",
+                  "projectName": "mweb",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4832,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-23T08:52:53.503Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "788db918fd8c29e88be1-5989c0c6fae5c0fb078c",
+              "file": "smoke/release-final.spec.ts",
+              "line": 139,
+              "column": 3
+            },
+            {
+              "title": "grammar coaching, polished retry and comparison with the previous attempt",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mweb",
+                  "projectName": "mweb",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4052,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-23T08:52:58.343Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "788db918fd8c29e88be1-fd08cb8e4b6f3fa5b714",
+              "file": "smoke/release-final.spec.ts",
+              "line": 191,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "Slow network, offline and duplicate submissions",
+          "file": "smoke/release-final.spec.ts",
+          "line": 221,
+          "column": 6,
+          "specs": [
+            {
+              "title": "double-clicking a slow submit sends one request",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mweb",
+                  "projectName": "mweb",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 8579,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-23T08:53:02.404Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "788db918fd8c29e88be1-fdacf41f912d1a5829df",
+              "file": "smoke/release-final.spec.ts",
+              "line": 222,
+              "column": 3
+            },
+            {
+              "title": "offline submit shows a clear error and succeeds after reconnecting",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mweb",
+                  "projectName": "mweb",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3865,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-23T08:53:10.995Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "788db918fd8c29e88be1-033ecdf203adeb8bd887",
+              "file": "smoke/release-final.spec.ts",
+              "line": 255,
+              "column": 3
+            },
+            {
+              "title": "a request that times out can be retried from the error state",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mweb",
+                  "projectName": "mweb",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4905,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-23T08:53:14.871Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "788db918fd8c29e88be1-ec17d21a9c3598811e6e",
+              "file": "smoke/release-final.spec.ts",
+              "line": 270,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "smoke/reports-parity.spec.ts",
+      "file": "smoke/reports-parity.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "Reports uses dedicated categories, valid range controls and real CSV source rows",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mweb",
+              "projectName": "mweb",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3204,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-23T08:53:19.819Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9c6bfec84631c81359cf-cd2e61da37401b6abeae",
+          "file": "smoke/reports-parity.spec.ts",
+          "line": 5,
+          "column": 1
+        },
+        {
+          "title": "Reports exposes API failure and disables stale exports, then retries",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mweb",
+              "projectName": "mweb",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3796,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-23T08:53:23.029Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9c6bfec84631c81359cf-7c448041d44844b70c41",
+          "file": "smoke/reports-parity.spec.ts",
+          "line": 17,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "smoke/salary.spec.ts",
+      "file": "smoke/salary.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "SMOKE-011 Salary Intelligence",
+          "file": "smoke/salary.spec.ts",
+          "line": 15,
+          "column": 6,
+          "specs": [
+            {
+              "title": "sidebar route, profile, insufficient data, scenarios, practice feedback and mobile layout",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mweb",
+                  "projectName": "mweb",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "timedOut",
+                      "duration": 93291,
+                      "error": {
+                        "message": "\u001b[31mTest timeout of 90000ms exceeded.\u001b[39m",
+                        "stack": "\u001b[31mTest timeout of 90000ms exceeded.\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "message": "\u001b[31mTest timeout of 90000ms exceeded.\u001b[39m"
+                        },
+                        {
+                          "location": {
+                            "file": "/home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/apps/web/e2e/smoke/salary.spec.ts",
+                            "column": 75,
+                            "line": 24
+                          },
+                          "message": "Error: locator.click: Test timeout of 90000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('link', { name: 'Salary Intelligence' }).first()\u001b[22m\n\n\n  22 |\n  23 |     await page.goto('/');\n> 24 |     await page.getByRole('link', { name: 'Salary Intelligence' }).first().click();\n     |                                                                           ^\n  25 |     await expect(page).toHaveURL(/\\/salary-intelligence/);\n  26 |     await expect(page.getByRole('heading', { name: 'Salary Intelligence' })).toBeVisible();\n  27 |     for (const label of ['Current CTC', 'Target CTC', 'Potential increase', 'Market benchmark range', 'Active offers', 'Negotiation readiness']) {\n    at /home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/apps/web/e2e/smoke/salary.spec.ts:24:75"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-23T08:53:26.842Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/docs/qa/evidence/complete-audit/mobile-test-results/smoke-salary-SMOKE-011-Sal-4875d--feedback-and-mobile-layout-mweb/test-failed-1.png"
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/docs/qa/evidence/complete-audit/mobile-test-results/smoke-salary-SMOKE-011-Sal-4875d--feedback-and-mobile-layout-mweb/video.webm"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/docs/qa/evidence/complete-audit/mobile-test-results/smoke-salary-SMOKE-011-Sal-4875d--feedback-and-mobile-layout-mweb/error-context.md"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "405116fdb02cb2390c2e-d92e89f0705dfa49af4c",
+              "file": "smoke/salary.spec.ts",
+              "line": 16,
+              "column": 3
+            },
+            {
+              "title": "every tab fits without horizontal overflow from desktop to small phones",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mweb",
+                  "projectName": "mweb",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 39324,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-23T08:55:00.597Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "405116fdb02cb2390c2e-5818e8c19a680dd662df",
+              "file": "smoke/salary.spec.ts",
+              "line": 115,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "smoke/schedule.spec.ts",
+      "file": "smoke/schedule.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "SMOKE-010 My Schedule",
+          "file": "smoke/schedule.spec.ts",
+          "line": 11,
+          "column": 6,
+          "specs": [
+            {
+              "title": "sidebar route, timeline actions, missed recovery and routines",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mweb",
+                  "projectName": "mweb",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "timedOut",
+                      "duration": 91698,
+                      "error": {
+                        "message": "\u001b[31mTest timeout of 90000ms exceeded.\u001b[39m",
+                        "stack": "\u001b[31mTest timeout of 90000ms exceeded.\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "message": "\u001b[31mTest timeout of 90000ms exceeded.\u001b[39m"
+                        },
+                        {
+                          "location": {
+                            "file": "/home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/apps/web/e2e/smoke/schedule.spec.ts",
+                            "column": 67,
+                            "line": 22
+                          },
+                          "message": "Error: locator.click: Test timeout of 90000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('link', { name: 'My Schedule' }).first()\u001b[22m\n\n\n  20 |\n  21 |     await page.goto('/');\n> 22 |     await page.getByRole('link', { name: 'My Schedule' }).first().click();\n     |                                                                   ^\n  23 |     await expect(page).toHaveURL(/\\/schedule/);\n  24 |     await expect(page.getByRole('heading', { name: 'My Schedule' })).toBeVisible();\n  25 |     await expect(page.getByText('Study hours completed')).toBeVisible();\n    at /home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/apps/web/e2e/smoke/schedule.spec.ts:22:67"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-23T08:55:40.054Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/docs/qa/evidence/complete-audit/mobile-test-results/smoke-schedule-SMOKE-010-M-995ef-issed-recovery-and-routines-mweb/test-failed-1.png"
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/docs/qa/evidence/complete-audit/mobile-test-results/smoke-schedule-SMOKE-010-M-995ef-issed-recovery-and-routines-mweb/video.webm"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/docs/qa/evidence/complete-audit/mobile-test-results/smoke-schedule-SMOKE-010-M-995ef-issed-recovery-and-routines-mweb/error-context.md"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "57966f9ad52da40e1b31-f004cc0dbc6c7d081ebb",
+              "file": "smoke/schedule.spec.ts",
+              "line": 12,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "smoke/self-care-dashboard.spec.ts",
+      "file": "smoke/self-care-dashboard.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "dedicated appointment types prefill a persisted appointment and calendar date filters history",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mweb",
+              "projectName": "mweb",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2013,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-23T08:57:12.092Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d69ebbe385c9fef162cd-9522630dd952a19aa041",
+          "file": "smoke/self-care-dashboard.spec.ts",
+          "line": 2,
+          "column": 1
+        },
+        {
+          "title": "category reports switch to recorded data and insights failures offer retry",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mweb",
+              "projectName": "mweb",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4929,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-23T08:57:14.198Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d69ebbe385c9fef162cd-91c5443654349d0c8ae5",
+          "file": "smoke/self-care-dashboard.spec.ts",
+          "line": 13,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "smoke/self-care-parity.spec.ts",
+      "file": "smoke/self-care-parity.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "create synthetic parity records through each rendered module editor",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mweb",
+              "projectName": "mweb",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 11352,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-23T08:57:19.177Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "7d3d31c9731dc47cd8c5-588e1cdb073465e6452e",
+          "file": "smoke/self-care-parity.spec.ts",
+          "line": 4,
+          "column": 1
+        },
+        {
+          "title": "verify native edits on rendered web details and delete parity records",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "Run after the actual emulator has edited the synthetic parity records",
+                  "location": {
+                    "file": "/home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/apps/web/e2e/smoke/self-care-parity.spec.ts",
+                    "line": 26,
+                    "column": 8
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "mweb",
+              "projectName": "mweb",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 276,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-23T08:57:30.540Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Run after the actual emulator has edited the synthetic parity records",
+                      "location": {
+                        "file": "/home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/apps/web/e2e/smoke/self-care-parity.spec.ts",
+                        "line": 26,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "7d3d31c9731dc47cd8c5-8bc96a821e17436c1c36",
+          "file": "smoke/self-care-parity.spec.ts",
+          "line": 25,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "smoke/self-care-reference-flows.spec.ts",
+      "file": "smoke/self-care-reference-flows.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "ordered skincare routine persists its products, quantities and calculated completion",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mweb",
+              "projectName": "mweb",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5157,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-23T08:57:30.850Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a704f33f2e0862ad2acb-12804c806a9a62c3ca27",
+          "file": "smoke/self-care-reference-flows.spec.ts",
+          "line": 3,
+          "column": 1
+        },
+        {
+          "title": "vaccination library retains dose dates and follow-up appointments retain schedule history",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mweb",
+              "projectName": "mweb",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7887,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-23T08:57:36.023Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a704f33f2e0862ad2acb-d2f95ea1e19ba481d051",
+          "file": "smoke/self-care-reference-flows.spec.ts",
+          "line": 33,
+          "column": 1
+        },
+        {
+          "title": "medicine refill updates remaining stock and retains its reason in history",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mweb",
+              "projectName": "mweb",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3827,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-23T08:57:43.927Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a704f33f2e0862ad2acb-569d4710e8ec52fb97ea",
+          "file": "smoke/self-care-reference-flows.spec.ts",
+          "line": 69,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "smoke/self-care-workflows.spec.ts",
+      "file": "smoke/self-care-workflows.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "manual meal portions persist, calculate totals and can be removed",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mweb",
+              "projectName": "mweb",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6771,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-23T08:57:47.782Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5fbfa0d36afa9687035d-9853baf002f09413bbdd",
+          "file": "smoke/self-care-workflows.spec.ts",
+          "line": 3,
+          "column": 1
+        },
+        {
+          "title": "workout lifecycle survives a page reload and schedule opens its source",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mweb",
+              "projectName": "mweb",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5232,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-23T08:57:54.568Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5fbfa0d36afa9687035d-10a32dec17a6a912aa1d",
+          "file": "smoke/self-care-workflows.spec.ts",
+          "line": 27,
+          "column": 1
+        },
+        {
+          "title": "workout set completion and rest deadline survive reload",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mweb",
+              "projectName": "mweb",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5989,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-23T08:57:59.816Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5fbfa0d36afa9687035d-ec614a1e1e1003042604",
+          "file": "smoke/self-care-workflows.spec.ts",
+          "line": 50,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "smoke/self-care.spec.ts",
+      "file": "smoke/self-care.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "self-care log, edit, library, goals, reminders and reports persist",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mweb",
+              "projectName": "mweb",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 11825,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-23T08:58:05.842Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "fe5de8b45c36392b806d-9b032461e8767764b08b",
+          "file": "smoke/self-care.spec.ts",
+          "line": 3,
+          "column": 1
+        },
+        {
+          "title": "self-care dashboards fit desktop and phone viewports",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mweb",
+              "projectName": "mweb",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 108863,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-23T08:58:17.682Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "fe5de8b45c36392b806d-551f7c9c4a4716d1c72c",
+          "file": "smoke/self-care.spec.ts",
+          "line": 50,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "smoke/settings.spec.ts",
+      "file": "smoke/settings.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "SMOKE-006 Profile / Settings",
+          "file": "smoke/settings.spec.ts",
+          "line": 6,
+          "column": 6,
+          "specs": [
+            {
+              "title": "profile fields and appearance prefs persist across reload",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mweb",
+                  "projectName": "mweb",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4217,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-23T09:00:06.573Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ca9a8d6f92293fa1765d-e32dc72e1b02c0381fee",
+              "file": "smoke/settings.spec.ts",
+              "line": 7,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "smoke/skincare-parity.spec.ts",
+      "file": "smoke/skincare-parity.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "Skincare validates image uploads, persists real product details and survives a lost save response",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mweb",
+              "projectName": "mweb",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2366,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-23T09:00:10.814Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "53af7162748c7d3d5aae-21ecba84e202a235c9ae",
+          "file": "smoke/skincare-parity.spec.ts",
+          "line": 2,
+          "column": 1
+        },
+        {
+          "title": "Skincare stale product edits retain input and leave remote values intact",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mweb",
+              "projectName": "mweb",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1799,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-23T09:00:13.192Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "53af7162748c7d3d5aae-cc509ce1681c51e872b3",
+          "file": "smoke/skincare-parity.spec.ts",
+          "line": 5,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "smoke/sleep-parity.spec.ts",
+      "file": "smoke/sleep-parity.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "Sleep persists overnight times, retries a lost response without duplicates and protects stale edits",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mweb",
+              "projectName": "mweb",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3388,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-23T09:00:15.019Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c6a52c3fd4cdc0943a87-65b17b508ae4b9c04117",
+          "file": "smoke/sleep-parity.spec.ts",
+          "line": 2,
+          "column": 1
+        },
+        {
+          "title": "Sleep tips and supported settings open real flows without inventing a sleep score",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "mweb",
+              "projectName": "mweb",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1808,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-23T09:00:18.417Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c6a52c3fd4cdc0943a87-f8e4897cd026153514ca",
+          "file": "smoke/sleep-parity.spec.ts",
+          "line": 5,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "smoke/study.spec.ts",
+      "file": "smoke/study.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "SMOKE-003 Study flow",
+          "file": "smoke/study.spec.ts",
+          "line": 6,
+          "column": 6,
+          "specs": [
+            {
+              "title": "topic + daily log update study plan and dashboard KPIs",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mweb",
+                  "projectName": "mweb",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5215,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-23T09:00:20.251Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ab79ab2c5a2203ae2901-5afc3b9adeca1be45ce0",
+              "file": "smoke/study.spec.ts",
+              "line": 7,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "smoke/targets-tasks.spec.ts",
+      "file": "smoke/targets-tasks.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "SMOKE-004 Tasks / Targets",
+          "file": "smoke/targets-tasks.spec.ts",
+          "line": 6,
+          "column": 6,
+          "specs": [
+            {
+              "title": "create target + linked task, complete task, visible on UI/calendar",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mweb",
+                  "projectName": "mweb",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5131,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-23T09:00:25.490Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8b00bbc79dd13bf6d96d-fb8c006e3540f686f611",
+              "file": "smoke/targets-tasks.spec.ts",
+              "line": 7,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "smoke/weak-code.spec.ts",
+      "file": "smoke/weak-code.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "SMOKE-007 / SMOKE-008 Weak points + Code changes",
+          "file": "smoke/weak-code.spec.ts",
+          "line": 6,
+          "column": 6,
+          "specs": [
+            {
+              "title": "weak point with progress/history",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mweb",
+                  "projectName": "mweb",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2379,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-23T09:00:30.651Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "6a541d2899a06eadd547-860511644810dd6feb0c",
+              "file": "smoke/weak-code.spec.ts",
+              "line": 7,
+              "column": 3
+            },
+            {
+              "title": "microservice + code change with files persists",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mweb",
+                  "projectName": "mweb",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3328,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-23T09:00:33.037Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "6a541d2899a06eadd547-4923b2803fe824b2686b",
+              "file": "smoke/weak-code.spec.ts",
+              "line": 26,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "smoke/auth.spec.ts",
+      "file": "smoke/auth.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "SMOKE-001 Authentication",
+          "file": "smoke/auth.spec.ts",
+          "line": 5,
+          "column": 6,
+          "specs": [
+            {
+              "title": "signup \u2192 logout \u2192 login \u2192 invalid login \u2192 forgot-password",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mweb-auth",
+                  "projectName": "mweb-auth",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5723,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-23T09:00:36.660Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9adc3572514f832a9c1a-3a35471b915824b4a427",
+              "file": "smoke/auth.spec.ts",
+              "line": 6,
+              "column": 3
+            },
+            {
+              "title": "API signup establishes browser session",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mweb-auth",
+                  "projectName": "mweb-auth",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 22205,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByText('E2E').first()\nExpected: visible\nReceived: hidden\nTimeout:  20000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('E2E').first() with timeout 20000ms\u001b[22m\n\u001b[2m  - waiting for getByText('E2E').first()\u001b[22m\n\u001b[2m    42 \u00d7 locator resolved to <p class=\"truncate text-sm font-medium\">E2E User</p>\u001b[22m\n\u001b[2m       - unexpected value \"hidden\"\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByText('E2E').first()\nExpected: visible\nReceived: hidden\nTimeout:  20000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('E2E').first() with timeout 20000ms\u001b[22m\n\u001b[2m  - waiting for getByText('E2E').first()\u001b[22m\n\u001b[2m    42 \u00d7 locator resolved to <p class=\"truncate text-sm font-medium\">E2E User</p>\u001b[22m\n\u001b[2m       - unexpected value \"hidden\"\u001b[22m\n\n    at /home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/apps/web/e2e/smoke/auth.spec.ts:54:92",
+                        "location": {
+                          "file": "/home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/apps/web/e2e/smoke/auth.spec.ts",
+                          "column": 92,
+                          "line": 54
+                        },
+                        "snippet": "  52 |     await page.goto('/');\n  53 |     await expect(page).not.toHaveURL(/\\/login/);\n> 54 |     await expect(page.getByText(account.fullName.split(' ')[0], { exact: false }).first()).toBeVisible({ timeout: 20_000 });\n     |                                                                                            ^\n  55 |   });\n  56 | });\n  57 |"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/apps/web/e2e/smoke/auth.spec.ts",
+                            "column": 92,
+                            "line": 54
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByText('E2E').first()\nExpected: visible\nReceived: hidden\nTimeout:  20000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('E2E').first() with timeout 20000ms\u001b[22m\n\u001b[2m  - waiting for getByText('E2E').first()\u001b[22m\n\u001b[2m    42 \u00d7 locator resolved to <p class=\"truncate text-sm font-medium\">E2E User</p>\u001b[22m\n\u001b[2m       - unexpected value \"hidden\"\u001b[22m\n\n\n  52 |     await page.goto('/');\n  53 |     await expect(page).not.toHaveURL(/\\/login/);\n> 54 |     await expect(page.getByText(account.fullName.split(' ')[0], { exact: false }).first()).toBeVisible({ timeout: 20_000 });\n     |                                                                                            ^\n  55 |   });\n  56 | });\n  57 |\n    at /home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/apps/web/e2e/smoke/auth.spec.ts:54:92"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-23T09:00:42.468Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/docs/qa/evidence/complete-audit/mobile-test-results/smoke-auth-SMOKE-001-Authe-c47d3-establishes-browser-session-mweb-auth/test-failed-1.png"
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "/home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/docs/qa/evidence/complete-audit/mobile-test-results/smoke-auth-SMOKE-001-Authe-c47d3-establishes-browser-session-mweb-auth/video.webm"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/docs/qa/evidence/complete-audit/mobile-test-results/smoke-auth-SMOKE-001-Authe-c47d3-establishes-browser-session-mweb-auth/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/apps/web/e2e/smoke/auth.spec.ts",
+                        "column": 92,
+                        "line": 54
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "9adc3572514f832a9c1a-315c9aa090eba826104a",
+              "file": "smoke/auth.spec.ts",
+              "line": 50,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-10-23T08:50:20.317Z",
+    "duration": 644398.495,
+    "expected": 58,
+    "skipped": 1,
+    "unexpected": 4,
+    "flaky": 0
+  }
+}

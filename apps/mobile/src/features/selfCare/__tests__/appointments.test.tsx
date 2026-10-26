@@ -1,0 +1,43 @@
+import {fireEvent,screen,waitFor} from '@testing-library/react-native';
+import {useSession} from '@/core/auth/session';
+import {api} from '@/core/api/client';
+import {renderScreen} from '@/test/render';
+import {AppointmentDetails,AppointmentAdd,AppointmentProvider,AppointmentTime} from '../appointments/AppointmentScreens';
+jest.mock('@/core/api/client',()=>({...jest.requireActual('@/core/api/client'),api:{get:jest.fn(),post:jest.fn(),patch:jest.fn()}}));
+const params=jest.requireMock('expo-router').useLocalSearchParams;
+const router=jest.requireMock('expo-router').useRouter();
+jest.mock('../notifications',()=>({requestCareNotificationPermission:jest.fn()}));
+beforeEach(()=>{useSession.setState({user:{id:'appointment-test-user'} as NonNullable<ReturnType<typeof useSession.getState>['user']>});jest.clearAllMocks();params.mockReturnValue({});(api.get as jest.Mock).mockResolvedValue({items:[],total:0});});
+it('gives a recovery action for a details deep link without an ID',async()=>{
+ await renderScreen(<AppointmentDetails/>);
+ expect(screen.getByText('Choose an appointment to see its details.')).toBeTruthy();
+ await fireEvent.press(screen.getByText('Add Appointment'));
+ expect(router.push).toHaveBeenCalledWith('/self-care/appointment-add');
+ expect(api.get).not.toHaveBeenCalled();
+});
+it('carries a custom category through manual provider entry to one canonical save',async()=>{
+ const added=await renderScreen(<AppointmentAdd/>);
+ await fireEvent.press(screen.getByText('Other'));await added.unmount();
+ const provider=await renderScreen(<AppointmentProvider/>);
+ await fireEvent.changeText(screen.getByLabelText('Appointment title'),'Personal planning');
+ await fireEvent.changeText(screen.getByLabelText('Custom appointment type'),'Personal visit');
+ await fireEvent.press(screen.getByText('Continue to Date & Time'));await provider.unmount();
+ (api.post as jest.Mock).mockResolvedValue({id:'canonical-visit'});
+ await renderScreen(<AppointmentTime/>);
+ await fireEvent.press(screen.getByText('Save Appointment'));
+ await waitFor(()=>expect(api.post).toHaveBeenCalledWith('/self-care/records',expect.objectContaining({operationId:expect.any(String),input:expect.objectContaining({module:'appointments',title:'Personal planning',details:expect.objectContaining({type:'Other',customType:'Personal visit'})})})));
+ await waitFor(()=>expect(router.replace).toHaveBeenCalledWith('/self-care/appointment-details?id=canonical-visit'));
+});
+it('edits a server record without feeding server-only keys into the strict input schema',async()=>{
+ params.mockReturnValue({id:'existing-appointment'});
+ (api.get as jest.Mock).mockResolvedValue({id:'existing-appointment',userId:'appointment-test-user',createdAt:1,updatedAt:2,module:'appointments',kind:'log',title:'Existing visit',date:'2026-12-01',time:'12:00',amount:1,status:'planned',repeat:'none',parentId:null,notes:'Saved notes',fileKey:null,fileName:null,details:{type:'Doctor consultation',timezone:'UTC',duration:30}});
+ const details=await renderScreen(<AppointmentDetails/>);
+ await screen.findByText('Existing visit');
+ await fireEvent.press(screen.getByText('Reschedule'));
+ expect(router.push).toHaveBeenCalledWith('/self-care/appointment-time');
+ await details.unmount();
+ (api.patch as jest.Mock).mockResolvedValue({id:'existing-appointment'});
+ await renderScreen(<AppointmentTime/>);
+ await fireEvent.press(screen.getByText('Save Appointment'));
+ await waitFor(()=>expect(api.patch).toHaveBeenCalledWith('/self-care/entries/existing-appointment',expect.objectContaining({version:2,title:'Existing visit',notes:'Saved notes'})));
+});

@@ -1,0 +1,320 @@
+{
+  "config": {
+    "argv": [
+      "/home/abhinav/.nvm/versions/node/v22.22.3/bin/node",
+      "/home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/apps/web/node_modules/@playwright/test/cli.js",
+      "test",
+      "e2e/smoke/complete-chart-audit.spec.ts",
+      "--project=chromium",
+      "--no-deps",
+      "--reporter=json,./scripts/ui-audit-reporter.cjs",
+      "--output=../../docs/qa/evidence/complete-audit/chart-artifacts"
+    ],
+    "configFile": "/home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/apps/web/playwright.config.ts",
+    "rootDir": "/home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/apps/web/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/docs/qa/evidence/complete-audit/chart-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "setup",
+        "name": "setup",
+        "testDir": "/home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/apps/web/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "/auth\\.setup\\.ts/"
+        ],
+        "timeout": 90000
+      },
+      {
+        "outputDir": "/home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/docs/qa/evidence/complete-audit/chart-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/apps/web/e2e",
+        "testIgnore": [
+          "/auth\\.setup\\.ts/",
+          "/smoke\\/auth\\.spec\\.ts/",
+          "/prod\\//"
+        ],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 90000
+      },
+      {
+        "outputDir": "/home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/docs/qa/evidence/complete-audit/chart-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium-auth",
+        "name": "chromium-auth",
+        "testDir": "/home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/apps/web/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "/smoke\\/auth\\.spec\\.ts/"
+        ],
+        "timeout": 90000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json"
+      ],
+      [
+        "/home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/apps/web/scripts/ui-audit-reporter.cjs"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "smoke/complete-chart-audit.spec.ts",
+      "file": "smoke/complete-chart-audit.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "populated report charts and tooltip at 320",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "timedOut",
+                  "duration": 90173,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 90000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 90000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 90000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/apps/web/e2e/smoke/complete-chart-audit.spec.ts",
+                        "column": 112,
+                        "line": 10
+                      },
+                      "message": "Error: locator.hover: Test timeout of 90000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.report-donut .recharts-sector').first()\u001b[22m\n\u001b[2m    - locator resolved to <path cx=\"133\" cy=\"105\" opacity=\"1\" name=\"Study\" stroke=\"#fff\" tabindex=\"-1\" fill=\"#635BFF\" color=\"#635BFF\" class=\"recharts-sector\" data-recharts-item-index=\"0\" data-recharts-item-id=\"recharts-pie-_r_l_\" d=\"M 223,105\u21b5    A 90,90,0,\u21b5    1,0,\u21b5    85.6211,181.5195\u21b5  L 100.3612,157.7135\u21b5            A 62,62,0,\u21b5            1,1,\u21b5            195,105 Z\"></path>\u001b[22m\n\u001b[2m  - attempting hover action\u001b[22m\n\u001b[2m    2 \u00d7 waiting for element to be visible and stable\u001b[22m\n\u001b[2m      - element is visible and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <svg cx=\"50%\" cy=\"50%\" width=\"266\" tabindex=\"0\" height=\"210\" role=\"application\" viewBox=\"0 0 266 210\" class=\"recharts-surface\">\u2026</svg> intercepts pointer events\u001b[22m\n\u001b[2m    - retrying hover action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 \u00d7 waiting for element to be visible and stable\u001b[22m\n\u001b[2m      - element is visible and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <svg cx=\"50%\" cy=\"50%\" width=\"266\" tabindex=\"0\" height=\"210\" role=\"application\" viewBox=\"0 0 266 210\" class=\"recharts-surface\">\u2026</svg> intercepts pointer events\u001b[22m\n\u001b[2m    - retrying hover action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    167 \u00d7 waiting for element to be visible and stable\u001b[22m\n\u001b[2m        - element is visible and stable\u001b[22m\n\u001b[2m        - scrolling into view if needed\u001b[22m\n\u001b[2m        - done scrolling\u001b[22m\n\u001b[2m        - <svg cx=\"50%\" cy=\"50%\" width=\"266\" tabindex=\"0\" height=\"210\" role=\"application\" viewBox=\"0 0 266 210\" class=\"recharts-surface\">\u2026</svg> intercepts pointer events\u001b[22m\n\u001b[2m      - retrying hover action\u001b[22m\n\u001b[2m        - waiting 500ms\u001b[22m\n\n\n   8 |  const charts=page.locator('.recharts-wrapper');expect(await charts.count()).toBeGreaterThan(0);\n   9 |  for(let i=0;i<await charts.count();i++){const chart=charts.nth(i);await chart.scrollIntoViewIfNeeded();const box=await chart.boundingBox();expect(box?.width).toBeGreaterThan(0);expect(box?.height).toBeGreaterThan(0);expect(box!.x).toBeGreaterThanOrEqual(0);expect(box!.x+box!.width).toBeLessThanOrEqual(width+1);}\n> 10 |  const pie=page.locator('.report-donut .recharts-sector').first();await pie.scrollIntoViewIfNeeded();await pie.hover();await expect(page.locator('.report-donut .recharts-tooltip-wrapper')).toBeVisible();await page.screenshot({path:`../../docs/qa/evidence/complete-audit/chart-tooltip-${width}.png`});expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(width);\n     |                                                                                                                ^\n  11 | });\n  12 |\n    at /home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/apps/web/e2e/smoke/complete-chart-audit.spec.ts:10:112"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-23T08:57:39.309Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/docs/qa/evidence/complete-audit/chart-artifacts/smoke-complete-chart-audit-ae75e-t-charts-and-tooltip-at-320-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/docs/qa/evidence/complete-audit/chart-artifacts/smoke-complete-chart-audit-ae75e-t-charts-and-tooltip-at-320-chromium/video.webm"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/docs/qa/evidence/complete-audit/chart-artifacts/smoke-complete-chart-audit-ae75e-t-charts-and-tooltip-at-320-chromium/error-context.md"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "384ca64c03775dc19df0-21b0dc3ce9fcb698ef43",
+          "file": "smoke/complete-chart-audit.spec.ts",
+          "line": 6,
+          "column": 35
+        },
+        {
+          "title": "populated report charts and tooltip at 390",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "timedOut",
+                  "duration": 90167,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 90000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 90000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 90000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/apps/web/e2e/smoke/complete-chart-audit.spec.ts",
+                        "column": 112,
+                        "line": 10
+                      },
+                      "message": "Error: locator.hover: Test timeout of 90000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.report-donut .recharts-sector').first()\u001b[22m\n\u001b[2m    - locator resolved to <path cx=\"168\" cy=\"105\" opacity=\"1\" name=\"Study\" stroke=\"#fff\" tabindex=\"-1\" fill=\"#635BFF\" color=\"#635BFF\" class=\"recharts-sector\" data-recharts-item-index=\"0\" data-recharts-item-id=\"recharts-pie-_r_i_\" d=\"M 258,105\u21b5    A 90,90,0,\u21b5    1,0,\u21b5    120.6211,181.5195\u21b5  L 135.3612,157.7135\u21b5            A 62,62,0,\u21b5            1,1,\u21b5            230,105 Z\"></path>\u001b[22m\n\u001b[2m  - attempting hover action\u001b[22m\n\u001b[2m    2 \u00d7 waiting for element to be visible and stable\u001b[22m\n\u001b[2m      - element is visible and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <svg cx=\"50%\" cy=\"50%\" width=\"336\" tabindex=\"0\" height=\"210\" role=\"application\" viewBox=\"0 0 336 210\" class=\"recharts-surface\">\u2026</svg> intercepts pointer events\u001b[22m\n\u001b[2m    - retrying hover action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 \u00d7 waiting for element to be visible and stable\u001b[22m\n\u001b[2m      - element is visible and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <svg cx=\"50%\" cy=\"50%\" width=\"336\" tabindex=\"0\" height=\"210\" role=\"application\" viewBox=\"0 0 336 210\" class=\"recharts-surface\">\u2026</svg> intercepts pointer events\u001b[22m\n\u001b[2m    - retrying hover action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    168 \u00d7 waiting for element to be visible and stable\u001b[22m\n\u001b[2m        - element is visible and stable\u001b[22m\n\u001b[2m        - scrolling into view if needed\u001b[22m\n\u001b[2m        - done scrolling\u001b[22m\n\u001b[2m        - <svg cx=\"50%\" cy=\"50%\" width=\"336\" tabindex=\"0\" height=\"210\" role=\"application\" viewBox=\"0 0 336 210\" class=\"recharts-surface\">\u2026</svg> intercepts pointer events\u001b[22m\n\u001b[2m      - retrying hover action\u001b[22m\n\u001b[2m        - waiting 500ms\u001b[22m\n\u001b[2m    - waiting for element to be visible and stable\u001b[22m\n\n\n   8 |  const charts=page.locator('.recharts-wrapper');expect(await charts.count()).toBeGreaterThan(0);\n   9 |  for(let i=0;i<await charts.count();i++){const chart=charts.nth(i);await chart.scrollIntoViewIfNeeded();const box=await chart.boundingBox();expect(box?.width).toBeGreaterThan(0);expect(box?.height).toBeGreaterThan(0);expect(box!.x).toBeGreaterThanOrEqual(0);expect(box!.x+box!.width).toBeLessThanOrEqual(width+1);}\n> 10 |  const pie=page.locator('.report-donut .recharts-sector').first();await pie.scrollIntoViewIfNeeded();await pie.hover();await expect(page.locator('.report-donut .recharts-tooltip-wrapper')).toBeVisible();await page.screenshot({path:`../../docs/qa/evidence/complete-audit/chart-tooltip-${width}.png`});expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(width);\n     |                                                                                                                ^\n  11 | });\n  12 |\n    at /home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/apps/web/e2e/smoke/complete-chart-audit.spec.ts:10:112"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-23T08:59:10.261Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/docs/qa/evidence/complete-audit/chart-artifacts/smoke-complete-chart-audit-b42a5-t-charts-and-tooltip-at-390-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/docs/qa/evidence/complete-audit/chart-artifacts/smoke-complete-chart-audit-b42a5-t-charts-and-tooltip-at-390-chromium/video.webm"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/docs/qa/evidence/complete-audit/chart-artifacts/smoke-complete-chart-audit-b42a5-t-charts-and-tooltip-at-390-chromium/error-context.md"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "384ca64c03775dc19df0-0f76ad49327639f4f5ce",
+          "file": "smoke/complete-chart-audit.spec.ts",
+          "line": 6,
+          "column": 35
+        },
+        {
+          "title": "populated report charts and tooltip at 1440",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "timedOut",
+                  "duration": 90124,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 90000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 90000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 90000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/apps/web/e2e/smoke/complete-chart-audit.spec.ts",
+                        "column": 112,
+                        "line": 10
+                      },
+                      "message": "Error: locator.hover: Test timeout of 90000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.report-donut .recharts-sector').first()\u001b[22m\n\u001b[2m    - locator resolved to <path cx=\"196\" cy=\"105\" opacity=\"1\" name=\"Study\" stroke=\"#fff\" tabindex=\"-1\" fill=\"#635BFF\" color=\"#635BFF\" class=\"recharts-sector\" data-recharts-item-index=\"0\" data-recharts-item-id=\"recharts-pie-_r_l_\" d=\"M 286,105\u21b5    A 90,90,0,\u21b5    1,0,\u21b5    148.6211,181.5195\u21b5  L 163.3612,157.7135\u21b5            A 62,62,0,\u21b5            1,1,\u21b5            258,105 Z\"></path>\u001b[22m\n\u001b[2m  - attempting hover action\u001b[22m\n\u001b[2m    2 \u00d7 waiting for element to be visible and stable\u001b[22m\n\u001b[2m      - element is visible and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <svg cx=\"50%\" cy=\"50%\" width=\"392\" tabindex=\"0\" height=\"210\" role=\"application\" viewBox=\"0 0 392 210\" class=\"recharts-surface\">\u2026</svg> intercepts pointer events\u001b[22m\n\u001b[2m    - retrying hover action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 \u00d7 waiting for element to be visible and stable\u001b[22m\n\u001b[2m      - element is visible and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <svg cx=\"50%\" cy=\"50%\" width=\"392\" tabindex=\"0\" height=\"210\" role=\"application\" viewBox=\"0 0 392 210\" class=\"recharts-surface\">\u2026</svg> intercepts pointer events\u001b[22m\n\u001b[2m    - retrying hover action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    171 \u00d7 waiting for element to be visible and stable\u001b[22m\n\u001b[2m        - element is visible and stable\u001b[22m\n\u001b[2m        - scrolling into view if needed\u001b[22m\n\u001b[2m        - done scrolling\u001b[22m\n\u001b[2m        - <svg cx=\"50%\" cy=\"50%\" width=\"392\" tabindex=\"0\" height=\"210\" role=\"application\" viewBox=\"0 0 392 210\" class=\"recharts-surface\">\u2026</svg> intercepts pointer events\u001b[22m\n\u001b[2m      - retrying hover action\u001b[22m\n\u001b[2m        - waiting 500ms\u001b[22m\n\n\n   8 |  const charts=page.locator('.recharts-wrapper');expect(await charts.count()).toBeGreaterThan(0);\n   9 |  for(let i=0;i<await charts.count();i++){const chart=charts.nth(i);await chart.scrollIntoViewIfNeeded();const box=await chart.boundingBox();expect(box?.width).toBeGreaterThan(0);expect(box?.height).toBeGreaterThan(0);expect(box!.x).toBeGreaterThanOrEqual(0);expect(box!.x+box!.width).toBeLessThanOrEqual(width+1);}\n> 10 |  const pie=page.locator('.report-donut .recharts-sector').first();await pie.scrollIntoViewIfNeeded();await pie.hover();await expect(page.locator('.report-donut .recharts-tooltip-wrapper')).toBeVisible();await page.screenshot({path:`../../docs/qa/evidence/complete-audit/chart-tooltip-${width}.png`});expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(width);\n     |                                                                                                                ^\n  11 | });\n  12 |\n    at /home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/apps/web/e2e/smoke/complete-chart-audit.spec.ts:10:112"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-23T09:00:40.935Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/docs/qa/evidence/complete-audit/chart-artifacts/smoke-complete-chart-audit-4ce94--charts-and-tooltip-at-1440-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/docs/qa/evidence/complete-audit/chart-artifacts/smoke-complete-chart-audit-4ce94--charts-and-tooltip-at-1440-chromium/video.webm"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/docs/qa/evidence/complete-audit/chart-artifacts/smoke-complete-chart-audit-4ce94--charts-and-tooltip-at-1440-chromium/error-context.md"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "384ca64c03775dc19df0-eabfcbaecb1b29abe39e",
+          "file": "smoke/complete-chart-audit.spec.ts",
+          "line": 6,
+          "column": 35
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-10-23T08:57:38.156Z",
+    "duration": 273031.848,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 3,
+    "flaky": 0
+  }
+}

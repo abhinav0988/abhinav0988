@@ -46,3 +46,4 @@ describe('entityHref (search hits, activity feed)', () => {
     expect(entityHref(null, 'x')).toBeNull();
   });
 });
+it('routes a habit notification to its original reminder details',()=>{expect(webLinkToHref('/self-care/habits?reminder=habit-rule%3Aqa%3Aoriginal')).toBe('/self-care/habit-reminder?id=habit-rule%3Aqa%3Aoriginal');});

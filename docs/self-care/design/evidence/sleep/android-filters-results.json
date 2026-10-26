@@ -1,0 +1,14 @@
+[
+  {
+    "name": "Native Day/Week/Month controls show the persisted current-night record",
+    "status": "PASS"
+  },
+  {
+    "name": "Native week/month average matches independently summed included API records",
+    "status": "PASS"
+  },
+  {
+    "name": "Native tip category filter and source-linked details work",
+    "status": "PASS"
+  }
+]

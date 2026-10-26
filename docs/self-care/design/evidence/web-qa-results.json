@@ -1,0 +1,118 @@
+[
+  {
+    "name": "eight ordered KPI cards and server percentages",
+    "status": "PASS"
+  },
+  {
+    "name": "all eight Quick Log actions open their corresponding existing forms",
+    "status": "PASS"
+  },
+  {
+    "name": "plan filters, detail and edit controls open",
+    "status": "PASS"
+  },
+  {
+    "name": "overview 1440px no document overflow",
+    "status": "PASS"
+  },
+  {
+    "name": "overview 390px no document overflow",
+    "status": "PASS"
+  },
+  {
+    "name": "medicine 1440px route renders without overflow",
+    "status": "PASS"
+  },
+  {
+    "name": "medicine 390px route renders without overflow",
+    "status": "PASS"
+  },
+  {
+    "name": "water 1440px route renders without overflow",
+    "status": "PASS"
+  },
+  {
+    "name": "water 390px route renders without overflow",
+    "status": "PASS"
+  },
+  {
+    "name": "food 1440px route renders without overflow",
+    "status": "PASS"
+  },
+  {
+    "name": "food 390px route renders without overflow",
+    "status": "PASS"
+  },
+  {
+    "name": "fitness 1440px route renders without overflow",
+    "status": "PASS"
+  },
+  {
+    "name": "fitness 390px route renders without overflow",
+    "status": "PASS"
+  },
+  {
+    "name": "skincare 1440px route renders without overflow",
+    "status": "PASS"
+  },
+  {
+    "name": "skincare 390px route renders without overflow",
+    "status": "PASS"
+  },
+  {
+    "name": "sleep 1440px route renders without overflow",
+    "status": "PASS"
+  },
+  {
+    "name": "sleep 390px route renders without overflow",
+    "status": "PASS"
+  },
+  {
+    "name": "reading 1440px route renders without overflow",
+    "status": "PASS"
+  },
+  {
+    "name": "reading 390px route renders without overflow",
+    "status": "PASS"
+  },
+  {
+    "name": "study 1440px route renders without overflow",
+    "status": "PASS"
+  },
+  {
+    "name": "study 390px route renders without overflow",
+    "status": "PASS"
+  },
+  {
+    "name": "health 1440px route renders without overflow",
+    "status": "PASS"
+  },
+  {
+    "name": "health 390px route renders without overflow",
+    "status": "PASS"
+  },
+  {
+    "name": "appointments 1440px route renders without overflow",
+    "status": "PASS"
+  },
+  {
+    "name": "appointments 390px route renders without overflow",
+    "status": "PASS"
+  },
+  {
+    "name": "habits 1440px route renders without overflow",
+    "status": "PASS"
+  },
+  {
+    "name": "habits 390px route renders without overflow",
+    "status": "PASS"
+  },
+  {
+    "name": "reports 1440px route renders without overflow",
+    "status": "PASS"
+  },
+  {
+    "name": "reports 390px route renders without overflow",
+    "status": "PASS"
+  }
+]

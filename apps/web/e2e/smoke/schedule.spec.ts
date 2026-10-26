@@ -19,7 +19,8 @@ test.describe('SMOKE-010 My Schedule', () => {
     await apiJson(page.request, 'POST', '/api/tasks', { title: missedTitle, category: 'study', dueDate: istDate(-1), dueTime: '21:00', durationMin: 60, status: 'pending' });
 
     await page.goto('/');
-    await page.getByRole('link', { name: 'My Schedule' }).first().click();
+    if ((page.viewportSize()?.width ?? 1280) < 1024) await page.getByRole('button', { name: 'Open menu', exact: true }).click();
+    await page.getByRole('link', { name: 'My Schedule', exact: true }).filter({ visible: true }).first().click();
     await expect(page).toHaveURL(/\/schedule/);
     await expect(page.getByRole('heading', { name: 'My Schedule' })).toBeVisible();
     await expect(page.getByText('Study hours completed')).toBeVisible();

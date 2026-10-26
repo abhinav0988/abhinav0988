@@ -44,7 +44,7 @@ export function useResourceItem<T>(config: ResourceConfig<T>, id: string | undef
 export function useSaveResource<T>(config: ResourceConfig<T>, id?: string) {
   return useMutation({
     mutationFn: (payload: Record<string, unknown>) =>
-      id ? api.patch<T>(`${config.endpoint}/${id}`, payload) : api.post<T>(config.endpoint, payload),
+      id ? api.patch<T>(`${config.endpoint}/${id}`, { ...payload, ...(config.key === 'study-topics' ? { version: queryClient.getQueryData<{updatedAt?: number}>(keys.item(config.key, id))?.updatedAt } : {}) }) : api.post<T>(config.endpoint, payload),
     onSuccess: async (saved) => {
       config.onSaved?.(saved, id ? 'edit' : 'create');
       if (id) queryClient.setQueryData(keys.item(config.key, id), saved);

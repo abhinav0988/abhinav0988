@@ -1,0 +1,129 @@
+{
+  "status": "PASS",
+  "scope": "Evidence presence, final runtime result assertions, source continuity and report links; historical harness failures retained separately",
+  "sourceFiles": 400,
+  "evidenceFiles": 102,
+  "functionalResults": {
+    "web-create": [
+      {
+        "name": "Web UI creates three explicit-date sleep records, actual reported factor/stage, goal and user-defined plan",
+        "status": "PASS"
+      }
+    ],
+    "web-verify": [
+      {
+        "name": "Website independently reads exact Android title, latency, quality, duration, goal, reminder and history filters",
+        "status": "PASS"
+      }
+    ],
+    "web-reconcile": [
+      {
+        "name": "Independent 7/30-day averages, stable reminder save, actual Schedule and Reports synchronize",
+        "status": "PASS"
+      }
+    ],
+    "web-capture": [
+      {
+        "name": "Current web dashboard, form and details at 1440/390; dark dashboard and no overflow",
+        "status": "PASS"
+      }
+    ],
+    "web-delete": [
+      {
+        "name": "Web UI confirms sleep deletion and API returns 404",
+        "status": "PASS"
+      }
+    ],
+    "web-cleanup": [
+      {
+        "name": "Exact synthetic records and new reminder rules cleaned; account preferences and prior goal/default restored",
+        "status": "PASS"
+      }
+    ],
+    "android-reminder": [
+      {
+        "name": "Native time picker updates stable bedtime reminder without duplicate rules",
+        "status": "PASS"
+      },
+      {
+        "name": "Android restart retains exact persisted sleep duration and login",
+        "status": "PASS"
+      }
+    ],
+    "android-filters": [
+      {
+        "name": "Native Day/Week/Month controls show the persisted current-night record",
+        "status": "PASS"
+      },
+      {
+        "name": "Native week/month average matches independently summed included API records",
+        "status": "PASS"
+      },
+      {
+        "name": "Native tip category filter and source-linked details work",
+        "status": "PASS"
+      }
+    ],
+    "android-errors": [
+      {
+        "name": "Actual stale-version rejection retains unsaved native notes",
+        "status": "PASS"
+      },
+      {
+        "name": "Invalid latency cannot replace saved duration; corrected native save succeeds",
+        "status": "PASS"
+      },
+      {
+        "name": "Native user-defined plan completes without inventing sleep minutes",
+        "status": "PASS"
+      }
+    ],
+    "android-double-save": [
+      {
+        "name": "Three rapid native Save taps persist exactly one sleep record; exact disposable record removed",
+        "status": "PASS"
+      }
+    ],
+    "android-deleted": [
+      {
+        "name": "Deleted web sleep log becomes unavailable and is absent after native restart",
+        "status": "PASS"
+      }
+    ],
+    "android-os-prepare": [
+      {
+        "name": "Bedtime and wake occurrences defer to actual quiet-hours end in the account timezone",
+        "status": "PASS",
+        "expectedAt": 1792484880000,
+        "timezone": "Asia/Kolkata"
+      },
+      {
+        "name": "Actual Android permission granted; repeated sync keeps identical occurrence identifiers",
+        "status": "PASS"
+      },
+      {
+        "name": "App restart reloads reminder rules and registers alarms before background delivery",
+        "status": "PASS"
+      }
+    ],
+    "android-os-check": [
+      {
+        "name": "Both Sleep notifications actually delivered in background after quiet hours, one active record per occurrence",
+        "status": "PASS",
+        "observedAt": 1792484949788,
+        "configuredAt": 1792484880000,
+        "delayMs": 69788
+      },
+      {
+        "name": "Disabling both Sleep reminders removes future occurrences from the resynchronized plan",
+        "status": "PASS"
+      },
+      {
+        "name": "Original reminder times/states and account quiet hours restored",
+        "status": "PASS"
+      }
+    ]
+  },
+  "visualStatus": "PARTIAL",
+  "releaseApproval": "not requested or applied"
+}

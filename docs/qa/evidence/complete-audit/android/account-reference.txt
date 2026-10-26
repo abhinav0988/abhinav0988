@@ -1,0 +1,1 @@
+Synthetic account only; credentials retained under /tmp, not evidence.

@@ -894,7 +894,7 @@ function ProfileDashboard({ onTab }: { onTab: (tab: string) => void }) {
             {targets.length ? (
               <div className="grid grid-cols-2 gap-3 px-5 pb-5 sm:grid-cols-4">{targets.map((t, i) => { const value = `${pct(t.currentValue ?? 0, t.targetValue)}%`; const color = RING_COLORS[i % RING_COLORS.length]; return <div key={t.id} className="text-center"><div className="mx-auto grid size-20 place-items-center rounded-full" style={{ background: `conic-gradient(${color} ${value}, var(--muted) 0)` }}><span className="grid size-14 place-items-center rounded-full bg-card text-sm font-bold">{value}</span></div><p className="mt-2 truncate text-xs font-medium" title={t.title}>{t.title}</p><p className="text-xs text-muted-foreground">{t.currentValue ?? 0} / {t.targetValue}</p></div>; })}</div>
             ) : (
-              <EmptyState icon={<Target />} title="No active targets" description="Set a target to track your progress here." action={<Button size="sm" variant="outline" onClick={() => navigate('/targets')}>Add Target</Button>} />
+              <EmptyState icon={<Target />} title="No active targets" description="Set a target to track your progress here." action={<Button size="sm" variant="outline" onClick={() => navigate('/targets?new=1')}>Add Target</Button>} />
             )}
           </Card>
           <Card>

@@ -1,0 +1,250 @@
+{
+  "config": {
+    "argv": [
+      "/home/abhinav/.nvm/versions/node/v22.22.3/bin/node",
+      "/home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/apps/web/node_modules/@playwright/test/cli.js",
+      "test",
+      "--config=playwright.audit-mobile.config.ts",
+      "e2e/smoke/salary.spec.ts",
+      "e2e/smoke/schedule.spec.ts",
+      "--project=mweb",
+      "--no-deps",
+      "--reporter=json,./scripts/ui-audit-reporter.cjs",
+      "--output=../../docs/qa/evidence/complete-audit/navigation-retest-artifacts"
+    ],
+    "configFile": "/home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/apps/web/playwright.audit-mobile.config.ts",
+    "rootDir": "/home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/apps/web/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/docs/qa/evidence/complete-audit/navigation-retest-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "setup",
+        "name": "setup",
+        "testDir": "/home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/apps/web/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "/auth\\.setup\\.ts/"
+        ],
+        "timeout": 90000
+      },
+      {
+        "outputDir": "/home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/docs/qa/evidence/complete-audit/navigation-retest-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "mweb",
+        "name": "mweb",
+        "testDir": "/home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/apps/web/e2e",
+        "testIgnore": [
+          "/auth\\.spec\\.ts/"
+        ],
+        "testMatch": [
+          "/smoke\\//"
+        ],
+        "timeout": 90000
+      },
+      {
+        "outputDir": "/home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/docs/qa/evidence/complete-audit/navigation-retest-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "mweb-auth",
+        "name": "mweb-auth",
+        "testDir": "/home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/apps/web/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "/smoke\\/auth\\.spec\\.ts/"
+        ],
+        "timeout": 90000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json"
+      ],
+      [
+        "/home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/apps/web/scripts/ui-audit-reporter.cjs"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "smoke/salary.spec.ts",
+      "file": "smoke/salary.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "SMOKE-011 Salary Intelligence",
+          "file": "smoke/salary.spec.ts",
+          "line": 15,
+          "column": 6,
+          "specs": [
+            {
+              "title": "sidebar route, profile, insufficient data, scenarios, practice feedback and mobile layout",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mweb",
+                  "projectName": "mweb",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6944,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-23T08:58:23.751Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "405116fdb02cb2390c2e-d92e89f0705dfa49af4c",
+              "file": "smoke/salary.spec.ts",
+              "line": 16,
+              "column": 3
+            },
+            {
+              "title": "every tab fits without horizontal overflow from desktop to small phones",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mweb",
+                  "projectName": "mweb",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 42592,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-23T08:58:30.861Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "405116fdb02cb2390c2e-5818e8c19a680dd662df",
+              "file": "smoke/salary.spec.ts",
+              "line": 117,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "smoke/schedule.spec.ts",
+      "file": "smoke/schedule.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "SMOKE-010 My Schedule",
+          "file": "smoke/schedule.spec.ts",
+          "line": 11,
+          "column": 6,
+          "specs": [
+            {
+              "title": "sidebar route, timeline actions, missed recovery and routines",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "mweb",
+                  "projectName": "mweb",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6397,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-23T08:59:13.476Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "57966f9ad52da40e1b31-f004cc0dbc6c7d081ebb",
+              "file": "smoke/schedule.spec.ts",
+              "line": 12,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-10-23T08:58:23.156Z",
+    "duration": 56804.44500000001,
+    "expected": 3,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

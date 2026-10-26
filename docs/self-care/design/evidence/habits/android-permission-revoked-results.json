@@ -1,0 +1,6 @@
+[
+  {
+    "name": "Revoked OS permission shows blocked warning despite saved enabled preference; real permission action restores scheduling",
+    "status": "PASS"
+  }
+]

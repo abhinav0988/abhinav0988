@@ -1,0 +1,6 @@
+[
+  {
+    "name": "Web cover removal persists after native restart and renders honest fallback",
+    "status": "PASS"
+  }
+]

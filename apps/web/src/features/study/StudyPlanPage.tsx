@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router';
 import { useQueryClient } from '@tanstack/react-query';
 import { BookOpen, CheckCircle2, Clock, Flame, Layers, Pencil, Plus, Search, Target, Trash2, X } from 'lucide-react';
-import { PRIORITIES, STUDY_CATEGORIES, STUDY_STATUSES, labelOf, studyTopicSchema, type StudyMilestone, type StudyTopic } from '@progressstack/shared';
+import { studyPercent, PRIORITIES, STUDY_CATEGORIES, STUDY_STATUSES, labelOf, studyTopicSchema, type StudyMilestone, type StudyTopic } from '@progressstack/shared';
 import { api } from '@/lib/api';
 import { fmtDate, fmtHours, fmtMinutes, pct, todayStr } from '@/lib/format';
 import { useApiQuery, useInvalidate } from '@/lib/queries';
@@ -34,7 +34,7 @@ type StudyStats = {
   upcomingTasks: { id: string; title: string; dueDate: string | null; durationMin: number | null }[];
 };
 
-const topicPct = (t: StudyTopic) => (t.status === 'completed' ? 100 : t.estimatedHours ? Math.min(100, pct(t.completedMinutes, t.estimatedHours * 60)) : 0);
+const topicPct = studyPercent;
 
 const FIELDS: FieldDef[] = [
   { name: 'name', label: 'Topic / Goal Name', required: true, placeholder: 'e.g. Node.js & TypeScript', span: 1 },
@@ -51,7 +51,7 @@ const FIELDS: FieldDef[] = [
   { name: 'notes', label: 'Notes', type: 'textarea', optional: true },
 ];
 
-function TopicFormSheet({ open, onOpenChange, topic }: { open: boolean; onOpenChange: (o: boolean) => void; topic?: StudyTopic | null }) {
+export function TopicFormSheet({ open, onOpenChange, topic }: { open: boolean; onOpenChange: (o: boolean) => void; topic?: StudyTopic | null }) {
   const save = studyTopicsApi.useSave();
   const defaults = formDefaults(topic, {
     name: '',
@@ -81,14 +81,14 @@ function TopicFormSheet({ open, onOpenChange, topic }: { open: boolean; onOpenCh
       submitLabel={topic ? 'Save Changes' : 'Add Study Goal'}
       className="sm:max-w-[500px]"
       onSubmit={async (data) => {
-        await save.mutateAsync({ id: topic?.id, data });
+        await save.mutateAsync({ id: topic?.id, data: { ...data, ...(topic ? { version: topic.updatedAt } : {}) } });
         onOpenChange(false);
       }}
     />
   );
 }
 
-function Milestones({ topic }: { topic: StudyTopic }) {
+export function Milestones({ topic }: { topic: StudyTopic }) {
   const [title, setTitle] = useState('');
   const [due, setDue] = useState('');
   const qc = useQueryClient();
@@ -147,7 +147,7 @@ function Milestones({ topic }: { topic: StudyTopic }) {
   );
 }
 
-function TopicDrawer({ id, onClose, onEdit }: { id: string | null; onClose: () => void; onEdit: (t: StudyTopic) => void }) {
+export function TopicDrawer({ id, onClose, onEdit }: { id: string | null; onClose: () => void; onEdit: (t: StudyTopic) => void }) {
   const { data: t } = studyTopicsApi.useItem(id);
   const save = studyTopicsApi.useSave();
   const p = t ? topicPct(t) : 0;
@@ -242,7 +242,7 @@ function TopicListRow({ t, onOpen, onEdit, onDelete }: { t: StudyTopic; onOpen: 
   );
 }
 
-export function StudyPlanPage() {
+export function StudyPlanLibrary() {
   const navigate = useNavigate();
   const confirm = useConfirm();
   const { selectedId, select, creating, setCreating, close } = useUrlDrawer();
@@ -457,3 +457,5 @@ export function StudyPlanPage() {
     </>
   );
 }
+
+export { StudyDashboard as StudyPlanPage } from './StudyDashboard';

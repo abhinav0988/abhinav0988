@@ -71,7 +71,7 @@ test('medicine refill updates remaining stock and retains its reason in history'
   await page.goto('/self-care/medicine?view=library');
   await page.getByRole('button', { name: 'Add Medicine', exact: true }).first().click();
   const dialog = page.getByRole('dialog');
-  await dialog.getByLabel('Name', { exact: true }).fill(title);
+  await dialog.getByLabel('Medicine name', { exact: true }).fill(title);
   await dialog.getByLabel('Total stock supplied', { exact: true }).fill('10');
   await dialog.getByRole('button', { name: 'Save Medicine', exact: true }).click();
   await expect(dialog).not.toBeVisible();
@@ -86,5 +86,5 @@ test('medicine refill updates remaining stock and retains its reason in history'
   await expect(dialog).toContainText('Stock supplied after: 30');
   await expect(dialog).toContainText('Stock adjustment reason: QA labelled refill');
   await page.reload();
-  await expect(page.locator('.care-product-grid')).toContainText('30 doses remaining');
+  await expect(page.locator('.care-product-grid')).toContainText('30 tablets remaining');
 });

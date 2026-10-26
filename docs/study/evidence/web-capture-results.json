@@ -1,0 +1,10 @@
+[
+  {
+    "name": "Actual chart controls switch all four ranges",
+    "status": "PASS"
+  },
+  {
+    "name": "390px responsive page has no horizontal overflow",
+    "status": "PASS"
+  }
+]

@@ -1,0 +1,112 @@
+{
+  "date": "2026-10-21",
+  "scope": "Current workspace refresh; isolated synthetic accounts; local Hono/D1/R2 and API35 emulator",
+  "status": "PARTIAL",
+  "regression": {
+    "api": {
+      "suites": 25,
+      "passed": 277
+    },
+    "native": {
+      "suites": 23,
+      "passed": 391
+    },
+    "selfCareBrowser": {
+      "passed": 12,
+      "skipped": 1
+    },
+    "specialistBrowser": {
+      "passed": 13
+    },
+    "typecheck": "PASS",
+    "lint": "PASS",
+    "nativeLint": "PASS",
+    "webBuild": "PASS"
+  },
+  "currentRuntimeStages": {
+    "web-seed": [
+      {
+        "name": "Browser uploads PDF, saves health report, opens PDF preview, filters vitals; six KPIs, real trends, 1440/390 without horizontal overflow",
+        "status": "PASS"
+      }
+    ],
+    "web-edit": [
+      {
+        "name": "Browser edits saved weight to 67.9 kg",
+        "status": "PASS"
+      }
+    ],
+    "web-upload-errors": [
+      {
+        "name": "Failed browser upload retains form and actual retry saves one owned attachment",
+        "status": "PASS"
+      }
+    ],
+    "web-replace": [
+      {
+        "name": "Browser replaces health attachment with valid synthetic PDF and opens preview",
+        "status": "PASS"
+      }
+    ],
+    "web-verify": [
+      {
+        "name": "Browser independently reads Android-created blood pressure and updates graph",
+        "status": "PASS"
+      }
+    ],
+    "web-delete": [
+      {
+        "name": "Browser deletes synthetic report",
+        "status": "PASS"
+      }
+    ],
+    "web-sources": [
+      {
+        "name": "Browser independently renders Android-edited Condition, Allergy and canonical Appointment; source ID retained; final 1440/390 captures",
+        "status": "PASS"
+      }
+    ],
+    "android-login": [
+      {
+        "name": "Android login to isolated browser-created account and dedicated health dashboard",
+        "status": "PASS"
+      }
+    ],
+    "android-capture": [
+      {
+        "name": "All eight dedicated health screens captured in actual emulator",
+        "status": "PASS"
+      }
+    ],
+    "android-edit": [
+      {
+        "name": "Android reads browser-edited 67.9 kg, edits BP to 118/78; persists through app restart",
+        "status": "PASS"
+      }
+    ],
+    "android-add": [
+      {
+        "name": "Three rapid Android Save taps create exactly one canonical BP record",
+        "status": "PASS"
+      }
+    ],
+    "android-source-edits": [
+      {
+        "name": "Android edits Condition, Allergy and canonical Appointment through actual source editors; API persists and dedicated health screens refresh",
+        "status": "PASS"
+      }
+    ],
+    "android-verify-delete": [
+      {
+        "name": "Android cannot retrieve report deleted on web",
+        "status": "PASS"
+      }
+    ]
+  },
+  "remaining": [
+    "Visual comparison remains manual; existing shell and native sizes differ from reference",
+    "Android PDF uses installed document/share capabilities",
+    "Native upload outage/permission revocation and dedicated date/time rescheduling not exhaustively repeated",
+    "Generic abandoned uploads can remain orphaned in existing R2 infrastructure"
+  ]
+}

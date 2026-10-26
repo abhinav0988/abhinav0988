@@ -45,10 +45,20 @@ it('shows a retryable server error instead of fake progress', async () => {
 it('shows only explicitly recorded health measurements in category insights', async () => {
   params.mockReturnValue({ module: 'health' });
   const original = get.getMockImplementation()!;
-  get.mockImplementation((path: string, query: Record<string, string>) => path === '/self-care/insights' ? Promise.resolve({ ...query, stats: [], categories: [], habitStreaks: [], measurements: [{ module: 'health', field: 'weight', value: 69, date: '2026-10-16', time: '09:00' }] }) : original(path, query));
+  get.mockImplementation((path: string, query: Record<string, string>) => path === '/self-care/entries' && query.kind === 'log' ? Promise.resolve({ items: [{ id: 'health-measurement', module: 'health', kind: 'log', title: 'Recorded weight', date: '2026-10-16', time: '09:00', status: 'completed', details: { weight: 69 } }], total: 1, page: 1, limit: 500 }) : original(path, query));
   await renderScreen(<CareDashboard />);
   expect(await screen.findByText('69 kg')).toBeTruthy();
-  expect(screen.getByText('Latest systolic')).toBeTruthy();
+  expect(screen.getByText('Blood Pressure')).toBeTruthy();
   expect(screen.queryByText('120 / 80')).toBeNull();
   expect(screen.queryByText('Overall health score')).toBeNull();
+});
+it('overview uses the canonical study log form and exposes all eight quick logs', async () => {
+  params.mockReturnValue({});
+  await renderScreen(<CareDashboard />);
+  await screen.findByText('Quick Log');
+  for (const label of ['Water', 'Meal', 'Workout', 'Medicine', 'Skincare', 'Sleep', 'Reading', 'Study']) {
+    expect(screen.getAllByLabelText(`Log ${label}`).length).toBeGreaterThan(0);
+  }
+  await fireEvent.press(screen.getAllByLabelText('Log Study')[0]);
+  expect(router.push).toHaveBeenCalledWith({ pathname: '/r/[resource]/edit', params: { resource: 'daily-logs' } });
 });

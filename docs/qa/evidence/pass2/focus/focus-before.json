@@ -1,0 +1,184 @@
+[
+  {
+    "route": "/companies",
+    "vp": "320x568",
+    "mainWidth": 320,
+    "mainScrollWidth": 477,
+    "roots": [
+      {
+        "tag": "DIV",
+        "cls": "flex items-center gap-2",
+        "text": "FilterSortSort: NameSort: StatusSort: Updated",
+        "w": 448,
+        "right": 448
+      }
+    ],
+    "file": "_companies-320x568-before.png"
+  },
+  {
+    "route": "/companies",
+    "vp": "390x844",
+    "mainWidth": 390,
+    "mainScrollWidth": 477,
+    "roots": [
+      {
+        "tag": "DIV",
+        "cls": "flex items-center gap-2",
+        "text": "FilterSortSort: NameSort: StatusSort: Updated",
+        "w": 448,
+        "right": 448
+      }
+    ],
+    "file": "_companies-390x844-before.png"
+  },
+  {
+    "route": "/interviews",
+    "vp": "390x844",
+    "mainWidth": 390,
+    "mainScrollWidth": 439,
+    "roots": [
+      {
+        "tag": "DIV",
+        "cls": "flex items-center gap-2",
+        "text": "Filter Sort",
+        "w": 410,
+        "right": 410
+      }
+    ],
+    "file": "_interviews-390x844-before.png"
+  },
+  {
+    "route": "/targets",
+    "vp": "390x844",
+    "mainWidth": 390,
+    "mainScrollWidth": 405,
+    "roots": [
+      {
+        "tag": "DIV",
+        "cls": "flex gap-2",
+        "text": "All categoriesJob SearchStudyInterviewProjectsPersonal",
+        "w": 376,
+        "right": 390
+      }
+    ],
+    "file": "_targets-390x844-before.png"
+  },
+  {
+    "route": "/resources",
+    "vp": "320x568",
+    "mainWidth": 320,
+    "mainScrollWidth": 388,
+    "roots": [
+      {
+        "tag": "DIV",
+        "cls": "flex gap-2",
+        "text": "All resourcesBookmarkedUnreadRead",
+        "w": 376,
+        "right": 376
+      }
+    ],
+    "file": "_resources-320x568-before.png"
+  },
+  {
+    "route": "/analytics",
+    "vp": "390x844",
+    "mainWidth": 390,
+    "mainScrollWidth": 522,
+    "roots": [
+      {
+        "tag": "DIV",
+        "cls": "card-surface",
+        "text": "Application Status Overview1ApplicationsApplied1 (100%)",
+        "w": 510,
+        "right": 510
+      },
+      {
+        "tag": "DIV",
+        "cls": "card-surface lg:col-span-2",
+        "text": "Applications TimelineApplied23 Oct01234",
+        "w": 510,
+        "right": 510
+      },
+      {
+        "tag": "DIV",
+        "cls": "card-surface",
+        "text": "Interview FunnelApplied1 (100%)OA Round0 (0%)Technical0 (0%)",
+        "w": 510,
+        "right": 510
+      },
+      {
+        "tag": "DIV",
+        "cls": "card-surface",
+        "text": "Monthly Study Hours0 hrsNo chart data yetRecorded activity w",
+        "w": 510,
+        "right": 510
+      },
+      {
+        "tag": "DIV",
+        "cls": "card-surface",
+        "text": "Productivity InsightsYou applied to 1 companies (+100% vs pr",
+        "w": 510,
+        "right": 510
+      },
+      {
+        "tag": "DIV",
+        "cls": "card-surface lg:col-span-3",
+        "text": "Top CompaniesCompanyApplicationsInterviewsOffersLatest Statu",
+        "w": 510,
+        "right": 510
+      }
+    ],
+    "file": "_analytics-390x844-before.png"
+  },
+  {
+    "route": "/analytics",
+    "vp": "320x568",
+    "mainWidth": 320,
+    "mainScrollWidth": 522,
+    "roots": [
+      {
+        "tag": "DIV",
+        "cls": "card-surface",
+        "text": "Application Status Overview1ApplicationsApplied1 (100%)",
+        "w": 510,
+        "right": 510
+      },
+      {
+        "tag": "DIV",
+        "cls": "card-surface lg:col-span-2",
+        "text": "Applications TimelineApplied23 Oct01234",
+        "w": 510,
+        "right": 510
+      },
+      {
+        "tag": "DIV",
+        "cls": "card-surface",
+        "text": "Interview FunnelApplied1 (100%)OA Round0 (0%)Technical0 (0%)",
+        "w": 510,
+        "right": 510
+      },
+      {
+        "tag": "DIV",
+        "cls": "card-surface",
+        "text": "Monthly Study Hours0 hrsNo chart data yetRecorded activity w",
+        "w": 510,
+        "right": 510
+      },
+      {
+        "tag": "DIV",
+        "cls": "card-surface",
+        "text": "Productivity InsightsYou applied to 1 companies (+100% vs pr",
+        "w": 510,
+        "right": 510
+      },
+      {
+        "tag": "DIV",
+        "cls": "card-surface lg:col-span-3",
+        "text": "Top CompaniesCompanyApplicationsInterviewsOffersLatest Statu",
+        "w": 510,
+        "right": 510
+      }
+    ],
+    "file": "_analytics-320x568-before.png"
+  }
+]

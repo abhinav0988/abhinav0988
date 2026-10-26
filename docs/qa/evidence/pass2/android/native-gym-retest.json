@@ -1,0 +1,45 @@
+{
+ "actions": 4,
+ "results": [
+  {
+   "route": "/self-care/gym-workout",
+   "ok": true,
+   "errors": [],
+   "offscreen": [],
+   "blank": false,
+   "title": [
+    "Navigate up",
+    "Workout",
+    "Choose a workout from your history.",
+    "!, Open debugger to view warnings."
+   ],
+   "backAlive": true,
+   "backTo": [
+    "Customise dashboard",
+    "\uf48b",
+    "Search",
+    "\uf55f"
+   ]
+  },
+  {
+   "route": "/self-care/gym-history",
+   "ok": true,
+   "errors": [],
+   "offscreen": [],
+   "blank": false,
+   "title": [
+    "Navigate up",
+    "Workout History",
+    "From date",
+    "From date: Sep 27, 2026"
+   ],
+   "backAlive": true,
+   "backTo": [
+    "Customise dashboard",
+    "\uf48b",
+    "Search",
+    "\uf55f"
+   ]
+  }
+ ]
+}

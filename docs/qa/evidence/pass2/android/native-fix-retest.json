@@ -1,0 +1,207 @@
+{
+ "actions": 20,
+ "results": [
+  {
+   "route": "/self-care/gym-workout",
+   "ok": false,
+   "errors": [
+    "Something went wrong"
+   ],
+   "offscreen": [],
+   "blank": false,
+   "title": [
+    "Navigate up",
+    "Workout",
+    "\uf114",
+    "Something went wrong"
+   ],
+   "backAlive": true,
+   "backTo": [
+    "Customise dashboard",
+    "\uf48b",
+    "Search",
+    "\uf55f"
+   ]
+  },
+  {
+   "route": "/self-care/gym-edit",
+   "ok": true,
+   "errors": [],
+   "offscreen": [],
+   "blank": false,
+   "title": [
+    "Navigate up",
+    "Log Workout",
+    "Workout name *",
+    "Workout name"
+   ],
+   "backAlive": true,
+   "backTo": [
+    "Customise dashboard",
+    "\uf48b",
+    "Search",
+    "\uf55f"
+   ]
+  },
+  {
+   "route": "/self-care/reading-session",
+   "ok": true,
+   "errors": [],
+   "offscreen": [],
+   "blank": false,
+   "title": [
+    "Navigate up",
+    "Reading Session",
+    "Choose a planned reading session from Today's Plan.",
+    "Open Reading"
+   ],
+   "backAlive": true,
+   "backTo": [
+    "Customise dashboard",
+    "\uf48b",
+    "Search",
+    "\uf55f"
+   ]
+  },
+  {
+   "route": "/self-care/reading-edit",
+   "ok": true,
+   "errors": [],
+   "offscreen": [],
+   "blank": false,
+   "title": [
+    "Navigate up",
+    "Add Book",
+    "Manual entry. ISBN/online lookup is unavailable without a configured provider.",
+    "Book Title *"
+   ],
+   "backAlive": true,
+   "backTo": [
+    "Customise dashboard",
+    "\uf48b",
+    "Search",
+    "\uf55f"
+   ]
+  },
+  {
+   "route": "/self-care/reading-book",
+   "ok": true,
+   "errors": [],
+   "offscreen": [],
+   "blank": false,
+   "title": [
+    "Navigate up",
+    "Book Details",
+    "Choose a book from your library.",
+    "Open Library"
+   ],
+   "backAlive": true,
+   "backTo": [
+    "Customise dashboard",
+    "\uf48b",
+    "Search",
+    "\uf55f"
+   ]
+  },
+  {
+   "route": "/self-care/sleep-detail",
+   "ok": true,
+   "errors": [],
+   "offscreen": [],
+   "blank": false,
+   "title": [
+    "Navigate up",
+    "Sleep Details",
+    "Choose a night from your sleep history.",
+    "!, Open debugger to view warnings."
+   ],
+   "backAlive": true,
+   "backTo": [
+    "Customise dashboard",
+    "\uf48b",
+    "Search",
+    "\uf55f"
+   ]
+  },
+  {
+   "route": "/self-care/health-timeline",
+   "ok": true,
+   "errors": [],
+   "offscreen": [],
+   "blank": false,
+   "title": [
+    "Navigate up",
+    "Health Timeline",
+    "Month containing date",
+    "Month containing date: Oct 1, 2026"
+   ],
+   "backAlive": true,
+   "backTo": [
+    "Customise dashboard",
+    "\uf48b",
+    "Search",
+    "\uf55f"
+   ]
+  },
+  {
+   "route": "/self-care/health-vitals",
+   "ok": true,
+   "errors": [],
+   "offscreen": [],
+   "blank": false,
+   "title": [
+    "Navigate up",
+    "Log Vitals",
+    "Blood Pressure",
+    "Blood Pressure"
+   ],
+   "backAlive": true,
+   "backTo": [
+    "Customise dashboard",
+    "\uf48b",
+    "Search",
+    "\uf55f"
+   ]
+  },
+  {
+   "route": "/self-care/habit-settings",
+   "ok": true,
+   "errors": [],
+   "offscreen": [],
+   "blank": false,
+   "title": [
+    "Navigate up",
+    "Habits Settings",
+    "Saved reminder preferences are separate from Android delivery. Notification permission is blocked.",
+    "Refresh Android Schedule"
+   ],
+   "backAlive": true,
+   "backTo": [
+    "Customise dashboard",
+    "\uf48b",
+    "Search",
+    "\uf55f"
+   ]
+  },
+  {
+   "route": "/self-care/habit-edit",
+   "ok": true,
+   "errors": [],
+   "offscreen": [],
+   "blank": false,
+   "title": [
+    "Navigate up",
+    "Add Habit",
+    "Habit name *",
+    "Habit name"
+   ],
+   "backAlive": true,
+   "backTo": [
+    "Customise dashboard",
+    "\uf48b",
+    "Search",
+    "\uf55f"
+   ]
+  }
+ ]
+}

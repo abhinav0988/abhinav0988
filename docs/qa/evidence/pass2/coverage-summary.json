@@ -1,0 +1,159 @@
+{
+  "auditDate": "2026-10-23 through 2026-10-26",
+  "baseCommit": "1b5250dd4e9d82f06aed05d067662a874fafd7e4",
+  "pass2": {
+    "webMwebLayoutProbe": {
+      "findingsPages": 47,
+      "kindsBefore": {
+        "clipped-by-main": 243,
+        "control-offscreen-x": 347,
+        "control-overlap": 1
+      },
+      "dialogs": 87,
+      "actions": 551,
+      "viewports": 10,
+      "routes": 33
+    },
+    "webMwebRegression": {
+      "findingsPages": 10,
+      "geometryKinds": {},
+      "consoleOnlyRoute": "/study-plan",
+      "dialogs": 87,
+      "actions": 554,
+      "note": "All prior geometry kinds cleared; study-plan HTTP 500 remains"
+    },
+    "android": {
+      "note": "Original 121-route results.json was overwritten by a partial retest. This file reconstructs coverage from retained screenshots and later retest JSON only.",
+      "routeScreenshots": 123,
+      "authResults": [
+        {
+          "route": "auth:back-after-logout",
+          "ok": true
+        },
+        {
+          "route": "auth:login-seeded-account",
+          "ok": true
+        }
+      ],
+      "retestedRoutes": {
+        "/self-care/gym-workout": {
+          "ok": true,
+          "errors": [],
+          "title": [
+            "Navigate up",
+            "Workout",
+            "Choose a workout from your history."
+          ]
+        },
+        "/self-care/gym-edit": {
+          "ok": true,
+          "errors": [],
+          "title": [
+            "Navigate up",
+            "Log Workout",
+            "Workout name *"
+          ]
+        },
+        "/self-care/reading-session": {
+          "ok": true,
+          "errors": [],
+          "title": [
+            "Navigate up",
+            "Reading Session",
+            "Choose a planned reading session from Today's Plan."
+          ]
+        },
+        "/self-care/reading-edit": {
+          "ok": true,
+          "errors": [],
+          "title": [
+            "Navigate up",
+            "Add Book",
+            "Manual entry. ISBN/online lookup is unavailable without a configured provider."
+          ]
+        },
+        "/self-care/reading-book": {
+          "ok": true,
+          "errors": [],
+          "title": [
+            "Navigate up",
+            "Book Details",
+            "Choose a book from your library."
+          ]
+        },
+        "/self-care/sleep-detail": {
+          "ok": true,
+          "errors": [],
+          "title": [
+            "Navigate up",
+            "Sleep Details",
+            "Choose a night from your sleep history."
+          ]
+        },
+        "/self-care/health-timeline": {
+          "ok": true,
+          "errors": [],
+          "title": [
+            "Navigate up",
+            "Health Timeline",
+            "Month containing date"
+          ]
+        },
+        "/self-care/health-vitals": {
+          "ok": true,
+          "errors": [],
+          "title": [
+            "Navigate up",
+            "Log Vitals",
+            "Blood Pressure"
+          ]
+        },
+        "/self-care/habit-settings": {
+          "ok": true,
+          "errors": [],
+          "title": [
+            "Navigate up",
+            "Habits Settings",
+            "Saved reminder preferences are separate from Android delivery. Notification permission is blocked."
+          ]
+        },
+        "/self-care/habit-edit": {
+          "ok": true,
+          "errors": [],
+          "title": [
+            "Navigate up",
+            "Add Habit",
+            "Habit name *"
+          ]
+        },
+        "/self-care/gym-history": {
+          "ok": true,
+          "errors": [],
+          "title": [
+            "Navigate up",
+            "Workout History",
+            "From date"
+          ]
+        }
+      },
+      "originalSweepFromSessionLog": {
+        "routes": 121,
+        "actions": 243,
+        "initiallyFailing": [
+          "/",
+          "/self-care/gym-workout",
+          "/self-care/gym-edit",
+          "/self-care/reading-session",
+          "/self-care/reading-edit",
+          "/self-care/health-vitals",
+          "/self-care/habit-edit"
+        ],
+        "homeBackAliveFalseWasDeviceExitNotCrash": true
+      }
+    },
+    "authNative": {
+      "logoutBack": true,
+      "loginSeeded": true
+    }
+  }
+}

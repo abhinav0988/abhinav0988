@@ -1,0 +1,18 @@
+[
+  {
+    "name": "Web-completed workout appears as completed on native dashboard",
+    "status": "PASS"
+  },
+  {
+    "name": "Native custom exercise and photo upload persist",
+    "status": "PASS"
+  },
+  {
+    "name": "Native custom exercise deletion reconciles",
+    "status": "PASS"
+  },
+  {
+    "name": "Native set deletion preserves completed set and completed workout",
+    "status": "PASS"
+  }
+]

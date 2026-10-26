@@ -1,0 +1,22 @@
+import { chromium, expect } from '@playwright/test';
+import fs from 'node:fs';
+const out='../../docs/self-care/design/evidence/medicine',fixture=JSON.parse(fs.readFileSync('/tmp/medicine-parity-fixture.json','utf8'));
+const browser=await chromium.launch({headless:true}),context=await browser.newContext({viewport:{width:1440,height:900}}),account=JSON.parse(fs.readFileSync('e2e/.auth/account.json','utf8'));
+await context.request.post('http://127.0.0.1:5173/api/auth/login',{data:account});const page=await context.newPage(),results=[];
+const request=async(path)=>{const r=await context.request.get('http://127.0.0.1:5173/api'+path);expect(r.ok()).toBeTruthy();return r.json();};
+const itemUrl=`/self-care/entries/${encodeURIComponent(fixture.id)}`;
+const check=async(name,fn)=>{try{await fn();results.push({name,status:'PASS'});}catch(e){results.push({name,status:'FAIL',error:String(e)});throw e;}};
+const open=async()=>{await page.goto('http://127.0.0.1:5173/self-care/medicine');await page.locator('.medicine-kpis').waitFor();const item=await request(itemUrl);await page.locator('.care-library-preview button').filter({hasText:item.title}).click();return page.getByRole('dialog');};
+try{
+if(process.argv[2]==='delete'){
+ const dialog=await open();await dialog.getByRole('button',{name:'Delete',exact:true}).click();await page.getByRole('dialog',{name:'Are you sure?'}).getByRole('button',{name:'Delete',exact:true}).click();await expect(dialog).not.toBeVisible();
+ await check('Web deletion removes medicine and linked rules while retaining completed history',async()=>{const list=await request('/self-care/entries?module=medicine&kind=item&limit=500');expect(list.items.some(row=>row.id===fixture.id)).toBe(false);const rules=await request('/self-care/reminders?module=medicine');expect(rules.items.some(row=>row.id.includes(`medicine:${fixture.id}:`))).toBe(false);const dose=await request(`/self-care/entries/${encodeURIComponent(fixture.completedDoseId)}`);expect(dose.status).toBe('completed');expect(dose.parentId).toBeNull();});await page.screenshot({path:`${out}/web-deleted.png`});
+}else{
+ await check('Android reminder privacy and pause persist to web',async()=>{const item=await request(itemUrl);expect(item.details.showMedicineName).toBe('No');expect(item.status).toBe('paused');expect(item.usage.remaining).toBe(35);const rules=await request('/self-care/reminders?module=medicine');expect(rules.items.filter(row=>row.id.startsWith(`medicine:${fixture.id}:`)&&row.enabled)).toHaveLength(0);const plan=await request('/self-care/notification-plan');expect(plan.items.some(row=>row.reminderId.includes(`medicine:${fixture.id}:`))).toBe(false);});
+ let dialog=await open();await expect(dialog).toContainText('No');await dialog.getByRole('button',{name:'Resume medicine',exact:true}).click();await expect(dialog.getByRole('button',{name:'Pause medicine',exact:true})).toBeVisible();await page.keyboard.press('Escape');
+ const item=await request(itemUrl);await page.getByRole('button',{name:`Take ${item.title} 08:00`,exact:true}).click();await expect.poll(async()=> (await request(itemUrl)).usage.remaining).toBe(34);
+ dialog=await open();await dialog.getByRole('button',{name:'Edit',exact:true}).click();await dialog.getByLabel('Dose time 1',{exact:true}).fill('09:00');await dialog.getByLabel('Dose time 2',{exact:true}).fill('21:00');await dialog.getByRole('button',{name:'Save Medicine',exact:true}).click();await expect(dialog).not.toBeVisible();
+ await check('Web schedule edit preserves previously completed dose and stock',async()=>{const doses=await request(`/self-care/entries?module=medicine&kind=log&from=${fixture.date}&to=${fixture.date}&limit=500`);const prior=doses.items.find(row=>row.parentId===fixture.id&&row.time==='08:00');expect(prior.status).toBe('completed');expect(doses.items.some(row=>row.parentId===fixture.id&&row.time==='09:00'&&row.status==='planned')).toBe(true);fixture.completedDoseId=prior.id;fs.writeFileSync('/tmp/medicine-parity-fixture.json',JSON.stringify(fixture));expect((await request(itemUrl)).usage.remaining).toBe(34);});
+ await page.reload();await page.locator('.medicine-kpis').waitFor();await page.screenshot({path:`${out}/web-adherence-recorded.png`});dialog=await open();await dialog.getByRole('button',{name:'History',exact:true}).click();await expect(dialog).toContainText('Taken');await page.screenshot({path:`${out}/web-history-preserved.png`});
+}
+}finally{fs.writeFileSync(`${out}/web-${process.argv[2]??'final'}-results.json`,JSON.stringify(results,null,2));await browser.close();}

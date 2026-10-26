@@ -1,0 +1,6 @@
+[
+  {
+    "name": "Actual native skip removes next reminder occurrence and leaves habit completion history unchanged",
+    "status": "PASS"
+  }
+]

@@ -1,0 +1,398 @@
+{
+  "actions": [
+    {
+      "kind": "deeplink",
+      "label": "r/companies"
+    },
+    {
+      "kind": "deeplink",
+      "label": "r/companies/edit"
+    },
+    {
+      "kind": "tap",
+      "label": "companies first field keyboard"
+    },
+    {
+      "kind": "key",
+      "label": "companies dismiss keyboard"
+    },
+    {
+      "kind": "key",
+      "label": "companies cancel form"
+    },
+    {
+      "kind": "deeplink",
+      "label": "r/applications"
+    },
+    {
+      "kind": "deeplink",
+      "label": "r/applications/edit"
+    },
+    {
+      "kind": "tap",
+      "label": "applications first field keyboard"
+    },
+    {
+      "kind": "key",
+      "label": "applications dismiss keyboard"
+    },
+    {
+      "kind": "key",
+      "label": "applications cancel form"
+    },
+    {
+      "kind": "deeplink",
+      "label": "r/interviews"
+    },
+    {
+      "kind": "deeplink",
+      "label": "r/interviews/edit"
+    },
+    {
+      "kind": "tap",
+      "label": "interviews first field keyboard"
+    },
+    {
+      "kind": "key",
+      "label": "interviews dismiss keyboard"
+    },
+    {
+      "kind": "key",
+      "label": "interviews cancel form"
+    },
+    {
+      "kind": "deeplink",
+      "label": "r/study-topics"
+    },
+    {
+      "kind": "deeplink",
+      "label": "r/study-topics/edit"
+    },
+    {
+      "kind": "tap",
+      "label": "study-topics first field keyboard"
+    },
+    {
+      "kind": "key",
+      "label": "study-topics dismiss keyboard"
+    },
+    {
+      "kind": "key",
+      "label": "study-topics cancel form"
+    },
+    {
+      "kind": "deeplink",
+      "label": "r/daily-logs"
+    },
+    {
+      "kind": "deeplink",
+      "label": "r/daily-logs/edit"
+    },
+    {
+      "kind": "tap",
+      "label": "daily-logs first field keyboard"
+    },
+    {
+      "kind": "key",
+      "label": "daily-logs dismiss keyboard"
+    },
+    {
+      "kind": "key",
+      "label": "daily-logs cancel form"
+    },
+    {
+      "kind": "deeplink",
+      "label": "r/targets"
+    },
+    {
+      "kind": "deeplink",
+      "label": "r/targets/edit"
+    },
+    {
+      "kind": "tap",
+      "label": "targets first field keyboard"
+    },
+    {
+      "kind": "key",
+      "label": "targets dismiss keyboard"
+    },
+    {
+      "kind": "key",
+      "label": "targets cancel form"
+    },
+    {
+      "kind": "deeplink",
+      "label": "r/tasks"
+    },
+    {
+      "kind": "deeplink",
+      "label": "r/tasks/edit"
+    },
+    {
+      "kind": "tap",
+      "label": "tasks first field keyboard"
+    },
+    {
+      "kind": "key",
+      "label": "tasks dismiss keyboard"
+    },
+    {
+      "kind": "key",
+      "label": "tasks cancel form"
+    },
+    {
+      "kind": "deeplink",
+      "label": "r/notes"
+    },
+    {
+      "kind": "deeplink",
+      "label": "r/notes/edit"
+    },
+    {
+      "kind": "tap",
+      "label": "notes first field keyboard"
+    },
+    {
+      "kind": "key",
+      "label": "notes dismiss keyboard"
+    },
+    {
+      "kind": "key",
+      "label": "notes cancel form"
+    },
+    {
+      "kind": "deeplink",
+      "label": "r/resources"
+    },
+    {
+      "kind": "deeplink",
+      "label": "r/resources/edit"
+    },
+    {
+      "kind": "tap",
+      "label": "resources first field keyboard"
+    },
+    {
+      "kind": "key",
+      "label": "resources dismiss keyboard"
+    },
+    {
+      "kind": "key",
+      "label": "resources cancel form"
+    },
+    {
+      "kind": "deeplink",
+      "label": "r/code-changes"
+    },
+    {
+      "kind": "deeplink",
+      "label": "r/code-changes/edit"
+    },
+    {
+      "kind": "tap",
+      "label": "code-changes first field keyboard"
+    },
+    {
+      "kind": "key",
+      "label": "code-changes dismiss keyboard"
+    },
+    {
+      "kind": "key",
+      "label": "code-changes cancel form"
+    },
+    {
+      "kind": "deeplink",
+      "label": "r/microservices"
+    },
+    {
+      "kind": "deeplink",
+      "label": "r/microservices/edit"
+    },
+    {
+      "kind": "tap",
+      "label": "microservices first field keyboard"
+    },
+    {
+      "kind": "key",
+      "label": "microservices dismiss keyboard"
+    },
+    {
+      "kind": "key",
+      "label": "microservices cancel form"
+    },
+    {
+      "kind": "deeplink",
+      "label": "r/journal"
+    },
+    {
+      "kind": "deeplink",
+      "label": "r/journal/edit"
+    },
+    {
+      "kind": "tap",
+      "label": "journal first field keyboard"
+    },
+    {
+      "kind": "key",
+      "label": "journal dismiss keyboard"
+    },
+    {
+      "kind": "key",
+      "label": "journal cancel form"
+    },
+    {
+      "kind": "deeplink",
+      "label": "r/weak-points"
+    },
+    {
+      "kind": "deeplink",
+      "label": "r/weak-points/edit"
+    },
+    {
+      "kind": "tap",
+      "label": "weak-points first field keyboard"
+    },
+    {
+      "kind": "key",
+      "label": "weak-points dismiss keyboard"
+    },
+    {
+      "kind": "key",
+      "label": "weak-points cancel form"
+    },
+    {
+      "kind": "deeplink",
+      "label": "r/communication"
+    },
+    {
+      "kind": "deeplink",
+      "label": "r/communication/edit"
+    },
+    {
+      "kind": "tap",
+      "label": "communication first field keyboard"
+    },
+    {
+      "kind": "key",
+      "label": "communication dismiss keyboard"
+    },
+    {
+      "kind": "key",
+      "label": "communication cancel form"
+    }
+  ],
+  "checks": [
+    {
+      "name": "companies form exists",
+      "passed": true
+    },
+    {
+      "name": "companies Back does not crash",
+      "passed": true
+    },
+    {
+      "name": "applications form exists",
+      "passed": true
+    },
+    {
+      "name": "applications Back does not crash",
+      "passed": true
+    },
+    {
+      "name": "interviews form exists",
+      "passed": true
+    },
+    {
+      "name": "interviews Back does not crash",
+      "passed": true
+    },
+    {
+      "name": "study-topics form exists",
+      "passed": true
+    },
+    {
+      "name": "study-topics Back does not crash",
+      "passed": true
+    },
+    {
+      "name": "daily-logs form exists",
+      "passed": true
+    },
+    {
+      "name": "daily-logs Back does not crash",
+      "passed": true
+    },
+    {
+      "name": "targets form exists",
+      "passed": true
+    },
+    {
+      "name": "targets Back does not crash",
+      "passed": true
+    },
+    {
+      "name": "tasks form exists",
+      "passed": true
+    },
+    {
+      "name": "tasks Back does not crash",
+      "passed": true
+    },
+    {
+      "name": "notes form exists",
+      "passed": true
+    },
+    {
+      "name": "notes Back does not crash",
+      "passed": true
+    },
+    {
+      "name": "resources form exists",
+      "passed": true
+    },
+    {
+      "name": "resources Back does not crash",
+      "passed": true
+    },
+    {
+      "name": "code-changes form exists",
+      "passed": true
+    },
+    {
+      "name": "code-changes Back does not crash",
+      "passed": true
+    },
+    {
+      "name": "microservices form exists",
+      "passed": true
+    },
+    {
+      "name": "microservices Back does not crash",
+      "passed": true
+    },
+    {
+      "name": "journal form exists",
+      "passed": true
+    },
+    {
+      "name": "journal Back does not crash",
+      "passed": true
+    },
+    {
+      "name": "weak-points form exists",
+      "passed": true
+    },
+    {
+      "name": "weak-points Back does not crash",
+      "passed": true
+    },
+    {
+      "name": "communication form exists",
+      "passed": true
+    },
+    {
+      "name": "communication Back does not crash",
+      "passed": true
+    }
+  ]
+}

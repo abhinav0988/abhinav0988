@@ -1,0 +1,6442 @@
+{
+  "actions": [
+    {
+      "test": [
+        "setup",
+        "auth.setup.ts",
+        "authenticate"
+      ],
+      "action": "Navigate",
+      "durationMs": 264
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/communication.spec.ts",
+        "SMOKE-005 Communication",
+        "CRUD kinds persist after reload and stats update"
+      ],
+      "action": "Navigate",
+      "durationMs": 246
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/communication.spec.ts",
+        "SMOKE-005 Communication",
+        "CRUD kinds persist after reload and stats update"
+      ],
+      "action": "Navigate",
+      "durationMs": 119
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/communication.spec.ts",
+        "SMOKE-005 Communication",
+        "CRUD kinds persist after reload and stats update"
+      ],
+      "action": "Click",
+      "durationMs": 45
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/communication.spec.ts",
+        "SMOKE-005 Communication",
+        "CRUD kinds persist after reload and stats update"
+      ],
+      "action": "Click",
+      "durationMs": 52
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/communication.spec.ts",
+        "SMOKE-005 Communication",
+        "CRUD kinds persist after reload and stats update"
+      ],
+      "action": "Reload",
+      "durationMs": 75
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/communication.spec.ts",
+        "SMOKE-005 Communication",
+        "CRUD kinds persist after reload and stats update"
+      ],
+      "action": "Reload",
+      "durationMs": 71
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/gym-parity.spec.ts",
+        "Gym editor preserves stale conflict and recovers from failed network saves"
+      ],
+      "action": "Navigate",
+      "durationMs": 256
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/gym-parity.spec.ts",
+        "Gym editor preserves stale conflict and recovers from failed network saves"
+      ],
+      "action": "Click",
+      "durationMs": 88
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/gym-parity.spec.ts",
+        "Gym editor preserves stale conflict and recovers from failed network saves"
+      ],
+      "action": "Fill",
+      "durationMs": 19
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/gym-parity.spec.ts",
+        "Gym editor preserves stale conflict and recovers from failed network saves"
+      ],
+      "action": "Click",
+      "durationMs": 36
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/gym-parity.spec.ts",
+        "Gym editor preserves stale conflict and recovers from failed network saves"
+      ],
+      "action": "Click",
+      "durationMs": 24
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/gym-parity.spec.ts",
+        "Gym editor preserves stale conflict and recovers from failed network saves"
+      ],
+      "action": "Reload",
+      "durationMs": 121
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/gym-parity.spec.ts",
+        "Gym editor preserves stale conflict and recovers from failed network saves"
+      ],
+      "action": "Click",
+      "durationMs": 916
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/gym-parity.spec.ts",
+        "Gym editor preserves stale conflict and recovers from failed network saves"
+      ],
+      "action": "Fill",
+      "durationMs": 14
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/gym-parity.spec.ts",
+        "Gym editor preserves stale conflict and recovers from failed network saves"
+      ],
+      "action": "Click",
+      "durationMs": 38
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/gym-parity.spec.ts",
+        "Gym editor preserves stale conflict and recovers from failed network saves"
+      ],
+      "action": "Click",
+      "durationMs": 23
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/gym-parity.spec.ts",
+        "Gym custom exercises retain uploaded media and do not create workout history"
+      ],
+      "action": "Navigate",
+      "durationMs": 243
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/gym-parity.spec.ts",
+        "Gym custom exercises retain uploaded media and do not create workout history"
+      ],
+      "action": "Click",
+      "durationMs": 936
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/gym-parity.spec.ts",
+        "Gym custom exercises retain uploaded media and do not create workout history"
+      ],
+      "action": "Click",
+      "durationMs": 73
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/gym-parity.spec.ts",
+        "Gym custom exercises retain uploaded media and do not create workout history"
+      ],
+      "action": "Fill",
+      "durationMs": 19
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/gym-parity.spec.ts",
+        "Gym custom exercises retain uploaded media and do not create workout history"
+      ],
+      "action": "Fill",
+      "durationMs": 13
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/gym-parity.spec.ts",
+        "Gym custom exercises retain uploaded media and do not create workout history"
+      ],
+      "action": "Fill",
+      "durationMs": 17
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/gym-parity.spec.ts",
+        "Gym custom exercises retain uploaded media and do not create workout history"
+      ],
+      "action": "Set input files",
+      "durationMs": 16
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/gym-parity.spec.ts",
+        "Gym custom exercises retain uploaded media and do not create workout history"
+      ],
+      "action": "Set input files",
+      "durationMs": 18
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/gym-parity.spec.ts",
+        "Gym custom exercises retain uploaded media and do not create workout history"
+      ],
+      "action": "Set input files",
+      "durationMs": 18
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/gym-parity.spec.ts",
+        "Gym custom exercises retain uploaded media and do not create workout history"
+      ],
+      "action": "Click",
+      "durationMs": 44
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/gym-parity.spec.ts",
+        "Gym custom exercises retain uploaded media and do not create workout history"
+      ],
+      "action": "Click",
+      "durationMs": 57
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/gym-parity.spec.ts",
+        "Gym custom exercises retain uploaded media and do not create workout history"
+      ],
+      "action": "Fill",
+      "durationMs": 15
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/habits-lifecycle.spec.ts",
+        "confirmed toggles survive reload and replace the notification plan without changing history"
+      ],
+      "action": "Navigate",
+      "durationMs": 257
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/habits-lifecycle.spec.ts",
+        "confirmed toggles survive reload and replace the notification plan without changing history"
+      ],
+      "action": "Click",
+      "durationMs": 915
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/habits-lifecycle.spec.ts",
+        "confirmed toggles survive reload and replace the notification plan without changing history"
+      ],
+      "action": "Click",
+      "durationMs": 44
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/habits-lifecycle.spec.ts",
+        "confirmed toggles survive reload and replace the notification plan without changing history"
+      ],
+      "action": "Click",
+      "durationMs": 26
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/habits-lifecycle.spec.ts",
+        "confirmed toggles survive reload and replace the notification plan without changing history"
+      ],
+      "action": "Click",
+      "durationMs": 31
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/habits-lifecycle.spec.ts",
+        "confirmed toggles survive reload and replace the notification plan without changing history"
+      ],
+      "action": "Reload",
+      "durationMs": 115
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/habits-lifecycle.spec.ts",
+        "failed toggle preserves the saved enabled state and exposes the API error"
+      ],
+      "action": "Navigate",
+      "durationMs": 258
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/habits-lifecycle.spec.ts",
+        "failed toggle preserves the saved enabled state and exposes the API error"
+      ],
+      "action": "Click",
+      "durationMs": 29
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/habits-lifecycle.spec.ts",
+        "failed toggle preserves the saved enabled state and exposes the API error"
+      ],
+      "action": "Reload",
+      "durationMs": 139
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/habits-lifecycle.spec.ts",
+        "concurrent edit is rejected and retains the local reminder draft"
+      ],
+      "action": "Navigate",
+      "durationMs": 242
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/habits-lifecycle.spec.ts",
+        "concurrent edit is rejected and retains the local reminder draft"
+      ],
+      "action": "Click",
+      "durationMs": 928
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/habits-lifecycle.spec.ts",
+        "concurrent edit is rejected and retains the local reminder draft"
+      ],
+      "action": "Fill",
+      "durationMs": 18
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/habits-lifecycle.spec.ts",
+        "concurrent edit is rejected and retains the local reminder draft"
+      ],
+      "action": "Click",
+      "durationMs": 33
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/jobs.spec.ts",
+        "SMOKE-002 Company → Application → Interview",
+        "seeded job flow appears on companies, applications, interviews, dashboard, calendar"
+      ],
+      "action": "Navigate",
+      "durationMs": 257
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/jobs.spec.ts",
+        "SMOKE-002 Company → Application → Interview",
+        "seeded job flow appears on companies, applications, interviews, dashboard, calendar"
+      ],
+      "action": "Navigate",
+      "durationMs": 133
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/jobs.spec.ts",
+        "SMOKE-002 Company → Application → Interview",
+        "seeded job flow appears on companies, applications, interviews, dashboard, calendar"
+      ],
+      "action": "Navigate",
+      "durationMs": 62
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/jobs.spec.ts",
+        "SMOKE-002 Company → Application → Interview",
+        "seeded job flow appears on companies, applications, interviews, dashboard, calendar"
+      ],
+      "action": "Navigate",
+      "durationMs": 97
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/jobs.spec.ts",
+        "SMOKE-002 Company → Application → Interview",
+        "seeded job flow appears on companies, applications, interviews, dashboard, calendar"
+      ],
+      "action": "Navigate",
+      "durationMs": 69
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/jobs.spec.ts",
+        "SMOKE-002 Company → Application → Interview",
+        "UI create company+application"
+      ],
+      "action": "Navigate",
+      "durationMs": 246
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/jobs.spec.ts",
+        "SMOKE-002 Company → Application → Interview",
+        "UI create company+application"
+      ],
+      "action": "Navigate",
+      "durationMs": 109
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/jobs.spec.ts",
+        "SMOKE-002 Company → Application → Interview",
+        "UI create company+application"
+      ],
+      "action": "Click",
+      "durationMs": 853
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/jobs.spec.ts",
+        "SMOKE-002 Company → Application → Interview",
+        "UI create company+application"
+      ],
+      "action": "Fill",
+      "durationMs": 141
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/jobs.spec.ts",
+        "SMOKE-002 Company → Application → Interview",
+        "UI create company+application"
+      ],
+      "action": "Fill",
+      "durationMs": 29
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/jobs.spec.ts",
+        "SMOKE-002 Company → Application → Interview",
+        "UI create company+application"
+      ],
+      "action": "Click",
+      "durationMs": 49
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/medicine-parity.spec.ts",
+        "medicine editor rejects stale cross-device changes without losing the server record"
+      ],
+      "action": "Navigate",
+      "durationMs": 223
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/medicine-parity.spec.ts",
+        "medicine editor rejects stale cross-device changes without losing the server record"
+      ],
+      "action": "Click",
+      "durationMs": 911
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/medicine-parity.spec.ts",
+        "medicine editor rejects stale cross-device changes without losing the server record"
+      ],
+      "action": "Click",
+      "durationMs": 82
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/medicine-parity.spec.ts",
+        "medicine editor rejects stale cross-device changes without losing the server record"
+      ],
+      "action": "Fill",
+      "durationMs": 13
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/medicine-parity.spec.ts",
+        "medicine editor rejects stale cross-device changes without losing the server record"
+      ],
+      "action": "Click",
+      "durationMs": 32
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/medicine-parity.spec.ts",
+        "quick dose selection links inventory and Undo restores it"
+      ],
+      "action": "Navigate",
+      "durationMs": 258
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/medicine-parity.spec.ts",
+        "quick dose selection links inventory and Undo restores it"
+      ],
+      "action": "Click",
+      "durationMs": 952
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/medicine-parity.spec.ts",
+        "quick dose selection links inventory and Undo restores it"
+      ],
+      "action": "Select",
+      "durationMs": 11
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/medicine-parity.spec.ts",
+        "quick dose selection links inventory and Undo restores it"
+      ],
+      "action": "Fill",
+      "durationMs": 11
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/medicine-parity.spec.ts",
+        "quick dose selection links inventory and Undo restores it"
+      ],
+      "action": "Click",
+      "durationMs": 41
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/medicine-parity.spec.ts",
+        "quick dose selection links inventory and Undo restores it"
+      ],
+      "action": "Click",
+      "durationMs": 38
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/mockup-forms.spec.ts",
+        "SMOKE mockup fidelity forms",
+        "Add Code Change dialog opens and API-backed expanded create shows in list"
+      ],
+      "action": "Navigate",
+      "durationMs": 215
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/mockup-forms.spec.ts",
+        "SMOKE mockup fidelity forms",
+        "Add Code Change dialog opens and API-backed expanded create shows in list"
+      ],
+      "action": "Navigate",
+      "durationMs": 107
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/mockup-forms.spec.ts",
+        "SMOKE mockup fidelity forms",
+        "Add Code Change dialog opens and API-backed expanded create shows in list"
+      ],
+      "action": "Press",
+      "durationMs": 9
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/mockup-forms.spec.ts",
+        "SMOKE mockup fidelity forms",
+        "Add Code Change dialog opens and API-backed expanded create shows in list"
+      ],
+      "action": "Navigate",
+      "durationMs": 87
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/mockup-forms.spec.ts",
+        "SMOKE mockup fidelity forms",
+        "Add Journal dialog with reflection field"
+      ],
+      "action": "Navigate",
+      "durationMs": 251
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/mockup-forms.spec.ts",
+        "SMOKE mockup fidelity forms",
+        "Add Journal dialog with reflection field"
+      ],
+      "action": "Navigate",
+      "durationMs": 118
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/mockup-forms.spec.ts",
+        "SMOKE mockup fidelity forms",
+        "Add Journal dialog with reflection field"
+      ],
+      "action": "Fill",
+      "durationMs": 8
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/mockup-forms.spec.ts",
+        "SMOKE mockup fidelity forms",
+        "Add Journal dialog with reflection field"
+      ],
+      "action": "Fill",
+      "durationMs": 6
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/mockup-forms.spec.ts",
+        "SMOKE mockup fidelity forms",
+        "Add Journal dialog with reflection field"
+      ],
+      "action": "Fill",
+      "durationMs": 8
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/mockup-forms.spec.ts",
+        "SMOKE mockup fidelity forms",
+        "Add Journal dialog with reflection field"
+      ],
+      "action": "Click",
+      "durationMs": 61
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/mockup-forms.spec.ts",
+        "SMOKE mockup fidelity forms",
+        "Communication dialog tabs expose kind-specific fields"
+      ],
+      "action": "Navigate",
+      "durationMs": 273
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/mockup-forms.spec.ts",
+        "SMOKE mockup fidelity forms",
+        "Communication dialog tabs expose kind-specific fields"
+      ],
+      "action": "Navigate",
+      "durationMs": 108
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/mockup-forms.spec.ts",
+        "SMOKE mockup fidelity forms",
+        "Communication dialog tabs expose kind-specific fields"
+      ],
+      "action": "Click",
+      "durationMs": 47
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/mockup-forms.spec.ts",
+        "SMOKE mockup fidelity forms",
+        "Communication dialog tabs expose kind-specific fields"
+      ],
+      "action": "Click",
+      "durationMs": 64
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/mockup-forms.spec.ts",
+        "SMOKE mockup fidelity forms",
+        "Communication dialog tabs expose kind-specific fields"
+      ],
+      "action": "Press",
+      "durationMs": 3
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/mockup-forms.spec.ts",
+        "SMOKE mockup fidelity forms",
+        "Communication dialog tabs expose kind-specific fields"
+      ],
+      "action": "Navigate",
+      "durationMs": 109
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/mockup-forms.spec.ts",
+        "SMOKE mockup fidelity forms",
+        "Weak Point stepper dialog and expanded API create"
+      ],
+      "action": "Navigate",
+      "durationMs": 256
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/mockup-forms.spec.ts",
+        "SMOKE mockup fidelity forms",
+        "Weak Point stepper dialog and expanded API create"
+      ],
+      "action": "Navigate",
+      "durationMs": 118
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/mockup-forms.spec.ts",
+        "SMOKE mockup fidelity forms",
+        "Weak Point stepper dialog and expanded API create"
+      ],
+      "action": "Click",
+      "durationMs": 22
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/mockup-forms.spec.ts",
+        "SMOKE mockup fidelity forms",
+        "Weak Point stepper dialog and expanded API create"
+      ],
+      "action": "Press",
+      "durationMs": 6
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/mockup-forms.spec.ts",
+        "SMOKE mockup fidelity forms",
+        "Weak Point stepper dialog and expanded API create"
+      ],
+      "action": "Navigate",
+      "durationMs": 61
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/mockup-forms.spec.ts",
+        "SMOKE mockup fidelity forms",
+        "Dev Dashboard shows empty CTAs and populated aggregates"
+      ],
+      "action": "Navigate",
+      "durationMs": 521
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/mockup-forms.spec.ts",
+        "SMOKE mockup fidelity forms",
+        "Dev Dashboard shows empty CTAs and populated aggregates"
+      ],
+      "action": "Navigate",
+      "durationMs": 116
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/mockup-forms.spec.ts",
+        "SMOKE mockup fidelity forms",
+        "Dev Dashboard shows empty CTAs and populated aggregates"
+      ],
+      "action": "Reload",
+      "durationMs": 62
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/qa-modules-ui.spec.ts",
+        "QA-UI My Schedule + Salary Intelligence",
+        "renders without overflow or runtime errors at every viewport (light)"
+      ],
+      "action": "Navigate",
+      "durationMs": 276
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/qa-modules-ui.spec.ts",
+        "QA-UI My Schedule + Salary Intelligence",
+        "renders without overflow or runtime errors at every viewport (light)"
+      ],
+      "action": "Navigate",
+      "durationMs": 139
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/qa-modules-ui.spec.ts",
+        "QA-UI My Schedule + Salary Intelligence",
+        "renders without overflow or runtime errors at every viewport (light)"
+      ],
+      "action": "Navigate",
+      "durationMs": 73
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/qa-modules-ui.spec.ts",
+        "QA-UI My Schedule + Salary Intelligence",
+        "renders without overflow or runtime errors at every viewport (light)"
+      ],
+      "action": "Navigate",
+      "durationMs": 67
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/qa-modules-ui.spec.ts",
+        "QA-UI My Schedule + Salary Intelligence",
+        "renders without overflow or runtime errors at every viewport (light)"
+      ],
+      "action": "Navigate",
+      "durationMs": 70
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/qa-modules-ui.spec.ts",
+        "QA-UI My Schedule + Salary Intelligence",
+        "renders without overflow or runtime errors at every viewport (light)"
+      ],
+      "action": "Navigate",
+      "durationMs": 117
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/qa-modules-ui.spec.ts",
+        "QA-UI My Schedule + Salary Intelligence",
+        "renders without overflow or runtime errors at every viewport (light)"
+      ],
+      "action": "Navigate",
+      "durationMs": 79
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/qa-modules-ui.spec.ts",
+        "QA-UI My Schedule + Salary Intelligence",
+        "renders without overflow or runtime errors at every viewport (light)"
+      ],
+      "action": "Navigate",
+      "durationMs": 78
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/qa-modules-ui.spec.ts",
+        "QA-UI My Schedule + Salary Intelligence",
+        "renders without overflow or runtime errors at every viewport (light)"
+      ],
+      "action": "Navigate",
+      "durationMs": 62
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/qa-modules-ui.spec.ts",
+        "QA-UI My Schedule + Salary Intelligence",
+        "renders without overflow or runtime errors at every viewport (light)"
+      ],
+      "action": "Navigate",
+      "durationMs": 70
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/qa-modules-ui.spec.ts",
+        "QA-UI My Schedule + Salary Intelligence",
+        "renders without overflow or runtime errors at every viewport (light)"
+      ],
+      "action": "Navigate",
+      "durationMs": 70
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/qa-modules-ui.spec.ts",
+        "QA-UI My Schedule + Salary Intelligence",
+        "renders without overflow or runtime errors at every viewport (light)"
+      ],
+      "action": "Navigate",
+      "durationMs": 84
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/qa-modules-ui.spec.ts",
+        "QA-UI My Schedule + Salary Intelligence",
+        "renders without overflow or runtime errors at every viewport (light)"
+      ],
+      "action": "Navigate",
+      "durationMs": 68
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/qa-modules-ui.spec.ts",
+        "QA-UI My Schedule + Salary Intelligence",
+        "renders without overflow or runtime errors at every viewport (dark)"
+      ],
+      "action": "Navigate",
+      "durationMs": 288
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/qa-modules-ui.spec.ts",
+        "QA-UI My Schedule + Salary Intelligence",
+        "renders without overflow or runtime errors at every viewport (dark)"
+      ],
+      "action": "Navigate",
+      "durationMs": 135
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/qa-modules-ui.spec.ts",
+        "QA-UI My Schedule + Salary Intelligence",
+        "renders without overflow or runtime errors at every viewport (dark)"
+      ],
+      "action": "Navigate",
+      "durationMs": 75
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/qa-modules-ui.spec.ts",
+        "QA-UI My Schedule + Salary Intelligence",
+        "renders without overflow or runtime errors at every viewport (dark)"
+      ],
+      "action": "Navigate",
+      "durationMs": 61
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/qa-modules-ui.spec.ts",
+        "QA-UI My Schedule + Salary Intelligence",
+        "renders without overflow or runtime errors at every viewport (dark)"
+      ],
+      "action": "Navigate",
+      "durationMs": 75
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/qa-modules-ui.spec.ts",
+        "QA-UI My Schedule + Salary Intelligence",
+        "renders without overflow or runtime errors at every viewport (dark)"
+      ],
+      "action": "Navigate",
+      "durationMs": 118
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/qa-modules-ui.spec.ts",
+        "QA-UI My Schedule + Salary Intelligence",
+        "renders without overflow or runtime errors at every viewport (dark)"
+      ],
+      "action": "Navigate",
+      "durationMs": 74
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/qa-modules-ui.spec.ts",
+        "QA-UI My Schedule + Salary Intelligence",
+        "renders without overflow or runtime errors at every viewport (dark)"
+      ],
+      "action": "Navigate",
+      "durationMs": 72
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/qa-modules-ui.spec.ts",
+        "QA-UI My Schedule + Salary Intelligence",
+        "renders without overflow or runtime errors at every viewport (dark)"
+      ],
+      "action": "Navigate",
+      "durationMs": 65
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/qa-modules-ui.spec.ts",
+        "QA-UI My Schedule + Salary Intelligence",
+        "renders without overflow or runtime errors at every viewport (dark)"
+      ],
+      "action": "Navigate",
+      "durationMs": 110
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/qa-modules-ui.spec.ts",
+        "QA-UI My Schedule + Salary Intelligence",
+        "renders without overflow or runtime errors at every viewport (dark)"
+      ],
+      "action": "Navigate",
+      "durationMs": 69
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/qa-modules-ui.spec.ts",
+        "QA-UI My Schedule + Salary Intelligence",
+        "renders without overflow or runtime errors at every viewport (dark)"
+      ],
+      "action": "Navigate",
+      "durationMs": 68
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/qa-modules-ui.spec.ts",
+        "QA-UI My Schedule + Salary Intelligence",
+        "renders without overflow or runtime errors at every viewport (dark)"
+      ],
+      "action": "Navigate",
+      "durationMs": 125
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/qa-modules-ui.spec.ts",
+        "QA-UI My Schedule + Salary Intelligence",
+        "calculator shows exact percentages and never NaN/Infinity"
+      ],
+      "action": "Navigate",
+      "durationMs": 391
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/qa-modules-ui.spec.ts",
+        "QA-UI My Schedule + Salary Intelligence",
+        "calculator shows exact percentages and never NaN/Infinity"
+      ],
+      "action": "Navigate",
+      "durationMs": 154
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/qa-modules-ui.spec.ts",
+        "QA-UI My Schedule + Salary Intelligence",
+        "calculator shows exact percentages and never NaN/Infinity"
+      ],
+      "action": "Fill",
+      "durationMs": 9
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/qa-modules-ui.spec.ts",
+        "QA-UI My Schedule + Salary Intelligence",
+        "calculator shows exact percentages and never NaN/Infinity"
+      ],
+      "action": "Fill",
+      "durationMs": 12
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/qa-modules-ui.spec.ts",
+        "QA-UI My Schedule + Salary Intelligence",
+        "calculator shows exact percentages and never NaN/Infinity"
+      ],
+      "action": "Fill",
+      "durationMs": 8
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/qa-modules-ui.spec.ts",
+        "QA-UI My Schedule + Salary Intelligence",
+        "calculator shows exact percentages and never NaN/Infinity"
+      ],
+      "action": "Fill",
+      "durationMs": 13
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/qa-modules-ui.spec.ts",
+        "QA-UI My Schedule + Salary Intelligence",
+        "calculator shows exact percentages and never NaN/Infinity"
+      ],
+      "action": "Fill",
+      "durationMs": 5
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/qa-modules-ui.spec.ts",
+        "QA-UI My Schedule + Salary Intelligence",
+        "calculator shows exact percentages and never NaN/Infinity"
+      ],
+      "action": "Fill",
+      "durationMs": 10
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/qa-modules-ui.spec.ts",
+        "QA-UI My Schedule + Salary Intelligence",
+        "calculator shows exact percentages and never NaN/Infinity"
+      ],
+      "action": "Fill",
+      "durationMs": 12
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/qa-modules-ui.spec.ts",
+        "QA-UI My Schedule + Salary Intelligence",
+        "calculator shows exact percentages and never NaN/Infinity"
+      ],
+      "action": "Fill",
+      "durationMs": 17
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/qa-modules-ui.spec.ts",
+        "QA-UI My Schedule + Salary Intelligence",
+        "calculator shows exact percentages and never NaN/Infinity"
+      ],
+      "action": "Fill",
+      "durationMs": 14
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/qa-modules-ui.spec.ts",
+        "QA-UI My Schedule + Salary Intelligence",
+        "calculator shows exact percentages and never NaN/Infinity"
+      ],
+      "action": "Fill",
+      "durationMs": 8
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/qa-modules-ui.spec.ts",
+        "QA-UI My Schedule + Salary Intelligence",
+        "calculator shows exact percentages and never NaN/Infinity"
+      ],
+      "action": "Fill",
+      "durationMs": 10
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/qa-modules-ui.spec.ts",
+        "QA-UI My Schedule + Salary Intelligence",
+        "calculator shows exact percentages and never NaN/Infinity"
+      ],
+      "action": "Fill",
+      "durationMs": 13
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/qa-modules-ui.spec.ts",
+        "QA-UI My Schedule + Salary Intelligence",
+        "calculator shows exact percentages and never NaN/Infinity"
+      ],
+      "action": "Fill",
+      "durationMs": 14
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/qa-modules-ui.spec.ts",
+        "QA-UI My Schedule + Salary Intelligence",
+        "calculator shows exact percentages and never NaN/Infinity"
+      ],
+      "action": "Fill",
+      "durationMs": 15
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/qa-modules-ui.spec.ts",
+        "QA-UI My Schedule + Salary Intelligence",
+        "calculator shows exact percentages and never NaN/Infinity"
+      ],
+      "action": "Fill",
+      "durationMs": 19
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/qa-modules-ui.spec.ts",
+        "QA-UI My Schedule + Salary Intelligence",
+        "calculator shows exact percentages and never NaN/Infinity"
+      ],
+      "action": "Fill",
+      "durationMs": 7
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/qa-modules-ui.spec.ts",
+        "QA-UI My Schedule + Salary Intelligence",
+        "calculator shows exact percentages and never NaN/Infinity"
+      ],
+      "action": "Fill",
+      "durationMs": 13
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/qa-modules-ui.spec.ts",
+        "QA-UI My Schedule + Salary Intelligence",
+        "calculator shows exact percentages and never NaN/Infinity"
+      ],
+      "action": "Fill",
+      "durationMs": 13
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/qa-modules-ui.spec.ts",
+        "QA-UI My Schedule + Salary Intelligence",
+        "calculator shows exact percentages and never NaN/Infinity"
+      ],
+      "action": "Fill",
+      "durationMs": 9
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/qa-modules-ui.spec.ts",
+        "QA-UI My Schedule + Salary Intelligence",
+        "calculator shows exact percentages and never NaN/Infinity"
+      ],
+      "action": "Fill",
+      "durationMs": 7
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/qa-modules-ui.spec.ts",
+        "QA-UI My Schedule + Salary Intelligence",
+        "calculator shows exact percentages and never NaN/Infinity"
+      ],
+      "action": "Fill",
+      "durationMs": 9
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/qa-modules-ui.spec.ts",
+        "QA-UI My Schedule + Salary Intelligence",
+        "tabs on both pages are reachable and switchable by keyboard"
+      ],
+      "action": "Navigate",
+      "durationMs": 399
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/qa-modules-ui.spec.ts",
+        "QA-UI My Schedule + Salary Intelligence",
+        "tabs on both pages are reachable and switchable by keyboard"
+      ],
+      "action": "Navigate",
+      "durationMs": 172
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/qa-modules-ui.spec.ts",
+        "QA-UI My Schedule + Salary Intelligence",
+        "tabs on both pages are reachable and switchable by keyboard"
+      ],
+      "action": "Press",
+      "durationMs": 8
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/qa-modules-ui.spec.ts",
+        "QA-UI My Schedule + Salary Intelligence",
+        "tabs on both pages are reachable and switchable by keyboard"
+      ],
+      "action": "Press",
+      "durationMs": 8
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/qa-modules-ui.spec.ts",
+        "QA-UI My Schedule + Salary Intelligence",
+        "tabs on both pages are reachable and switchable by keyboard"
+      ],
+      "action": "Navigate",
+      "durationMs": 125
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/qa-modules-ui.spec.ts",
+        "QA-UI My Schedule + Salary Intelligence",
+        "tabs on both pages are reachable and switchable by keyboard"
+      ],
+      "action": "Press",
+      "durationMs": 17
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/qa-modules-ui.spec.ts",
+        "QA-UI My Schedule + Salary Intelligence",
+        "tabs on both pages are reachable and switchable by keyboard"
+      ],
+      "action": "Press",
+      "durationMs": 7
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/qa-modules-ui.spec.ts",
+        "QA-UI My Schedule + Salary Intelligence",
+        "hostile text in offers and tasks renders as text, never as markup"
+      ],
+      "action": "Navigate",
+      "durationMs": 738
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/qa-modules-ui.spec.ts",
+        "QA-UI My Schedule + Salary Intelligence",
+        "hostile text in offers and tasks renders as text, never as markup"
+      ],
+      "action": "Navigate",
+      "durationMs": 175
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/qa-modules-ui.spec.ts",
+        "QA-UI My Schedule + Salary Intelligence",
+        "hostile text in offers and tasks renders as text, never as markup"
+      ],
+      "action": "Navigate",
+      "durationMs": 117
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/qa-modules-ui.spec.ts",
+        "QA-UI My Schedule + Salary Intelligence",
+        "shows an error state instead of fake data when the API fails"
+      ],
+      "action": "Navigate",
+      "durationMs": 438
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/qa-modules-ui.spec.ts",
+        "QA-UI My Schedule + Salary Intelligence",
+        "shows an error state instead of fake data when the API fails"
+      ],
+      "action": "Navigate",
+      "durationMs": 286
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/qa-modules-ui.spec.ts",
+        "QA-UI My Schedule + Salary Intelligence",
+        "shows an error state instead of fake data when the API fails"
+      ],
+      "action": "Navigate",
+      "durationMs": 416
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/qa-modules-ui.spec.ts",
+        "QA-UI My Schedule + Salary Intelligence",
+        "shows an error state instead of fake data when the API fails"
+      ],
+      "action": "Navigate",
+      "durationMs": 215
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/reading-parity.spec.ts",
+        "Reading manual book and session persist once after lost response; notes do not create phantom sessions"
+      ],
+      "action": "Navigate",
+      "durationMs": 406
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/reading-parity.spec.ts",
+        "Reading manual book and session persist once after lost response; notes do not create phantom sessions"
+      ],
+      "action": "Click",
+      "durationMs": 63
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/reading-parity.spec.ts",
+        "Reading manual book and session persist once after lost response; notes do not create phantom sessions"
+      ],
+      "action": "Fill",
+      "durationMs": 11
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/reading-parity.spec.ts",
+        "Reading manual book and session persist once after lost response; notes do not create phantom sessions"
+      ],
+      "action": "Fill",
+      "durationMs": 7
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/reading-parity.spec.ts",
+        "Reading manual book and session persist once after lost response; notes do not create phantom sessions"
+      ],
+      "action": "Fill",
+      "durationMs": 8
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/reading-parity.spec.ts",
+        "Reading manual book and session persist once after lost response; notes do not create phantom sessions"
+      ],
+      "action": "Fill",
+      "durationMs": 7
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/reading-parity.spec.ts",
+        "Reading manual book and session persist once after lost response; notes do not create phantom sessions"
+      ],
+      "action": "Click",
+      "durationMs": 44
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/reading-parity.spec.ts",
+        "Reading manual book and session persist once after lost response; notes do not create phantom sessions"
+      ],
+      "action": "Click",
+      "durationMs": 23
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/reading-parity.spec.ts",
+        "Reading manual book and session persist once after lost response; notes do not create phantom sessions"
+      ],
+      "action": "Click",
+      "durationMs": 52
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/reading-parity.spec.ts",
+        "Reading manual book and session persist once after lost response; notes do not create phantom sessions"
+      ],
+      "action": "Select",
+      "durationMs": 8
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/reading-parity.spec.ts",
+        "Reading manual book and session persist once after lost response; notes do not create phantom sessions"
+      ],
+      "action": "Fill",
+      "durationMs": 6
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/reading-parity.spec.ts",
+        "Reading manual book and session persist once after lost response; notes do not create phantom sessions"
+      ],
+      "action": "Click",
+      "durationMs": 46
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/reading-parity.spec.ts",
+        "Reading manual book and session persist once after lost response; notes do not create phantom sessions"
+      ],
+      "action": "Click",
+      "durationMs": 70
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/reading-parity.spec.ts",
+        "Reading manual book and session persist once after lost response; notes do not create phantom sessions"
+      ],
+      "action": "Select",
+      "durationMs": 5
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/reading-parity.spec.ts",
+        "Reading manual book and session persist once after lost response; notes do not create phantom sessions"
+      ],
+      "action": "Fill",
+      "durationMs": 7
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/reading-parity.spec.ts",
+        "Reading manual book and session persist once after lost response; notes do not create phantom sessions"
+      ],
+      "action": "Click",
+      "durationMs": 40
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/reading-parity.spec.ts",
+        "Reading manual book and session persist once after lost response; notes do not create phantom sessions"
+      ],
+      "action": "Click",
+      "durationMs": 73
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/reading-parity.spec.ts",
+        "Reading manual book and session persist once after lost response; notes do not create phantom sessions"
+      ],
+      "action": "Click",
+      "durationMs": 70
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/reading-parity.spec.ts",
+        "Reading stale edits retain input and unknown metadata lookup is not fabricated"
+      ],
+      "action": "Navigate",
+      "durationMs": 251
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/reading-parity.spec.ts",
+        "Reading stale edits retain input and unknown metadata lookup is not fabricated"
+      ],
+      "action": "Click",
+      "durationMs": 917
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/reading-parity.spec.ts",
+        "Reading stale edits retain input and unknown metadata lookup is not fabricated"
+      ],
+      "action": "Fill",
+      "durationMs": 10
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/reading-parity.spec.ts",
+        "Reading stale edits retain input and unknown metadata lookup is not fabricated"
+      ],
+      "action": "Click",
+      "durationMs": 47
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/reading-parity.spec.ts",
+        "Reading stale edits retain input and unknown metadata lookup is not fabricated"
+      ],
+      "action": "Click",
+      "durationMs": 51
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/reading-parity.spec.ts",
+        "Reading stale edits retain input and unknown metadata lookup is not fabricated"
+      ],
+      "action": "Click",
+      "durationMs": 41
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/reading-parity.spec.ts",
+        "Reading stale edits retain input and unknown metadata lookup is not fabricated"
+      ],
+      "action": "Click",
+      "durationMs": 54
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/reading-parity.spec.ts",
+        "Reading stale edits retain input and unknown metadata lookup is not fabricated"
+      ],
+      "action": "Fill",
+      "durationMs": 7
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/reading-parity.spec.ts",
+        "Reading stale edits retain input and unknown metadata lookup is not fabricated"
+      ],
+      "action": "Click",
+      "durationMs": 27
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/release-final.spec.ts",
+        "Resume PDF upload",
+        "valid, wrong type, empty, oversized, fake, corrupt and scanned PDFs"
+      ],
+      "action": "Navigate",
+      "durationMs": 359
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/release-final.spec.ts",
+        "Resume PDF upload",
+        "valid, wrong type, empty, oversized, fake, corrupt and scanned PDFs"
+      ],
+      "action": "Navigate",
+      "durationMs": 189
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/release-final.spec.ts",
+        "Resume PDF upload",
+        "valid, wrong type, empty, oversized, fake, corrupt and scanned PDFs"
+      ],
+      "action": "Set input files",
+      "durationMs": 11
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/release-final.spec.ts",
+        "Resume PDF upload",
+        "valid, wrong type, empty, oversized, fake, corrupt and scanned PDFs"
+      ],
+      "action": "Set input files",
+      "durationMs": 11
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/release-final.spec.ts",
+        "Resume PDF upload",
+        "valid, wrong type, empty, oversized, fake, corrupt and scanned PDFs"
+      ],
+      "action": "Set input files",
+      "durationMs": 1007
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/release-final.spec.ts",
+        "Resume PDF upload",
+        "valid, wrong type, empty, oversized, fake, corrupt and scanned PDFs"
+      ],
+      "action": "Set input files",
+      "durationMs": 10
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/release-final.spec.ts",
+        "Resume PDF upload",
+        "valid, wrong type, empty, oversized, fake, corrupt and scanned PDFs"
+      ],
+      "action": "Set input files",
+      "durationMs": 11
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/release-final.spec.ts",
+        "Resume PDF upload",
+        "valid, wrong type, empty, oversized, fake, corrupt and scanned PDFs"
+      ],
+      "action": "Set input files",
+      "durationMs": 8
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/release-final.spec.ts",
+        "Resume PDF upload",
+        "valid, wrong type, empty, oversized, fake, corrupt and scanned PDFs"
+      ],
+      "action": "Set input files",
+      "durationMs": 8
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/release-final.spec.ts",
+        "Resume PDF upload",
+        "network interruption shows an error, and retry uploads exactly once"
+      ],
+      "action": "Navigate",
+      "durationMs": 286
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/release-final.spec.ts",
+        "Resume PDF upload",
+        "network interruption shows an error, and retry uploads exactly once"
+      ],
+      "action": "Navigate",
+      "durationMs": 119
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/release-final.spec.ts",
+        "Resume PDF upload",
+        "network interruption shows an error, and retry uploads exactly once"
+      ],
+      "action": "Set input files",
+      "durationMs": 13
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/release-final.spec.ts",
+        "Resume PDF upload",
+        "network interruption shows an error, and retry uploads exactly once"
+      ],
+      "action": "Set input files",
+      "durationMs": 9
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/release-final.spec.ts",
+        "Resume PDF upload",
+        "an expired session cannot upload and is sent to login"
+      ],
+      "action": "Navigate",
+      "durationMs": 248
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/release-final.spec.ts",
+        "Resume PDF upload",
+        "an expired session cannot upload and is sent to login"
+      ],
+      "action": "Navigate",
+      "durationMs": 111
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/release-final.spec.ts",
+        "Resume PDF upload",
+        "an expired session cannot upload and is sent to login"
+      ],
+      "action": "Set input files",
+      "durationMs": 8
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/release-final.spec.ts",
+        "Resume PDF upload",
+        "the server rejects fake and wrong-type files even without the browser checks"
+      ],
+      "action": "Navigate",
+      "durationMs": 273
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/release-final.spec.ts",
+        "My Schedule reminders and timezone",
+        "a reminder chosen in the task sheet is saved, using label-linked form controls"
+      ],
+      "action": "Navigate",
+      "durationMs": 272
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/release-final.spec.ts",
+        "My Schedule reminders and timezone",
+        "a reminder chosen in the task sheet is saved, using label-linked form controls"
+      ],
+      "action": "Navigate",
+      "durationMs": 110
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/release-final.spec.ts",
+        "My Schedule reminders and timezone",
+        "a reminder chosen in the task sheet is saved, using label-linked form controls"
+      ],
+      "action": "Click",
+      "durationMs": 914
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/release-final.spec.ts",
+        "My Schedule reminders and timezone",
+        "a reminder chosen in the task sheet is saved, using label-linked form controls"
+      ],
+      "action": "Fill",
+      "durationMs": 10
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/release-final.spec.ts",
+        "My Schedule reminders and timezone",
+        "a reminder chosen in the task sheet is saved, using label-linked form controls"
+      ],
+      "action": "Fill",
+      "durationMs": 20
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/release-final.spec.ts",
+        "My Schedule reminders and timezone",
+        "a reminder chosen in the task sheet is saved, using label-linked form controls"
+      ],
+      "action": "Fill",
+      "durationMs": 22
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/release-final.spec.ts",
+        "My Schedule reminders and timezone",
+        "a reminder chosen in the task sheet is saved, using label-linked form controls"
+      ],
+      "action": "Fill",
+      "durationMs": 21
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/release-final.spec.ts",
+        "My Schedule reminders and timezone",
+        "a reminder chosen in the task sheet is saved, using label-linked form controls"
+      ],
+      "action": "Select",
+      "durationMs": 6
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/release-final.spec.ts",
+        "My Schedule reminders and timezone",
+        "a reminder chosen in the task sheet is saved, using label-linked form controls"
+      ],
+      "action": "Click",
+      "durationMs": 41
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/release-final.spec.ts",
+        "My Schedule reminders and timezone",
+        "the header date follows the account timezone"
+      ],
+      "action": "Navigate",
+      "durationMs": 253
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/release-final.spec.ts",
+        "My Schedule reminders and timezone",
+        "the header date follows the account timezone"
+      ],
+      "action": "Navigate",
+      "durationMs": 115
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/release-final.spec.ts",
+        "My Schedule reminders and timezone",
+        "the header date follows the account timezone"
+      ],
+      "action": "Navigate",
+      "durationMs": 63
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/release-final.spec.ts",
+        "Salary Intelligence market filters and language coach",
+        "role chips drive the estimate through the URL, and list filters narrow the benchmarks"
+      ],
+      "action": "Navigate",
+      "durationMs": 257
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/release-final.spec.ts",
+        "Salary Intelligence market filters and language coach",
+        "role chips drive the estimate through the URL, and list filters narrow the benchmarks"
+      ],
+      "action": "Navigate",
+      "durationMs": 125
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/release-final.spec.ts",
+        "Salary Intelligence market filters and language coach",
+        "role chips drive the estimate through the URL, and list filters narrow the benchmarks"
+      ],
+      "action": "Click",
+      "durationMs": 28
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/release-final.spec.ts",
+        "Salary Intelligence market filters and language coach",
+        "role chips drive the estimate through the URL, and list filters narrow the benchmarks"
+      ],
+      "action": "Click",
+      "durationMs": 44
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/release-final.spec.ts",
+        "Salary Intelligence market filters and language coach",
+        "role chips drive the estimate through the URL, and list filters narrow the benchmarks"
+      ],
+      "action": "Fill",
+      "durationMs": 19
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/release-final.spec.ts",
+        "Salary Intelligence market filters and language coach",
+        "role chips drive the estimate through the URL, and list filters narrow the benchmarks"
+      ],
+      "action": "Fill",
+      "durationMs": 19
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/release-final.spec.ts",
+        "Salary Intelligence market filters and language coach",
+        "role chips drive the estimate through the URL, and list filters narrow the benchmarks"
+      ],
+      "action": "Click",
+      "durationMs": 65
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/release-final.spec.ts",
+        "Salary Intelligence market filters and language coach",
+        "role chips drive the estimate through the URL, and list filters narrow the benchmarks"
+      ],
+      "action": "Reload",
+      "durationMs": 78
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/release-final.spec.ts",
+        "Salary Intelligence market filters and language coach",
+        "grammar coaching, polished retry and comparison with the previous attempt"
+      ],
+      "action": "Navigate",
+      "durationMs": 257
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/release-final.spec.ts",
+        "Salary Intelligence market filters and language coach",
+        "grammar coaching, polished retry and comparison with the previous attempt"
+      ],
+      "action": "Navigate",
+      "durationMs": 120
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/release-final.spec.ts",
+        "Salary Intelligence market filters and language coach",
+        "grammar coaching, polished retry and comparison with the previous attempt"
+      ],
+      "action": "Fill",
+      "durationMs": 834
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/release-final.spec.ts",
+        "Salary Intelligence market filters and language coach",
+        "grammar coaching, polished retry and comparison with the previous attempt"
+      ],
+      "action": "Click",
+      "durationMs": 42
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/release-final.spec.ts",
+        "Salary Intelligence market filters and language coach",
+        "grammar coaching, polished retry and comparison with the previous attempt"
+      ],
+      "action": "Click",
+      "durationMs": 84
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/release-final.spec.ts",
+        "Salary Intelligence market filters and language coach",
+        "grammar coaching, polished retry and comparison with the previous attempt"
+      ],
+      "action": "Click",
+      "durationMs": 125
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/release-final.spec.ts",
+        "Slow network, offline and duplicate submissions",
+        "double-clicking a slow submit sends one request"
+      ],
+      "action": "Navigate",
+      "durationMs": 245
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/release-final.spec.ts",
+        "Slow network, offline and duplicate submissions",
+        "double-clicking a slow submit sends one request"
+      ],
+      "action": "Navigate",
+      "durationMs": 229
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/release-final.spec.ts",
+        "Slow network, offline and duplicate submissions",
+        "double-clicking a slow submit sends one request"
+      ],
+      "action": "Fill",
+      "durationMs": 827
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/release-final.spec.ts",
+        "Slow network, offline and duplicate submissions",
+        "double-clicking a slow submit sends one request"
+      ],
+      "action": "Navigate",
+      "durationMs": 192
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/release-final.spec.ts",
+        "Slow network, offline and duplicate submissions",
+        "double-clicking a slow submit sends one request"
+      ],
+      "action": "Click",
+      "durationMs": 872
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/release-final.spec.ts",
+        "Slow network, offline and duplicate submissions",
+        "double-clicking a slow submit sends one request"
+      ],
+      "action": "Fill",
+      "durationMs": 6
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/release-final.spec.ts",
+        "Slow network, offline and duplicate submissions",
+        "offline submit shows a clear error and succeeds after reconnecting"
+      ],
+      "action": "Navigate",
+      "durationMs": 299
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/release-final.spec.ts",
+        "Slow network, offline and duplicate submissions",
+        "offline submit shows a clear error and succeeds after reconnecting"
+      ],
+      "action": "Navigate",
+      "durationMs": 140
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/release-final.spec.ts",
+        "Slow network, offline and duplicate submissions",
+        "offline submit shows a clear error and succeeds after reconnecting"
+      ],
+      "action": "Fill",
+      "durationMs": 873
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/release-final.spec.ts",
+        "Slow network, offline and duplicate submissions",
+        "offline submit shows a clear error and succeeds after reconnecting"
+      ],
+      "action": "Click",
+      "durationMs": 39
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/release-final.spec.ts",
+        "Slow network, offline and duplicate submissions",
+        "offline submit shows a clear error and succeeds after reconnecting"
+      ],
+      "action": "Click",
+      "durationMs": 36
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/release-final.spec.ts",
+        "Slow network, offline and duplicate submissions",
+        "a request that times out can be retried from the error state"
+      ],
+      "action": "Navigate",
+      "durationMs": 281
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/release-final.spec.ts",
+        "Slow network, offline and duplicate submissions",
+        "a request that times out can be retried from the error state"
+      ],
+      "action": "Navigate",
+      "durationMs": 284
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/release-final.spec.ts",
+        "Slow network, offline and duplicate submissions",
+        "a request that times out can be retried from the error state"
+      ],
+      "action": "Click",
+      "durationMs": 25
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/reports-parity.spec.ts",
+        "Reports uses dedicated categories, valid range controls and real CSV source rows"
+      ],
+      "action": "Navigate",
+      "durationMs": 342
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/reports-parity.spec.ts",
+        "Reports uses dedicated categories, valid range controls and real CSV source rows"
+      ],
+      "action": "Click",
+      "durationMs": 24
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/reports-parity.spec.ts",
+        "Reports uses dedicated categories, valid range controls and real CSV source rows"
+      ],
+      "action": "Click",
+      "durationMs": 49
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/reports-parity.spec.ts",
+        "Reports uses dedicated categories, valid range controls and real CSV source rows"
+      ],
+      "action": "Click",
+      "durationMs": 162
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/reports-parity.spec.ts",
+        "Reports uses dedicated categories, valid range controls and real CSV source rows"
+      ],
+      "action": "Click",
+      "durationMs": 165
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/reports-parity.spec.ts",
+        "Reports uses dedicated categories, valid range controls and real CSV source rows"
+      ],
+      "action": "Click",
+      "durationMs": 43
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/reports-parity.spec.ts",
+        "Reports uses dedicated categories, valid range controls and real CSV source rows"
+      ],
+      "action": "Click",
+      "durationMs": 78
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/reports-parity.spec.ts",
+        "Reports uses dedicated categories, valid range controls and real CSV source rows"
+      ],
+      "action": "Click",
+      "durationMs": 96
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/reports-parity.spec.ts",
+        "Reports uses dedicated categories, valid range controls and real CSV source rows"
+      ],
+      "action": "Click",
+      "durationMs": 78
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/reports-parity.spec.ts",
+        "Reports uses dedicated categories, valid range controls and real CSV source rows"
+      ],
+      "action": "Select",
+      "durationMs": 32
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/reports-parity.spec.ts",
+        "Reports uses dedicated categories, valid range controls and real CSV source rows"
+      ],
+      "action": "Click",
+      "durationMs": 69
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/reports-parity.spec.ts",
+        "Reports uses dedicated categories, valid range controls and real CSV source rows"
+      ],
+      "action": "Select",
+      "durationMs": 18
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/reports-parity.spec.ts",
+        "Reports uses dedicated categories, valid range controls and real CSV source rows"
+      ],
+      "action": "Click",
+      "durationMs": 32
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/reports-parity.spec.ts",
+        "Reports uses dedicated categories, valid range controls and real CSV source rows"
+      ],
+      "action": "Click",
+      "durationMs": 55
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/reports-parity.spec.ts",
+        "Reports uses dedicated categories, valid range controls and real CSV source rows"
+      ],
+      "action": "Fill",
+      "durationMs": 7
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/reports-parity.spec.ts",
+        "Reports uses dedicated categories, valid range controls and real CSV source rows"
+      ],
+      "action": "Click",
+      "durationMs": 21
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/reports-parity.spec.ts",
+        "Reports exposes API failure and disables stale exports, then retries"
+      ],
+      "action": "Navigate",
+      "durationMs": 291
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/reports-parity.spec.ts",
+        "Reports exposes API failure and disables stale exports, then retries"
+      ],
+      "action": "Select",
+      "durationMs": 10
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/reports-parity.spec.ts",
+        "Reports exposes API failure and disables stale exports, then retries"
+      ],
+      "action": "Click",
+      "durationMs": 71
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/salary.spec.ts",
+        "SMOKE-011 Salary Intelligence",
+        "sidebar route, profile, insufficient data, scenarios, practice feedback and mobile layout"
+      ],
+      "action": "Navigate",
+      "durationMs": 319
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/salary.spec.ts",
+        "SMOKE-011 Salary Intelligence",
+        "sidebar route, profile, insufficient data, scenarios, practice feedback and mobile layout"
+      ],
+      "action": "Navigate",
+      "durationMs": 119
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/salary.spec.ts",
+        "SMOKE-011 Salary Intelligence",
+        "every tab fits without horizontal overflow from desktop to small phones"
+      ],
+      "action": "Navigate",
+      "durationMs": 566
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/salary.spec.ts",
+        "SMOKE-011 Salary Intelligence",
+        "every tab fits without horizontal overflow from desktop to small phones"
+      ],
+      "action": "Navigate",
+      "durationMs": 246
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/salary.spec.ts",
+        "SMOKE-011 Salary Intelligence",
+        "every tab fits without horizontal overflow from desktop to small phones"
+      ],
+      "action": "Navigate",
+      "durationMs": 135
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/salary.spec.ts",
+        "SMOKE-011 Salary Intelligence",
+        "every tab fits without horizontal overflow from desktop to small phones"
+      ],
+      "action": "Navigate",
+      "durationMs": 94
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/salary.spec.ts",
+        "SMOKE-011 Salary Intelligence",
+        "every tab fits without horizontal overflow from desktop to small phones"
+      ],
+      "action": "Navigate",
+      "durationMs": 104
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/salary.spec.ts",
+        "SMOKE-011 Salary Intelligence",
+        "every tab fits without horizontal overflow from desktop to small phones"
+      ],
+      "action": "Navigate",
+      "durationMs": 136
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/salary.spec.ts",
+        "SMOKE-011 Salary Intelligence",
+        "every tab fits without horizontal overflow from desktop to small phones"
+      ],
+      "action": "Navigate",
+      "durationMs": 99
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/salary.spec.ts",
+        "SMOKE-011 Salary Intelligence",
+        "every tab fits without horizontal overflow from desktop to small phones"
+      ],
+      "action": "Navigate",
+      "durationMs": 106
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/salary.spec.ts",
+        "SMOKE-011 Salary Intelligence",
+        "every tab fits without horizontal overflow from desktop to small phones"
+      ],
+      "action": "Navigate",
+      "durationMs": 68
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/salary.spec.ts",
+        "SMOKE-011 Salary Intelligence",
+        "every tab fits without horizontal overflow from desktop to small phones"
+      ],
+      "action": "Navigate",
+      "durationMs": 85
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/salary.spec.ts",
+        "SMOKE-011 Salary Intelligence",
+        "every tab fits without horizontal overflow from desktop to small phones"
+      ],
+      "action": "Navigate",
+      "durationMs": 64
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/salary.spec.ts",
+        "SMOKE-011 Salary Intelligence",
+        "every tab fits without horizontal overflow from desktop to small phones"
+      ],
+      "action": "Navigate",
+      "durationMs": 68
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/salary.spec.ts",
+        "SMOKE-011 Salary Intelligence",
+        "every tab fits without horizontal overflow from desktop to small phones"
+      ],
+      "action": "Navigate",
+      "durationMs": 86
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/salary.spec.ts",
+        "SMOKE-011 Salary Intelligence",
+        "every tab fits without horizontal overflow from desktop to small phones"
+      ],
+      "action": "Navigate",
+      "durationMs": 132
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/salary.spec.ts",
+        "SMOKE-011 Salary Intelligence",
+        "every tab fits without horizontal overflow from desktop to small phones"
+      ],
+      "action": "Navigate",
+      "durationMs": 81
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/salary.spec.ts",
+        "SMOKE-011 Salary Intelligence",
+        "every tab fits without horizontal overflow from desktop to small phones"
+      ],
+      "action": "Navigate",
+      "durationMs": 125
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/salary.spec.ts",
+        "SMOKE-011 Salary Intelligence",
+        "every tab fits without horizontal overflow from desktop to small phones"
+      ],
+      "action": "Navigate",
+      "durationMs": 92
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/salary.spec.ts",
+        "SMOKE-011 Salary Intelligence",
+        "every tab fits without horizontal overflow from desktop to small phones"
+      ],
+      "action": "Navigate",
+      "durationMs": 186
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/salary.spec.ts",
+        "SMOKE-011 Salary Intelligence",
+        "every tab fits without horizontal overflow from desktop to small phones"
+      ],
+      "action": "Navigate",
+      "durationMs": 77
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/salary.spec.ts",
+        "SMOKE-011 Salary Intelligence",
+        "every tab fits without horizontal overflow from desktop to small phones"
+      ],
+      "action": "Navigate",
+      "durationMs": 72
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/salary.spec.ts",
+        "SMOKE-011 Salary Intelligence",
+        "every tab fits without horizontal overflow from desktop to small phones"
+      ],
+      "action": "Navigate",
+      "durationMs": 86
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/salary.spec.ts",
+        "SMOKE-011 Salary Intelligence",
+        "every tab fits without horizontal overflow from desktop to small phones"
+      ],
+      "action": "Navigate",
+      "durationMs": 74
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/salary.spec.ts",
+        "SMOKE-011 Salary Intelligence",
+        "every tab fits without horizontal overflow from desktop to small phones"
+      ],
+      "action": "Navigate",
+      "durationMs": 62
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/salary.spec.ts",
+        "SMOKE-011 Salary Intelligence",
+        "every tab fits without horizontal overflow from desktop to small phones"
+      ],
+      "action": "Navigate",
+      "durationMs": 81
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/salary.spec.ts",
+        "SMOKE-011 Salary Intelligence",
+        "every tab fits without horizontal overflow from desktop to small phones"
+      ],
+      "action": "Navigate",
+      "durationMs": 79
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/salary.spec.ts",
+        "SMOKE-011 Salary Intelligence",
+        "every tab fits without horizontal overflow from desktop to small phones"
+      ],
+      "action": "Navigate",
+      "durationMs": 82
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/salary.spec.ts",
+        "SMOKE-011 Salary Intelligence",
+        "every tab fits without horizontal overflow from desktop to small phones"
+      ],
+      "action": "Navigate",
+      "durationMs": 60
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/salary.spec.ts",
+        "SMOKE-011 Salary Intelligence",
+        "every tab fits without horizontal overflow from desktop to small phones"
+      ],
+      "action": "Navigate",
+      "durationMs": 97
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/salary.spec.ts",
+        "SMOKE-011 Salary Intelligence",
+        "every tab fits without horizontal overflow from desktop to small phones"
+      ],
+      "action": "Navigate",
+      "durationMs": 75
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/salary.spec.ts",
+        "SMOKE-011 Salary Intelligence",
+        "every tab fits without horizontal overflow from desktop to small phones"
+      ],
+      "action": "Navigate",
+      "durationMs": 80
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/salary.spec.ts",
+        "SMOKE-011 Salary Intelligence",
+        "every tab fits without horizontal overflow from desktop to small phones"
+      ],
+      "action": "Navigate",
+      "durationMs": 73
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/schedule.spec.ts",
+        "SMOKE-010 My Schedule",
+        "sidebar route, timeline actions, missed recovery and routines"
+      ],
+      "action": "Navigate",
+      "durationMs": 467
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/schedule.spec.ts",
+        "SMOKE-010 My Schedule",
+        "sidebar route, timeline actions, missed recovery and routines"
+      ],
+      "action": "Navigate",
+      "durationMs": 129
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-dashboard.spec.ts",
+        "dedicated appointment types prefill a persisted appointment and calendar date filters history"
+      ],
+      "action": "Navigate",
+      "durationMs": 310
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-dashboard.spec.ts",
+        "dedicated appointment types prefill a persisted appointment and calendar date filters history"
+      ],
+      "action": "Click",
+      "durationMs": 964
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-dashboard.spec.ts",
+        "dedicated appointment types prefill a persisted appointment and calendar date filters history"
+      ],
+      "action": "Fill",
+      "durationMs": 13
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-dashboard.spec.ts",
+        "dedicated appointment types prefill a persisted appointment and calendar date filters history"
+      ],
+      "action": "Click",
+      "durationMs": 38
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-dashboard.spec.ts",
+        "dedicated appointment types prefill a persisted appointment and calendar date filters history"
+      ],
+      "action": "Click",
+      "durationMs": 46
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-dashboard.spec.ts",
+        "category reports switch to recorded data and insights failures offer retry"
+      ],
+      "action": "Navigate",
+      "durationMs": 298
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-dashboard.spec.ts",
+        "category reports switch to recorded data and insights failures offer retry"
+      ],
+      "action": "Click",
+      "durationMs": 911
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-dashboard.spec.ts",
+        "category reports switch to recorded data and insights failures offer retry"
+      ],
+      "action": "Navigate",
+      "durationMs": 283
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-dashboard.spec.ts",
+        "category reports switch to recorded data and insights failures offer retry"
+      ],
+      "action": "Click",
+      "durationMs": 30
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-parity.spec.ts",
+        "create synthetic parity records through each rendered module editor"
+      ],
+      "action": "Navigate",
+      "durationMs": 487
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-parity.spec.ts",
+        "create synthetic parity records through each rendered module editor"
+      ],
+      "action": "Click",
+      "durationMs": 1135
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-parity.spec.ts",
+        "create synthetic parity records through each rendered module editor"
+      ],
+      "action": "Fill",
+      "durationMs": 19
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-parity.spec.ts",
+        "create synthetic parity records through each rendered module editor"
+      ],
+      "action": "Fill",
+      "durationMs": 24
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-parity.spec.ts",
+        "create synthetic parity records through each rendered module editor"
+      ],
+      "action": "Click",
+      "durationMs": 34
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-parity.spec.ts",
+        "create synthetic parity records through each rendered module editor"
+      ],
+      "action": "Reload",
+      "durationMs": 214
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-parity.spec.ts",
+        "create synthetic parity records through each rendered module editor"
+      ],
+      "action": "Navigate",
+      "durationMs": 89
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-parity.spec.ts",
+        "create synthetic parity records through each rendered module editor"
+      ],
+      "action": "Click",
+      "durationMs": 1017
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-parity.spec.ts",
+        "create synthetic parity records through each rendered module editor"
+      ],
+      "action": "Fill",
+      "durationMs": 17
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-parity.spec.ts",
+        "create synthetic parity records through each rendered module editor"
+      ],
+      "action": "Fill",
+      "durationMs": 11
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-parity.spec.ts",
+        "create synthetic parity records through each rendered module editor"
+      ],
+      "action": "Click",
+      "durationMs": 17
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-parity.spec.ts",
+        "create synthetic parity records through each rendered module editor"
+      ],
+      "action": "Reload",
+      "durationMs": 176
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-parity.spec.ts",
+        "create synthetic parity records through each rendered module editor"
+      ],
+      "action": "Navigate",
+      "durationMs": 77
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-parity.spec.ts",
+        "create synthetic parity records through each rendered module editor"
+      ],
+      "action": "Click",
+      "durationMs": 1160
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-parity.spec.ts",
+        "create synthetic parity records through each rendered module editor"
+      ],
+      "action": "Fill",
+      "durationMs": 24
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-parity.spec.ts",
+        "create synthetic parity records through each rendered module editor"
+      ],
+      "action": "Fill",
+      "durationMs": 23
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-parity.spec.ts",
+        "create synthetic parity records through each rendered module editor"
+      ],
+      "action": "Click",
+      "durationMs": 42
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-parity.spec.ts",
+        "create synthetic parity records through each rendered module editor"
+      ],
+      "action": "Reload",
+      "durationMs": 122
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-parity.spec.ts",
+        "create synthetic parity records through each rendered module editor"
+      ],
+      "action": "Navigate",
+      "durationMs": 132
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-parity.spec.ts",
+        "create synthetic parity records through each rendered module editor"
+      ],
+      "action": "Click",
+      "durationMs": 1037
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-parity.spec.ts",
+        "create synthetic parity records through each rendered module editor"
+      ],
+      "action": "Fill",
+      "durationMs": 41
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-parity.spec.ts",
+        "create synthetic parity records through each rendered module editor"
+      ],
+      "action": "Fill",
+      "durationMs": 37
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-parity.spec.ts",
+        "create synthetic parity records through each rendered module editor"
+      ],
+      "action": "Click",
+      "durationMs": 87
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-parity.spec.ts",
+        "create synthetic parity records through each rendered module editor"
+      ],
+      "action": "Reload",
+      "durationMs": 160
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-reference-flows.spec.ts",
+        "ordered skincare routine persists its products, quantities and calculated completion"
+      ],
+      "action": "Navigate",
+      "durationMs": 381
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-reference-flows.spec.ts",
+        "ordered skincare routine persists its products, quantities and calculated completion"
+      ],
+      "action": "Click",
+      "durationMs": 1038
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-reference-flows.spec.ts",
+        "ordered skincare routine persists its products, quantities and calculated completion"
+      ],
+      "action": "Fill",
+      "durationMs": 19
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-reference-flows.spec.ts",
+        "ordered skincare routine persists its products, quantities and calculated completion"
+      ],
+      "action": "Fill",
+      "durationMs": 24
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-reference-flows.spec.ts",
+        "ordered skincare routine persists its products, quantities and calculated completion"
+      ],
+      "action": "Fill",
+      "durationMs": 23
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-reference-flows.spec.ts",
+        "ordered skincare routine persists its products, quantities and calculated completion"
+      ],
+      "action": "Click",
+      "durationMs": 58
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-reference-flows.spec.ts",
+        "ordered skincare routine persists its products, quantities and calculated completion"
+      ],
+      "action": "Click",
+      "durationMs": 57
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-reference-flows.spec.ts",
+        "ordered skincare routine persists its products, quantities and calculated completion"
+      ],
+      "action": "Click",
+      "durationMs": 200
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-reference-flows.spec.ts",
+        "ordered skincare routine persists its products, quantities and calculated completion"
+      ],
+      "action": "Fill",
+      "durationMs": 18
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-reference-flows.spec.ts",
+        "ordered skincare routine persists its products, quantities and calculated completion"
+      ],
+      "action": "Select",
+      "durationMs": 21
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-reference-flows.spec.ts",
+        "ordered skincare routine persists its products, quantities and calculated completion"
+      ],
+      "action": "Click",
+      "durationMs": 46
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-reference-flows.spec.ts",
+        "ordered skincare routine persists its products, quantities and calculated completion"
+      ],
+      "action": "Select",
+      "durationMs": 12
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-reference-flows.spec.ts",
+        "ordered skincare routine persists its products, quantities and calculated completion"
+      ],
+      "action": "Fill",
+      "durationMs": 22
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-reference-flows.spec.ts",
+        "ordered skincare routine persists its products, quantities and calculated completion"
+      ],
+      "action": "Check",
+      "durationMs": 52
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-reference-flows.spec.ts",
+        "ordered skincare routine persists its products, quantities and calculated completion"
+      ],
+      "action": "Click",
+      "durationMs": 36
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-reference-flows.spec.ts",
+        "ordered skincare routine persists its products, quantities and calculated completion"
+      ],
+      "action": "Reload",
+      "durationMs": 183
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-reference-flows.spec.ts",
+        "ordered skincare routine persists its products, quantities and calculated completion"
+      ],
+      "action": "Click",
+      "durationMs": 1128
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-reference-flows.spec.ts",
+        "vaccination library retains dose dates and follow-up appointments retain schedule history"
+      ],
+      "action": "Navigate",
+      "durationMs": 476
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-reference-flows.spec.ts",
+        "vaccination library retains dose dates and follow-up appointments retain schedule history"
+      ],
+      "action": "Click",
+      "durationMs": 1524
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-reference-flows.spec.ts",
+        "vaccination library retains dose dates and follow-up appointments retain schedule history"
+      ],
+      "action": "Fill",
+      "durationMs": 30
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-reference-flows.spec.ts",
+        "vaccination library retains dose dates and follow-up appointments retain schedule history"
+      ],
+      "action": "Select",
+      "durationMs": 30
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-reference-flows.spec.ts",
+        "vaccination library retains dose dates and follow-up appointments retain schedule history"
+      ],
+      "action": "Fill",
+      "durationMs": 28
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-reference-flows.spec.ts",
+        "vaccination library retains dose dates and follow-up appointments retain schedule history"
+      ],
+      "action": "Fill",
+      "durationMs": 68
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-reference-flows.spec.ts",
+        "vaccination library retains dose dates and follow-up appointments retain schedule history"
+      ],
+      "action": "Fill",
+      "durationMs": 38
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-reference-flows.spec.ts",
+        "vaccination library retains dose dates and follow-up appointments retain schedule history"
+      ],
+      "action": "Fill",
+      "durationMs": 31
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-reference-flows.spec.ts",
+        "vaccination library retains dose dates and follow-up appointments retain schedule history"
+      ],
+      "action": "Click",
+      "durationMs": 93
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-reference-flows.spec.ts",
+        "vaccination library retains dose dates and follow-up appointments retain schedule history"
+      ],
+      "action": "Reload",
+      "durationMs": 294
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-reference-flows.spec.ts",
+        "vaccination library retains dose dates and follow-up appointments retain schedule history"
+      ],
+      "action": "Navigate",
+      "durationMs": 241
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-reference-flows.spec.ts",
+        "vaccination library retains dose dates and follow-up appointments retain schedule history"
+      ],
+      "action": "Click",
+      "durationMs": 1171
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-reference-flows.spec.ts",
+        "vaccination library retains dose dates and follow-up appointments retain schedule history"
+      ],
+      "action": "Fill",
+      "durationMs": 33
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-reference-flows.spec.ts",
+        "vaccination library retains dose dates and follow-up appointments retain schedule history"
+      ],
+      "action": "Click",
+      "durationMs": 42
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-reference-flows.spec.ts",
+        "vaccination library retains dose dates and follow-up appointments retain schedule history"
+      ],
+      "action": "Click",
+      "durationMs": 366
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-reference-flows.spec.ts",
+        "vaccination library retains dose dates and follow-up appointments retain schedule history"
+      ],
+      "action": "Click",
+      "durationMs": 218
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-reference-flows.spec.ts",
+        "vaccination library retains dose dates and follow-up appointments retain schedule history"
+      ],
+      "action": "Fill",
+      "durationMs": 50
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-reference-flows.spec.ts",
+        "vaccination library retains dose dates and follow-up appointments retain schedule history"
+      ],
+      "action": "Click",
+      "durationMs": 102
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-reference-flows.spec.ts",
+        "vaccination library retains dose dates and follow-up appointments retain schedule history"
+      ],
+      "action": "Click",
+      "durationMs": 176
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-reference-flows.spec.ts",
+        "vaccination library retains dose dates and follow-up appointments retain schedule history"
+      ],
+      "action": "Click",
+      "durationMs": 238
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-reference-flows.spec.ts",
+        "vaccination library retains dose dates and follow-up appointments retain schedule history"
+      ],
+      "action": "Click",
+      "durationMs": 146
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-reference-flows.spec.ts",
+        "medicine refill updates remaining stock and retains its reason in history"
+      ],
+      "action": "Navigate",
+      "durationMs": 436
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-reference-flows.spec.ts",
+        "medicine refill updates remaining stock and retains its reason in history"
+      ],
+      "action": "Click",
+      "durationMs": 1019
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-reference-flows.spec.ts",
+        "medicine refill updates remaining stock and retains its reason in history"
+      ],
+      "action": "Fill",
+      "durationMs": 22
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-reference-flows.spec.ts",
+        "medicine refill updates remaining stock and retains its reason in history"
+      ],
+      "action": "Fill",
+      "durationMs": 17
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-reference-flows.spec.ts",
+        "medicine refill updates remaining stock and retains its reason in history"
+      ],
+      "action": "Click",
+      "durationMs": 41
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-reference-flows.spec.ts",
+        "medicine refill updates remaining stock and retains its reason in history"
+      ],
+      "action": "Click",
+      "durationMs": 157
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-reference-flows.spec.ts",
+        "medicine refill updates remaining stock and retains its reason in history"
+      ],
+      "action": "Click",
+      "durationMs": 36
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-reference-flows.spec.ts",
+        "medicine refill updates remaining stock and retains its reason in history"
+      ],
+      "action": "Fill",
+      "durationMs": 10
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-reference-flows.spec.ts",
+        "medicine refill updates remaining stock and retains its reason in history"
+      ],
+      "action": "Fill",
+      "durationMs": 11
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-reference-flows.spec.ts",
+        "medicine refill updates remaining stock and retains its reason in history"
+      ],
+      "action": "Click",
+      "durationMs": 43
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-reference-flows.spec.ts",
+        "medicine refill updates remaining stock and retains its reason in history"
+      ],
+      "action": "Click",
+      "durationMs": 40
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-reference-flows.spec.ts",
+        "medicine refill updates remaining stock and retains its reason in history"
+      ],
+      "action": "Reload",
+      "durationMs": 186
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-workflows.spec.ts",
+        "manual meal portions persist, calculate totals and can be removed"
+      ],
+      "action": "Navigate",
+      "durationMs": 685
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-workflows.spec.ts",
+        "manual meal portions persist, calculate totals and can be removed"
+      ],
+      "action": "Click",
+      "durationMs": 1424
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-workflows.spec.ts",
+        "manual meal portions persist, calculate totals and can be removed"
+      ],
+      "action": "Fill",
+      "durationMs": 507
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-workflows.spec.ts",
+        "manual meal portions persist, calculate totals and can be removed"
+      ],
+      "action": "Click",
+      "durationMs": 140
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-workflows.spec.ts",
+        "manual meal portions persist, calculate totals and can be removed"
+      ],
+      "action": "Fill",
+      "durationMs": 34
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-workflows.spec.ts",
+        "manual meal portions persist, calculate totals and can be removed"
+      ],
+      "action": "Fill",
+      "durationMs": 32
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-workflows.spec.ts",
+        "manual meal portions persist, calculate totals and can be removed"
+      ],
+      "action": "Fill",
+      "durationMs": 20
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-workflows.spec.ts",
+        "manual meal portions persist, calculate totals and can be removed"
+      ],
+      "action": "Fill",
+      "durationMs": 19
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-workflows.spec.ts",
+        "manual meal portions persist, calculate totals and can be removed"
+      ],
+      "action": "Click",
+      "durationMs": 90
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-workflows.spec.ts",
+        "manual meal portions persist, calculate totals and can be removed"
+      ],
+      "action": "Reload",
+      "durationMs": 213
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-workflows.spec.ts",
+        "manual meal portions persist, calculate totals and can be removed"
+      ],
+      "action": "Click",
+      "durationMs": 1094
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-workflows.spec.ts",
+        "manual meal portions persist, calculate totals and can be removed"
+      ],
+      "action": "Click",
+      "durationMs": 69
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-workflows.spec.ts",
+        "manual meal portions persist, calculate totals and can be removed"
+      ],
+      "action": "Click",
+      "durationMs": 42
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-workflows.spec.ts",
+        "manual meal portions persist, calculate totals and can be removed"
+      ],
+      "action": "Reload",
+      "durationMs": 161
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-workflows.spec.ts",
+        "workout lifecycle survives a page reload and schedule opens its source"
+      ],
+      "action": "Navigate",
+      "durationMs": 417
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-workflows.spec.ts",
+        "workout lifecycle survives a page reload and schedule opens its source"
+      ],
+      "action": "Click",
+      "durationMs": 953
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-workflows.spec.ts",
+        "workout lifecycle survives a page reload and schedule opens its source"
+      ],
+      "action": "Reload",
+      "durationMs": 177
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-workflows.spec.ts",
+        "workout lifecycle survives a page reload and schedule opens its source"
+      ],
+      "action": "Click",
+      "durationMs": 28
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-workflows.spec.ts",
+        "workout lifecycle survives a page reload and schedule opens its source"
+      ],
+      "action": "Click",
+      "durationMs": 46
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-workflows.spec.ts",
+        "workout lifecycle survives a page reload and schedule opens its source"
+      ],
+      "action": "Navigate",
+      "durationMs": 175
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-workflows.spec.ts",
+        "workout lifecycle survives a page reload and schedule opens its source"
+      ],
+      "action": "Click",
+      "durationMs": 72
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-workflows.spec.ts",
+        "workout set completion and rest deadline survive reload"
+      ],
+      "action": "Navigate",
+      "durationMs": 395
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-workflows.spec.ts",
+        "workout set completion and rest deadline survive reload"
+      ],
+      "action": "Click",
+      "durationMs": 1042
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-workflows.spec.ts",
+        "workout set completion and rest deadline survive reload"
+      ],
+      "action": "Click",
+      "durationMs": 489
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-workflows.spec.ts",
+        "workout set completion and rest deadline survive reload"
+      ],
+      "action": "Fill",
+      "durationMs": 44
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-workflows.spec.ts",
+        "workout set completion and rest deadline survive reload"
+      ],
+      "action": "Select",
+      "durationMs": 32
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-workflows.spec.ts",
+        "workout set completion and rest deadline survive reload"
+      ],
+      "action": "Click",
+      "durationMs": 103
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-workflows.spec.ts",
+        "workout set completion and rest deadline survive reload"
+      ],
+      "action": "Fill",
+      "durationMs": 42
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-workflows.spec.ts",
+        "workout set completion and rest deadline survive reload"
+      ],
+      "action": "Fill",
+      "durationMs": 33
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-workflows.spec.ts",
+        "workout set completion and rest deadline survive reload"
+      ],
+      "action": "Click",
+      "durationMs": 109
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-workflows.spec.ts",
+        "workout set completion and rest deadline survive reload"
+      ],
+      "action": "Click",
+      "durationMs": 92
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-workflows.spec.ts",
+        "workout set completion and rest deadline survive reload"
+      ],
+      "action": "Click",
+      "durationMs": 35
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-workflows.spec.ts",
+        "workout set completion and rest deadline survive reload"
+      ],
+      "action": "Click",
+      "durationMs": 251
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-workflows.spec.ts",
+        "workout set completion and rest deadline survive reload"
+      ],
+      "action": "Reload",
+      "durationMs": 210
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-workflows.spec.ts",
+        "workout set completion and rest deadline survive reload"
+      ],
+      "action": "Click",
+      "durationMs": 1031
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care-workflows.spec.ts",
+        "workout set completion and rest deadline survive reload"
+      ],
+      "action": "Click",
+      "durationMs": 38
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care log, edit, library, goals, reminders and reports persist"
+      ],
+      "action": "Navigate",
+      "durationMs": 509
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care log, edit, library, goals, reminders and reports persist"
+      ],
+      "action": "Click",
+      "durationMs": 423
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care log, edit, library, goals, reminders and reports persist"
+      ],
+      "action": "Fill",
+      "durationMs": 24
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care log, edit, library, goals, reminders and reports persist"
+      ],
+      "action": "Fill",
+      "durationMs": 16
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care log, edit, library, goals, reminders and reports persist"
+      ],
+      "action": "Click",
+      "durationMs": 67
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care log, edit, library, goals, reminders and reports persist"
+      ],
+      "action": "Reload",
+      "durationMs": 184
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care log, edit, library, goals, reminders and reports persist"
+      ],
+      "action": "Click",
+      "durationMs": 1127
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care log, edit, library, goals, reminders and reports persist"
+      ],
+      "action": "Fill",
+      "durationMs": 24
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care log, edit, library, goals, reminders and reports persist"
+      ],
+      "action": "Click",
+      "durationMs": 68
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care log, edit, library, goals, reminders and reports persist"
+      ],
+      "action": "Click",
+      "durationMs": 123
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care log, edit, library, goals, reminders and reports persist"
+      ],
+      "action": "Fill",
+      "durationMs": 17
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care log, edit, library, goals, reminders and reports persist"
+      ],
+      "action": "Click",
+      "durationMs": 39
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care log, edit, library, goals, reminders and reports persist"
+      ],
+      "action": "Click",
+      "durationMs": 117
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care log, edit, library, goals, reminders and reports persist"
+      ],
+      "action": "Fill",
+      "durationMs": 17
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care log, edit, library, goals, reminders and reports persist"
+      ],
+      "action": "Click",
+      "durationMs": 59
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care log, edit, library, goals, reminders and reports persist"
+      ],
+      "action": "Click",
+      "durationMs": 140
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care log, edit, library, goals, reminders and reports persist"
+      ],
+      "action": "Uncheck",
+      "durationMs": 132
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care log, edit, library, goals, reminders and reports persist"
+      ],
+      "action": "Reload",
+      "durationMs": 250
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care log, edit, library, goals, reminders and reports persist"
+      ],
+      "action": "Navigate",
+      "durationMs": 261
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care log, edit, library, goals, reminders and reports persist"
+      ],
+      "action": "Click",
+      "durationMs": 1070
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care log, edit, library, goals, reminders and reports persist"
+      ],
+      "action": "Fill",
+      "durationMs": 76
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care log, edit, library, goals, reminders and reports persist"
+      ],
+      "action": "Fill",
+      "durationMs": 39
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care log, edit, library, goals, reminders and reports persist"
+      ],
+      "action": "Select",
+      "durationMs": 29
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care log, edit, library, goals, reminders and reports persist"
+      ],
+      "action": "Click",
+      "durationMs": 41
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care log, edit, library, goals, reminders and reports persist"
+      ],
+      "action": "Navigate",
+      "durationMs": 135
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care log, edit, library, goals, reminders and reports persist"
+      ],
+      "action": "Navigate",
+      "durationMs": 106
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care log, edit, library, goals, reminders and reports persist"
+      ],
+      "action": "Click",
+      "durationMs": 901
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care dashboards fit desktop and phone viewports"
+      ],
+      "action": "Navigate",
+      "durationMs": 373
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care dashboards fit desktop and phone viewports"
+      ],
+      "action": "Navigate",
+      "durationMs": 302
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care dashboards fit desktop and phone viewports"
+      ],
+      "action": "Navigate",
+      "durationMs": 88
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care dashboards fit desktop and phone viewports"
+      ],
+      "action": "Navigate",
+      "durationMs": 90
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care dashboards fit desktop and phone viewports"
+      ],
+      "action": "Navigate",
+      "durationMs": 122
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care dashboards fit desktop and phone viewports"
+      ],
+      "action": "Navigate",
+      "durationMs": 143
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care dashboards fit desktop and phone viewports"
+      ],
+      "action": "Navigate",
+      "durationMs": 172
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care dashboards fit desktop and phone viewports"
+      ],
+      "action": "Navigate",
+      "durationMs": 158
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care dashboards fit desktop and phone viewports"
+      ],
+      "action": "Navigate",
+      "durationMs": 127
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care dashboards fit desktop and phone viewports"
+      ],
+      "action": "Navigate",
+      "durationMs": 270
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care dashboards fit desktop and phone viewports"
+      ],
+      "action": "Navigate",
+      "durationMs": 338
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care dashboards fit desktop and phone viewports"
+      ],
+      "action": "Navigate",
+      "durationMs": 207
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care dashboards fit desktop and phone viewports"
+      ],
+      "action": "Navigate",
+      "durationMs": 182
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care dashboards fit desktop and phone viewports"
+      ],
+      "action": "Navigate",
+      "durationMs": 93
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care dashboards fit desktop and phone viewports"
+      ],
+      "action": "Navigate",
+      "durationMs": 151
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care dashboards fit desktop and phone viewports"
+      ],
+      "action": "Navigate",
+      "durationMs": 300
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care dashboards fit desktop and phone viewports"
+      ],
+      "action": "Navigate",
+      "durationMs": 251
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care dashboards fit desktop and phone viewports"
+      ],
+      "action": "Navigate",
+      "durationMs": 77
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care dashboards fit desktop and phone viewports"
+      ],
+      "action": "Navigate",
+      "durationMs": 85
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care dashboards fit desktop and phone viewports"
+      ],
+      "action": "Navigate",
+      "durationMs": 107
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care dashboards fit desktop and phone viewports"
+      ],
+      "action": "Navigate",
+      "durationMs": 74
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care dashboards fit desktop and phone viewports"
+      ],
+      "action": "Navigate",
+      "durationMs": 150
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care dashboards fit desktop and phone viewports"
+      ],
+      "action": "Navigate",
+      "durationMs": 111
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care dashboards fit desktop and phone viewports"
+      ],
+      "action": "Navigate",
+      "durationMs": 97
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care dashboards fit desktop and phone viewports"
+      ],
+      "action": "Navigate",
+      "durationMs": 103
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care dashboards fit desktop and phone viewports"
+      ],
+      "action": "Navigate",
+      "durationMs": 151
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care dashboards fit desktop and phone viewports"
+      ],
+      "action": "Navigate",
+      "durationMs": 129
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care dashboards fit desktop and phone viewports"
+      ],
+      "action": "Navigate",
+      "durationMs": 185
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care dashboards fit desktop and phone viewports"
+      ],
+      "action": "Navigate",
+      "durationMs": 128
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care dashboards fit desktop and phone viewports"
+      ],
+      "action": "Navigate",
+      "durationMs": 132
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care dashboards fit desktop and phone viewports"
+      ],
+      "action": "Navigate",
+      "durationMs": 104
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care dashboards fit desktop and phone viewports"
+      ],
+      "action": "Navigate",
+      "durationMs": 158
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care dashboards fit desktop and phone viewports"
+      ],
+      "action": "Navigate",
+      "durationMs": 125
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care dashboards fit desktop and phone viewports"
+      ],
+      "action": "Navigate",
+      "durationMs": 138
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care dashboards fit desktop and phone viewports"
+      ],
+      "action": "Navigate",
+      "durationMs": 308
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care dashboards fit desktop and phone viewports"
+      ],
+      "action": "Navigate",
+      "durationMs": 181
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care dashboards fit desktop and phone viewports"
+      ],
+      "action": "Navigate",
+      "durationMs": 96
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care dashboards fit desktop and phone viewports"
+      ],
+      "action": "Navigate",
+      "durationMs": 85
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care dashboards fit desktop and phone viewports"
+      ],
+      "action": "Navigate",
+      "durationMs": 304
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care dashboards fit desktop and phone viewports"
+      ],
+      "action": "Navigate",
+      "durationMs": 95
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care dashboards fit desktop and phone viewports"
+      ],
+      "action": "Navigate",
+      "durationMs": 116
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care dashboards fit desktop and phone viewports"
+      ],
+      "action": "Navigate",
+      "durationMs": 115
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care dashboards fit desktop and phone viewports"
+      ],
+      "action": "Navigate",
+      "durationMs": 182
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care dashboards fit desktop and phone viewports"
+      ],
+      "action": "Navigate",
+      "durationMs": 133
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care dashboards fit desktop and phone viewports"
+      ],
+      "action": "Navigate",
+      "durationMs": 96
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care dashboards fit desktop and phone viewports"
+      ],
+      "action": "Navigate",
+      "durationMs": 132
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care dashboards fit desktop and phone viewports"
+      ],
+      "action": "Navigate",
+      "durationMs": 207
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care dashboards fit desktop and phone viewports"
+      ],
+      "action": "Navigate",
+      "durationMs": 150
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care dashboards fit desktop and phone viewports"
+      ],
+      "action": "Navigate",
+      "durationMs": 154
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care dashboards fit desktop and phone viewports"
+      ],
+      "action": "Navigate",
+      "durationMs": 171
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care dashboards fit desktop and phone viewports"
+      ],
+      "action": "Navigate",
+      "durationMs": 116
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care dashboards fit desktop and phone viewports"
+      ],
+      "action": "Navigate",
+      "durationMs": 152
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care dashboards fit desktop and phone viewports"
+      ],
+      "action": "Navigate",
+      "durationMs": 268
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care dashboards fit desktop and phone viewports"
+      ],
+      "action": "Navigate",
+      "durationMs": 301
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care dashboards fit desktop and phone viewports"
+      ],
+      "action": "Navigate",
+      "durationMs": 228
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care dashboards fit desktop and phone viewports"
+      ],
+      "action": "Navigate",
+      "durationMs": 128
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care dashboards fit desktop and phone viewports"
+      ],
+      "action": "Navigate",
+      "durationMs": 101
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care dashboards fit desktop and phone viewports"
+      ],
+      "action": "Navigate",
+      "durationMs": 80
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care dashboards fit desktop and phone viewports"
+      ],
+      "action": "Navigate",
+      "durationMs": 56
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care dashboards fit desktop and phone viewports"
+      ],
+      "action": "Navigate",
+      "durationMs": 82
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care dashboards fit desktop and phone viewports"
+      ],
+      "action": "Navigate",
+      "durationMs": 67
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care dashboards fit desktop and phone viewports"
+      ],
+      "action": "Navigate",
+      "durationMs": 81
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care dashboards fit desktop and phone viewports"
+      ],
+      "action": "Navigate",
+      "durationMs": 134
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care dashboards fit desktop and phone viewports"
+      ],
+      "action": "Navigate",
+      "durationMs": 73
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care dashboards fit desktop and phone viewports"
+      ],
+      "action": "Navigate",
+      "durationMs": 75
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care dashboards fit desktop and phone viewports"
+      ],
+      "action": "Navigate",
+      "durationMs": 176
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care dashboards fit desktop and phone viewports"
+      ],
+      "action": "Navigate",
+      "durationMs": 77
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care dashboards fit desktop and phone viewports"
+      ],
+      "action": "Navigate",
+      "durationMs": 81
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care dashboards fit desktop and phone viewports"
+      ],
+      "action": "Navigate",
+      "durationMs": 148
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care dashboards fit desktop and phone viewports"
+      ],
+      "action": "Navigate",
+      "durationMs": 84
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care dashboards fit desktop and phone viewports"
+      ],
+      "action": "Navigate",
+      "durationMs": 75
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care dashboards fit desktop and phone viewports"
+      ],
+      "action": "Navigate",
+      "durationMs": 62
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care dashboards fit desktop and phone viewports"
+      ],
+      "action": "Navigate",
+      "durationMs": 58
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care dashboards fit desktop and phone viewports"
+      ],
+      "action": "Navigate",
+      "durationMs": 68
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care dashboards fit desktop and phone viewports"
+      ],
+      "action": "Navigate",
+      "durationMs": 72
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care dashboards fit desktop and phone viewports"
+      ],
+      "action": "Navigate",
+      "durationMs": 65
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care dashboards fit desktop and phone viewports"
+      ],
+      "action": "Navigate",
+      "durationMs": 68
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care dashboards fit desktop and phone viewports"
+      ],
+      "action": "Navigate",
+      "durationMs": 68
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care dashboards fit desktop and phone viewports"
+      ],
+      "action": "Navigate",
+      "durationMs": 65
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care dashboards fit desktop and phone viewports"
+      ],
+      "action": "Navigate",
+      "durationMs": 72
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care dashboards fit desktop and phone viewports"
+      ],
+      "action": "Navigate",
+      "durationMs": 70
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care dashboards fit desktop and phone viewports"
+      ],
+      "action": "Navigate",
+      "durationMs": 74
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care dashboards fit desktop and phone viewports"
+      ],
+      "action": "Navigate",
+      "durationMs": 77
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care dashboards fit desktop and phone viewports"
+      ],
+      "action": "Navigate",
+      "durationMs": 105
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care dashboards fit desktop and phone viewports"
+      ],
+      "action": "Navigate",
+      "durationMs": 80
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care dashboards fit desktop and phone viewports"
+      ],
+      "action": "Navigate",
+      "durationMs": 66
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care dashboards fit desktop and phone viewports"
+      ],
+      "action": "Navigate",
+      "durationMs": 63
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care dashboards fit desktop and phone viewports"
+      ],
+      "action": "Navigate",
+      "durationMs": 73
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care dashboards fit desktop and phone viewports"
+      ],
+      "action": "Navigate",
+      "durationMs": 76
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care dashboards fit desktop and phone viewports"
+      ],
+      "action": "Navigate",
+      "durationMs": 67
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care dashboards fit desktop and phone viewports"
+      ],
+      "action": "Navigate",
+      "durationMs": 67
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care dashboards fit desktop and phone viewports"
+      ],
+      "action": "Navigate",
+      "durationMs": 68
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care dashboards fit desktop and phone viewports"
+      ],
+      "action": "Navigate",
+      "durationMs": 70
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care dashboards fit desktop and phone viewports"
+      ],
+      "action": "Navigate",
+      "durationMs": 72
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care dashboards fit desktop and phone viewports"
+      ],
+      "action": "Navigate",
+      "durationMs": 294
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care dashboards fit desktop and phone viewports"
+      ],
+      "action": "Navigate",
+      "durationMs": 77
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care dashboards fit desktop and phone viewports"
+      ],
+      "action": "Navigate",
+      "durationMs": 92
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care dashboards fit desktop and phone viewports"
+      ],
+      "action": "Navigate",
+      "durationMs": 99
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/settings.spec.ts",
+        "SMOKE-006 Profile / Settings",
+        "profile fields and appearance prefs persist across reload"
+      ],
+      "action": "Navigate",
+      "durationMs": 269
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/settings.spec.ts",
+        "SMOKE-006 Profile / Settings",
+        "profile fields and appearance prefs persist across reload"
+      ],
+      "action": "Navigate",
+      "durationMs": 112
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/settings.spec.ts",
+        "SMOKE-006 Profile / Settings",
+        "profile fields and appearance prefs persist across reload"
+      ],
+      "action": "Reload",
+      "durationMs": 66
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/settings.spec.ts",
+        "SMOKE-006 Profile / Settings",
+        "profile fields and appearance prefs persist across reload"
+      ],
+      "action": "Navigate",
+      "durationMs": 69
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/skincare-parity.spec.ts",
+        "Skincare validates image uploads, persists real product details and survives a lost save response"
+      ],
+      "action": "Navigate",
+      "durationMs": 249
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/skincare-parity.spec.ts",
+        "Skincare validates image uploads, persists real product details and survives a lost save response"
+      ],
+      "action": "Click",
+      "durationMs": 911
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/skincare-parity.spec.ts",
+        "Skincare validates image uploads, persists real product details and survives a lost save response"
+      ],
+      "action": "Fill",
+      "durationMs": 14
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/skincare-parity.spec.ts",
+        "Skincare validates image uploads, persists real product details and survives a lost save response"
+      ],
+      "action": "Select",
+      "durationMs": 20
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/skincare-parity.spec.ts",
+        "Skincare validates image uploads, persists real product details and survives a lost save response"
+      ],
+      "action": "Set input files",
+      "durationMs": 16
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/skincare-parity.spec.ts",
+        "Skincare validates image uploads, persists real product details and survives a lost save response"
+      ],
+      "action": "Set input files",
+      "durationMs": 17
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/skincare-parity.spec.ts",
+        "Skincare validates image uploads, persists real product details and survives a lost save response"
+      ],
+      "action": "Set input files",
+      "durationMs": 11
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/skincare-parity.spec.ts",
+        "Skincare validates image uploads, persists real product details and survives a lost save response"
+      ],
+      "action": "Click",
+      "durationMs": 45
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/skincare-parity.spec.ts",
+        "Skincare validates image uploads, persists real product details and survives a lost save response"
+      ],
+      "action": "Click",
+      "durationMs": 37
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/skincare-parity.spec.ts",
+        "Skincare validates image uploads, persists real product details and survives a lost save response"
+      ],
+      "action": "Click",
+      "durationMs": 45
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/skincare-parity.spec.ts",
+        "Skincare validates image uploads, persists real product details and survives a lost save response"
+      ],
+      "action": "Click",
+      "durationMs": 71
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/skincare-parity.spec.ts",
+        "Skincare validates image uploads, persists real product details and survives a lost save response"
+      ],
+      "action": "Click",
+      "durationMs": 33
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/skincare-parity.spec.ts",
+        "Skincare validates image uploads, persists real product details and survives a lost save response"
+      ],
+      "action": "Click",
+      "durationMs": 31
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/skincare-parity.spec.ts",
+        "Skincare stale product edits retain input and leave remote values intact"
+      ],
+      "action": "Navigate",
+      "durationMs": 281
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/skincare-parity.spec.ts",
+        "Skincare stale product edits retain input and leave remote values intact"
+      ],
+      "action": "Click",
+      "durationMs": 944
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/skincare-parity.spec.ts",
+        "Skincare stale product edits retain input and leave remote values intact"
+      ],
+      "action": "Click",
+      "durationMs": 94
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/skincare-parity.spec.ts",
+        "Skincare stale product edits retain input and leave remote values intact"
+      ],
+      "action": "Fill",
+      "durationMs": 16
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/skincare-parity.spec.ts",
+        "Skincare stale product edits retain input and leave remote values intact"
+      ],
+      "action": "Click",
+      "durationMs": 60
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/sleep-parity.spec.ts",
+        "Sleep persists overnight times, retries a lost response without duplicates and protects stale edits"
+      ],
+      "action": "Navigate",
+      "durationMs": 270
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/sleep-parity.spec.ts",
+        "Sleep persists overnight times, retries a lost response without duplicates and protects stale edits"
+      ],
+      "action": "Click",
+      "durationMs": 922
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/sleep-parity.spec.ts",
+        "Sleep persists overnight times, retries a lost response without duplicates and protects stale edits"
+      ],
+      "action": "Fill",
+      "durationMs": 12
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/sleep-parity.spec.ts",
+        "Sleep persists overnight times, retries a lost response without duplicates and protects stale edits"
+      ],
+      "action": "Fill",
+      "durationMs": 8
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/sleep-parity.spec.ts",
+        "Sleep persists overnight times, retries a lost response without duplicates and protects stale edits"
+      ],
+      "action": "Fill",
+      "durationMs": 7
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/sleep-parity.spec.ts",
+        "Sleep persists overnight times, retries a lost response without duplicates and protects stale edits"
+      ],
+      "action": "Fill",
+      "durationMs": 11
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/sleep-parity.spec.ts",
+        "Sleep persists overnight times, retries a lost response without duplicates and protects stale edits"
+      ],
+      "action": "Select",
+      "durationMs": 10
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/sleep-parity.spec.ts",
+        "Sleep persists overnight times, retries a lost response without duplicates and protects stale edits"
+      ],
+      "action": "Click",
+      "durationMs": 48
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/sleep-parity.spec.ts",
+        "Sleep persists overnight times, retries a lost response without duplicates and protects stale edits"
+      ],
+      "action": "Click",
+      "durationMs": 28
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/sleep-parity.spec.ts",
+        "Sleep persists overnight times, retries a lost response without duplicates and protects stale edits"
+      ],
+      "action": "Reload",
+      "durationMs": 136
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/sleep-parity.spec.ts",
+        "Sleep persists overnight times, retries a lost response without duplicates and protects stale edits"
+      ],
+      "action": "Click",
+      "durationMs": 935
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/sleep-parity.spec.ts",
+        "Sleep persists overnight times, retries a lost response without duplicates and protects stale edits"
+      ],
+      "action": "Click",
+      "durationMs": 94
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/sleep-parity.spec.ts",
+        "Sleep persists overnight times, retries a lost response without duplicates and protects stale edits"
+      ],
+      "action": "Click",
+      "durationMs": 95
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/sleep-parity.spec.ts",
+        "Sleep persists overnight times, retries a lost response without duplicates and protects stale edits"
+      ],
+      "action": "Fill",
+      "durationMs": 13
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/sleep-parity.spec.ts",
+        "Sleep persists overnight times, retries a lost response without duplicates and protects stale edits"
+      ],
+      "action": "Click",
+      "durationMs": 43
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/sleep-parity.spec.ts",
+        "Sleep tips and supported settings open real flows without inventing a sleep score"
+      ],
+      "action": "Navigate",
+      "durationMs": 288
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/sleep-parity.spec.ts",
+        "Sleep tips and supported settings open real flows without inventing a sleep score"
+      ],
+      "action": "Click",
+      "durationMs": 75
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/sleep-parity.spec.ts",
+        "Sleep tips and supported settings open real flows without inventing a sleep score"
+      ],
+      "action": "Click",
+      "durationMs": 34
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/sleep-parity.spec.ts",
+        "Sleep tips and supported settings open real flows without inventing a sleep score"
+      ],
+      "action": "Click",
+      "durationMs": 42
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/sleep-parity.spec.ts",
+        "Sleep tips and supported settings open real flows without inventing a sleep score"
+      ],
+      "action": "Click",
+      "durationMs": 50
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/sleep-parity.spec.ts",
+        "Sleep tips and supported settings open real flows without inventing a sleep score"
+      ],
+      "action": "Click",
+      "durationMs": 69
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/study.spec.ts",
+        "SMOKE-003 Study flow",
+        "topic + daily log update study plan and dashboard KPIs"
+      ],
+      "action": "Navigate",
+      "durationMs": 270
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/study.spec.ts",
+        "SMOKE-003 Study flow",
+        "topic + daily log update study plan and dashboard KPIs"
+      ],
+      "action": "Navigate",
+      "durationMs": 171
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/study.spec.ts",
+        "SMOKE-003 Study flow",
+        "topic + daily log update study plan and dashboard KPIs"
+      ],
+      "action": "Navigate",
+      "durationMs": 55
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/study.spec.ts",
+        "SMOKE-003 Study flow",
+        "topic + daily log update study plan and dashboard KPIs"
+      ],
+      "action": "Navigate",
+      "durationMs": 66
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/study.spec.ts",
+        "SMOKE-003 Study flow",
+        "topic + daily log update study plan and dashboard KPIs"
+      ],
+      "action": "Navigate",
+      "durationMs": 100
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/targets-tasks.spec.ts",
+        "SMOKE-004 Tasks / Targets",
+        "create target + linked task, complete task, visible on UI/calendar"
+      ],
+      "action": "Navigate",
+      "durationMs": 250
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/targets-tasks.spec.ts",
+        "SMOKE-004 Tasks / Targets",
+        "create target + linked task, complete task, visible on UI/calendar"
+      ],
+      "action": "Navigate",
+      "durationMs": 131
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/targets-tasks.spec.ts",
+        "SMOKE-004 Tasks / Targets",
+        "create target + linked task, complete task, visible on UI/calendar"
+      ],
+      "action": "Navigate",
+      "durationMs": 62
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/targets-tasks.spec.ts",
+        "SMOKE-004 Tasks / Targets",
+        "create target + linked task, complete task, visible on UI/calendar"
+      ],
+      "action": "Reload",
+      "durationMs": 83
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/targets-tasks.spec.ts",
+        "SMOKE-004 Tasks / Targets",
+        "create target + linked task, complete task, visible on UI/calendar"
+      ],
+      "action": "Navigate",
+      "durationMs": 64
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/weak-code.spec.ts",
+        "SMOKE-007 / SMOKE-008 Weak points + Code changes",
+        "weak point with progress/history"
+      ],
+      "action": "Navigate",
+      "durationMs": 235
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/weak-code.spec.ts",
+        "SMOKE-007 / SMOKE-008 Weak points + Code changes",
+        "weak point with progress/history"
+      ],
+      "action": "Navigate",
+      "durationMs": 123
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/weak-code.spec.ts",
+        "SMOKE-007 / SMOKE-008 Weak points + Code changes",
+        "microservice + code change with files persists"
+      ],
+      "action": "Navigate",
+      "durationMs": 269
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/weak-code.spec.ts",
+        "SMOKE-007 / SMOKE-008 Weak points + Code changes",
+        "microservice + code change with files persists"
+      ],
+      "action": "Navigate",
+      "durationMs": 103
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/weak-code.spec.ts",
+        "SMOKE-007 / SMOKE-008 Weak points + Code changes",
+        "microservice + code change with files persists"
+      ],
+      "action": "Reload",
+      "durationMs": 71
+    },
+    {
+      "test": [
+        "mweb-auth",
+        "smoke/auth.spec.ts",
+        "SMOKE-001 Authentication",
+        "signup → logout → login → invalid login → forgot-password"
+      ],
+      "action": "Navigate",
+      "durationMs": 291
+    },
+    {
+      "test": [
+        "mweb-auth",
+        "smoke/auth.spec.ts",
+        "SMOKE-001 Authentication",
+        "signup → logout → login → invalid login → forgot-password"
+      ],
+      "action": "Fill",
+      "durationMs": 347
+    },
+    {
+      "test": [
+        "mweb-auth",
+        "smoke/auth.spec.ts",
+        "SMOKE-001 Authentication",
+        "signup → logout → login → invalid login → forgot-password"
+      ],
+      "action": "Fill",
+      "durationMs": 9
+    },
+    {
+      "test": [
+        "mweb-auth",
+        "smoke/auth.spec.ts",
+        "SMOKE-001 Authentication",
+        "signup → logout → login → invalid login → forgot-password"
+      ],
+      "action": "Fill",
+      "durationMs": 15
+    },
+    {
+      "test": [
+        "mweb-auth",
+        "smoke/auth.spec.ts",
+        "SMOKE-001 Authentication",
+        "signup → logout → login → invalid login → forgot-password"
+      ],
+      "action": "Fill",
+      "durationMs": 5
+    },
+    {
+      "test": [
+        "mweb-auth",
+        "smoke/auth.spec.ts",
+        "SMOKE-001 Authentication",
+        "signup → logout → login → invalid login → forgot-password"
+      ],
+      "action": "Click",
+      "durationMs": 74
+    },
+    {
+      "test": [
+        "mweb-auth",
+        "smoke/auth.spec.ts",
+        "SMOKE-001 Authentication",
+        "signup → logout → login → invalid login → forgot-password"
+      ],
+      "action": "Click",
+      "durationMs": 48
+    },
+    {
+      "test": [
+        "mweb-auth",
+        "smoke/auth.spec.ts",
+        "SMOKE-001 Authentication",
+        "signup → logout → login → invalid login → forgot-password"
+      ],
+      "action": "Click",
+      "durationMs": 63
+    },
+    {
+      "test": [
+        "mweb-auth",
+        "smoke/auth.spec.ts",
+        "SMOKE-001 Authentication",
+        "signup → logout → login → invalid login → forgot-password"
+      ],
+      "action": "Navigate",
+      "durationMs": 106
+    },
+    {
+      "test": [
+        "mweb-auth",
+        "smoke/auth.spec.ts",
+        "SMOKE-001 Authentication",
+        "signup → logout → login → invalid login → forgot-password"
+      ],
+      "action": "Fill",
+      "durationMs": 100
+    },
+    {
+      "test": [
+        "mweb-auth",
+        "smoke/auth.spec.ts",
+        "SMOKE-001 Authentication",
+        "signup → logout → login → invalid login → forgot-password"
+      ],
+      "action": "Fill",
+      "durationMs": 6
+    },
+    {
+      "test": [
+        "mweb-auth",
+        "smoke/auth.spec.ts",
+        "SMOKE-001 Authentication",
+        "signup → logout → login → invalid login → forgot-password"
+      ],
+      "action": "Click",
+      "durationMs": 71
+    },
+    {
+      "test": [
+        "mweb-auth",
+        "smoke/auth.spec.ts",
+        "SMOKE-001 Authentication",
+        "signup → logout → login → invalid login → forgot-password"
+      ],
+      "action": "Click",
+      "durationMs": 40
+    },
+    {
+      "test": [
+        "mweb-auth",
+        "smoke/auth.spec.ts",
+        "SMOKE-001 Authentication",
+        "signup → logout → login → invalid login → forgot-password"
+      ],
+      "action": "Click",
+      "durationMs": 47
+    },
+    {
+      "test": [
+        "mweb-auth",
+        "smoke/auth.spec.ts",
+        "SMOKE-001 Authentication",
+        "signup → logout → login → invalid login → forgot-password"
+      ],
+      "action": "Navigate",
+      "durationMs": 74
+    },
+    {
+      "test": [
+        "mweb-auth",
+        "smoke/auth.spec.ts",
+        "SMOKE-001 Authentication",
+        "signup → logout → login → invalid login → forgot-password"
+      ],
+      "action": "Fill",
+      "durationMs": 90
+    },
+    {
+      "test": [
+        "mweb-auth",
+        "smoke/auth.spec.ts",
+        "SMOKE-001 Authentication",
+        "signup → logout → login → invalid login → forgot-password"
+      ],
+      "action": "Fill",
+      "durationMs": 5
+    },
+    {
+      "test": [
+        "mweb-auth",
+        "smoke/auth.spec.ts",
+        "SMOKE-001 Authentication",
+        "signup → logout → login → invalid login → forgot-password"
+      ],
+      "action": "Click",
+      "durationMs": 64
+    },
+    {
+      "test": [
+        "mweb-auth",
+        "smoke/auth.spec.ts",
+        "SMOKE-001 Authentication",
+        "signup → logout → login → invalid login → forgot-password"
+      ],
+      "action": "Click",
+      "durationMs": 42
+    },
+    {
+      "test": [
+        "mweb-auth",
+        "smoke/auth.spec.ts",
+        "SMOKE-001 Authentication",
+        "signup → logout → login → invalid login → forgot-password"
+      ],
+      "action": "Fill",
+      "durationMs": 26
+    },
+    {
+      "test": [
+        "mweb-auth",
+        "smoke/auth.spec.ts",
+        "SMOKE-001 Authentication",
+        "signup → logout → login → invalid login → forgot-password"
+      ],
+      "action": "Fill",
+      "durationMs": 12
+    },
+    {
+      "test": [
+        "mweb-auth",
+        "smoke/auth.spec.ts",
+        "SMOKE-001 Authentication",
+        "signup → logout → login → invalid login → forgot-password"
+      ],
+      "action": "Fill",
+      "durationMs": 6
+    },
+    {
+      "test": [
+        "mweb-auth",
+        "smoke/auth.spec.ts",
+        "SMOKE-001 Authentication",
+        "signup → logout → login → invalid login → forgot-password"
+      ],
+      "action": "Click",
+      "durationMs": 48
+    },
+    {
+      "test": [
+        "mweb-auth",
+        "smoke/auth.spec.ts",
+        "SMOKE-001 Authentication",
+        "signup → logout → login → invalid login → forgot-password"
+      ],
+      "action": "Fill",
+      "durationMs": 13
+    },
+    {
+      "test": [
+        "mweb-auth",
+        "smoke/auth.spec.ts",
+        "SMOKE-001 Authentication",
+        "signup → logout → login → invalid login → forgot-password"
+      ],
+      "action": "Click",
+      "durationMs": 53
+    },
+    {
+      "test": [
+        "mweb-auth",
+        "smoke/auth.spec.ts",
+        "SMOKE-001 Authentication",
+        "signup → logout → login → invalid login → forgot-password"
+      ],
+      "action": "Navigate",
+      "durationMs": 135
+    },
+    {
+      "test": [
+        "mweb-auth",
+        "smoke/auth.spec.ts",
+        "SMOKE-001 Authentication",
+        "signup → logout → login → invalid login → forgot-password"
+      ],
+      "action": "Fill",
+      "durationMs": 811
+    },
+    {
+      "test": [
+        "mweb-auth",
+        "smoke/auth.spec.ts",
+        "SMOKE-001 Authentication",
+        "signup → logout → login → invalid login → forgot-password"
+      ],
+      "action": "Fill",
+      "durationMs": 7
+    },
+    {
+      "test": [
+        "mweb-auth",
+        "smoke/auth.spec.ts",
+        "SMOKE-001 Authentication",
+        "signup → logout → login → invalid login → forgot-password"
+      ],
+      "action": "Click",
+      "durationMs": 94
+    },
+    {
+      "test": [
+        "mweb-auth",
+        "smoke/auth.spec.ts",
+        "SMOKE-001 Authentication",
+        "API signup establishes browser session"
+      ],
+      "action": "Navigate",
+      "durationMs": 252
+    }
+  ],
+  "tests": [
+    {
+      "title": [
+        "",
+        "setup",
+        "auth.setup.ts",
+        "authenticate"
+      ],
+      "status": "passed"
+    },
+    {
+      "title": [
+        "",
+        "mweb",
+        "smoke/communication.spec.ts",
+        "SMOKE-005 Communication",
+        "CRUD kinds persist after reload and stats update"
+      ],
+      "status": "passed"
+    },
+    {
+      "title": [
+        "",
+        "mweb",
+        "smoke/gym-parity.spec.ts",
+        "Gym editor preserves stale conflict and recovers from failed network saves"
+      ],
+      "status": "passed"
+    },
+    {
+      "title": [
+        "",
+        "mweb",
+        "smoke/gym-parity.spec.ts",
+        "Gym custom exercises retain uploaded media and do not create workout history"
+      ],
+      "status": "passed"
+    },
+    {
+      "title": [
+        "",
+        "mweb",
+        "smoke/habits-lifecycle.spec.ts",
+        "confirmed toggles survive reload and replace the notification plan without changing history"
+      ],
+      "status": "passed"
+    },
+    {
+      "title": [
+        "",
+        "mweb",
+        "smoke/habits-lifecycle.spec.ts",
+        "failed toggle preserves the saved enabled state and exposes the API error"
+      ],
+      "status": "passed"
+    },
+    {
+      "title": [
+        "",
+        "mweb",
+        "smoke/habits-lifecycle.spec.ts",
+        "concurrent edit is rejected and retains the local reminder draft"
+      ],
+      "status": "passed"
+    },
+    {
+      "title": [
+        "",
+        "mweb",
+        "smoke/jobs.spec.ts",
+        "SMOKE-002 Company → Application → Interview",
+        "seeded job flow appears on companies, applications, interviews, dashboard, calendar"
+      ],
+      "status": "failed"
+    },
+    {
+      "title": [
+        "",
+        "mweb",
+        "smoke/jobs.spec.ts",
+        "SMOKE-002 Company → Application → Interview",
+        "UI create company+application"
+      ],
+      "status": "passed"
+    },
+    {
+      "title": [
+        "",
+        "mweb",
+        "smoke/medicine-parity.spec.ts",
+        "medicine editor rejects stale cross-device changes without losing the server record"
+      ],
+      "status": "passed"
+    },
+    {
+      "title": [
+        "",
+        "mweb",
+        "smoke/medicine-parity.spec.ts",
+        "quick dose selection links inventory and Undo restores it"
+      ],
+      "status": "passed"
+    },
+    {
+      "title": [
+        "",
+        "mweb",
+        "smoke/mockup-forms.spec.ts",
+        "SMOKE mockup fidelity forms",
+        "Add Code Change dialog opens and API-backed expanded create shows in list"
+      ],
+      "status": "passed"
+    },
+    {
+      "title": [
+        "",
+        "mweb",
+        "smoke/mockup-forms.spec.ts",
+        "SMOKE mockup fidelity forms",
+        "Add Journal dialog with reflection field"
+      ],
+      "status": "passed"
+    },
+    {
+      "title": [
+        "",
+        "mweb",
+        "smoke/mockup-forms.spec.ts",
+        "SMOKE mockup fidelity forms",
+        "Communication dialog tabs expose kind-specific fields"
+      ],
+      "status": "passed"
+    },
+    {
+      "title": [
+        "",
+        "mweb",
+        "smoke/mockup-forms.spec.ts",
+        "SMOKE mockup fidelity forms",
+        "Weak Point stepper dialog and expanded API create"
+      ],
+      "status": "passed"
+    },
+    {
+      "title": [
+        "",
+        "mweb",
+        "smoke/mockup-forms.spec.ts",
+        "SMOKE mockup fidelity forms",
+        "Dev Dashboard shows empty CTAs and populated aggregates"
+      ],
+      "status": "passed"
+    },
+    {
+      "title": [
+        "",
+        "mweb",
+        "smoke/qa-modules-ui.spec.ts",
+        "QA-UI My Schedule + Salary Intelligence",
+        "renders without overflow or runtime errors at every viewport (light)"
+      ],
+      "status": "passed"
+    },
+    {
+      "title": [
+        "",
+        "mweb",
+        "smoke/qa-modules-ui.spec.ts",
+        "QA-UI My Schedule + Salary Intelligence",
+        "renders without overflow or runtime errors at every viewport (dark)"
+      ],
+      "status": "passed"
+    },
+    {
+      "title": [
+        "",
+        "mweb",
+        "smoke/qa-modules-ui.spec.ts",
+        "QA-UI My Schedule + Salary Intelligence",
+        "calculator shows exact percentages and never NaN/Infinity"
+      ],
+      "status": "passed"
+    },
+    {
+      "title": [
+        "",
+        "mweb",
+        "smoke/qa-modules-ui.spec.ts",
+        "QA-UI My Schedule + Salary Intelligence",
+        "tabs on both pages are reachable and switchable by keyboard"
+      ],
+      "status": "passed"
+    },
+    {
+      "title": [
+        "",
+        "mweb",
+        "smoke/qa-modules-ui.spec.ts",
+        "QA-UI My Schedule + Salary Intelligence",
+        "hostile text in offers and tasks renders as text, never as markup"
+      ],
+      "status": "passed"
+    },
+    {
+      "title": [
+        "",
+        "mweb",
+        "smoke/qa-modules-ui.spec.ts",
+        "QA-UI My Schedule + Salary Intelligence",
+        "shows an error state instead of fake data when the API fails"
+      ],
+      "status": "passed"
+    },
+    {
+      "title": [
+        "",
+        "mweb",
+        "smoke/reading-parity.spec.ts",
+        "Reading manual book and session persist once after lost response; notes do not create phantom sessions"
+      ],
+      "status": "passed"
+    },
+    {
+      "title": [
+        "",
+        "mweb",
+        "smoke/reading-parity.spec.ts",
+        "Reading stale edits retain input and unknown metadata lookup is not fabricated"
+      ],
+      "status": "passed"
+    },
+    {
+      "title": [
+        "",
+        "mweb",
+        "smoke/release-final.spec.ts",
+        "Resume PDF upload",
+        "valid, wrong type, empty, oversized, fake, corrupt and scanned PDFs"
+      ],
+      "status": "passed"
+    },
+    {
+      "title": [
+        "",
+        "mweb",
+        "smoke/release-final.spec.ts",
+        "Resume PDF upload",
+        "network interruption shows an error, and retry uploads exactly once"
+      ],
+      "status": "passed"
+    },
+    {
+      "title": [
+        "",
+        "mweb",
+        "smoke/release-final.spec.ts",
+        "Resume PDF upload",
+        "an expired session cannot upload and is sent to login"
+      ],
+      "status": "passed"
+    },
+    {
+      "title": [
+        "",
+        "mweb",
+        "smoke/release-final.spec.ts",
+        "Resume PDF upload",
+        "the server rejects fake and wrong-type files even without the browser checks"
+      ],
+      "status": "passed"
+    },
+    {
+      "title": [
+        "",
+        "mweb",
+        "smoke/release-final.spec.ts",
+        "My Schedule reminders and timezone",
+        "a reminder chosen in the task sheet is saved, using label-linked form controls"
+      ],
+      "status": "passed"
+    },
+    {
+      "title": [
+        "",
+        "mweb",
+        "smoke/release-final.spec.ts",
+        "My Schedule reminders and timezone",
+        "the header date follows the account timezone"
+      ],
+      "status": "passed"
+    },
+    {
+      "title": [
+        "",
+        "mweb",
+        "smoke/release-final.spec.ts",
+        "Salary Intelligence market filters and language coach",
+        "role chips drive the estimate through the URL, and list filters narrow the benchmarks"
+      ],
+      "status": "passed"
+    },
+    {
+      "title": [
+        "",
+        "mweb",
+        "smoke/release-final.spec.ts",
+        "Salary Intelligence market filters and language coach",
+        "grammar coaching, polished retry and comparison with the previous attempt"
+      ],
+      "status": "passed"
+    },
+    {
+      "title": [
+        "",
+        "mweb",
+        "smoke/release-final.spec.ts",
+        "Slow network, offline and duplicate submissions",
+        "double-clicking a slow submit sends one request"
+      ],
+      "status": "passed"
+    },
+    {
+      "title": [
+        "",
+        "mweb",
+        "smoke/release-final.spec.ts",
+        "Slow network, offline and duplicate submissions",
+        "offline submit shows a clear error and succeeds after reconnecting"
+      ],
+      "status": "passed"
+    },
+    {
+      "title": [
+        "",
+        "mweb",
+        "smoke/release-final.spec.ts",
+        "Slow network, offline and duplicate submissions",
+        "a request that times out can be retried from the error state"
+      ],
+      "status": "passed"
+    },
+    {
+      "title": [
+        "",
+        "mweb",
+        "smoke/reports-parity.spec.ts",
+        "Reports uses dedicated categories, valid range controls and real CSV source rows"
+      ],
+      "status": "passed"
+    },
+    {
+      "title": [
+        "",
+        "mweb",
+        "smoke/reports-parity.spec.ts",
+        "Reports exposes API failure and disables stale exports, then retries"
+      ],
+      "status": "passed"
+    },
+    {
+      "title": [
+        "",
+        "mweb",
+        "smoke/salary.spec.ts",
+        "SMOKE-011 Salary Intelligence",
+        "sidebar route, profile, insufficient data, scenarios, practice feedback and mobile layout"
+      ],
+      "status": "timedOut"
+    },
+    {
+      "title": [
+        "",
+        "mweb",
+        "smoke/salary.spec.ts",
+        "SMOKE-011 Salary Intelligence",
+        "every tab fits without horizontal overflow from desktop to small phones"
+      ],
+      "status": "passed"
+    },
+    {
+      "title": [
+        "",
+        "mweb",
+        "smoke/schedule.spec.ts",
+        "SMOKE-010 My Schedule",
+        "sidebar route, timeline actions, missed recovery and routines"
+      ],
+      "status": "timedOut"
+    },
+    {
+      "title": [
+        "",
+        "mweb",
+        "smoke/self-care-dashboard.spec.ts",
+        "dedicated appointment types prefill a persisted appointment and calendar date filters history"
+      ],
+      "status": "passed"
+    },
+    {
+      "title": [
+        "",
+        "mweb",
+        "smoke/self-care-dashboard.spec.ts",
+        "category reports switch to recorded data and insights failures offer retry"
+      ],
+      "status": "passed"
+    },
+    {
+      "title": [
+        "",
+        "mweb",
+        "smoke/self-care-parity.spec.ts",
+        "create synthetic parity records through each rendered module editor"
+      ],
+      "status": "passed"
+    },
+    {
+      "title": [
+        "",
+        "mweb",
+        "smoke/self-care-parity.spec.ts",
+        "verify native edits on rendered web details and delete parity records"
+      ],
+      "status": "skipped"
+    },
+    {
+      "title": [
+        "",
+        "mweb",
+        "smoke/self-care-reference-flows.spec.ts",
+        "ordered skincare routine persists its products, quantities and calculated completion"
+      ],
+      "status": "passed"
+    },
+    {
+      "title": [
+        "",
+        "mweb",
+        "smoke/self-care-reference-flows.spec.ts",
+        "vaccination library retains dose dates and follow-up appointments retain schedule history"
+      ],
+      "status": "passed"
+    },
+    {
+      "title": [
+        "",
+        "mweb",
+        "smoke/self-care-reference-flows.spec.ts",
+        "medicine refill updates remaining stock and retains its reason in history"
+      ],
+      "status": "passed"
+    },
+    {
+      "title": [
+        "",
+        "mweb",
+        "smoke/self-care-workflows.spec.ts",
+        "manual meal portions persist, calculate totals and can be removed"
+      ],
+      "status": "passed"
+    },
+    {
+      "title": [
+        "",
+        "mweb",
+        "smoke/self-care-workflows.spec.ts",
+        "workout lifecycle survives a page reload and schedule opens its source"
+      ],
+      "status": "passed"
+    },
+    {
+      "title": [
+        "",
+        "mweb",
+        "smoke/self-care-workflows.spec.ts",
+        "workout set completion and rest deadline survive reload"
+      ],
+      "status": "passed"
+    },
+    {
+      "title": [
+        "",
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care log, edit, library, goals, reminders and reports persist"
+      ],
+      "status": "passed"
+    },
+    {
+      "title": [
+        "",
+        "mweb",
+        "smoke/self-care.spec.ts",
+        "self-care dashboards fit desktop and phone viewports"
+      ],
+      "status": "passed"
+    },
+    {
+      "title": [
+        "",
+        "mweb",
+        "smoke/settings.spec.ts",
+        "SMOKE-006 Profile / Settings",
+        "profile fields and appearance prefs persist across reload"
+      ],
+      "status": "passed"
+    },
+    {
+      "title": [
+        "",
+        "mweb",
+        "smoke/skincare-parity.spec.ts",
+        "Skincare validates image uploads, persists real product details and survives a lost save response"
+      ],
+      "status": "passed"
+    },
+    {
+      "title": [
+        "",
+        "mweb",
+        "smoke/skincare-parity.spec.ts",
+        "Skincare stale product edits retain input and leave remote values intact"
+      ],
+      "status": "passed"
+    },
+    {
+      "title": [
+        "",
+        "mweb",
+        "smoke/sleep-parity.spec.ts",
+        "Sleep persists overnight times, retries a lost response without duplicates and protects stale edits"
+      ],
+      "status": "passed"
+    },
+    {
+      "title": [
+        "",
+        "mweb",
+        "smoke/sleep-parity.spec.ts",
+        "Sleep tips and supported settings open real flows without inventing a sleep score"
+      ],
+      "status": "passed"
+    },
+    {
+      "title": [
+        "",
+        "mweb",
+        "smoke/study.spec.ts",
+        "SMOKE-003 Study flow",
+        "topic + daily log update study plan and dashboard KPIs"
+      ],
+      "status": "passed"
+    },
+    {
+      "title": [
+        "",
+        "mweb",
+        "smoke/targets-tasks.spec.ts",
+        "SMOKE-004 Tasks / Targets",
+        "create target + linked task, complete task, visible on UI/calendar"
+      ],
+      "status": "passed"
+    },
+    {
+      "title": [
+        "",
+        "mweb",
+        "smoke/weak-code.spec.ts",
+        "SMOKE-007 / SMOKE-008 Weak points + Code changes",
+        "weak point with progress/history"
+      ],
+      "status": "passed"
+    },
+    {
+      "title": [
+        "",
+        "mweb",
+        "smoke/weak-code.spec.ts",
+        "SMOKE-007 / SMOKE-008 Weak points + Code changes",
+        "microservice + code change with files persists"
+      ],
+      "status": "passed"
+    },
+    {
+      "title": [
+        "",
+        "mweb-auth",
+        "smoke/auth.spec.ts",
+        "SMOKE-001 Authentication",
+        "signup → logout → login → invalid login → forgot-password"
+      ],
+      "status": "passed"
+    },
+    {
+      "title": [
+        "",
+        "mweb-auth",
+        "smoke/auth.spec.ts",
+        "SMOKE-001 Authentication",
+        "API signup establishes browser session"
+      ],
+      "status": "failed"
+    }
+  ]
+}

@@ -1,0 +1,505 @@
+[
+  {
+    "path": "apps/web/src/assets/auth-hero.jpg",
+    "bytes": 215825,
+    "sha256": "6924eafe72b47481c233c313c268f7071510b696fdfdbf299e46c4079b9bb68b",
+    "size": [
+      864,
+      1152
+    ],
+    "valid": true
+  },
+  {
+    "path": "apps/web/src/assets/dashboard-banner.jpg",
+    "bytes": 170901,
+    "sha256": "54fca7e82697e165e5b1512cf9543b2f5ee40c47ad15e2da932c8df8b3bf6eef",
+    "size": [
+      1280,
+      720
+    ],
+    "valid": true
+  },
+  {
+    "path": "apps/web/src/assets/illustrations/tasks.svg",
+    "bytes": 4056,
+    "sha256": "1559907a3d3848096019da271604f5a2dc71f6a3ae2219c6421570e4ce0a9494",
+    "viewBox": "0 0 480 200",
+    "valid": true
+  },
+  {
+    "path": "apps/web/src/assets/illustrations/notes.svg",
+    "bytes": 4025,
+    "sha256": "6b4505eae5f65f7403a76f700c5d1db0ababadf4cf21b72520e8d7b2220d4a09",
+    "viewBox": "0 0 480 200",
+    "valid": true
+  },
+  {
+    "path": "apps/web/src/assets/illustrations/companies.svg",
+    "bytes": 6215,
+    "sha256": "f6dd8db030145162d3191f226f07152072fa704a9d4170c774676c193468ae9e",
+    "viewBox": "0 0 480 200",
+    "valid": true
+  },
+  {
+    "path": "apps/web/src/assets/illustrations/weak-points.svg",
+    "bytes": 3919,
+    "sha256": "305d8fbcdc5b750f1a720d553cd00a45768b55a1b4ca8f31b92e97151097548a",
+    "viewBox": "0 0 480 200",
+    "valid": true
+  },
+  {
+    "path": "apps/web/src/assets/illustrations/study-plan.svg",
+    "bytes": 4491,
+    "sha256": "9b562c4d2a06a27a5d6d0b6b52bc3bccaadd67c733d04cbcd802a847096f27a1",
+    "viewBox": "0 0 480 200",
+    "valid": true
+  },
+  {
+    "path": "apps/web/src/assets/illustrations/calendar.svg",
+    "bytes": 4172,
+    "sha256": "217d50e80eb2fe4019a1c96ab6457ea81412f80a657005cae07e9a26d1bdaad7",
+    "viewBox": "0 0 480 200",
+    "valid": true
+  },
+  {
+    "path": "apps/web/src/assets/illustrations/journal.svg",
+    "bytes": 3964,
+    "sha256": "f5b3ae32d1d97ae3ebc7520298c925b21132303c42bd8a2f178bfc5844f5a534",
+    "viewBox": "0 0 480 200",
+    "valid": true
+  },
+  {
+    "path": "apps/web/src/assets/illustrations/interviews.svg",
+    "bytes": 4583,
+    "sha256": "6cd96b4cc0e7eb36e09372b729ceb10f717cb488a8c2eae484a16d7baedd3886",
+    "viewBox": "0 0 480 200",
+    "valid": true
+  },
+  {
+    "path": "apps/web/src/assets/illustrations/salary-intelligence.svg",
+    "bytes": 3919,
+    "sha256": "305d8fbcdc5b750f1a720d553cd00a45768b55a1b4ca8f31b92e97151097548a",
+    "viewBox": "0 0 480 200",
+    "valid": true
+  },
+  {
+    "path": "apps/web/src/assets/illustrations/communication.svg",
+    "bytes": 3723,
+    "sha256": "a9bea972b92c0ad1019010f141edb080ba53168bfd0a3f70bc5c419e502071f6",
+    "viewBox": "0 0 480 200",
+    "valid": true
+  },
+  {
+    "path": "apps/web/src/assets/illustrations/schedule.svg",
+    "bytes": 3801,
+    "sha256": "7cb0b9b9fe098dd9e1ecca298423bce3dd1e5da28de5dc9cc21b5671297f4161",
+    "viewBox": "0 0 480 200",
+    "valid": true
+  },
+  {
+    "path": "apps/web/src/assets/illustrations/dev.svg",
+    "bytes": 3673,
+    "sha256": "da8d1aa01abc9a7903cdeb9f2433b5ec2f1bf80f4e3f5069a52c0c409cd2fa08",
+    "viewBox": "0 0 480 200",
+    "valid": true
+  },
+  {
+    "path": "apps/web/src/assets/illustrations/analytics.svg",
+    "bytes": 3840,
+    "sha256": "4640aeb1e10431a95b4aaccc0eda291a4faace6a582a9e82d7cf5b203cb0d2c3",
+    "viewBox": "0 0 480 200",
+    "valid": true
+  },
+  {
+    "path": "apps/web/src/assets/illustrations/applications.svg",
+    "bytes": 4279,
+    "sha256": "73a30c3bc9e8805fc0536b5c887be8b969944c20354a927e09d534b7bec2eb6d",
+    "viewBox": "0 0 480 200",
+    "valid": true
+  },
+  {
+    "path": "apps/web/src/assets/illustrations/code-changes.svg",
+    "bytes": 3580,
+    "sha256": "4e7481de2ff196481f8029e3d29508eb7890da433d462760ca63f7883d3fecf2",
+    "viewBox": "0 0 480 200",
+    "valid": true
+  },
+  {
+    "path": "apps/web/src/assets/illustrations/dashboard.svg",
+    "bytes": 4178,
+    "sha256": "79efa93dec257b7b648ed7e6eae4cd44d080cbf6a30e00cca6afd1408ae31cba",
+    "viewBox": "0 0 480 200",
+    "valid": true
+  },
+  {
+    "path": "apps/web/src/assets/illustrations/daily-log.svg",
+    "bytes": 3548,
+    "sha256": "cc98a95c8f81f6079d86a5eebd6bf64ad4d77651b26c9eda23e7bfb40317bc18",
+    "viewBox": "0 0 480 200",
+    "valid": true
+  },
+  {
+    "path": "apps/web/src/assets/illustrations/targets.svg",
+    "bytes": 3612,
+    "sha256": "dc069042a6771f446b45207f25f6d9bf000737dafe7dc42878541433e6a850fe",
+    "viewBox": "0 0 480 200",
+    "valid": true
+  },
+  {
+    "path": "apps/web/src/assets/illustrations/settings.svg",
+    "bytes": 3766,
+    "sha256": "62587f7590a1797e416a36ee883b8af457e1b935b2622cbe46bb7bd7c3a38887",
+    "viewBox": "0 0 480 200",
+    "valid": true
+  },
+  {
+    "path": "apps/web/src/assets/illustrations/resources.svg",
+    "bytes": 3790,
+    "sha256": "9d7b1baa3b701f8907b65e3c161fded1994910ad68c5393db94f76fe1f2b78d2",
+    "viewBox": "0 0 480 200",
+    "valid": true
+  },
+  {
+    "path": "apps/web/src/assets/illustrations/care/skincare.svg",
+    "bytes": 2368,
+    "sha256": "458a8c7a80c2e957f7b7bf2d56c3c6c854ec8cbc2a8cea3990a935d018301362",
+    "viewBox": "0 0 640 240",
+    "valid": true
+  },
+  {
+    "path": "apps/web/src/assets/illustrations/care/appointments.svg",
+    "bytes": 2587,
+    "sha256": "12e856a5b0bb918bbbd4ad062d2a1e21d3d08748ddc8843c6914a6b8d77ebce9",
+    "viewBox": "0 0 480 200",
+    "valid": true
+  },
+  {
+    "path": "apps/web/src/assets/illustrations/care/water.svg",
+    "bytes": 1214,
+    "sha256": "3807dee396d6130bcb9a18c98bb8768bdfc176e15bb40339c22a118fa797e01f",
+    "viewBox": "0 0 480 200",
+    "valid": true
+  },
+  {
+    "path": "apps/web/src/assets/illustrations/care/overview-hero.png",
+    "bytes": 2218187,
+    "sha256": "a6f7a5bba4f3cb8ce1c72fbe13411949ea5f753baaa059038848423b05264ba0",
+    "size": [
+      1942,
+      809
+    ],
+    "valid": true
+  },
+  {
+    "path": "apps/web/src/assets/illustrations/care/medicine.svg",
+    "bytes": 2892,
+    "sha256": "3e01066ef217ab3b7111148817bb9a031ff0b9c33675c78b31c8a42e689bfa98",
+    "viewBox": "0 0 480 200",
+    "valid": true
+  },
+  {
+    "path": "apps/web/src/assets/illustrations/care/food.svg",
+    "bytes": 1118,
+    "sha256": "4893fdef8e9ef38b80e1743a238c5ede379b99dd9395610829af412cc220c654",
+    "viewBox": "0 0 480 200",
+    "valid": true
+  },
+  {
+    "path": "apps/web/src/assets/illustrations/care/health.svg",
+    "bytes": 2423,
+    "sha256": "45eeb6d7bb4d216607d0e8c3e9d68924174c1ab58e3ba61d4f62d064058df330",
+    "viewBox": "0 0 480 200",
+    "valid": true
+  },
+  {
+    "path": "apps/web/src/assets/illustrations/care/overview.svg",
+    "bytes": 2490,
+    "sha256": "7516994a65e927513f21f0c1012a94c0ad7702fc65474835e4392ccb88f5198d",
+    "viewBox": "0 0 480 200",
+    "valid": true
+  },
+  {
+    "path": "apps/web/src/assets/illustrations/care/sleep.svg",
+    "bytes": 2216,
+    "sha256": "4770ae2887e3dd2db6fb6f5d153b42ddaf82e92c83ab75ff9a041ec384f27b82",
+    "viewBox": "0 0 640 230",
+    "valid": true
+  },
+  {
+    "path": "apps/web/src/assets/illustrations/care/habits.svg",
+    "bytes": 2103,
+    "sha256": "03390e7dc7409288b9030607259b8cb4cb2cf55b3543f7e8a9db57edd0d0b6c1",
+    "viewBox": "0 0 480 200",
+    "valid": true
+  },
+  {
+    "path": "apps/web/src/assets/illustrations/care/study.svg",
+    "bytes": 1085,
+    "sha256": "f9ebe6c7648f426918a99c0cb2fb5d13a9bac79648d783cb42592fb76c59b912",
+    "viewBox": "0 0 480 200",
+    "valid": true
+  },
+  {
+    "path": "apps/web/src/assets/illustrations/care/fitness.svg",
+    "bytes": 1065,
+    "sha256": "f8acd5455c02fac7a9eb6decb68f8e36c709e41073d145743146caa55404c32b",
+    "viewBox": "0 0 480 200",
+    "valid": true
+  },
+  {
+    "path": "apps/web/src/assets/illustrations/care/medicine-hero.png",
+    "bytes": 1959897,
+    "sha256": "2d78b00be6da0d92d780ad04701c4851ed885ce1efbbfa7131e6b068a2b15529",
+    "size": [
+      2172,
+      724
+    ],
+    "valid": true
+  },
+  {
+    "path": "apps/web/src/assets/illustrations/care/reading.svg",
+    "bytes": 2015,
+    "sha256": "d5683c27cc3d0e9d87ba58f0ee7b32520d1a15323019507c603c8d7354597052",
+    "viewBox": "0 0 960 320",
+    "valid": true
+  },
+  {
+    "path": "apps/web/src/assets/illustrations/care/reports.svg",
+    "bytes": 2128,
+    "sha256": "225ac0192f4776fdc35822b2340619ab580c67410819fd38ca2e73db3d45c10e",
+    "viewBox": "0 0 480 200",
+    "valid": true
+  },
+  {
+    "path": "apps/mobile/assets/icon.png",
+    "bytes": 393493,
+    "sha256": "119462bb78eb240a65c869fc067ee599639b3cb5a41953f25c07b17d2a8c7e0f",
+    "size": [
+      1024,
+      1024
+    ],
+    "valid": true
+  },
+  {
+    "path": "apps/mobile/assets/android-icon-monochrome.png",
+    "bytes": 4140,
+    "sha256": "6371fc2c12e33ad2215a86c281db3d682a81bebe7c957a842c13b8bf00cceb83",
+    "size": [
+      432,
+      432
+    ],
+    "valid": true
+  },
+  {
+    "path": "apps/mobile/assets/android-icon-foreground.png",
+    "bytes": 78796,
+    "sha256": "9e3d0315a33c6799de601dd34cd8bf8cc3a8d16f3bf75592baec2ceb7240b391",
+    "size": [
+      512,
+      512
+    ],
+    "valid": true
+  },
+  {
+    "path": "apps/mobile/assets/android-icon-background.png",
+    "bytes": 17549,
+    "sha256": "fb139c2dee362ebf2070e23b96da6fc0d43f8492de38b8af1fd7223e19b5861d",
+    "size": [
+      512,
+      512
+    ],
+    "valid": true
+  },
+  {
+    "path": "apps/mobile/assets/favicon.png",
+    "bytes": 1129,
+    "sha256": "a4e030697a7571b3e95d31860e4da55d2f98e5e861e2b55e414f45a8556828ba",
+    "size": [
+      48,
+      48
+    ],
+    "valid": true
+  },
+  {
+    "path": "apps/mobile/assets/splash-icon.png",
+    "bytes": 17547,
+    "sha256": "5f4c0a732b6325bf4071d9124d2ae67e037cb24fcc9c482ef82bea742109a3b8",
+    "size": [
+      1024,
+      1024
+    ],
+    "valid": true
+  },
+  {
+    "path": "apps/mobile/assets/illustrations/care-medicine-hero.png",
+    "bytes": 1959897,
+    "sha256": "2d78b00be6da0d92d780ad04701c4851ed885ce1efbbfa7131e6b068a2b15529",
+    "size": [
+      2172,
+      724
+    ],
+    "valid": true
+  },
+  {
+    "path": "apps/mobile/assets/illustrations/care-overview-hero.png",
+    "bytes": 2218187,
+    "sha256": "a6f7a5bba4f3cb8ce1c72fbe13411949ea5f753baaa059038848423b05264ba0",
+    "size": [
+      1942,
+      809
+    ],
+    "valid": true
+  },
+  {
+    "path": "packages/shared/assets/gym/hero.webp",
+    "bytes": 35762,
+    "sha256": "6d33acf49a735550323d907f5844c8262d9b132223e20eaef030c77b951b4dc5",
+    "size": [
+      1200,
+      400
+    ],
+    "valid": true
+  },
+  {
+    "path": "packages/shared/assets/gym/plank.webp",
+    "bytes": 20930,
+    "sha256": "3bef37a3df19e01f966d7f769a9be4c1ea14b2a3232286a80584057b5dc8a0e1",
+    "size": [
+      720,
+      480
+    ],
+    "valid": true
+  },
+  {
+    "path": "packages/shared/assets/gym/squat.webp",
+    "bytes": 33646,
+    "sha256": "8ef35f225872eb1f478f449ff19d6a05d85a5d207b2e26ccbd9eaae0802e68f1",
+    "size": [
+      720,
+      480
+    ],
+    "valid": true
+  },
+  {
+    "path": "packages/shared/assets/gym/incline-dumbbell-press.webp",
+    "bytes": 34864,
+    "sha256": "12b3ae023a4b2ae19d512533b33fb4ad23464bdad09e6391538d9677d94ee456",
+    "size": [
+      720,
+      480
+    ],
+    "valid": true
+  },
+  {
+    "path": "packages/shared/assets/gym/bicep-curl.webp",
+    "bytes": 32658,
+    "sha256": "34a489ac29dbfd3fe6720cf2c250ccd346974a9d736471128417c52df534c811",
+    "size": [
+      720,
+      480
+    ],
+    "valid": true
+  },
+  {
+    "path": "packages/shared/assets/gym/triceps-pushdown.webp",
+    "bytes": 28702,
+    "sha256": "659a5b5a5735af904e17326bae1d3e11190b12c26a43bf5103d8b0e49938a721",
+    "size": [
+      720,
+      480
+    ],
+    "valid": true
+  },
+  {
+    "path": "packages/shared/assets/gym/bench-press.webp",
+    "bytes": 43646,
+    "sha256": "ca72128dc37e370080bdd43bd79d7d9ff47c066533d1f2b5ee296100b703e898",
+    "size": [
+      720,
+      480
+    ],
+    "valid": true
+  },
+  {
+    "path": "packages/shared/assets/gym/shoulder-press.webp",
+    "bytes": 28022,
+    "sha256": "5ecd79cf428f905b662b18ed746ea041b10fe50cbab4ccbbddf9ff52a78d5182",
+    "size": [
+      720,
+      480
+    ],
+    "valid": true
+  },
+  {
+    "path": "packages/shared/assets/gym/leg-press.webp",
+    "bytes": 46308,
+    "sha256": "e66a53ff2a0955489e079f4b1c7a234d90d9c55c30e0c524db27f72c8b7a09d6",
+    "size": [
+      720,
+      480
+    ],
+    "valid": true
+  },
+  {
+    "path": "packages/shared/assets/gym/lat-pulldown.webp",
+    "bytes": 36018,
+    "sha256": "93ae2bf15bfd5c29e398f565848d81677dc90be0157a2baa369fb229476cf426",
+    "size": [
+      720,
+      480
+    ],
+    "valid": true
+  },
+  {
+    "path": "packages/shared/assets/gym/seated-row.webp",
+    "bytes": 44584,
+    "sha256": "1e6446440522d011cc77fd64ab0c45b86f613bdb06680b700b702bd2dc6a525f",
+    "size": [
+      720,
+      480
+    ],
+    "valid": true
+  },
+  {
+    "path": "packages/shared/assets/gym/anatomy/core.svg",
+    "bytes": 1227,
+    "sha256": "ed88e43a01b86b4bb44671d8454bd07af6f7c52b5f4fdf0c3a45b948361961ba",
+    "viewBox": "0 0 64 96",
+    "valid": true
+  },
+  {
+    "path": "packages/shared/assets/gym/anatomy/shoulders.svg",
+    "bytes": 1117,
+    "sha256": "63d546c2817b06fc3ed98bb72ba502bd2d28317520be7172133cf17f7bc2a29d",
+    "viewBox": "0 0 64 96",
+    "valid": true
+  },
+  {
+    "path": "packages/shared/assets/gym/anatomy/back.svg",
+    "bytes": 1096,
+    "sha256": "78d9e734fef1287e8f7a908e1c2cdc6dd07e561dc344fed8fb274537d894b008",
+    "viewBox": "0 0 64 96",
+    "valid": true
+  },
+  {
+    "path": "packages/shared/assets/gym/anatomy/legs.svg",
+    "bytes": 1163,
+    "sha256": "7195a48961f2cfcf356b7118b4d38fb9ffa40cd56c807646e439c3743e8fbfd5",
+    "viewBox": "0 0 64 96",
+    "valid": true
+  },
+  {
+    "path": "packages/shared/assets/gym/anatomy/arms.svg",
+    "bytes": 1145,
+    "sha256": "9181b4babed1d306cf3f1d99f92e1db4d9cad507be3aeca68e234d165b684e49",
+    "viewBox": "0 0 64 96",
+    "valid": true
+  },
+  {
+    "path": "packages/shared/assets/gym/anatomy/chest.svg",
+    "bytes": 1127,
+    "sha256": "c4061b62b6bdedd93544208db2b143dd8407712f974cad56e51aba728872785f",
+    "viewBox": "0 0 64 96",
+    "valid": true
+  }
+]

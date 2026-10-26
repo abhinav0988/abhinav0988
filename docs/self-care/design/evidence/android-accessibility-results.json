@@ -1,0 +1,13 @@
+[
+  {
+    "name": "Native report category selection",
+    "status": "PASS"
+  },
+  {
+    "name": "160 percent system font screenshots",
+    "status": "PASS",
+    "original": "1.0",
+    "review": "Overview hero/KPIs/Quick Log/Plan/Summary/Streaks inspected; single-line times and wrapped actions/dots verified; all-module stress not claimed",
+    "restored": "1.0"
+  }
+]

@@ -1,0 +1,129 @@
+{
+  "workout": {
+    "id": "operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvflabv1-kbcji73wvcg-fqdbkllbkih",
+    "userId": "3c885bac-ab45-4da6-b4cd-cc3bfa26e29d",
+    "module": "fitness",
+    "kind": "log",
+    "repeat": "none",
+    "title": "QA Gym parity 1792434608497 Android",
+    "date": "2026-10-20",
+    "time": "00:00",
+    "amount": 0.25815,
+    "status": "completed",
+    "parentId": null,
+    "fileKey": null,
+    "fileName": null,
+    "notes": "Post-fix acceptance remote change",
+    "details": {
+      "workoutType": "Strength",
+      "workoutSets": "[{\"exercise\":\"Bench Press\",\"reps\":13,\"weight\":62,\"unit\":\"kg\",\"completed\":true,\"restSeconds\":60},{\"exercise\":\"Shoulder Press\",\"reps\":0,\"weight\":0,\"unit\":\"kg\",\"completed\":false,\"restSeconds\":60}]",
+      "restUntil": 0,
+      "workoutState": "completed",
+      "elapsedMs": 15489,
+      "startedAt": 0
+    },
+    "createdAt": 1792434609048,
+    "updatedAt": 1792437538867
+  },
+  "goal": {
+    "id": "operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvflac82-ibdcjxdzj3d-lu271j3rl9c",
+    "userId": "3c885bac-ab45-4da6-b4cd-cc3bfa26e29d",
+    "module": "fitness",
+    "kind": "item",
+    "repeat": "none",
+    "title": "QA Gym parity 1792434608497 frequency goal",
+    "date": "2026-10-20",
+    "time": "00:00",
+    "amount": 0,
+    "status": "active",
+    "parentId": null,
+    "fileKey": null,
+    "fileName": null,
+    "notes": "",
+    "details": {
+      "fitnessKind": "Goal",
+      "goalMetric": "workouts",
+      "goalPeriod": "Week",
+      "goalStart": 0,
+      "goalTarget": 6
+    },
+    "createdAt": 1792434609517,
+    "updatedAt": 1792435306630,
+    "usage": {
+      "logs": 0,
+      "amount": 0,
+      "pages": 0,
+      "lastDate": null,
+      "remaining": null
+    }
+  },
+  "measurement": {
+    "id": "operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvflaclc-rh8fotm3sw-0oh39707mhz",
+    "userId": "3c885bac-ab45-4da6-b4cd-cc3bfa26e29d",
+    "module": "fitness",
+    "kind": "item",
+    "repeat": "none",
+    "title": "Body measurements",
+    "date": "2026-10-20",
+    "time": "00:00",
+    "amount": 0,
+    "status": "active",
+    "parentId": null,
+    "fileKey": null,
+    "fileName": null,
+    "notes": "",
+    "details": {
+      "fitnessKind": "Measurement",
+      "bodyWeight": 69,
+      "bodyFat": 16,
+      "waist": 84
+    },
+    "createdAt": 1792434609998,
+    "updatedAt": 1792435318632,
+    "usage": {
+      "logs": 0,
+      "amount": 0,
+      "pages": 0,
+      "lastDate": null,
+      "remaining": null
+    }
+  },
+  "custom": {
+    "id": "operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvflju6v-zkj9feq8pin-wbzmw65x48e",
+    "userId": "3c885bac-ab45-4da6-b4cd-cc3bfa26e29d",
+    "module": "fitness",
+    "kind": "item",
+    "repeat": "none",
+    "title": "QA Gym acceptance custom 1792435052422",
+    "date": "2026-10-20",
+    "time": "00:07",
+    "amount": 0,
+    "status": "active",
+    "parentId": null,
+    "fileKey": null,
+    "fileName": null,
+    "notes": "",
+    "details": {
+      "fitnessKind": "Exercise",
+      "muscle": "Back",
+      "workoutType": "Custom",
+      "equipment": "Cable"
+    },
+    "createdAt": 1792435052705,
+    "updatedAt": 1792436084866,
+    "usage": {
+      "logs": 0,
+      "amount": 0,
+      "pages": 0,
+      "lastDate": null,
+      "remaining": null
+    }
+  },
+  "expectedGoal": {
+    "from": "2026-10-14",
+    "to": "2026-10-20",
+    "completedWorkouts": 1,
+    "target": 6,
+    "percent": 17
+  }
+}

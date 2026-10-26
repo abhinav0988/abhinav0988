@@ -1,0 +1,15 @@
+[
+  {
+    "name": "Android reads exact web-created product",
+    "status": "PASS"
+  },
+  {
+    "name": "Android picker uploads product image and persists new key",
+    "status": "PASS"
+  },
+  {
+    "name": "Native native",
+    "status": "FAIL",
+    "error": "UI element missing: QA Skincare serum 1792472067828"
+  }
+]

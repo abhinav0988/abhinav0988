@@ -1,0 +1,5 @@
+{
+  "completedAcceptanceWorkoutId": "operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvflabv1-kbcji73wvcg-fqdbkllbkih",
+  "activeRegressionWorkoutId": "operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvflvrbb-6mkhrcv4wj-ydb94icrne",
+  "note": "Separate exercised QA records supply completed-history and actively-running layout states; no history is fabricated for screenshots."
+}

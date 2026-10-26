@@ -1,0 +1,6 @@
+[
+  {
+    "name": "Post-fix stale error appears once; explicit reload replaces unsaved input and re-save succeeds with refreshed version",
+    "status": "PASS"
+  }
+]

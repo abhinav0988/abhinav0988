@@ -1,0 +1,14 @@
+[
+  {
+    "scenario": "Android topic list reads topic created through actual web UI",
+    "status": "PASS"
+  },
+  {
+    "scenario": "Android adds and completes canonical subtopic; independently verified through API",
+    "status": "PASS"
+  },
+  {
+    "scenario": "Android saves canonical Note with topic association",
+    "status": "PASS"
+  }
+]

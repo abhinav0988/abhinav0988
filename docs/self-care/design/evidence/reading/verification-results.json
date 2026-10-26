@@ -1,0 +1,172 @@
+{
+  "status": "PASS",
+  "scope": "Evidence presence, final runtime result assertions, source continuity and report links; historical harness failures retained separately",
+  "sourceFiles": 414,
+  "evidenceFiles": 111,
+  "functionalResults": {
+    "web-create": [
+      {
+        "name": "Actual web UI creates manual book, formatted note, shared goals and starts server-owned timer",
+        "status": "PASS"
+      }
+    ],
+    "web-verify-native": [
+      {
+        "name": "Website reads exact Android title/author/cover bytes and cross-platform paused timer",
+        "status": "PASS"
+      }
+    ],
+    "web-verify-log": [
+      {
+        "name": "Web reads Android manual pages/progress and highlight; completed timer minutes equal server elapsed milliseconds",
+        "status": "PASS"
+      }
+    ],
+    "web-replace": [
+      {
+        "name": "Web file picker replaces cover with a new persisted image key",
+        "status": "PASS"
+      }
+    ],
+    "web-remove": [
+      {
+        "name": "Web removes saved cover association and API persists null key",
+        "status": "PASS"
+      }
+    ],
+    "web-reconcile": [
+      {
+        "name": "Actual shared summary excludes annotations and matches completed durations; Schedule and Reports reconcile",
+        "status": "PASS"
+      }
+    ],
+    "web-capture": [
+      {
+        "name": "Current web Reading dashboard/form/details at 1440 and390 with no main overflow, plus dark mode",
+        "status": "PASS"
+      }
+    ],
+    "web-delete": [
+      {
+        "name": "Web book deletion returns404; all four known session/annotation IDs remain with null parent and metadata snapshots",
+        "status": "PASS"
+      }
+    ],
+    "web-cleanup": [
+      {
+        "name": "Exact synthetic reading records removed; prior goal/reminder settings restored",
+        "status": "PASS"
+      }
+    ],
+    "web-cleanup-extra": [
+      {
+        "name": "Exact failed-test book cleaned; all five tracked records404 and prior daily/reminder state independently verified",
+        "status": "PASS"
+      }
+    ],
+    "android-pause": [
+      {
+        "name": "Actual Android resumes persisted web session view and pauses server-owned elapsed time",
+        "status": "PASS"
+      },
+      {
+        "name": "Android reads exact web-created manual book",
+        "status": "PASS"
+      },
+      {
+        "name": "Android reads exact web daily45/monthly4/yearly20 goals",
+        "status": "PASS"
+      },
+      {
+        "name": "Android reads web-created formatted note without counting it as a session",
+        "status": "PASS"
+      }
+    ],
+    "android-cover-edit": [
+      {
+        "name": "Actual Android file picker uploads original QA cover and saves title/author edit",
+        "status": "PASS"
+      }
+    ],
+    "android-resume": [
+      {
+        "name": "Restart preserves paused timer; resume increases only active elapsed time; completion stores exact server minutes",
+        "status": "PASS"
+      }
+    ],
+    "android-log-note": [
+      {
+        "name": "Actual Android log form persists15 pages/30 minutes and explicit45-to60 page range",
+        "status": "PASS"
+      },
+      {
+        "name": "Android creates persisted highlight without phantom reading minutes",
+        "status": "PASS"
+      }
+    ],
+    "android-replacement": [
+      {
+        "name": "Android restart reads web replacement key and renders replacement cover",
+        "status": "PASS"
+      }
+    ],
+    "android-removed": [
+      {
+        "name": "Web cover removal persists after native restart and renders honest fallback",
+        "status": "PASS"
+      }
+    ],
+    "android-errors-repeat": [
+      {
+        "name": "Actual native stale-version error retains unsaved author",
+        "status": "PASS"
+      },
+      {
+        "name": "Three rapid native book saves create exactly one record; exact disposable book removed",
+        "status": "PASS"
+      },
+      {
+        "name": "Actual Android reminder save persists enabled state, time and account timezone",
+        "status": "PASS"
+      }
+    ],
+    "android-capture-light-a": [
+      {
+        "name": "Light actual dedicated layouts 1\u20134",
+        "status": "PASS"
+      }
+    ],
+    "android-capture-light-b": [
+      {
+        "name": "Light actual dedicated layouts 5\u20138",
+        "status": "PASS"
+      }
+    ],
+    "android-capture-dark-a": [
+      {
+        "name": "Dark actual dedicated layouts 1\u20134",
+        "status": "PASS"
+      }
+    ],
+    "android-capture-dark-b": [
+      {
+        "name": "Dark actual dedicated layouts 5\u20138",
+        "status": "PASS"
+      }
+    ],
+    "android-deleted": [
+      {
+        "name": "After web deletion, native library removes book while completed timer and annotation snapshots remain readable",
+        "status": "PASS"
+      }
+    ],
+    "android-cleanup-restart": [
+      {
+        "name": "Android restart resynchronizes restored reminder plan and removed QA book; exact picker fixture removed",
+        "status": "PASS"
+      }
+    ]
+  },
+  "visualStatus": "PARTIAL",
+  "releaseApproval": "not requested or applied"
+}

@@ -1,0 +1,5449 @@
+{
+  "account": "ui-pass2-1792761014017@example.test",
+  "seeded": [
+    {
+      "path": "/companies",
+      "status": 201
+    },
+    {
+      "path": "/applications",
+      "status": 201
+    },
+    {
+      "path": "/tasks",
+      "status": 201
+    },
+    {
+      "path": "/notes",
+      "status": 400
+    },
+    {
+      "path": "/resources",
+      "status": 201
+    }
+  ],
+  "findings": [
+    {
+      "route": "/companies",
+      "viewport": "320x568",
+      "h1": "Companies",
+      "issues": [
+        {
+          "kind": "clipped-by-main",
+          "el": "BUTTON",
+          "text": "Filter",
+          "right": 341,
+          "mainRight": 320
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "Filter",
+          "left": 261,
+          "right": 341
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "Sort companies",
+          "left": 349,
+          "right": 477
+        }
+      ],
+      "consoleErrors": [],
+      "shot": "companies-320x568.png"
+    },
+    {
+      "route": "/interviews",
+      "viewport": "320x568",
+      "h1": "Interviews",
+      "issues": [
+        {
+          "kind": "clipped-by-main",
+          "el": "BUTTON",
+          "text": "Filter",
+          "right": 357,
+          "mainRight": 320
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "Filter",
+          "left": 277,
+          "right": 357
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "Sort",
+          "left": 365,
+          "right": 439
+        }
+      ],
+      "consoleErrors": [],
+      "shot": "interviews-320x568.png"
+    },
+    {
+      "route": "/study-plan",
+      "viewport": "320x568",
+      "h1": "Study Tracker",
+      "issues": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ],
+      "shot": "study-plan-320x568.png"
+    },
+    {
+      "route": "/daily-log",
+      "viewport": "320x568",
+      "h1": "Daily Log",
+      "issues": [
+        {
+          "kind": "clipped-by-main",
+          "el": "svg",
+          "text": "8AM9AM10AM11AM12PM1PM2PM3PM4PM5PM6PM7PM8PM0m1m2m3m4m",
+          "right": 955,
+          "mainRight": 320
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "SPAN",
+          "text": "Supercalifragilistic International Engineering Consultancy Holdings Wo",
+          "right": 947,
+          "mainRight": 320
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "LI",
+          "text": "No active goals.",
+          "right": 947,
+          "mainRight": 320
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "DIV",
+          "text": "Tue",
+          "right": 425,
+          "mainRight": 320
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "Add Log",
+          "left": 433,
+          "right": 546
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "Previous month",
+          "left": 891,
+          "right": 917
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "Next month",
+          "left": 921,
+          "right": 947
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "29",
+          "left": 343,
+          "right": 375
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "30",
+          "left": 474,
+          "right": 506
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "1",
+          "left": 604,
+          "right": 636
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "2",
+          "left": 735,
+          "right": 767
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "3",
+          "left": 865,
+          "right": 897
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "6",
+          "left": 343,
+          "right": 375
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "7",
+          "left": 474,
+          "right": 506
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "8",
+          "left": 604,
+          "right": 636
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "9",
+          "left": 735,
+          "right": 767
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "10",
+          "left": 865,
+          "right": 897
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "13",
+          "left": 343,
+          "right": 375
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "14",
+          "left": 474,
+          "right": 506
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "15",
+          "left": 604,
+          "right": 636
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "16",
+          "left": 735,
+          "right": 767
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "17",
+          "left": 865,
+          "right": 897
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "20",
+          "left": 343,
+          "right": 375
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "21",
+          "left": 474,
+          "right": 506
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "22",
+          "left": 604,
+          "right": 636
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "23",
+          "left": 735,
+          "right": 767
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "24",
+          "left": 865,
+          "right": 897
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "27",
+          "left": 343,
+          "right": 375
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "28",
+          "left": 474,
+          "right": 506
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "29",
+          "left": 604,
+          "right": 636
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "30",
+          "left": 735,
+          "right": 767
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "31",
+          "left": 865,
+          "right": 897
+        }
+      ],
+      "consoleErrors": [],
+      "shot": "daily-log-320x568.png"
+    },
+    {
+      "route": "/targets",
+      "viewport": "320x568",
+      "h1": "Targets",
+      "issues": [
+        {
+          "kind": "clipped-by-main",
+          "el": "INPUT",
+          "text": "INPUT",
+          "right": 405,
+          "mainRight": 320
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "INPUT",
+          "left": 197,
+          "right": 405
+        }
+      ],
+      "consoleErrors": [],
+      "shot": "targets-320x568.png"
+    },
+    {
+      "route": "/analytics",
+      "viewport": "320x568",
+      "h1": "Analytics",
+      "issues": [
+        {
+          "kind": "clipped-by-main",
+          "el": "svg",
+          "text": "svg",
+          "right": 337,
+          "mainRight": 320
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "path",
+          "text": "path",
+          "right": 334,
+          "mainRight": 320
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "svg",
+          "text": "23 Oct01234",
+          "right": 509,
+          "mainRight": 320
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "DIV",
+          "text": "DIV",
+          "right": 361,
+          "mainRight": 320
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "DIV",
+          "text": "DIV",
+          "right": 336,
+          "mainRight": 320
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "P",
+          "text": "No chart data yet",
+          "right": 336,
+          "mainRight": 320
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "P",
+          "text": "Recorded activity will appear here.",
+          "right": 389,
+          "mainRight": 320
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "SPAN",
+          "text": "You applied to 1 companies (+100% vs previous period).",
+          "right": 457,
+          "mainRight": 320
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "SPAN",
+          "text": "Less than 30% of applications reach the OA stage. Tailor your resume t",
+          "right": 501,
+          "mainRight": 320
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "TH",
+          "text": "Interviews",
+          "right": 357,
+          "mainRight": 320
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "TD",
+          "text": "0",
+          "right": 357,
+          "mainRight": 320
+        }
+      ],
+      "consoleErrors": [],
+      "shot": "analytics-320x568.png"
+    },
+    {
+      "route": "/calendar",
+      "viewport": "320x568",
+      "h1": "Calendar",
+      "issues": [
+        {
+          "kind": "clipped-by-main",
+          "el": "DIV",
+          "text": "Wed",
+          "right": 434,
+          "mainRight": 320
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "DIV",
+          "text": "Tue",
+          "right": 436,
+          "mainRight": 320
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "BUTTON",
+          "text": "Apply: Supercalifragilistic International Engineering Consultancy Hold",
+          "right": 983,
+          "mainRight": 320
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "P",
+          "text": "Apply: Supercalifragilistic International Engineering Consultancy Hold",
+          "right": 922,
+          "mainRight": 320
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "P",
+          "text": "Principal Distributed Systems Reliability Engineer, Platform Infrastru",
+          "right": 922,
+          "mainRight": 320
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "BUTTON",
+          "text": "Supercalifragilistic International Engineering Consultancy Holdings Wo",
+          "right": 983,
+          "mainRight": 320
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "P",
+          "text": "Supercalifragilistic International Engineering Consultancy Holdings Wo",
+          "right": 922,
+          "mainRight": 320
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "P",
+          "text": "Today",
+          "right": 983,
+          "mainRight": 320
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "BUTTON",
+          "text": "Apply: Supercalifragilistic International Engineering Consultancy Hold",
+          "right": 983,
+          "mainRight": 320
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "P",
+          "text": "Apply: Supercalifragilistic International Engineering Consultancy Hold",
+          "right": 922,
+          "mainRight": 320
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "P",
+          "text": "Principal Distributed Systems Reliability Engineer, Platform Infrastru",
+          "right": 922,
+          "mainRight": 320
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "P",
+          "text": "Today",
+          "right": 983,
+          "mainRight": 320
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "BUTTON",
+          "text": "Supercalifragilistic International Engineering Consultancy Holdings Wo",
+          "right": 983,
+          "mainRight": 320
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "P",
+          "text": "Supercalifragilistic International Engineering Consultancy Holdings Wo",
+          "right": 922,
+          "mainRight": 320
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "Today",
+          "left": 920,
+          "right": 979
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "Previous month",
+          "left": 923,
+          "right": 949
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "Next month",
+          "left": 953,
+          "right": 979
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "29",
+          "left": 352,
+          "right": 384
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "30",
+          "left": 488,
+          "right": 520
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "1",
+          "left": 623,
+          "right": 655
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "2",
+          "left": 759,
+          "right": 791
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "3",
+          "left": 895,
+          "right": 927
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "6",
+          "left": 352,
+          "right": 384
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "7",
+          "left": 488,
+          "right": 520
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "8",
+          "left": 623,
+          "right": 655
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "9",
+          "left": 759,
+          "right": 791
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "10",
+          "left": 895,
+          "right": 927
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "13",
+          "left": 352,
+          "right": 384
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "14",
+          "left": 488,
+          "right": 520
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "15",
+          "left": 623,
+          "right": 655
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "16",
+          "left": 759,
+          "right": 791
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "17",
+          "left": 895,
+          "right": 927
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "20",
+          "left": 352,
+          "right": 384
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "21",
+          "left": 488,
+          "right": 520
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "22",
+          "left": 623,
+          "right": 655
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "23",
+          "left": 759,
+          "right": 791
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "24",
+          "left": 895,
+          "right": 927
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "27",
+          "left": 352,
+          "right": 384
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "28",
+          "left": 488,
+          "right": 520
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "29",
+          "left": 623,
+          "right": 655
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "30",
+          "left": 759,
+          "right": 791
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "31",
+          "left": 895,
+          "right": 927
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "Apply: Supercalifragilistic International Engineering Consultancy Hold",
+          "left": 25,
+          "right": 983
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "Supercalifragilistic International Engineering Consultancy Holdings Wo",
+          "left": 25,
+          "right": 983
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "Apply: Supercalifragilistic International Engineering Consultancy Hold",
+          "left": 25,
+          "right": 983
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "Supercalifragilistic International Engineering Consultancy Holdings Wo",
+          "left": 25,
+          "right": 983
+        }
+      ],
+      "consoleErrors": [],
+      "shot": "calendar-320x568.png"
+    },
+    {
+      "route": "/resources",
+      "viewport": "320x568",
+      "h1": "Resources",
+      "issues": [
+        {
+          "kind": "clipped-by-main",
+          "el": "INPUT",
+          "text": "INPUT",
+          "right": 388,
+          "mainRight": 320
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "INPUT",
+          "left": 164,
+          "right": 388
+        }
+      ],
+      "consoleErrors": [],
+      "shot": "resources-320x568.png"
+    },
+    {
+      "route": "/companies",
+      "viewport": "360x640",
+      "h1": "Companies",
+      "issues": [
+        {
+          "kind": "clipped-by-main",
+          "el": "SELECT",
+          "text": "Sort companies",
+          "right": 477,
+          "mainRight": 360
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "Sort companies",
+          "left": 349,
+          "right": 477
+        }
+      ],
+      "consoleErrors": [],
+      "shot": "companies-360x640.png"
+    },
+    {
+      "route": "/interviews",
+      "viewport": "360x640",
+      "h1": "Interviews",
+      "issues": [
+        {
+          "kind": "control-offscreen-x",
+          "text": "Sort",
+          "left": 365,
+          "right": 439
+        }
+      ],
+      "consoleErrors": [],
+      "shot": "interviews-360x640.png"
+    },
+    {
+      "route": "/study-plan",
+      "viewport": "360x640",
+      "h1": "Study Tracker",
+      "issues": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ],
+      "shot": "study-plan-360x640.png"
+    },
+    {
+      "route": "/daily-log",
+      "viewport": "360x640",
+      "h1": "Daily Log",
+      "issues": [
+        {
+          "kind": "clipped-by-main",
+          "el": "P",
+          "text": "Record what you worked on to track your time.",
+          "right": 655,
+          "mainRight": 360
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "SPAN",
+          "text": "Interview Prep",
+          "right": 422,
+          "mainRight": 360
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "svg",
+          "text": "8AM9AM10AM11AM12PM1PM2PM3PM4PM5PM6PM7PM8PM0m1m2m3m4m",
+          "right": 955,
+          "mainRight": 360
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "tspan",
+          "text": "12PM",
+          "right": 388,
+          "mainRight": 360
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "SPAN",
+          "text": "Supercalifragilistic International Engineering Consultancy Holdings Wo",
+          "right": 947,
+          "mainRight": 360
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "LI",
+          "text": "No active goals.",
+          "right": 947,
+          "mainRight": 360
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "DIV",
+          "text": "Tue",
+          "right": 425,
+          "mainRight": 360
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "BUTTON",
+          "text": "29",
+          "right": 375,
+          "mainRight": 360
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "BUTTON",
+          "text": "6",
+          "right": 375,
+          "mainRight": 360
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "BUTTON",
+          "text": "13",
+          "right": 375,
+          "mainRight": 360
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "BUTTON",
+          "text": "20",
+          "right": 375,
+          "mainRight": 360
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "BUTTON",
+          "text": "27",
+          "right": 375,
+          "mainRight": 360
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "Add Log",
+          "left": 433,
+          "right": 546
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "Previous month",
+          "left": 891,
+          "right": 917
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "Next month",
+          "left": 921,
+          "right": 947
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "29",
+          "left": 343,
+          "right": 375
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "30",
+          "left": 474,
+          "right": 506
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "1",
+          "left": 604,
+          "right": 636
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "2",
+          "left": 735,
+          "right": 767
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "3",
+          "left": 865,
+          "right": 897
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "6",
+          "left": 343,
+          "right": 375
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "7",
+          "left": 474,
+          "right": 506
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "8",
+          "left": 604,
+          "right": 636
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "9",
+          "left": 735,
+          "right": 767
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "10",
+          "left": 865,
+          "right": 897
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "13",
+          "left": 343,
+          "right": 375
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "14",
+          "left": 474,
+          "right": 506
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "15",
+          "left": 604,
+          "right": 636
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "16",
+          "left": 735,
+          "right": 767
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "17",
+          "left": 865,
+          "right": 897
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "20",
+          "left": 343,
+          "right": 375
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "21",
+          "left": 474,
+          "right": 506
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "22",
+          "left": 604,
+          "right": 636
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "23",
+          "left": 735,
+          "right": 767
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "24",
+          "left": 865,
+          "right": 897
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "27",
+          "left": 343,
+          "right": 375
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "28",
+          "left": 474,
+          "right": 506
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "29",
+          "left": 604,
+          "right": 636
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "30",
+          "left": 735,
+          "right": 767
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "31",
+          "left": 865,
+          "right": 897
+        }
+      ],
+      "consoleErrors": [],
+      "shot": "daily-log-360x640.png"
+    },
+    {
+      "route": "/targets",
+      "viewport": "360x640",
+      "h1": "Targets",
+      "issues": [
+        {
+          "kind": "clipped-by-main",
+          "el": "INPUT",
+          "text": "INPUT",
+          "right": 405,
+          "mainRight": 360
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "INPUT",
+          "left": 197,
+          "right": 405
+        }
+      ],
+      "consoleErrors": [],
+      "shot": "targets-360x640.png"
+    },
+    {
+      "route": "/analytics",
+      "viewport": "360x640",
+      "h1": "Analytics",
+      "issues": [
+        {
+          "kind": "clipped-by-main",
+          "el": "svg",
+          "text": "23 Oct01234",
+          "right": 509,
+          "mainRight": 360
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "P",
+          "text": "Recorded activity will appear here.",
+          "right": 389,
+          "mainRight": 360
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "SPAN",
+          "text": "You applied to 1 companies (+100% vs previous period).",
+          "right": 457,
+          "mainRight": 360
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "SPAN",
+          "text": "Less than 30% of applications reach the OA stage. Tailor your resume t",
+          "right": 501,
+          "mainRight": 360
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "TH",
+          "text": "Offers",
+          "right": 418,
+          "mainRight": 360
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "TD",
+          "text": "0",
+          "right": 418,
+          "mainRight": 360
+        }
+      ],
+      "consoleErrors": [],
+      "shot": "analytics-360x640.png"
+    },
+    {
+      "route": "/calendar",
+      "viewport": "360x640",
+      "h1": "Calendar",
+      "issues": [
+        {
+          "kind": "clipped-by-main",
+          "el": "DIV",
+          "text": "Wed",
+          "right": 434,
+          "mainRight": 360
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "DIV",
+          "text": "Tue",
+          "right": 436,
+          "mainRight": 360
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "BUTTON",
+          "text": "29",
+          "right": 384,
+          "mainRight": 360
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "BUTTON",
+          "text": "6",
+          "right": 384,
+          "mainRight": 360
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "BUTTON",
+          "text": "13",
+          "right": 384,
+          "mainRight": 360
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "BUTTON",
+          "text": "20",
+          "right": 384,
+          "mainRight": 360
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "BUTTON",
+          "text": "27",
+          "right": 384,
+          "mainRight": 360
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "BUTTON",
+          "text": "Apply: Supercalifragilistic International Engineering Consultancy Hold",
+          "right": 983,
+          "mainRight": 360
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "P",
+          "text": "Apply: Supercalifragilistic International Engineering Consultancy Hold",
+          "right": 922,
+          "mainRight": 360
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "P",
+          "text": "Principal Distributed Systems Reliability Engineer, Platform Infrastru",
+          "right": 922,
+          "mainRight": 360
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "BUTTON",
+          "text": "Supercalifragilistic International Engineering Consultancy Holdings Wo",
+          "right": 983,
+          "mainRight": 360
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "P",
+          "text": "Supercalifragilistic International Engineering Consultancy Holdings Wo",
+          "right": 922,
+          "mainRight": 360
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "P",
+          "text": "Today",
+          "right": 983,
+          "mainRight": 360
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "BUTTON",
+          "text": "Apply: Supercalifragilistic International Engineering Consultancy Hold",
+          "right": 983,
+          "mainRight": 360
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "P",
+          "text": "Apply: Supercalifragilistic International Engineering Consultancy Hold",
+          "right": 922,
+          "mainRight": 360
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "P",
+          "text": "Principal Distributed Systems Reliability Engineer, Platform Infrastru",
+          "right": 922,
+          "mainRight": 360
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "P",
+          "text": "Today",
+          "right": 983,
+          "mainRight": 360
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "BUTTON",
+          "text": "Supercalifragilistic International Engineering Consultancy Holdings Wo",
+          "right": 983,
+          "mainRight": 360
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "P",
+          "text": "Supercalifragilistic International Engineering Consultancy Holdings Wo",
+          "right": 922,
+          "mainRight": 360
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "Today",
+          "left": 920,
+          "right": 979
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "Previous month",
+          "left": 923,
+          "right": 949
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "Next month",
+          "left": 953,
+          "right": 979
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "29",
+          "left": 352,
+          "right": 384
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "30",
+          "left": 488,
+          "right": 520
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "1",
+          "left": 623,
+          "right": 655
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "2",
+          "left": 759,
+          "right": 791
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "3",
+          "left": 895,
+          "right": 927
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "6",
+          "left": 352,
+          "right": 384
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "7",
+          "left": 488,
+          "right": 520
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "8",
+          "left": 623,
+          "right": 655
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "9",
+          "left": 759,
+          "right": 791
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "10",
+          "left": 895,
+          "right": 927
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "13",
+          "left": 352,
+          "right": 384
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "14",
+          "left": 488,
+          "right": 520
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "15",
+          "left": 623,
+          "right": 655
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "16",
+          "left": 759,
+          "right": 791
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "17",
+          "left": 895,
+          "right": 927
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "20",
+          "left": 352,
+          "right": 384
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "21",
+          "left": 488,
+          "right": 520
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "22",
+          "left": 623,
+          "right": 655
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "23",
+          "left": 759,
+          "right": 791
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "24",
+          "left": 895,
+          "right": 927
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "27",
+          "left": 352,
+          "right": 384
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "28",
+          "left": 488,
+          "right": 520
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "29",
+          "left": 623,
+          "right": 655
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "30",
+          "left": 759,
+          "right": 791
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "31",
+          "left": 895,
+          "right": 927
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "Apply: Supercalifragilistic International Engineering Consultancy Hold",
+          "left": 25,
+          "right": 983
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "Supercalifragilistic International Engineering Consultancy Holdings Wo",
+          "left": 25,
+          "right": 983
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "Apply: Supercalifragilistic International Engineering Consultancy Hold",
+          "left": 25,
+          "right": 983
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "Supercalifragilistic International Engineering Consultancy Holdings Wo",
+          "left": 25,
+          "right": 983
+        }
+      ],
+      "consoleErrors": [],
+      "shot": "calendar-360x640.png"
+    },
+    {
+      "route": "/resources",
+      "viewport": "360x640",
+      "h1": "Resources",
+      "issues": [
+        {
+          "kind": "clipped-by-main",
+          "el": "INPUT",
+          "text": "INPUT",
+          "right": 388,
+          "mainRight": 360
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "INPUT",
+          "left": 164,
+          "right": 388
+        }
+      ],
+      "consoleErrors": [],
+      "shot": "resources-360x640.png"
+    },
+    {
+      "route": "/companies",
+      "viewport": "375x667",
+      "h1": "Companies",
+      "issues": [
+        {
+          "kind": "clipped-by-main",
+          "el": "SELECT",
+          "text": "Sort companies",
+          "right": 477,
+          "mainRight": 375
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "Sort companies",
+          "left": 349,
+          "right": 477
+        }
+      ],
+      "consoleErrors": [],
+      "shot": "companies-375x667.png"
+    },
+    {
+      "route": "/interviews",
+      "viewport": "375x667",
+      "h1": "Interviews",
+      "issues": [
+        {
+          "kind": "clipped-by-main",
+          "el": "BUTTON",
+          "text": "Sort",
+          "right": 439,
+          "mainRight": 375
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "Sort",
+          "left": 365,
+          "right": 439
+        }
+      ],
+      "consoleErrors": [],
+      "shot": "interviews-375x667.png"
+    },
+    {
+      "route": "/study-plan",
+      "viewport": "375x667",
+      "h1": "Study Tracker",
+      "issues": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ],
+      "shot": "study-plan-375x667.png"
+    },
+    {
+      "route": "/daily-log",
+      "viewport": "375x667",
+      "h1": "Daily Log",
+      "issues": [
+        {
+          "kind": "clipped-by-main",
+          "el": "P",
+          "text": "Record what you worked on to track your time.",
+          "right": 655,
+          "mainRight": 375
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "SPAN",
+          "text": "Interview Prep",
+          "right": 422,
+          "mainRight": 375
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "svg",
+          "text": "8AM9AM10AM11AM12PM1PM2PM3PM4PM5PM6PM7PM8PM0m1m2m3m4m",
+          "right": 955,
+          "mainRight": 375
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "tspan",
+          "text": "12PM",
+          "right": 388,
+          "mainRight": 375
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "SPAN",
+          "text": "Supercalifragilistic International Engineering Consultancy Holdings Wo",
+          "right": 947,
+          "mainRight": 375
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "LI",
+          "text": "No active goals.",
+          "right": 947,
+          "mainRight": 375
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "DIV",
+          "text": "Tue",
+          "right": 425,
+          "mainRight": 375
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "Add Log",
+          "left": 433,
+          "right": 546
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "Previous month",
+          "left": 891,
+          "right": 917
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "Next month",
+          "left": 921,
+          "right": 947
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "30",
+          "left": 474,
+          "right": 506
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "1",
+          "left": 604,
+          "right": 636
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "2",
+          "left": 735,
+          "right": 767
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "3",
+          "left": 865,
+          "right": 897
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "7",
+          "left": 474,
+          "right": 506
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "8",
+          "left": 604,
+          "right": 636
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "9",
+          "left": 735,
+          "right": 767
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "10",
+          "left": 865,
+          "right": 897
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "14",
+          "left": 474,
+          "right": 506
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "15",
+          "left": 604,
+          "right": 636
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "16",
+          "left": 735,
+          "right": 767
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "17",
+          "left": 865,
+          "right": 897
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "21",
+          "left": 474,
+          "right": 506
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "22",
+          "left": 604,
+          "right": 636
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "23",
+          "left": 735,
+          "right": 767
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "24",
+          "left": 865,
+          "right": 897
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "28",
+          "left": 474,
+          "right": 506
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "29",
+          "left": 604,
+          "right": 636
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "30",
+          "left": 735,
+          "right": 767
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "31",
+          "left": 865,
+          "right": 897
+        }
+      ],
+      "consoleErrors": [],
+      "shot": "daily-log-375x667.png"
+    },
+    {
+      "route": "/targets",
+      "viewport": "375x667",
+      "h1": "Targets",
+      "issues": [
+        {
+          "kind": "clipped-by-main",
+          "el": "INPUT",
+          "text": "INPUT",
+          "right": 405,
+          "mainRight": 375
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "INPUT",
+          "left": 197,
+          "right": 405
+        }
+      ],
+      "consoleErrors": [],
+      "shot": "targets-375x667.png"
+    },
+    {
+      "route": "/analytics",
+      "viewport": "375x667",
+      "h1": "Analytics",
+      "issues": [
+        {
+          "kind": "clipped-by-main",
+          "el": "svg",
+          "text": "23 Oct01234",
+          "right": 509,
+          "mainRight": 375
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "P",
+          "text": "Applied",
+          "right": 501,
+          "mainRight": 375
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "P",
+          "text": "OA Round",
+          "right": 501,
+          "mainRight": 375
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "P",
+          "text": "Technical",
+          "right": 501,
+          "mainRight": 375
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "P",
+          "text": "HR Round",
+          "right": 501,
+          "mainRight": 375
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "P",
+          "text": "Offer",
+          "right": 501,
+          "mainRight": 375
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "P",
+          "text": "Recorded activity will appear here.",
+          "right": 389,
+          "mainRight": 375
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "SPAN",
+          "text": "You applied to 1 companies (+100% vs previous period).",
+          "right": 457,
+          "mainRight": 375
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "SPAN",
+          "text": "Less than 30% of applications reach the OA stage. Tailor your resume t",
+          "right": 501,
+          "mainRight": 375
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "TH",
+          "text": "Offers",
+          "right": 418,
+          "mainRight": 375
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "TD",
+          "text": "0",
+          "right": 418,
+          "mainRight": 375
+        }
+      ],
+      "consoleErrors": [],
+      "shot": "analytics-375x667.png"
+    },
+    {
+      "route": "/calendar",
+      "viewport": "375x667",
+      "h1": "Calendar",
+      "issues": [
+        {
+          "kind": "clipped-by-main",
+          "el": "DIV",
+          "text": "Wed",
+          "right": 434,
+          "mainRight": 375
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "DIV",
+          "text": "Tue",
+          "right": 436,
+          "mainRight": 375
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "BUTTON",
+          "text": "29",
+          "right": 384,
+          "mainRight": 375
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "BUTTON",
+          "text": "6",
+          "right": 384,
+          "mainRight": 375
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "BUTTON",
+          "text": "13",
+          "right": 384,
+          "mainRight": 375
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "BUTTON",
+          "text": "20",
+          "right": 384,
+          "mainRight": 375
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "BUTTON",
+          "text": "27",
+          "right": 384,
+          "mainRight": 375
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "BUTTON",
+          "text": "Apply: Supercalifragilistic International Engineering Consultancy Hold",
+          "right": 983,
+          "mainRight": 375
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "P",
+          "text": "Apply: Supercalifragilistic International Engineering Consultancy Hold",
+          "right": 922,
+          "mainRight": 375
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "P",
+          "text": "Principal Distributed Systems Reliability Engineer, Platform Infrastru",
+          "right": 922,
+          "mainRight": 375
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "BUTTON",
+          "text": "Supercalifragilistic International Engineering Consultancy Holdings Wo",
+          "right": 983,
+          "mainRight": 375
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "P",
+          "text": "Supercalifragilistic International Engineering Consultancy Holdings Wo",
+          "right": 922,
+          "mainRight": 375
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "P",
+          "text": "Today",
+          "right": 983,
+          "mainRight": 375
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "BUTTON",
+          "text": "Apply: Supercalifragilistic International Engineering Consultancy Hold",
+          "right": 983,
+          "mainRight": 375
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "P",
+          "text": "Apply: Supercalifragilistic International Engineering Consultancy Hold",
+          "right": 922,
+          "mainRight": 375
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "P",
+          "text": "Principal Distributed Systems Reliability Engineer, Platform Infrastru",
+          "right": 922,
+          "mainRight": 375
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "P",
+          "text": "Today",
+          "right": 983,
+          "mainRight": 375
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "BUTTON",
+          "text": "Supercalifragilistic International Engineering Consultancy Holdings Wo",
+          "right": 983,
+          "mainRight": 375
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "P",
+          "text": "Supercalifragilistic International Engineering Consultancy Holdings Wo",
+          "right": 922,
+          "mainRight": 375
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "Today",
+          "left": 920,
+          "right": 979
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "Previous month",
+          "left": 923,
+          "right": 949
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "Next month",
+          "left": 953,
+          "right": 979
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "29",
+          "left": 352,
+          "right": 384
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "30",
+          "left": 488,
+          "right": 520
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "1",
+          "left": 623,
+          "right": 655
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "2",
+          "left": 759,
+          "right": 791
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "3",
+          "left": 895,
+          "right": 927
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "6",
+          "left": 352,
+          "right": 384
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "7",
+          "left": 488,
+          "right": 520
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "8",
+          "left": 623,
+          "right": 655
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "9",
+          "left": 759,
+          "right": 791
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "10",
+          "left": 895,
+          "right": 927
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "13",
+          "left": 352,
+          "right": 384
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "14",
+          "left": 488,
+          "right": 520
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "15",
+          "left": 623,
+          "right": 655
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "16",
+          "left": 759,
+          "right": 791
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "17",
+          "left": 895,
+          "right": 927
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "20",
+          "left": 352,
+          "right": 384
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "21",
+          "left": 488,
+          "right": 520
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "22",
+          "left": 623,
+          "right": 655
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "23",
+          "left": 759,
+          "right": 791
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "24",
+          "left": 895,
+          "right": 927
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "27",
+          "left": 352,
+          "right": 384
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "28",
+          "left": 488,
+          "right": 520
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "29",
+          "left": 623,
+          "right": 655
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "30",
+          "left": 759,
+          "right": 791
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "31",
+          "left": 895,
+          "right": 927
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "Apply: Supercalifragilistic International Engineering Consultancy Hold",
+          "left": 25,
+          "right": 983
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "Supercalifragilistic International Engineering Consultancy Holdings Wo",
+          "left": 25,
+          "right": 983
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "Apply: Supercalifragilistic International Engineering Consultancy Hold",
+          "left": 25,
+          "right": 983
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "Supercalifragilistic International Engineering Consultancy Holdings Wo",
+          "left": 25,
+          "right": 983
+        }
+      ],
+      "consoleErrors": [],
+      "shot": "calendar-375x667.png"
+    },
+    {
+      "route": "/resources",
+      "viewport": "375x667",
+      "h1": "Resources",
+      "issues": [
+        {
+          "kind": "clipped-by-main",
+          "el": "INPUT",
+          "text": "INPUT",
+          "right": 388,
+          "mainRight": 375
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "INPUT",
+          "left": 164,
+          "right": 388
+        }
+      ],
+      "consoleErrors": [],
+      "shot": "resources-375x667.png"
+    },
+    {
+      "route": "/companies",
+      "viewport": "390x844",
+      "h1": "Companies",
+      "issues": [
+        {
+          "kind": "clipped-by-main",
+          "el": "SELECT",
+          "text": "Sort companies",
+          "right": 477,
+          "mainRight": 390
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "Sort companies",
+          "left": 349,
+          "right": 477
+        }
+      ],
+      "consoleErrors": [],
+      "shot": "companies-390x844.png"
+    },
+    {
+      "route": "/interviews",
+      "viewport": "390x844",
+      "h1": "Interviews",
+      "issues": [
+        {
+          "kind": "clipped-by-main",
+          "el": "BUTTON",
+          "text": "Sort",
+          "right": 439,
+          "mainRight": 390
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "svg",
+          "text": "svg",
+          "right": 394,
+          "mainRight": 390
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "path",
+          "text": "path",
+          "right": 392,
+          "mainRight": 390
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "Sort",
+          "left": 365,
+          "right": 439
+        }
+      ],
+      "consoleErrors": [],
+      "shot": "interviews-390x844.png"
+    },
+    {
+      "route": "/study-plan",
+      "viewport": "390x844",
+      "h1": "Study Tracker",
+      "issues": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ],
+      "shot": "study-plan-390x844.png"
+    },
+    {
+      "route": "/daily-log",
+      "viewport": "390x844",
+      "h1": "Daily Log",
+      "issues": [
+        {
+          "kind": "clipped-by-main",
+          "el": "IMG",
+          "text": "IMG",
+          "right": 602,
+          "mainRight": 390
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "P",
+          "text": "Record what you worked on to track your time.",
+          "right": 655,
+          "mainRight": 390
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "SPAN",
+          "text": "Interview Prep",
+          "right": 422,
+          "mainRight": 390
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "svg",
+          "text": "8AM9AM10AM11AM12PM1PM2PM3PM4PM5PM6PM7PM8PM0m1m2m3m4m",
+          "right": 955,
+          "mainRight": 390
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "SPAN",
+          "text": "Supercalifragilistic International Engineering Consultancy Holdings Wo",
+          "right": 947,
+          "mainRight": 390
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "LI",
+          "text": "No active goals.",
+          "right": 947,
+          "mainRight": 390
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "DIV",
+          "text": "Tue",
+          "right": 425,
+          "mainRight": 390
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "Add Log",
+          "left": 433,
+          "right": 546
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "Previous month",
+          "left": 891,
+          "right": 917
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "Next month",
+          "left": 921,
+          "right": 947
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "30",
+          "left": 474,
+          "right": 506
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "1",
+          "left": 604,
+          "right": 636
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "2",
+          "left": 735,
+          "right": 767
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "3",
+          "left": 865,
+          "right": 897
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "7",
+          "left": 474,
+          "right": 506
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "8",
+          "left": 604,
+          "right": 636
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "9",
+          "left": 735,
+          "right": 767
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "10",
+          "left": 865,
+          "right": 897
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "14",
+          "left": 474,
+          "right": 506
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "15",
+          "left": 604,
+          "right": 636
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "16",
+          "left": 735,
+          "right": 767
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "17",
+          "left": 865,
+          "right": 897
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "21",
+          "left": 474,
+          "right": 506
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "22",
+          "left": 604,
+          "right": 636
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "23",
+          "left": 735,
+          "right": 767
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "24",
+          "left": 865,
+          "right": 897
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "28",
+          "left": 474,
+          "right": 506
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "29",
+          "left": 604,
+          "right": 636
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "30",
+          "left": 735,
+          "right": 767
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "31",
+          "left": 865,
+          "right": 897
+        }
+      ],
+      "consoleErrors": [],
+      "shot": "daily-log-390x844.png"
+    },
+    {
+      "route": "/targets",
+      "viewport": "390x844",
+      "h1": "Targets",
+      "issues": [
+        {
+          "kind": "clipped-by-main",
+          "el": "INPUT",
+          "text": "INPUT",
+          "right": 405,
+          "mainRight": 390
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "INPUT",
+          "left": 197,
+          "right": 405
+        }
+      ],
+      "consoleErrors": [],
+      "shot": "targets-390x844.png"
+    },
+    {
+      "route": "/analytics",
+      "viewport": "390x844",
+      "h1": "Analytics",
+      "issues": [
+        {
+          "kind": "clipped-by-main",
+          "el": "svg",
+          "text": "23 Oct01234",
+          "right": 509,
+          "mainRight": 390
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "P",
+          "text": "Applied",
+          "right": 501,
+          "mainRight": 390
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "SPAN",
+          "text": "(100%)",
+          "right": 429,
+          "mainRight": 390
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "P",
+          "text": "OA Round",
+          "right": 501,
+          "mainRight": 390
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "SPAN",
+          "text": "(0%)",
+          "right": 414,
+          "mainRight": 390
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "P",
+          "text": "Technical",
+          "right": 501,
+          "mainRight": 390
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "SPAN",
+          "text": "(0%)",
+          "right": 414,
+          "mainRight": 390
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "P",
+          "text": "HR Round",
+          "right": 501,
+          "mainRight": 390
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "SPAN",
+          "text": "(0%)",
+          "right": 414,
+          "mainRight": 390
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "P",
+          "text": "Offer",
+          "right": 501,
+          "mainRight": 390
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "SPAN",
+          "text": "(0%)",
+          "right": 414,
+          "mainRight": 390
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "SPAN",
+          "text": "You applied to 1 companies (+100% vs previous period).",
+          "right": 457,
+          "mainRight": 390
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "SPAN",
+          "text": "Less than 30% of applications reach the OA stage. Tailor your resume t",
+          "right": 501,
+          "mainRight": 390
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "TH",
+          "text": "Offers",
+          "right": 418,
+          "mainRight": 390
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "TD",
+          "text": "0",
+          "right": 418,
+          "mainRight": 390
+        }
+      ],
+      "consoleErrors": [],
+      "shot": "analytics-390x844.png"
+    },
+    {
+      "route": "/calendar",
+      "viewport": "390x844",
+      "h1": "Calendar",
+      "issues": [
+        {
+          "kind": "clipped-by-main",
+          "el": "DIV",
+          "text": "Wed",
+          "right": 434,
+          "mainRight": 390
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "DIV",
+          "text": "Tue",
+          "right": 436,
+          "mainRight": 390
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "BUTTON",
+          "text": "Apply: Supercalifragilistic International Engineering Consultancy Hold",
+          "right": 983,
+          "mainRight": 390
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "P",
+          "text": "Apply: Supercalifragilistic International Engineering Consultancy Hold",
+          "right": 922,
+          "mainRight": 390
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "P",
+          "text": "Principal Distributed Systems Reliability Engineer, Platform Infrastru",
+          "right": 922,
+          "mainRight": 390
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "BUTTON",
+          "text": "Supercalifragilistic International Engineering Consultancy Holdings Wo",
+          "right": 983,
+          "mainRight": 390
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "P",
+          "text": "Supercalifragilistic International Engineering Consultancy Holdings Wo",
+          "right": 922,
+          "mainRight": 390
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "P",
+          "text": "Today",
+          "right": 983,
+          "mainRight": 390
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "BUTTON",
+          "text": "Apply: Supercalifragilistic International Engineering Consultancy Hold",
+          "right": 983,
+          "mainRight": 390
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "P",
+          "text": "Apply: Supercalifragilistic International Engineering Consultancy Hold",
+          "right": 922,
+          "mainRight": 390
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "P",
+          "text": "Principal Distributed Systems Reliability Engineer, Platform Infrastru",
+          "right": 922,
+          "mainRight": 390
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "P",
+          "text": "Today",
+          "right": 983,
+          "mainRight": 390
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "BUTTON",
+          "text": "Supercalifragilistic International Engineering Consultancy Holdings Wo",
+          "right": 983,
+          "mainRight": 390
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "P",
+          "text": "Supercalifragilistic International Engineering Consultancy Holdings Wo",
+          "right": 922,
+          "mainRight": 390
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "Today",
+          "left": 920,
+          "right": 979
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "Previous month",
+          "left": 923,
+          "right": 949
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "Next month",
+          "left": 953,
+          "right": 979
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "30",
+          "left": 488,
+          "right": 520
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "1",
+          "left": 623,
+          "right": 655
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "2",
+          "left": 759,
+          "right": 791
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "3",
+          "left": 895,
+          "right": 927
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "7",
+          "left": 488,
+          "right": 520
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "8",
+          "left": 623,
+          "right": 655
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "9",
+          "left": 759,
+          "right": 791
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "10",
+          "left": 895,
+          "right": 927
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "14",
+          "left": 488,
+          "right": 520
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "15",
+          "left": 623,
+          "right": 655
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "16",
+          "left": 759,
+          "right": 791
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "17",
+          "left": 895,
+          "right": 927
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "21",
+          "left": 488,
+          "right": 520
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "22",
+          "left": 623,
+          "right": 655
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "23",
+          "left": 759,
+          "right": 791
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "24",
+          "left": 895,
+          "right": 927
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "28",
+          "left": 488,
+          "right": 520
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "29",
+          "left": 623,
+          "right": 655
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "30",
+          "left": 759,
+          "right": 791
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "31",
+          "left": 895,
+          "right": 927
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "Apply: Supercalifragilistic International Engineering Consultancy Hold",
+          "left": 25,
+          "right": 983
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "Supercalifragilistic International Engineering Consultancy Holdings Wo",
+          "left": 25,
+          "right": 983
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "Apply: Supercalifragilistic International Engineering Consultancy Hold",
+          "left": 25,
+          "right": 983
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "Supercalifragilistic International Engineering Consultancy Holdings Wo",
+          "left": 25,
+          "right": 983
+        }
+      ],
+      "consoleErrors": [],
+      "shot": "calendar-390x844.png"
+    },
+    {
+      "route": "/companies",
+      "viewport": "414x896",
+      "h1": "Companies",
+      "issues": [
+        {
+          "kind": "clipped-by-main",
+          "el": "SELECT",
+          "text": "Sort companies",
+          "right": 477,
+          "mainRight": 414
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "Sort companies",
+          "left": 349,
+          "right": 477
+        }
+      ],
+      "consoleErrors": [],
+      "shot": "companies-414x896.png"
+    },
+    {
+      "route": "/interviews",
+      "viewport": "414x896",
+      "h1": "Interviews",
+      "issues": [
+        {
+          "kind": "clipped-by-main",
+          "el": "BUTTON",
+          "text": "Sort",
+          "right": 439,
+          "mainRight": 414
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "Sort",
+          "left": 365,
+          "right": 439
+        }
+      ],
+      "consoleErrors": [],
+      "shot": "interviews-414x896.png"
+    },
+    {
+      "route": "/study-plan",
+      "viewport": "414x896",
+      "h1": "Study Tracker",
+      "issues": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ],
+      "shot": "study-plan-414x896.png"
+    },
+    {
+      "route": "/daily-log",
+      "viewport": "414x896",
+      "h1": "Daily Log",
+      "issues": [
+        {
+          "kind": "clipped-by-main",
+          "el": "IMG",
+          "text": "IMG",
+          "right": 602,
+          "mainRight": 414
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "P",
+          "text": "No logs for this day",
+          "right": 578,
+          "mainRight": 414
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "P",
+          "text": "Record what you worked on to track your time.",
+          "right": 655,
+          "mainRight": 414
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "SPAN",
+          "text": "Interview Prep",
+          "right": 422,
+          "mainRight": 414
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "svg",
+          "text": "8AM9AM10AM11AM12PM1PM2PM3PM4PM5PM6PM7PM8PM0m1m2m3m4m",
+          "right": 955,
+          "mainRight": 414
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "SPAN",
+          "text": "Supercalifragilistic International Engineering Consultancy Holdings Wo",
+          "right": 947,
+          "mainRight": 414
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "LI",
+          "text": "No active goals.",
+          "right": 947,
+          "mainRight": 414
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "DIV",
+          "text": "Tue",
+          "right": 425,
+          "mainRight": 414
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "Add Log",
+          "left": 433,
+          "right": 546
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "Previous month",
+          "left": 891,
+          "right": 917
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "Next month",
+          "left": 921,
+          "right": 947
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "30",
+          "left": 474,
+          "right": 506
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "1",
+          "left": 604,
+          "right": 636
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "2",
+          "left": 735,
+          "right": 767
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "3",
+          "left": 865,
+          "right": 897
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "7",
+          "left": 474,
+          "right": 506
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "8",
+          "left": 604,
+          "right": 636
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "9",
+          "left": 735,
+          "right": 767
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "10",
+          "left": 865,
+          "right": 897
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "14",
+          "left": 474,
+          "right": 506
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "15",
+          "left": 604,
+          "right": 636
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "16",
+          "left": 735,
+          "right": 767
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "17",
+          "left": 865,
+          "right": 897
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "21",
+          "left": 474,
+          "right": 506
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "22",
+          "left": 604,
+          "right": 636
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "23",
+          "left": 735,
+          "right": 767
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "24",
+          "left": 865,
+          "right": 897
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "28",
+          "left": 474,
+          "right": 506
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "29",
+          "left": 604,
+          "right": 636
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "30",
+          "left": 735,
+          "right": 767
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "31",
+          "left": 865,
+          "right": 897
+        }
+      ],
+      "consoleErrors": [],
+      "shot": "daily-log-414x896.png"
+    },
+    {
+      "route": "/analytics",
+      "viewport": "414x896",
+      "h1": "Analytics",
+      "issues": [
+        {
+          "kind": "clipped-by-main",
+          "el": "svg",
+          "text": "23 Oct01234",
+          "right": 509,
+          "mainRight": 414
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "P",
+          "text": "Applied",
+          "right": 501,
+          "mainRight": 414
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "SPAN",
+          "text": "(100%)",
+          "right": 429,
+          "mainRight": 414
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "P",
+          "text": "OA Round",
+          "right": 501,
+          "mainRight": 414
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "P",
+          "text": "Technical",
+          "right": 501,
+          "mainRight": 414
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "P",
+          "text": "HR Round",
+          "right": 501,
+          "mainRight": 414
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "P",
+          "text": "Offer",
+          "right": 501,
+          "mainRight": 414
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "SPAN",
+          "text": "You applied to 1 companies (+100% vs previous period).",
+          "right": 457,
+          "mainRight": 414
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "SPAN",
+          "text": "Less than 30% of applications reach the OA stage. Tailor your resume t",
+          "right": 501,
+          "mainRight": 414
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "TH",
+          "text": "Offers",
+          "right": 418,
+          "mainRight": 414
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "TD",
+          "text": "0",
+          "right": 418,
+          "mainRight": 414
+        }
+      ],
+      "consoleErrors": [],
+      "shot": "analytics-414x896.png"
+    },
+    {
+      "route": "/calendar",
+      "viewport": "414x896",
+      "h1": "Calendar",
+      "issues": [
+        {
+          "kind": "clipped-by-main",
+          "el": "DIV",
+          "text": "Wed",
+          "right": 434,
+          "mainRight": 414
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "SPAN",
+          "text": "30",
+          "right": 427,
+          "mainRight": 414
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "SPAN",
+          "text": "7",
+          "right": 427,
+          "mainRight": 414
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "SPAN",
+          "text": "14",
+          "right": 427,
+          "mainRight": 414
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "SPAN",
+          "text": "21",
+          "right": 427,
+          "mainRight": 414
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "SPAN",
+          "text": "28",
+          "right": 427,
+          "mainRight": 414
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "DIV",
+          "text": "Tue",
+          "right": 436,
+          "mainRight": 414
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "BUTTON",
+          "text": "Apply: Supercalifragilistic International Engineering Consultancy Hold",
+          "right": 983,
+          "mainRight": 414
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "P",
+          "text": "Apply: Supercalifragilistic International Engineering Consultancy Hold",
+          "right": 922,
+          "mainRight": 414
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "P",
+          "text": "Principal Distributed Systems Reliability Engineer, Platform Infrastru",
+          "right": 922,
+          "mainRight": 414
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "BUTTON",
+          "text": "Supercalifragilistic International Engineering Consultancy Holdings Wo",
+          "right": 983,
+          "mainRight": 414
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "P",
+          "text": "Supercalifragilistic International Engineering Consultancy Holdings Wo",
+          "right": 922,
+          "mainRight": 414
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "P",
+          "text": "Today",
+          "right": 983,
+          "mainRight": 414
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "BUTTON",
+          "text": "Apply: Supercalifragilistic International Engineering Consultancy Hold",
+          "right": 983,
+          "mainRight": 414
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "P",
+          "text": "Apply: Supercalifragilistic International Engineering Consultancy Hold",
+          "right": 922,
+          "mainRight": 414
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "P",
+          "text": "Principal Distributed Systems Reliability Engineer, Platform Infrastru",
+          "right": 922,
+          "mainRight": 414
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "P",
+          "text": "Today",
+          "right": 983,
+          "mainRight": 414
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "BUTTON",
+          "text": "Supercalifragilistic International Engineering Consultancy Holdings Wo",
+          "right": 983,
+          "mainRight": 414
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "P",
+          "text": "Supercalifragilistic International Engineering Consultancy Holdings Wo",
+          "right": 922,
+          "mainRight": 414
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "Today",
+          "left": 920,
+          "right": 979
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "Previous month",
+          "left": 923,
+          "right": 949
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "Next month",
+          "left": 953,
+          "right": 979
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "30",
+          "left": 488,
+          "right": 520
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "1",
+          "left": 623,
+          "right": 655
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "2",
+          "left": 759,
+          "right": 791
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "3",
+          "left": 895,
+          "right": 927
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "7",
+          "left": 488,
+          "right": 520
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "8",
+          "left": 623,
+          "right": 655
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "9",
+          "left": 759,
+          "right": 791
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "10",
+          "left": 895,
+          "right": 927
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "14",
+          "left": 488,
+          "right": 520
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "15",
+          "left": 623,
+          "right": 655
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "16",
+          "left": 759,
+          "right": 791
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "17",
+          "left": 895,
+          "right": 927
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "21",
+          "left": 488,
+          "right": 520
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "22",
+          "left": 623,
+          "right": 655
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "23",
+          "left": 759,
+          "right": 791
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "24",
+          "left": 895,
+          "right": 927
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "28",
+          "left": 488,
+          "right": 520
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "29",
+          "left": 623,
+          "right": 655
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "30",
+          "left": 759,
+          "right": 791
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "31",
+          "left": 895,
+          "right": 927
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "Apply: Supercalifragilistic International Engineering Consultancy Hold",
+          "left": 25,
+          "right": 983
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "Supercalifragilistic International Engineering Consultancy Holdings Wo",
+          "left": 25,
+          "right": 983
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "Apply: Supercalifragilistic International Engineering Consultancy Hold",
+          "left": 25,
+          "right": 983
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "Supercalifragilistic International Engineering Consultancy Holdings Wo",
+          "left": 25,
+          "right": 983
+        }
+      ],
+      "consoleErrors": [],
+      "shot": "calendar-414x896.png"
+    },
+    {
+      "route": "/study-plan",
+      "viewport": "768x1024",
+      "h1": "Study Tracker",
+      "issues": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ],
+      "shot": "study-plan-768x1024.png"
+    },
+    {
+      "route": "/daily-log",
+      "viewport": "768x1024",
+      "h1": "Daily Log",
+      "issues": [
+        {
+          "kind": "clipped-by-main",
+          "el": "svg",
+          "text": "8AM9AM10AM11AM12PM1PM2PM3PM4PM5PM6PM7PM8PM0m1m2m3m4m",
+          "right": 967,
+          "mainRight": 768
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "SPAN",
+          "text": "Supercalifragilistic International Engineering Consultancy Holdings Wo",
+          "right": 959,
+          "mainRight": 768
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "LI",
+          "text": "No active goals.",
+          "right": 959,
+          "mainRight": 768
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "DIV",
+          "text": "Fri",
+          "right": 828,
+          "mainRight": 768
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "BUTTON",
+          "text": "2",
+          "right": 779,
+          "mainRight": 768
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "BUTTON",
+          "text": "9",
+          "right": 779,
+          "mainRight": 768
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "BUTTON",
+          "text": "16",
+          "right": 779,
+          "mainRight": 768
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "BUTTON",
+          "text": "23",
+          "right": 779,
+          "mainRight": 768
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "BUTTON",
+          "text": "30",
+          "right": 779,
+          "mainRight": 768
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "Previous month",
+          "left": 903,
+          "right": 929
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "Next month",
+          "left": 933,
+          "right": 959
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "2",
+          "left": 747,
+          "right": 779
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "3",
+          "left": 877,
+          "right": 909
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "9",
+          "left": 747,
+          "right": 779
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "10",
+          "left": 877,
+          "right": 909
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "16",
+          "left": 747,
+          "right": 779
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "17",
+          "left": 877,
+          "right": 909
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "23",
+          "left": 747,
+          "right": 779
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "24",
+          "left": 877,
+          "right": 909
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "30",
+          "left": 747,
+          "right": 779
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "31",
+          "left": 877,
+          "right": 909
+        }
+      ],
+      "consoleErrors": [],
+      "shot": "daily-log-768x1024.png"
+    },
+    {
+      "route": "/calendar",
+      "viewport": "768x1024",
+      "h1": "Calendar",
+      "issues": [
+        {
+          "kind": "clipped-by-main",
+          "el": "DIV",
+          "text": "Sat",
+          "right": 866,
+          "mainRight": 768
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "DIV",
+          "text": "Fri",
+          "right": 855,
+          "mainRight": 768
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "BUTTON",
+          "text": "Apply: Supercalifragilistic International Engineering Consultancy Hold",
+          "right": 995,
+          "mainRight": 768
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "P",
+          "text": "Apply: Supercalifragilistic International Engineering Consultancy Hold",
+          "right": 934,
+          "mainRight": 768
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "P",
+          "text": "Principal Distributed Systems Reliability Engineer, Platform Infrastru",
+          "right": 934,
+          "mainRight": 768
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "BUTTON",
+          "text": "Supercalifragilistic International Engineering Consultancy Holdings Wo",
+          "right": 995,
+          "mainRight": 768
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "P",
+          "text": "Supercalifragilistic International Engineering Consultancy Holdings Wo",
+          "right": 934,
+          "mainRight": 768
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "P",
+          "text": "Today",
+          "right": 995,
+          "mainRight": 768
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "BUTTON",
+          "text": "Apply: Supercalifragilistic International Engineering Consultancy Hold",
+          "right": 995,
+          "mainRight": 768
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "P",
+          "text": "Apply: Supercalifragilistic International Engineering Consultancy Hold",
+          "right": 934,
+          "mainRight": 768
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "P",
+          "text": "Principal Distributed Systems Reliability Engineer, Platform Infrastru",
+          "right": 934,
+          "mainRight": 768
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "P",
+          "text": "Today",
+          "right": 995,
+          "mainRight": 768
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "BUTTON",
+          "text": "Supercalifragilistic International Engineering Consultancy Holdings Wo",
+          "right": 995,
+          "mainRight": 768
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "P",
+          "text": "Supercalifragilistic International Engineering Consultancy Holdings Wo",
+          "right": 934,
+          "mainRight": 768
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "Today",
+          "left": 932,
+          "right": 991
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "Previous month",
+          "left": 935,
+          "right": 961
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "Next month",
+          "left": 965,
+          "right": 991
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "2",
+          "left": 771,
+          "right": 803
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "3",
+          "left": 907,
+          "right": 939
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "9",
+          "left": 771,
+          "right": 803
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "10",
+          "left": 907,
+          "right": 939
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "16",
+          "left": 771,
+          "right": 803
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "17",
+          "left": 907,
+          "right": 939
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "23",
+          "left": 771,
+          "right": 803
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "24",
+          "left": 907,
+          "right": 939
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "30",
+          "left": 771,
+          "right": 803
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "31",
+          "left": 907,
+          "right": 939
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "Apply: Supercalifragilistic International Engineering Consultancy Hold",
+          "left": 37,
+          "right": 995
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "Supercalifragilistic International Engineering Consultancy Holdings Wo",
+          "left": 37,
+          "right": 995
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "Apply: Supercalifragilistic International Engineering Consultancy Hold",
+          "left": 37,
+          "right": 995
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "Supercalifragilistic International Engineering Consultancy Holdings Wo",
+          "left": 37,
+          "right": 995
+        }
+      ],
+      "consoleErrors": [],
+      "shot": "calendar-768x1024.png"
+    },
+    {
+      "route": "/study-plan",
+      "viewport": "1024x768",
+      "h1": "Study Tracker",
+      "issues": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ],
+      "shot": "study-plan-1024x768.png"
+    },
+    {
+      "route": "/daily-log",
+      "viewport": "1024x768",
+      "h1": "Daily Log",
+      "issues": [
+        {
+          "kind": "clipped-by-main",
+          "el": "svg",
+          "text": "8AM9AM10AM11AM12PM1PM2PM3PM4PM5PM6PM7PM8PM0m1m2m3m4m",
+          "right": 1207,
+          "mainRight": 1024
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "tspan",
+          "text": "6PM",
+          "right": 1042,
+          "mainRight": 1024
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "SPAN",
+          "text": "Supercalifragilistic International Engineering Consultancy Holdings Wo",
+          "right": 1199,
+          "mainRight": 1024
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "LI",
+          "text": "No active goals.",
+          "right": 1199,
+          "mainRight": 1024
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "DIV",
+          "text": "Fri",
+          "right": 1068,
+          "mainRight": 1024
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "Previous month",
+          "left": 1143,
+          "right": 1169
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "Next month",
+          "left": 1173,
+          "right": 1199
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "3",
+          "left": 1117,
+          "right": 1149
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "10",
+          "left": 1117,
+          "right": 1149
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "17",
+          "left": 1117,
+          "right": 1149
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "24",
+          "left": 1117,
+          "right": 1149
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "31",
+          "left": 1117,
+          "right": 1149
+        }
+      ],
+      "consoleErrors": [],
+      "shot": "daily-log-1024x768.png"
+    },
+    {
+      "route": "/calendar",
+      "viewport": "1024x768",
+      "h1": "Calendar",
+      "issues": [
+        {
+          "kind": "clipped-by-main",
+          "el": "DIV",
+          "text": "Sat",
+          "right": 1106,
+          "mainRight": 1024
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "DIV",
+          "text": "Fri",
+          "right": 1095,
+          "mainRight": 1024
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "BUTTON",
+          "text": "2",
+          "right": 1043,
+          "mainRight": 1024
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "BUTTON",
+          "text": "9",
+          "right": 1043,
+          "mainRight": 1024
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "BUTTON",
+          "text": "16",
+          "right": 1043,
+          "mainRight": 1024
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "BUTTON",
+          "text": "23",
+          "right": 1043,
+          "mainRight": 1024
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "SPAN",
+          "text": "SPAN",
+          "right": 1026,
+          "mainRight": 1024
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "BUTTON",
+          "text": "30",
+          "right": 1043,
+          "mainRight": 1024
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "BUTTON",
+          "text": "Apply: Supercalifragilistic International Engineering Consultancy Hold",
+          "right": 1235,
+          "mainRight": 1024
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "P",
+          "text": "Apply: Supercalifragilistic International Engineering Consultancy Hold",
+          "right": 1174,
+          "mainRight": 1024
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "P",
+          "text": "Principal Distributed Systems Reliability Engineer, Platform Infrastru",
+          "right": 1174,
+          "mainRight": 1024
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "BUTTON",
+          "text": "Supercalifragilistic International Engineering Consultancy Holdings Wo",
+          "right": 1235,
+          "mainRight": 1024
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "P",
+          "text": "Supercalifragilistic International Engineering Consultancy Holdings Wo",
+          "right": 1174,
+          "mainRight": 1024
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "P",
+          "text": "Today",
+          "right": 1235,
+          "mainRight": 1024
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "BUTTON",
+          "text": "Apply: Supercalifragilistic International Engineering Consultancy Hold",
+          "right": 1235,
+          "mainRight": 1024
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "P",
+          "text": "Apply: Supercalifragilistic International Engineering Consultancy Hold",
+          "right": 1174,
+          "mainRight": 1024
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "P",
+          "text": "Principal Distributed Systems Reliability Engineer, Platform Infrastru",
+          "right": 1174,
+          "mainRight": 1024
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "P",
+          "text": "Today",
+          "right": 1235,
+          "mainRight": 1024
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "BUTTON",
+          "text": "Supercalifragilistic International Engineering Consultancy Holdings Wo",
+          "right": 1235,
+          "mainRight": 1024
+        },
+        {
+          "kind": "clipped-by-main",
+          "el": "P",
+          "text": "Supercalifragilistic International Engineering Consultancy Holdings Wo",
+          "right": 1174,
+          "mainRight": 1024
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "Today",
+          "left": 1172,
+          "right": 1231
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "Previous month",
+          "left": 1175,
+          "right": 1201
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "Next month",
+          "left": 1205,
+          "right": 1231
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "2",
+          "left": 1011,
+          "right": 1043
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "3",
+          "left": 1147,
+          "right": 1179
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "9",
+          "left": 1011,
+          "right": 1043
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "10",
+          "left": 1147,
+          "right": 1179
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "16",
+          "left": 1011,
+          "right": 1043
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "17",
+          "left": 1147,
+          "right": 1179
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "23",
+          "left": 1011,
+          "right": 1043
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "24",
+          "left": 1147,
+          "right": 1179
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "30",
+          "left": 1011,
+          "right": 1043
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "31",
+          "left": 1147,
+          "right": 1179
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "Apply: Supercalifragilistic International Engineering Consultancy Hold",
+          "left": 277,
+          "right": 1235
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "Supercalifragilistic International Engineering Consultancy Holdings Wo",
+          "left": 277,
+          "right": 1235
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "Apply: Supercalifragilistic International Engineering Consultancy Hold",
+          "left": 277,
+          "right": 1235
+        },
+        {
+          "kind": "control-offscreen-x",
+          "text": "Supercalifragilistic International Engineering Consultancy Holdings Wo",
+          "left": 277,
+          "right": 1235
+        }
+      ],
+      "consoleErrors": [],
+      "shot": "calendar-1024x768.png"
+    },
+    {
+      "route": "/study-plan",
+      "viewport": "1280x720",
+      "h1": "Study Tracker",
+      "issues": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ],
+      "shot": "study-plan-1280x720.png"
+    },
+    {
+      "route": "/study-plan",
+      "viewport": "1440x900",
+      "h1": "Study Tracker",
+      "issues": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ],
+      "shot": "study-plan-1440x900.png"
+    },
+    {
+      "route": "/self-care/health",
+      "viewport": "1440x900",
+      "h1": "Health Records",
+      "issues": [
+        {
+          "kind": "control-overlap",
+          "a": "Reports",
+          "b": "View All"
+        }
+      ],
+      "consoleErrors": [],
+      "shot": "self-care-health-1440x900.png"
+    },
+    {
+      "route": "/study-plan",
+      "viewport": "1920x1080",
+      "h1": "Study Tracker",
+      "issues": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ],
+      "shot": "study-plan-1920x1080.png"
+    }
+  ],
+  "dialogs": [
+    {
+      "route": "/",
+      "viewport": "320x568",
+      "button": "Add Task",
+      "opened": true,
+      "issues": [],
+      "title": "Add Task",
+      "hasSubmit": true,
+      "submitText": "Add Task",
+      "submitReachable": true,
+      "validationShown": 4,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/companies",
+      "viewport": "320x568",
+      "button": "Add Company",
+      "opened": true,
+      "issues": [],
+      "title": "Add Company",
+      "hasSubmit": true,
+      "submitText": "Add Company",
+      "submitReachable": true,
+      "validationShown": 6,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/applications",
+      "viewport": "320x568",
+      "button": "Add Application",
+      "opened": true,
+      "issues": [],
+      "title": "Add Application",
+      "hasSubmit": true,
+      "submitText": "Add Application",
+      "submitReachable": true,
+      "validationShown": 6,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/interviews",
+      "viewport": "320x568",
+      "button": "Add Interview",
+      "opened": true,
+      "issues": [],
+      "title": "Add Interview",
+      "hasSubmit": true,
+      "submitText": "Add Interview",
+      "submitReachable": true,
+      "validationShown": 7,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/salary-intelligence",
+      "viewport": "320x568",
+      "button": "Add benchmarks",
+      "opened": false
+    },
+    {
+      "route": "/study-plan",
+      "viewport": "320x568",
+      "button": "+ Add Task",
+      "opened": true,
+      "issues": [],
+      "title": "Add Study Task",
+      "hasSubmit": true,
+      "submitText": "Save Study Task",
+      "submitReachable": true,
+      "submitError": "TimeoutError: locator.click: Timeout 3000ms exceeded.\nCall log:\n  - waiting for locator('[role=dialog]').last().getByRol",
+      "validationShown": 0,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/daily-log",
+      "viewport": "320x568",
+      "button": "Add Log",
+      "opened": true,
+      "issues": [],
+      "title": "Add / Edit Log",
+      "hasSubmit": true,
+      "submitText": "Add Log",
+      "submitReachable": true,
+      "validationShown": 7,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/targets",
+      "viewport": "320x568",
+      "button": "Add Target",
+      "opened": true,
+      "issues": [
+        {
+          "kind": "dialog-control-clipped-x",
+          "text": ""
+        }
+      ],
+      "title": "Add / Edit Target",
+      "hasSubmit": true,
+      "submitText": "Add Target",
+      "submitReachable": true,
+      "validationShown": 12,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/schedule",
+      "viewport": "320x568",
+      "button": "Add recurring",
+      "opened": true,
+      "issues": [
+        {
+          "kind": "dialog-control-clipped-x",
+          "text": ""
+        }
+      ],
+      "title": "Add recurring schedule",
+      "hasSubmit": true,
+      "submitText": "Create schedule",
+      "submitReachable": true,
+      "validationShown": 8,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/tasks",
+      "viewport": "320x568",
+      "button": "Add Task",
+      "opened": true,
+      "issues": [],
+      "title": "Add Task",
+      "hasSubmit": true,
+      "submitText": "Add Task",
+      "submitReachable": true,
+      "validationShown": 4,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/calendar",
+      "viewport": "320x568",
+      "button": "Add Event",
+      "opened": true,
+      "issues": [],
+      "title": "Add Event",
+      "hasSubmit": true,
+      "submitText": "Add Event",
+      "submitReachable": true,
+      "validationShown": 5,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/notes",
+      "viewport": "320x568",
+      "button": "New Note",
+      "opened": false
+    },
+    {
+      "route": "/resources",
+      "viewport": "320x568",
+      "button": "Add Resource",
+      "opened": true,
+      "issues": [],
+      "title": "Add Resource",
+      "hasSubmit": true,
+      "submitText": "Add Resource",
+      "submitReachable": true,
+      "validationShown": 4,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/settings",
+      "viewport": "320x568",
+      "button": "Add Target",
+      "opened": false
+    },
+    {
+      "route": "/code-changes",
+      "viewport": "320x568",
+      "button": "Add Code Change",
+      "opened": true,
+      "issues": [],
+      "title": "Add Code Change",
+      "hasSubmit": true,
+      "submitText": "Add",
+      "submitReachable": true,
+      "submitError": "TimeoutError: locator.click: Timeout 3000ms exceeded.\nCall log:\n  - waiting for locator('[role=dialog]').last().getByRol",
+      "validationShown": 6,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/journal",
+      "viewport": "320x568",
+      "button": "New Entry",
+      "opened": true,
+      "issues": [],
+      "title": "New Journal Entry",
+      "hasSubmit": true,
+      "submitText": "Add",
+      "submitReachable": true,
+      "validationShown": 3,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/weak-points",
+      "viewport": "320x568",
+      "button": "Record assessment",
+      "opened": true,
+      "issues": [],
+      "title": "Record assessment",
+      "hasSubmit": true,
+      "submitText": "Save score",
+      "submitReachable": true,
+      "submitError": "TimeoutError: locator.click: Timeout 3000ms exceeded.\nCall log:\n  - waiting for locator('[role=dialog]').last().getByRol",
+      "validationShown": 3,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/communication",
+      "viewport": "320x568",
+      "button": "Add Entry",
+      "opened": true,
+      "issues": [
+        {
+          "kind": "dialog-control-clipped-x",
+          "text": ""
+        }
+      ],
+      "title": "Add Communication Entry",
+      "hasSubmit": true,
+      "submitText": "Add",
+      "submitReachable": true,
+      "validationShown": 1,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/self-care",
+      "viewport": "320x568",
+      "button": "Add Activity",
+      "opened": true,
+      "issues": [],
+      "title": "Add Water Log",
+      "hasSubmit": true,
+      "submitText": "Save Log",
+      "submitReachable": true,
+      "validationShown": 0,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/self-care/medicine",
+      "viewport": "320x568",
+      "button": "Log dose",
+      "opened": true,
+      "issues": [],
+      "title": "Add Medicine Log",
+      "hasSubmit": true,
+      "submitText": "Save Log",
+      "submitReachable": true,
+      "validationShown": 0,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/self-care/water",
+      "viewport": "320x568",
+      "button": "Add Activity",
+      "opened": true,
+      "issues": [],
+      "title": "Add Water Log",
+      "hasSubmit": true,
+      "submitText": "Save Log",
+      "submitReachable": true,
+      "validationShown": 0,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/self-care/food",
+      "viewport": "320x568",
+      "button": "Add Activity",
+      "opened": true,
+      "issues": [],
+      "title": "Add Food Log",
+      "hasSubmit": true,
+      "submitText": "Add food item",
+      "submitReachable": true,
+      "validationShown": 0,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/self-care/fitness",
+      "viewport": "320x568",
+      "button": "Add",
+      "opened": true,
+      "issues": [],
+      "title": "Body Measurements",
+      "hasSubmit": true,
+      "submitText": "Save Measurements",
+      "submitReachable": true,
+      "validationShown": 1,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/self-care/skincare",
+      "viewport": "320x568",
+      "button": "Add Activity",
+      "opened": true,
+      "issues": [],
+      "title": "Add Skincare Log",
+      "hasSubmit": true,
+      "submitText": "Add routine step",
+      "submitReachable": true,
+      "submitError": "TimeoutError: locator.click: Timeout 3000ms exceeded.\nCall log:\n  - waiting for locator('[role=dialog]').last().getByRol",
+      "validationShown": 0,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/self-care/sleep",
+      "viewport": "320x568",
+      "button": "Add Activity",
+      "opened": true,
+      "issues": [],
+      "title": "Add Sleep Log",
+      "hasSubmit": true,
+      "submitText": "Save Log",
+      "submitReachable": true,
+      "validationShown": 0,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/self-care/reading",
+      "viewport": "320x568",
+      "button": "Add Activity",
+      "opened": true,
+      "issues": [],
+      "title": "Add Reading Log",
+      "hasSubmit": true,
+      "submitText": "Save Log",
+      "submitReachable": true,
+      "validationShown": 0,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/self-care/health",
+      "viewport": "320x568",
+      "button": "Add Record\nUpload reports",
+      "opened": true,
+      "issues": [],
+      "title": "Add Health record",
+      "hasSubmit": true,
+      "submitText": "Save Health record",
+      "submitReachable": true,
+      "validationShown": 0,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/self-care/appointments",
+      "viewport": "320x568",
+      "button": "+ Add Appointment",
+      "opened": true,
+      "issues": [],
+      "title": "Add Appointments Log",
+      "hasSubmit": true,
+      "submitText": "Save Log",
+      "submitReachable": true,
+      "validationShown": 0,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/self-care/habits",
+      "viewport": "320x568",
+      "button": "Add Habit",
+      "opened": true,
+      "issues": [],
+      "title": "Add Habit",
+      "hasSubmit": true,
+      "submitText": "Save Habit",
+      "submitReachable": true,
+      "validationShown": 0,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/",
+      "viewport": "390x844",
+      "button": "Add Task",
+      "opened": true,
+      "issues": [],
+      "title": "Add Task",
+      "hasSubmit": true,
+      "submitText": "Add Task",
+      "submitReachable": true,
+      "validationShown": 4,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/companies",
+      "viewport": "390x844",
+      "button": "Add Company",
+      "opened": true,
+      "issues": [],
+      "title": "Add Company",
+      "hasSubmit": true,
+      "submitText": "Add Company",
+      "submitReachable": true,
+      "validationShown": 6,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/applications",
+      "viewport": "390x844",
+      "button": "Add Application",
+      "opened": true,
+      "issues": [],
+      "title": "Add Application",
+      "hasSubmit": true,
+      "submitText": "Add Application",
+      "submitReachable": true,
+      "validationShown": 6,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/interviews",
+      "viewport": "390x844",
+      "button": "Add Interview",
+      "opened": true,
+      "issues": [],
+      "title": "Add Interview",
+      "hasSubmit": true,
+      "submitText": "Add Interview",
+      "submitReachable": true,
+      "validationShown": 7,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/salary-intelligence",
+      "viewport": "390x844",
+      "button": "Add benchmarks",
+      "opened": false
+    },
+    {
+      "route": "/study-plan",
+      "viewport": "390x844",
+      "button": "+ Add Task",
+      "opened": true,
+      "issues": [],
+      "title": "Add Study Task",
+      "hasSubmit": true,
+      "submitText": "Save Study Task",
+      "submitReachable": true,
+      "submitError": "TimeoutError: locator.click: Timeout 3000ms exceeded.\nCall log:\n  - waiting for locator('[role=dialog]').last().getByRol",
+      "validationShown": 0,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/daily-log",
+      "viewport": "390x844",
+      "button": "Add Log",
+      "opened": true,
+      "issues": [],
+      "title": "Add / Edit Log",
+      "hasSubmit": true,
+      "submitText": "Add Log",
+      "submitReachable": true,
+      "validationShown": 7,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/targets",
+      "viewport": "390x844",
+      "button": "Add Target",
+      "opened": true,
+      "issues": [
+        {
+          "kind": "dialog-control-clipped-x",
+          "text": ""
+        }
+      ],
+      "title": "Add / Edit Target",
+      "hasSubmit": true,
+      "submitText": "Add Target",
+      "submitReachable": true,
+      "validationShown": 12,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/schedule",
+      "viewport": "390x844",
+      "button": "Add recurring",
+      "opened": true,
+      "issues": [
+        {
+          "kind": "dialog-control-clipped-x",
+          "text": ""
+        }
+      ],
+      "title": "Add recurring schedule",
+      "hasSubmit": true,
+      "submitText": "Create schedule",
+      "submitReachable": true,
+      "validationShown": 8,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/tasks",
+      "viewport": "390x844",
+      "button": "Add Task",
+      "opened": true,
+      "issues": [],
+      "title": "Add Task",
+      "hasSubmit": true,
+      "submitText": "Add Task",
+      "submitReachable": true,
+      "validationShown": 4,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/calendar",
+      "viewport": "390x844",
+      "button": "Add Event",
+      "opened": true,
+      "issues": [],
+      "title": "Add Event",
+      "hasSubmit": true,
+      "submitText": "Add Event",
+      "submitReachable": true,
+      "validationShown": 5,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/notes",
+      "viewport": "390x844",
+      "button": "New Note",
+      "opened": false
+    },
+    {
+      "route": "/resources",
+      "viewport": "390x844",
+      "button": "Add Resource",
+      "opened": true,
+      "issues": [],
+      "title": "Add Resource",
+      "hasSubmit": true,
+      "submitText": "Add Resource",
+      "submitReachable": true,
+      "validationShown": 4,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/settings",
+      "viewport": "390x844",
+      "button": "Add Target",
+      "opened": false
+    },
+    {
+      "route": "/code-changes",
+      "viewport": "390x844",
+      "button": "Add Code Change",
+      "opened": true,
+      "issues": [],
+      "title": "Add Code Change",
+      "hasSubmit": true,
+      "submitText": "Add",
+      "submitReachable": true,
+      "submitError": "TimeoutError: locator.click: Timeout 3000ms exceeded.\nCall log:\n  - waiting for locator('[role=dialog]').last().getByRol",
+      "validationShown": 6,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/journal",
+      "viewport": "390x844",
+      "button": "New Entry",
+      "opened": true,
+      "issues": [],
+      "title": "New Journal Entry",
+      "hasSubmit": true,
+      "submitText": "Add",
+      "submitReachable": true,
+      "validationShown": 3,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/weak-points",
+      "viewport": "390x844",
+      "button": "Record assessment",
+      "opened": true,
+      "issues": [],
+      "title": "Record assessment",
+      "hasSubmit": true,
+      "submitText": "Save score",
+      "submitReachable": true,
+      "submitError": "TimeoutError: locator.click: Timeout 3000ms exceeded.\nCall log:\n  - waiting for locator('[role=dialog]').last().getByRol",
+      "validationShown": 3,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/communication",
+      "viewport": "390x844",
+      "button": "Add Entry",
+      "opened": true,
+      "issues": [
+        {
+          "kind": "dialog-control-clipped-x",
+          "text": ""
+        }
+      ],
+      "title": "Add Communication Entry",
+      "hasSubmit": true,
+      "submitText": "Add",
+      "submitReachable": true,
+      "validationShown": 1,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/self-care",
+      "viewport": "390x844",
+      "button": "Add Activity",
+      "opened": true,
+      "issues": [],
+      "title": "Add Water Log",
+      "hasSubmit": true,
+      "submitText": "Save Log",
+      "submitReachable": true,
+      "validationShown": 0,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/self-care/medicine",
+      "viewport": "390x844",
+      "button": "Log dose",
+      "opened": true,
+      "issues": [],
+      "title": "Add Medicine Log",
+      "hasSubmit": true,
+      "submitText": "Save Log",
+      "submitReachable": true,
+      "validationShown": 0,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/self-care/water",
+      "viewport": "390x844",
+      "button": "Add Activity",
+      "opened": true,
+      "issues": [],
+      "title": "Add Water Log",
+      "hasSubmit": true,
+      "submitText": "Save Log",
+      "submitReachable": true,
+      "validationShown": 0,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/self-care/food",
+      "viewport": "390x844",
+      "button": "Add Activity",
+      "opened": true,
+      "issues": [],
+      "title": "Add Food Log",
+      "hasSubmit": true,
+      "submitText": "Add food item",
+      "submitReachable": true,
+      "validationShown": 0,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/self-care/fitness",
+      "viewport": "390x844",
+      "button": "Add",
+      "opened": true,
+      "issues": [],
+      "title": "Body Measurements",
+      "hasSubmit": true,
+      "submitText": "Save Measurements",
+      "submitReachable": true,
+      "validationShown": 1,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/self-care/skincare",
+      "viewport": "390x844",
+      "button": "Add Activity",
+      "opened": true,
+      "issues": [],
+      "title": "Add Skincare Log",
+      "hasSubmit": true,
+      "submitText": "Add routine step",
+      "submitReachable": true,
+      "submitError": "TimeoutError: locator.click: Timeout 3000ms exceeded.\nCall log:\n  - waiting for locator('[role=dialog]').last().getByRol",
+      "validationShown": 0,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/self-care/sleep",
+      "viewport": "390x844",
+      "button": "Add Activity",
+      "opened": true,
+      "issues": [],
+      "title": "Add Sleep Log",
+      "hasSubmit": true,
+      "submitText": "Save Log",
+      "submitReachable": true,
+      "validationShown": 0,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/self-care/reading",
+      "viewport": "390x844",
+      "button": "Add Activity",
+      "opened": true,
+      "issues": [],
+      "title": "Add Reading Log",
+      "hasSubmit": true,
+      "submitText": "Save Log",
+      "submitReachable": true,
+      "validationShown": 0,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/self-care/health",
+      "viewport": "390x844",
+      "button": "Add Record\nUpload reports",
+      "opened": true,
+      "issues": [],
+      "title": "Add Health record",
+      "hasSubmit": true,
+      "submitText": "Save Health record",
+      "submitReachable": true,
+      "validationShown": 0,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/self-care/appointments",
+      "viewport": "390x844",
+      "button": "+ Add Appointment",
+      "opened": true,
+      "issues": [],
+      "title": "Add Appointments Log",
+      "hasSubmit": true,
+      "submitText": "Save Log",
+      "submitReachable": true,
+      "validationShown": 0,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/self-care/habits",
+      "viewport": "390x844",
+      "button": "Add Habit",
+      "opened": true,
+      "issues": [],
+      "title": "Add Habit",
+      "hasSubmit": true,
+      "submitText": "Save Habit",
+      "submitReachable": true,
+      "validationShown": 0,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/",
+      "viewport": "1440x900",
+      "button": "Add Task",
+      "opened": true,
+      "issues": [],
+      "title": "Add Task",
+      "hasSubmit": true,
+      "submitText": "Add Task",
+      "submitReachable": true,
+      "validationShown": 4,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/companies",
+      "viewport": "1440x900",
+      "button": "Add Company",
+      "opened": true,
+      "issues": [],
+      "title": "Add Company",
+      "hasSubmit": true,
+      "submitText": "Add Company",
+      "submitReachable": true,
+      "validationShown": 6,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/applications",
+      "viewport": "1440x900",
+      "button": "Add Application",
+      "opened": true,
+      "issues": [],
+      "title": "Add Application",
+      "hasSubmit": true,
+      "submitText": "Add Application",
+      "submitReachable": true,
+      "validationShown": 6,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/interviews",
+      "viewport": "1440x900",
+      "button": "Add Interview",
+      "opened": true,
+      "issues": [],
+      "title": "Add Interview",
+      "hasSubmit": true,
+      "submitText": "Add Interview",
+      "submitReachable": true,
+      "validationShown": 7,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/salary-intelligence",
+      "viewport": "1440x900",
+      "button": "Add benchmarks",
+      "opened": false
+    },
+    {
+      "route": "/study-plan",
+      "viewport": "1440x900",
+      "button": "+ Add Task",
+      "opened": true,
+      "issues": [],
+      "title": "Add Study Task",
+      "hasSubmit": true,
+      "submitText": "Save Study Task",
+      "submitReachable": true,
+      "submitError": "TimeoutError: locator.click: Timeout 3000ms exceeded.\nCall log:\n  - waiting for locator('[role=dialog]').last().getByRol",
+      "validationShown": 0,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/daily-log",
+      "viewport": "1440x900",
+      "button": "Add Log",
+      "opened": true,
+      "issues": [],
+      "title": "Add / Edit Log",
+      "hasSubmit": true,
+      "submitText": "Add Log",
+      "submitReachable": true,
+      "validationShown": 7,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/targets",
+      "viewport": "1440x900",
+      "button": "Add Target",
+      "opened": true,
+      "issues": [],
+      "title": "Add / Edit Target",
+      "hasSubmit": true,
+      "submitText": "Add Target",
+      "submitReachable": true,
+      "validationShown": 12,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/schedule",
+      "viewport": "1440x900",
+      "button": "Add recurring",
+      "opened": true,
+      "issues": [
+        {
+          "kind": "dialog-control-clipped-x",
+          "text": ""
+        }
+      ],
+      "title": "Add recurring schedule",
+      "hasSubmit": true,
+      "submitText": "Create schedule",
+      "submitReachable": true,
+      "validationShown": 8,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/tasks",
+      "viewport": "1440x900",
+      "button": "Add Task",
+      "opened": true,
+      "issues": [],
+      "title": "Add Task",
+      "hasSubmit": true,
+      "submitText": "Add Task",
+      "submitReachable": true,
+      "validationShown": 4,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/calendar",
+      "viewport": "1440x900",
+      "button": "Add Event",
+      "opened": true,
+      "issues": [],
+      "title": "Add Event",
+      "hasSubmit": true,
+      "submitText": "Add Event",
+      "submitReachable": true,
+      "validationShown": 5,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/notes",
+      "viewport": "1440x900",
+      "button": "New Note",
+      "opened": false
+    },
+    {
+      "route": "/resources",
+      "viewport": "1440x900",
+      "button": "Add Resource",
+      "opened": true,
+      "issues": [],
+      "title": "Add Resource",
+      "hasSubmit": true,
+      "submitText": "Add Resource",
+      "submitReachable": true,
+      "validationShown": 4,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/settings",
+      "viewport": "1440x900",
+      "button": "Add Target",
+      "opened": false
+    },
+    {
+      "route": "/code-changes",
+      "viewport": "1440x900",
+      "button": "Add Code Change",
+      "opened": true,
+      "issues": [],
+      "title": "Add Code Change",
+      "hasSubmit": true,
+      "submitText": "Add",
+      "submitReachable": true,
+      "submitError": "TimeoutError: locator.click: Timeout 3000ms exceeded.\nCall log:\n  - waiting for locator('[role=dialog]').last().getByRol",
+      "validationShown": 6,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/journal",
+      "viewport": "1440x900",
+      "button": "New Entry",
+      "opened": true,
+      "issues": [],
+      "title": "New Journal Entry",
+      "hasSubmit": true,
+      "submitText": "Add",
+      "submitReachable": true,
+      "validationShown": 3,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/weak-points",
+      "viewport": "1440x900",
+      "button": "Record assessment",
+      "opened": true,
+      "issues": [],
+      "title": "Record assessment",
+      "hasSubmit": true,
+      "submitText": "Save score",
+      "submitReachable": true,
+      "submitError": "TimeoutError: locator.click: Timeout 3000ms exceeded.\nCall log:\n  - waiting for locator('[role=dialog]').last().getByRol",
+      "validationShown": 3,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/communication",
+      "viewport": "1440x900",
+      "button": "Add Entry",
+      "opened": true,
+      "issues": [
+        {
+          "kind": "dialog-control-clipped-x",
+          "text": ""
+        }
+      ],
+      "title": "Add Communication Entry",
+      "hasSubmit": true,
+      "submitText": "Add",
+      "submitReachable": true,
+      "validationShown": 1,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/self-care",
+      "viewport": "1440x900",
+      "button": "Add Activity",
+      "opened": true,
+      "issues": [],
+      "title": "Add Water Log",
+      "hasSubmit": true,
+      "submitText": "Save Log",
+      "submitReachable": true,
+      "validationShown": 0,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/self-care/medicine",
+      "viewport": "1440x900",
+      "button": "Log dose",
+      "opened": true,
+      "issues": [],
+      "title": "Add Medicine Log",
+      "hasSubmit": true,
+      "submitText": "Save Log",
+      "submitReachable": true,
+      "validationShown": 0,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/self-care/water",
+      "viewport": "1440x900",
+      "button": "Add Activity",
+      "opened": true,
+      "issues": [],
+      "title": "Add Water Log",
+      "hasSubmit": true,
+      "submitText": "Save Log",
+      "submitReachable": true,
+      "validationShown": 0,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/self-care/food",
+      "viewport": "1440x900",
+      "button": "Add Activity",
+      "opened": true,
+      "issues": [],
+      "title": "Add Food Log",
+      "hasSubmit": true,
+      "submitText": "Add food item",
+      "submitReachable": true,
+      "validationShown": 0,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/self-care/fitness",
+      "viewport": "1440x900",
+      "button": "Add",
+      "opened": true,
+      "issues": [],
+      "title": "Body Measurements",
+      "hasSubmit": true,
+      "submitText": "Save Measurements",
+      "submitReachable": true,
+      "validationShown": 1,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/self-care/skincare",
+      "viewport": "1440x900",
+      "button": "Add Activity",
+      "opened": true,
+      "issues": [],
+      "title": "Add Skincare Log",
+      "hasSubmit": true,
+      "submitText": "Add routine step",
+      "submitReachable": true,
+      "submitError": "TimeoutError: locator.click: Timeout 3000ms exceeded.\nCall log:\n  - waiting for locator('[role=dialog]').last().getByRol",
+      "validationShown": 0,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/self-care/sleep",
+      "viewport": "1440x900",
+      "button": "Add Activity",
+      "opened": true,
+      "issues": [],
+      "title": "Add Sleep Log",
+      "hasSubmit": true,
+      "submitText": "Save Log",
+      "submitReachable": true,
+      "validationShown": 0,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/self-care/reading",
+      "viewport": "1440x900",
+      "button": "Add Activity",
+      "opened": true,
+      "issues": [],
+      "title": "Add Reading Log",
+      "hasSubmit": true,
+      "submitText": "Save Log",
+      "submitReachable": true,
+      "validationShown": 0,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/self-care/health",
+      "viewport": "1440x900",
+      "button": "Add Record\nUpload reports",
+      "opened": true,
+      "issues": [],
+      "title": "Add Health record",
+      "hasSubmit": true,
+      "submitText": "Save Health record",
+      "submitReachable": true,
+      "validationShown": 0,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/self-care/appointments",
+      "viewport": "1440x900",
+      "button": "+ Add Appointment",
+      "opened": true,
+      "issues": [],
+      "title": "Add Appointments Log",
+      "hasSubmit": true,
+      "submitText": "Save Log",
+      "submitReachable": true,
+      "validationShown": 0,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/self-care/habits",
+      "viewport": "1440x900",
+      "button": "Add Habit",
+      "opened": true,
+      "issues": [],
+      "title": "Add Habit",
+      "hasSubmit": true,
+      "submitText": "Save Habit",
+      "submitReachable": true,
+      "validationShown": 0,
+      "stillOpen": true,
+      "closedOnEscape": true
+    }
+  ],
+  "actionCount": 551
+}

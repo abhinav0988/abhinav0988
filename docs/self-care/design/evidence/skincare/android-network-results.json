@@ -1,0 +1,10 @@
+[
+  {
+    "name": "Offline Android save pauses with input retained and no premature server write",
+    "status": "PASS"
+  },
+  {
+    "name": "Android paused write resumes automatically after reconnection and persists exactly one product",
+    "status": "PASS"
+  }
+]

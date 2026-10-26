@@ -1,0 +1,119 @@
+{
+  "actions": [
+    {
+      "kind": "deeplink",
+      "label": "more"
+    },
+    {
+      "kind": "tap",
+      "label": "Sign out"
+    },
+    {
+      "kind": "tap",
+      "label": "Sign out"
+    },
+    {
+      "kind": "key",
+      "label": "Back after logout"
+    },
+    {
+      "kind": "deeplink",
+      "label": "login"
+    },
+    {
+      "kind": "tap",
+      "label": "Sign in"
+    },
+    {
+      "kind": "fill",
+      "label": "Email"
+    },
+    {
+      "kind": "fill",
+      "label": "Password"
+    },
+    {
+      "kind": "tap",
+      "label": "Show password"
+    },
+    {
+      "kind": "tap",
+      "label": "Hide password"
+    },
+    {
+      "kind": "tap",
+      "label": "Sign in"
+    },
+    {
+      "kind": "tap",
+      "label": "Forgot password?"
+    },
+    {
+      "kind": "key",
+      "label": "Back from forgot password"
+    },
+    {
+      "kind": "tap",
+      "label": "Create an account"
+    },
+    {
+      "kind": "tap",
+      "label": "Create account"
+    },
+    {
+      "kind": "fill",
+      "label": "Full name"
+    },
+    {
+      "kind": "fill",
+      "label": "Email"
+    },
+    {
+      "kind": "fill",
+      "label": "Password"
+    },
+    {
+      "kind": "tap",
+      "label": "Create account"
+    },
+    {
+      "kind": "restart",
+      "label": "force stop"
+    },
+    {
+      "kind": "launch",
+      "label": "launcher"
+    }
+  ],
+  "checks": [
+    {
+      "name": "logout shows onboarding",
+      "passed": true
+    },
+    {
+      "name": "Back cannot reveal dashboard",
+      "passed": true
+    },
+    {
+      "name": "required validation displayed",
+      "passed": true
+    },
+    {
+      "name": "invalid login error",
+      "passed": true
+    },
+    {
+      "name": "signup opens dashboard",
+      "passed": true
+    },
+    {
+      "name": "restart restores account",
+      "passed": false
+    },
+    {
+      "name": "execution",
+      "passed": false,
+      "error": "restart restores account"
+    }
+  ]
+}

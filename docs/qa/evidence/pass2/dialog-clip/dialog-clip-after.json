@@ -1,0 +1,24 @@
+[
+  {
+    "route": "/targets",
+    "vp": "320x568",
+    "clipped": [
+      {
+        "tag": "INPUT",
+        "type": "checkbox",
+        "text": "",
+        "right": 33,
+        "parentRight": 300,
+        "clipRight": 320,
+        "cls": ""
+      }
+    ],
+    "file": "_targets-320x568-after.png"
+  },
+  {
+    "route": "/study-plan",
+    "vp": "390x844",
+    "clipped": [],
+    "file": "_study-plan-390x844-after.png"
+  }
+]

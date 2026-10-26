@@ -1,0 +1,18 @@
+[
+  {
+    "name": "Android creates morning routine and atomically completes a product step",
+    "status": "PASS"
+  },
+  {
+    "name": "Android logs persisted product usage",
+    "status": "PASS"
+  },
+  {
+    "name": "Android saves user-entered mood and concern rating",
+    "status": "PASS"
+  },
+  {
+    "name": "Android reminder persists timezone and enabled state",
+    "status": "PASS"
+  }
+]

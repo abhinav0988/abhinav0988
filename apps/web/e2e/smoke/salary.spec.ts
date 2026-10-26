@@ -21,7 +21,9 @@ test.describe('SMOKE-011 Salary Intelligence', () => {
     for (const b of existing.items.filter((x) => x.role === FIXTURE_ROLE)) await apiJson(page.request, 'DELETE', `/api/salary/benchmarks/${b.id}`);
 
     await page.goto('/');
-    await page.getByRole('link', { name: 'Salary Intelligence' }).first().click();
+    const menu = page.getByRole('button', { name: 'Open menu', exact: true });
+    if ((page.viewportSize()?.width ?? 1280) < 1024) await menu.click();
+    await page.getByRole('link', { name: 'Salary Intelligence', exact: true }).filter({ visible: true }).first().click();
     await expect(page).toHaveURL(/\/salary-intelligence/);
     await expect(page.getByRole('heading', { name: 'Salary Intelligence' })).toBeVisible();
     for (const label of ['Current CTC', 'Target CTC', 'Potential increase', 'Market benchmark range', 'Active offers', 'Negotiation readiness']) {

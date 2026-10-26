@@ -1,0 +1,164 @@
+{
+  "actions": [
+    {
+      "test": [
+        "setup",
+        "auth.setup.ts",
+        "authenticate"
+      ],
+      "action": "Navigate",
+      "durationMs": 246
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/jobs.spec.ts",
+        "SMOKE-002 Company → Application → Interview",
+        "seeded job flow appears on companies, applications, interviews, dashboard, calendar"
+      ],
+      "action": "Navigate",
+      "durationMs": 218
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/jobs.spec.ts",
+        "SMOKE-002 Company → Application → Interview",
+        "seeded job flow appears on companies, applications, interviews, dashboard, calendar"
+      ],
+      "action": "Navigate",
+      "durationMs": 102
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/jobs.spec.ts",
+        "SMOKE-002 Company → Application → Interview",
+        "seeded job flow appears on companies, applications, interviews, dashboard, calendar"
+      ],
+      "action": "Navigate",
+      "durationMs": 76
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/jobs.spec.ts",
+        "SMOKE-002 Company → Application → Interview",
+        "seeded job flow appears on companies, applications, interviews, dashboard, calendar"
+      ],
+      "action": "Navigate",
+      "durationMs": 66
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/jobs.spec.ts",
+        "SMOKE-002 Company → Application → Interview",
+        "seeded job flow appears on companies, applications, interviews, dashboard, calendar"
+      ],
+      "action": "Navigate",
+      "durationMs": 98
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/jobs.spec.ts",
+        "SMOKE-002 Company → Application → Interview",
+        "seeded job flow appears on companies, applications, interviews, dashboard, calendar"
+      ],
+      "action": "Navigate",
+      "durationMs": 65
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/jobs.spec.ts",
+        "SMOKE-002 Company → Application → Interview",
+        "UI create company+application"
+      ],
+      "action": "Navigate",
+      "durationMs": 216
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/jobs.spec.ts",
+        "SMOKE-002 Company → Application → Interview",
+        "UI create company+application"
+      ],
+      "action": "Navigate",
+      "durationMs": 112
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/jobs.spec.ts",
+        "SMOKE-002 Company → Application → Interview",
+        "UI create company+application"
+      ],
+      "action": "Click",
+      "durationMs": 866
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/jobs.spec.ts",
+        "SMOKE-002 Company → Application → Interview",
+        "UI create company+application"
+      ],
+      "action": "Fill",
+      "durationMs": 135
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/jobs.spec.ts",
+        "SMOKE-002 Company → Application → Interview",
+        "UI create company+application"
+      ],
+      "action": "Fill",
+      "durationMs": 21
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/jobs.spec.ts",
+        "SMOKE-002 Company → Application → Interview",
+        "UI create company+application"
+      ],
+      "action": "Click",
+      "durationMs": 56
+    }
+  ],
+  "tests": [
+    {
+      "title": [
+        "",
+        "setup",
+        "auth.setup.ts",
+        "authenticate"
+      ],
+      "status": "passed"
+    },
+    {
+      "title": [
+        "",
+        "mweb",
+        "smoke/jobs.spec.ts",
+        "SMOKE-002 Company → Application → Interview",
+        "seeded job flow appears on companies, applications, interviews, dashboard, calendar"
+      ],
+      "status": "passed"
+    },
+    {
+      "title": [
+        "",
+        "mweb",
+        "smoke/jobs.spec.ts",
+        "SMOKE-002 Company → Application → Interview",
+        "UI create company+application"
+      ],
+      "status": "passed"
+    }
+  ]
+}

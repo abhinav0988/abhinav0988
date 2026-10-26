@@ -1,0 +1,14 @@
+[
+  {
+    "name": "Final native Log Dose renders inline outcome rows",
+    "status": "PASS"
+  },
+  {
+    "name": "Native Android permission control confirms notifications enabled",
+    "status": "PASS"
+  },
+  {
+    "name": "Original QA account dark theme and blue accent restored",
+    "status": "PASS"
+  }
+]

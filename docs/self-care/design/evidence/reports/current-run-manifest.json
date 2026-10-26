@@ -1,0 +1,714 @@
+{
+  "generated_utc": "2026-10-23T06:30:19.785702+00:00",
+  "scope": "Local Reports & Analytics implementation; synthetic accounts; no deployment, commit, push or persistent migrations",
+  "overall": "PARTIAL: strict visual reference acceptance",
+  "checks": {
+    "backend": {
+      "status": "PASS",
+      "files": 28,
+      "tests": 304
+    },
+    "native": {
+      "status": "PASS",
+      "files": 26,
+      "tests": 454
+    },
+    "browser_focused": {
+      "status": "PASS",
+      "tests": 2
+    },
+    "browser_combined_regression": {
+      "status": "PASS",
+      "tests": 7,
+      "note": "Includes focused scenarios; counts overlap"
+    },
+    "typecheck_lint_expo_lint_build": "PASS",
+    "actual_android_empty_switch_restore": "PASS",
+    "pdf_export": "UNSUPPORTED",
+    "physical_devices_live_native_network_fault": "NOT TESTED"
+  },
+  "stage_results": {
+    "android-capture-results.json": [
+      {
+        "name": "Eight dedicated Reports screens captured from actual Android UI",
+        "status": "PASS"
+      }
+    ],
+    "android-deleted-source-results.json": [
+      {
+        "name": "Native Nutrition report recalculates after canonical food source deletion",
+        "status": "PASS"
+      }
+    ],
+    "android-empty-results.json": [
+      {
+        "name": "Empty synthetic account shows zero study and original account restores its isolated report data",
+        "status": "PASS"
+      }
+    ],
+    "android-export-results.json": [
+      {
+        "name": "Android system CSV sharing opened and exported cache file matches canonical study source, selected dates, units and timezone",
+        "status": "PASS"
+      }
+    ],
+    "android-filters-results.json": [
+      {
+        "name": "Native custom range and canonical study value survive app restart",
+        "status": "PASS"
+      }
+    ],
+    "android-habit-completion-results.json": [
+      {
+        "name": "Native Habits report reflects completion made through the actual web checklist",
+        "status": "PASS"
+      }
+    ],
+    "android-native-sleep-results.json": [
+      {
+        "name": "Native-created sleep record persists and appears in the canonical Sleep report",
+        "status": "PASS"
+      }
+    ],
+    "android-native-source-results.json": [
+      {
+        "name": "Native-created workout contributes to canonical Reports training duration",
+        "status": "PASS"
+      }
+    ],
+    "android-values-results.json": [
+      {
+        "name": "Actual native selected-range values and Health/Study/Reading/Nutrition tabs match canonical backend records",
+        "status": "PASS"
+      }
+    ],
+    "android-web-edits-results.json": [
+      {
+        "name": "Native report recalculates a browser edit to the same source record",
+        "status": "PASS"
+      }
+    ],
+    "web-capture-results.json": [
+      {
+        "stage": "capture",
+        "status": "PASS"
+      }
+    ],
+    "web-complete-habit-results.json": [
+      {
+        "stage": "complete-habit",
+        "status": "PASS"
+      }
+    ],
+    "web-dates-results.json": [
+      {
+        "stage": "dates",
+        "status": "PASS"
+      }
+    ],
+    "web-delete-source-results.json": [
+      {
+        "stage": "delete-source",
+        "status": "PASS"
+      }
+    ],
+    "web-edit-source-results.json": [
+      {
+        "stage": "edit-source",
+        "status": "PASS"
+      }
+    ],
+    "web-empty-results.json": [
+      {
+        "stage": "empty",
+        "status": "PASS"
+      }
+    ],
+    "web-errors-results.json": [
+      {
+        "stage": "errors",
+        "status": "PASS"
+      }
+    ],
+    "web-export-results.json": [
+      {
+        "stage": "export",
+        "status": "PASS"
+      }
+    ],
+    "web-integrations-results.json": [
+      {
+        "stage": "integrations",
+        "status": "PASS"
+      }
+    ],
+    "web-seed-results.json": [
+      {
+        "stage": "seed",
+        "status": "PASS"
+      }
+    ],
+    "web-verify-native-results.json": [
+      {
+        "stage": "verify-native",
+        "status": "PASS"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "path": "packages/shared/src/reports.ts",
+      "bytes": 18723,
+      "modified_utc": "2026-10-23T06:22:16.749470+00:00",
+      "sha256": "474064dcc8af221b4eeac9ecddcc50fb597d014fb52ab580a246d58618a94603"
+    },
+    {
+      "path": "apps/api/src/routes/careReports.ts",
+      "bytes": 3667,
+      "modified_utc": "2026-10-22T13:39:02.650831+00:00",
+      "sha256": "e4771fabb3593634b7ed017eac3e2caac5fd6672d151ffee9025747235e5b6bc"
+    },
+    {
+      "path": "apps/web/src/features/selfCare/ReportsDashboard.tsx",
+      "bytes": 12201,
+      "modified_utc": "2026-10-23T06:10:24.235818+00:00",
+      "sha256": "bf707bb4012d516d52bba50994e9a0bd4c7b2d994a0b5ea2424ac98d6b3d4b12"
+    },
+    {
+      "path": "apps/web/src/features/selfCare/reports.css",
+      "bytes": 5153,
+      "modified_utc": "2026-10-22T13:27:56.416571+00:00",
+      "sha256": "30f67134f04d1b1adc47649d7c41beabc18478661c7ca538c203c24265006423"
+    },
+    {
+      "path": "apps/mobile/src/features/selfCare/reports/ReportScreens.tsx",
+      "bytes": 15798,
+      "modified_utc": "2026-10-23T06:12:46.138149+00:00",
+      "sha256": "a2bfc5fad4f2396adb1706241f0d5c9f1386df6682dc6bedb39759c6cb4469f4"
+    },
+    {
+      "path": "apps/api/test/reports-parity.test.ts",
+      "bytes": 8300,
+      "modified_utc": "2026-10-23T06:22:16.750469+00:00",
+      "sha256": "7010ecf6aad4000ff59c20886919fddb85612de626e3474ecfdb6f521f4e6178"
+    },
+    {
+      "path": "apps/mobile/src/features/selfCare/__tests__/reports.test.tsx",
+      "bytes": 4297,
+      "modified_utc": "2026-10-23T06:18:01.759299+00:00",
+      "sha256": "31708de4c0f200f884332a2ef6493e9c226e669cc5b6bec97bcd5297f6bdb7f4"
+    },
+    {
+      "path": "apps/web/e2e/smoke/reports-parity.spec.ts",
+      "bytes": 3138,
+      "modified_utc": "2026-10-23T06:29:10.935261+00:00",
+      "sha256": "39fca7afc622e9a593d400469bcc66f34775739dc8f843de8a34b7c58dade4c3"
+    },
+    {
+      "path": "apps/web/scripts/reports-parity-qa.mjs",
+      "bytes": 10129,
+      "modified_utc": "2026-10-23T06:12:46.137150+00:00",
+      "sha256": "9aefb4a185632349162b1676e9dcfd8756809fa9b385bd60f0f5e44ba0738958"
+    },
+    {
+      "path": "apps/mobile/scripts/reports-parity-qa.py",
+      "bytes": 9945,
+      "modified_utc": "2026-10-23T06:25:08.978291+00:00",
+      "sha256": "7a6c1e134f2fc838a24e5521b2ee5771ae631fdbd0143940721489e8afcc987b"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "docs/self-care/design/evidence/reports/android-appointments.png",
+      "bytes": 192476,
+      "modified_utc": "2026-10-23T06:12:15.542651+00:00",
+      "sha256": "69fb223be7322887f2dc8a9d2d3c4b0c031df6c8f44b3273a8f0f48b03c09b29"
+    },
+    {
+      "path": "docs/self-care/design/evidence/reports/android-capture-results.json",
+      "bytes": 111,
+      "modified_utc": "2026-10-23T06:12:52.338251+00:00",
+      "sha256": "d66a8ca9b0de4140e0231e76edeeaf8f59d9954fe9cd0358c1af5b5339ba70bc"
+    },
+    {
+      "path": "docs/self-care/design/evidence/reports/android-created-sleep-report.png",
+      "bytes": 213694,
+      "modified_utc": "2026-10-23T05:43:46.751350+00:00",
+      "sha256": "c1d6a2ccdf93de36f060b235e2b031d5e11e30fe574aff355b151a2ec7030cc2"
+    },
+    {
+      "path": "docs/self-care/design/evidence/reports/android-created-workout-report.png",
+      "bytes": 199239,
+      "modified_utc": "2026-10-23T05:43:00.664587+00:00",
+      "sha256": "72675fe21cece8973e559a7ebc511c523e90eb4b5b9b14409c8e97ca3fe4ecfa"
+    },
+    {
+      "path": "docs/self-care/design/evidence/reports/android-custom-study.png",
+      "bytes": 231168,
+      "modified_utc": "2026-10-22T13:58:47.866862+00:00",
+      "sha256": "016ee5146374e450c8eccf9a27f5b817f0a7de7f5c4071cbf9cff3d1fc985c08"
+    },
+    {
+      "path": "docs/self-care/design/evidence/reports/android-deleted-food-report.png",
+      "bytes": 182275,
+      "modified_utc": "2026-10-23T06:14:42.997055+00:00",
+      "sha256": "aafadc2e86e9f08225b80dc0a77adc537051baf93fcd3d1d60e2f162e8b9a80f"
+    },
+    {
+      "path": "docs/self-care/design/evidence/reports/android-deleted-source-results.json",
+      "bytes": 121,
+      "modified_utc": "2026-10-23T06:14:42.997055+00:00",
+      "sha256": "fc671dd6f80a9e9de2aaec047dcd3a7888369b6357ca2341ef237b65fd20d96c"
+    },
+    {
+      "path": "docs/self-care/design/evidence/reports/android-empty-results.json",
+      "bytes": 143,
+      "modified_utc": "2026-10-23T06:27:16.293379+00:00",
+      "sha256": "6c514208a2081fe8b84669b8c7523923db8baf95be6baec286210e6eddfbef11"
+    },
+    {
+      "path": "docs/self-care/design/evidence/reports/android-empty.png",
+      "bytes": 225090,
+      "modified_utc": "2026-10-23T06:26:13.774353+00:00",
+      "sha256": "f991a0ab7b2a26d73b1f0247a03772d613c238676506496e2fb83a0c0ffe51bb"
+    },
+    {
+      "path": "docs/self-care/design/evidence/reports/android-export-results.json",
+      "bytes": 172,
+      "modified_utc": "2026-10-23T05:57:50.991333+00:00",
+      "sha256": "2e213073719190bdf1ec6d5265515330314401ac7f0df37fedbf3c57b3c622e6"
+    },
+    {
+      "path": "docs/self-care/design/evidence/reports/android-failure-empty.png",
+      "bytes": 278586,
+      "modified_utc": "2026-10-23T06:21:00.813227+00:00",
+      "sha256": "db0b1c8ae73d09ef8d4409dd717a94286ba768b369b1080dc6e113abf9b4d951"
+    },
+    {
+      "path": "docs/self-care/design/evidence/reports/android-failure-filters.png",
+      "bytes": 194085,
+      "modified_utc": "2026-10-22T13:57:12.987258+00:00",
+      "sha256": "8169f1a9ece35c125fa4c372d754f7c2be45d44cf2a2c34090dd3ea13342b1af"
+    },
+    {
+      "path": "docs/self-care/design/evidence/reports/android-failure-native-source.png",
+      "bytes": 163221,
+      "modified_utc": "2026-10-23T05:20:11.075907+00:00",
+      "sha256": "98b66eac245e2fdeaf881e8cb76c167c7a602afa840a8afa124f9c5f3162ee5b"
+    },
+    {
+      "path": "docs/self-care/design/evidence/reports/android-filtered-study.csv",
+      "bytes": 497,
+      "modified_utc": "2026-10-23T05:57:50.970333+00:00",
+      "sha256": "b7c3c701d259761397ba04cb222d3541b7eba7b7177f0e3c31a822ec624262af"
+    },
+    {
+      "path": "docs/self-care/design/evidence/reports/android-filters-results.json",
+      "bytes": 113,
+      "modified_utc": "2026-10-22T13:58:58.162035+00:00",
+      "sha256": "bd799f5f73a7c753004e47d95e4ff600c202a6abaa1142f6d80556a430125eb7"
+    },
+    {
+      "path": "docs/self-care/design/evidence/reports/android-fitness.png",
+      "bytes": 198197,
+      "modified_utc": "2026-10-23T06:11:28.440884+00:00",
+      "sha256": "66a2820cd7464d85058f9fac996817a8836fdd4643a536db37e63102fa6f74c9"
+    },
+    {
+      "path": "docs/self-care/design/evidence/reports/android-habit-completion-results.json",
+      "bytes": 126,
+      "modified_utc": "2026-10-23T05:55:42.458207+00:00",
+      "sha256": "19f95476f672fadcb0efc4d42d55d7cb12b549eb02451fe0625d22c8fb9f2f41"
+    },
+    {
+      "path": "docs/self-care/design/evidence/reports/android-habits.png",
+      "bytes": 209099,
+      "modified_utc": "2026-10-23T06:12:03.144449+00:00",
+      "sha256": "841763baab846c2cd9c181167d71240a12fa548850682492a3af9ab29d2ef69c"
+    },
+    {
+      "path": "docs/self-care/design/evidence/reports/android-health-composition.png",
+      "bytes": 166418,
+      "modified_utc": "2026-10-23T05:14:19.729350+00:00",
+      "sha256": "d2e11b7f5b3918a51b428bbff38a1d4736b22ad2063d562868f6646f91252ef0"
+    },
+    {
+      "path": "docs/self-care/design/evidence/reports/android-health-weight.png",
+      "bytes": 172723,
+      "modified_utc": "2026-10-23T05:14:11.565212+00:00",
+      "sha256": "ac05a6e76d85383c69d3128b707e051b6f6d4322accec5b83b0f71d9e3d578bd"
+    },
+    {
+      "path": "docs/self-care/design/evidence/reports/android-health.png",
+      "bytes": 194465,
+      "modified_utc": "2026-10-23T06:11:06.902526+00:00",
+      "sha256": "8c8859783bdc983a5d4024eed3e9061695d21ddae900ee7c25ea46afb523bcd8"
+    },
+    {
+      "path": "docs/self-care/design/evidence/reports/android-home.png",
+      "bytes": 211687,
+      "modified_utc": "2026-10-23T06:10:47.608206+00:00",
+      "sha256": "0d81b7666e5f9a99f73d5fbcd5cd141e6e67d6ca553b7c9bf8b16db4e849a686"
+    },
+    {
+      "path": "docs/self-care/design/evidence/reports/android-native-sleep-results.json",
+      "bytes": 126,
+      "modified_utc": "2026-10-23T05:43:46.752350+00:00",
+      "sha256": "39e72719b81efd1c6c685f03aae567995af92d738459c68ecb1d4f7ee900251b"
+    },
+    {
+      "path": "docs/self-care/design/evidence/reports/android-native-source-results.json",
+      "bytes": 121,
+      "modified_utc": "2026-10-23T05:43:00.666587+00:00",
+      "sha256": "03ce487cccbc766a16f8957cebdfd2520dcb3c5c01e5fa8b4cadcf49839310c1"
+    },
+    {
+      "path": "docs/self-care/design/evidence/reports/android-nutrition-calories.png",
+      "bytes": 183778,
+      "modified_utc": "2026-10-23T05:14:43.167746+00:00",
+      "sha256": "5f0a7268854246f5f9944a5e6bdea2cdb1e42024a49c327fc8c62df561302650"
+    },
+    {
+      "path": "docs/self-care/design/evidence/reports/android-nutrition.png",
+      "bytes": 212330,
+      "modified_utc": "2026-10-23T06:12:52.336251+00:00",
+      "sha256": "26dc1c24f2cd9a93d928703a0c5c3baa30e118ce6e4c125cef9354fa3cfc71f9"
+    },
+    {
+      "path": "docs/self-care/design/evidence/reports/android-reading.png",
+      "bytes": 214556,
+      "modified_utc": "2026-10-23T05:14:31.611551+00:00",
+      "sha256": "c26a5a367b60cd25e0690786a80b7818c06594e51d1ca67d273b94189f9f01f8"
+    },
+    {
+      "path": "docs/self-care/design/evidence/reports/android-share-sheet.png",
+      "bytes": 161002,
+      "modified_utc": "2026-10-23T05:57:50.933332+00:00",
+      "sha256": "7e3b7d28f0ead5a3cb17e3dd2e27c64dd13e6a313a7fa42e4710d93baa54eb3c"
+    },
+    {
+      "path": "docs/self-care/design/evidence/reports/android-sleep.png",
+      "bytes": 205148,
+      "modified_utc": "2026-10-23T06:11:41.628099+00:00",
+      "sha256": "1f9cf1ea17451602e3bf68bff511660b886c257e570e0a25edb10b122364477e"
+    },
+    {
+      "path": "docs/self-care/design/evidence/reports/android-study.png",
+      "bytes": 214579,
+      "modified_utc": "2026-10-23T06:12:34.042953+00:00",
+      "sha256": "f55513166de6659dc434f8f0935951ff393cd9b32c36be19ecd856d0eae57963"
+    },
+    {
+      "path": "docs/self-care/design/evidence/reports/android-values-results.json",
+      "bytes": 155,
+      "modified_utc": "2026-10-23T05:14:43.167746+00:00",
+      "sha256": "61eaf5eee1c724e696c698bede934bffe4f202cf99e170a8759f0daa4c994f34"
+    },
+    {
+      "path": "docs/self-care/design/evidence/reports/android-verified-report-appointments.png",
+      "bytes": 192669,
+      "modified_utc": "2026-10-23T05:13:49.589841+00:00",
+      "sha256": "75f49afe57a9ce0386d5706313130a07f2da3e571f405df61bafe7d971334240"
+    },
+    {
+      "path": "docs/self-care/design/evidence/reports/android-verified-report-fitness.png",
+      "bytes": 207286,
+      "modified_utc": "2026-10-23T05:13:39.057663+00:00",
+      "sha256": "0171d83c231f618ac602788c6cdf44ed7aa86df86abdc2b2f28b9198ab9ef203"
+    },
+    {
+      "path": "docs/self-care/design/evidence/reports/android-verified-report-health.png",
+      "bytes": 197592,
+      "modified_utc": "2026-10-23T05:13:33.544569+00:00",
+      "sha256": "862a2bed87e635081ca6f93773ab2cfc118891a7f7402fabca2039dc3e00f092"
+    },
+    {
+      "path": "docs/self-care/design/evidence/reports/android-verified-report-nutrition.png",
+      "bytes": 179203,
+      "modified_utc": "2026-10-23T05:14:00.082018+00:00",
+      "sha256": "1da6b45581213572112f0da63d346b51cd178b804e4adc83017d7ff2e25f5715"
+    },
+    {
+      "path": "docs/self-care/design/evidence/reports/android-verified-report-sleep.png",
+      "bytes": 215445,
+      "modified_utc": "2026-10-23T05:13:44.331752+00:00",
+      "sha256": "8a95789b5c197d7b59f97fb08aa8b98733ec5fb17c968c1de8feedb31d1b4e08"
+    },
+    {
+      "path": "docs/self-care/design/evidence/reports/android-verified-report-study.png",
+      "bytes": 221197,
+      "modified_utc": "2026-10-23T05:13:54.875930+00:00",
+      "sha256": "68889aab277d1d4757e57eb294419e6dad63d4154cbd5b9f625d49d0af074ec8"
+    },
+    {
+      "path": "docs/self-care/design/evidence/reports/android-web-edits-results.json",
+      "bytes": 115,
+      "modified_utc": "2026-10-23T05:55:50.531340+00:00",
+      "sha256": "c33f87018e9a4104dfb5511dbdd0f56fcda1020fdeb198f67ef6aa84e5af9113"
+    },
+    {
+      "path": "docs/self-care/design/evidence/reports/android-web-habit-completion.png",
+      "bytes": 209288,
+      "modified_utc": "2026-10-23T05:55:42.458207+00:00",
+      "sha256": "64ba375cf2e8f300b5c0c5005bae8394dd29eb038ad44450967445c834b2a531"
+    },
+    {
+      "path": "docs/self-care/design/evidence/reports/android-web-water-edit.png",
+      "bytes": 212529,
+      "modified_utc": "2026-10-23T05:55:50.531340+00:00",
+      "sha256": "559244e52938989e87ac94a90b96323f2cb729c4ad1b51c21540373ccf5f1b9c"
+    },
+    {
+      "path": "docs/self-care/design/evidence/reports/backend-current-report.json",
+      "bytes": 33184,
+      "modified_utc": "2026-10-23T06:13:36.098964+00:00",
+      "sha256": "c64e21f89a4b230a6e8c07eb85e220321d9a351cfac1d45d29b477933bc068ff"
+    },
+    {
+      "path": "docs/self-care/design/evidence/reports/current-backend-regression.log",
+      "bytes": 26993,
+      "modified_utc": "2026-10-23T06:30:19.783393+00:00",
+      "sha256": "b8a2468491feed9305be83c821e1663c018949d6b33caf941c07d8a6474cc3f2"
+    },
+    {
+      "path": "docs/self-care/design/evidence/reports/current-browser-focused.log",
+      "bytes": 347,
+      "modified_utc": "2026-10-23T06:30:19.783393+00:00",
+      "sha256": "09d1e673b7972ce9b77e0d88bba54588caa5c86614ac2807a2b036f17f8fd876"
+    },
+    {
+      "path": "docs/self-care/design/evidence/reports/current-browser-regression-first.log",
+      "bytes": 7164,
+      "modified_utc": "2026-10-23T06:30:19.784393+00:00",
+      "sha256": "8fdb44f5253d89db54fe053790c94704b34ae75dc610c0b5e6d8bec2ad7cdd31"
+    },
+    {
+      "path": "docs/self-care/design/evidence/reports/current-browser-regression.log",
+      "bytes": 1028,
+      "modified_utc": "2026-10-23T06:30:19.783393+00:00",
+      "sha256": "581aace053752b5bb2fa2326b8b00be0826bb7133c69141777adc81d774ab7ea"
+    },
+    {
+      "path": "docs/self-care/design/evidence/reports/current-native-regression.log",
+      "bytes": 133,
+      "modified_utc": "2026-10-23T06:30:19.783393+00:00",
+      "sha256": "8a38ff2f1aa59a3c25aa286faba08d69f2ac1ac6a067fbdfe27b71d5242f4c5f"
+    },
+    {
+      "path": "docs/self-care/design/evidence/reports/current-validation.log",
+      "bytes": 709,
+      "modified_utc": "2026-10-23T06:30:19.784393+00:00",
+      "sha256": "a7a27cfdfdcb6451cf5e1991233dc561bc7be2cedcb0a0950741e2c1f9db4bae"
+    },
+    {
+      "path": "docs/self-care/design/evidence/reports/current-web-build.log",
+      "bytes": 10555,
+      "modified_utc": "2026-10-23T06:30:19.784393+00:00",
+      "sha256": "0099fcb25dbeab4ee540344ef27c24fdfc341a76000976ee543e014c120f88a7"
+    },
+    {
+      "path": "docs/self-care/design/evidence/reports/web-1440-overview.png",
+      "bytes": 288621,
+      "modified_utc": "2026-10-23T05:59:02.715520+00:00",
+      "sha256": "c48cbfe8dc4b43c8569a246de3671f0b2d2ed95a3c63497d3b92e7716d3bbea7"
+    },
+    {
+      "path": "docs/self-care/design/evidence/reports/web-390-overview.png",
+      "bytes": 128235,
+      "modified_utc": "2026-10-23T05:59:03.010525+00:00",
+      "sha256": "b88bdfde24597716a4d7ce85a0a48d7f660596e690ba378e8f13c8de0587c5cf"
+    },
+    {
+      "path": "docs/self-care/design/evidence/reports/web-appointments.png",
+      "bytes": 249059,
+      "modified_utc": "2026-10-23T05:59:01.741504+00:00",
+      "sha256": "5332f725db5f7768c8d654aa6fd9644ad4e26f12aefbbfc05df8ca9f20455f8e"
+    },
+    {
+      "path": "docs/self-care/design/evidence/reports/web-capture-results.json",
+      "bytes": 56,
+      "modified_utc": "2026-10-23T05:59:03.087526+00:00",
+      "sha256": "8a2c07fe67827ac2bebb781240499af62e70689d48d5b3775c807e36415fe8ff"
+    },
+    {
+      "path": "docs/self-care/design/evidence/reports/web-complete-habit-results.json",
+      "bytes": 63,
+      "modified_utc": "2026-10-23T05:48:17.228830+00:00",
+      "sha256": "1f7dca9ac18afcd7fd97605244f289a72746a5a4e4b916efad85dae428eb15c2"
+    },
+    {
+      "path": "docs/self-care/design/evidence/reports/web-completed-habit-source.png",
+      "bytes": 328448,
+      "modified_utc": "2026-10-23T05:48:17.194829+00:00",
+      "sha256": "3b6b93d756b070e876d458467c26750f09542d7e9a0804e1725000fb92dc2002"
+    },
+    {
+      "path": "docs/self-care/design/evidence/reports/web-custom.png",
+      "bytes": 257868,
+      "modified_utc": "2026-10-23T05:59:02.399514+00:00",
+      "sha256": "d4ddb808347578259b004ebdb6dc64b0eaad1c4acff04590e3d475e2ce3421a8"
+    },
+    {
+      "path": "docs/self-care/design/evidence/reports/web-dates-results.json",
+      "bytes": 54,
+      "modified_utc": "2026-10-22T13:40:51.499670+00:00",
+      "sha256": "81894057031adf08c769893dc57e0bb39f22d44d780dba426b01033880d31b4a"
+    },
+    {
+      "path": "docs/self-care/design/evidence/reports/web-delete-source-results.json",
+      "bytes": 62,
+      "modified_utc": "2026-10-23T06:10:45.369169+00:00",
+      "sha256": "618dc0459e0ffe164f2f4020a96632019adabb7b98d952a60dcffdaade51afb5"
+    },
+    {
+      "path": "docs/self-care/design/evidence/reports/web-deleted-food-report.png",
+      "bytes": 261219,
+      "modified_utc": "2026-10-23T06:10:45.343168+00:00",
+      "sha256": "2ada1abefa6f926c14ac614056375c578b729f2728d855a7383f22d63c9a1300"
+    },
+    {
+      "path": "docs/self-care/design/evidence/reports/web-edit-source-results.json",
+      "bytes": 60,
+      "modified_utc": "2026-10-23T05:48:21.137895+00:00",
+      "sha256": "2ce7fe37ef6e8a88177458ff33edef6f824c63aae75f56034581f98d5b8fe5dd"
+    },
+    {
+      "path": "docs/self-care/design/evidence/reports/web-edited-water-report.png",
+      "bytes": 258453,
+      "modified_utc": "2026-10-23T05:48:21.110894+00:00",
+      "sha256": "490ad527f10985c1e2628e34948601826e5212cf75d84f781b230655a07b3425"
+    },
+    {
+      "path": "docs/self-care/design/evidence/reports/web-empty-results.json",
+      "bytes": 54,
+      "modified_utc": "2026-10-23T06:13:36.098964+00:00",
+      "sha256": "adeead709a6371a4cba6fa12d50d8707a8fc045d78b1a14fdda28aea1444f166"
+    },
+    {
+      "path": "docs/self-care/design/evidence/reports/web-empty.png",
+      "bytes": 288079,
+      "modified_utc": "2026-10-23T06:13:36.080964+00:00",
+      "sha256": "324e3621635b7a5c30f3e6cdc00dd9fb36183e7a6caa5abd34b7a6d7e54d5b86"
+    },
+    {
+      "path": "docs/self-care/design/evidence/reports/web-error.png",
+      "bytes": 276486,
+      "modified_utc": "2026-10-22T13:42:15.046082+00:00",
+      "sha256": "149cff2a920613a88e366c4e3ae80a05922914fad8ab890c4fc1439350043a98"
+    },
+    {
+      "path": "docs/self-care/design/evidence/reports/web-errors-results.json",
+      "bytes": 55,
+      "modified_utc": "2026-10-22T13:42:15.561091+00:00",
+      "sha256": "71b858a0cf02b2149ce1fbe48cf98e76d9ebb9419fbe29400a97e152233568d0"
+    },
+    {
+      "path": "docs/self-care/design/evidence/reports/web-export-results.json",
+      "bytes": 55,
+      "modified_utc": "2026-10-22T13:55:39.255674+00:00",
+      "sha256": "d97565b33ed85e3a6b730773322022199ec2974d26d0696c3201054502d9f8c5"
+    },
+    {
+      "path": "docs/self-care/design/evidence/reports/web-failure-seed.png",
+      "bytes": 6807,
+      "modified_utc": "2026-10-22T13:35:06.618841+00:00",
+      "sha256": "0cf0a9b3befae57dedda7ac4740c7e59faf792ae88cd431c06b62e83f06ff143"
+    },
+    {
+      "path": "docs/self-care/design/evidence/reports/web-filtered-report.csv",
+      "bytes": 6104,
+      "modified_utc": "2026-10-22T13:55:39.226673+00:00",
+      "sha256": "e4b25efd9b2473f4d381b4f7e3b0840f6ecd63cedba91b34dfa2a6837046193b"
+    },
+    {
+      "path": "docs/self-care/design/evidence/reports/web-financial.png",
+      "bytes": 288875,
+      "modified_utc": "2026-10-23T05:44:37.904197+00:00",
+      "sha256": "3d28fb55c97bbf31c7493952bc8288a6d62fd93d87c7f8858885c2c533b6a170"
+    },
+    {
+      "path": "docs/self-care/design/evidence/reports/web-fitness.png",
+      "bytes": 244731,
+      "modified_utc": "2026-10-23T05:59:00.365481+00:00",
+      "sha256": "cdaa9f683684bc55903bdeef6837ca1e281fa0cb038a262db414c308ac97afe4"
+    },
+    {
+      "path": "docs/self-care/design/evidence/reports/web-habits.png",
+      "bytes": 255346,
+      "modified_utc": "2026-10-23T05:59:00.652486+00:00",
+      "sha256": "5bc620976fc7754f1fd5d52a1f8e58d57d56fd8affcbbf042ba33410e8149789"
+    },
+    {
+      "path": "docs/self-care/design/evidence/reports/web-health.png",
+      "bytes": 248340,
+      "modified_utc": "2026-10-23T05:59:00.121477+00:00",
+      "sha256": "ca8bdbd800ab8767eede9ea7985f011e71be5d4b986fe60a677d447b8f9c2706"
+    },
+    {
+      "path": "docs/self-care/design/evidence/reports/web-integrations-results.json",
+      "bytes": 61,
+      "modified_utc": "2026-10-23T05:44:37.938197+00:00",
+      "sha256": "0d51ea0a0bf7663efb5177cd885e1ce8573be6e113d7949c446906b121010192"
+    },
+    {
+      "path": "docs/self-care/design/evidence/reports/web-invalid-range.png",
+      "bytes": 279379,
+      "modified_utc": "2026-10-22T13:40:51.136664+00:00",
+      "sha256": "fa6fb26a0e3c61477ee013dece915ef1d24eb1e8f148bfc61e0004a45926ff45"
+    },
+    {
+      "path": "docs/self-care/design/evidence/reports/web-native-sleep.png",
+      "bytes": 252906,
+      "modified_utc": "2026-10-23T05:48:14.464784+00:00",
+      "sha256": "7d1cfefb57cf0db92fb7b102c9dae41afc5fcb63285a77f809d28ce6cd2f03c8"
+    },
+    {
+      "path": "docs/self-care/design/evidence/reports/web-native-workout.png",
+      "bytes": 244714,
+      "modified_utc": "2026-10-23T05:48:14.220780+00:00",
+      "sha256": "ea53e2b38c7f213aa3aa20ec6aa52e720f6f67912586b0abaf6c04c0edb17cb9"
+    },
+    {
+      "path": "docs/self-care/design/evidence/reports/web-nutrition.png",
+      "bytes": 261788,
+      "modified_utc": "2026-10-23T05:59:01.346497+00:00",
+      "sha256": "7a5c65d309c898f4d50c951f7f24bf65023d326fa3dccc63377c37e5aa3d0de6"
+    },
+    {
+      "path": "docs/self-care/design/evidence/reports/web-overview.png",
+      "bytes": 288528,
+      "modified_utc": "2026-10-23T05:58:59.805472+00:00",
+      "sha256": "af32e68c719d38984e3e832a46cdd185850d50372025583c2664b597d85454c6"
+    },
+    {
+      "path": "docs/self-care/design/evidence/reports/web-productivity.png",
+      "bytes": 285923,
+      "modified_utc": "2026-10-23T05:44:36.804178+00:00",
+      "sha256": "badde86074049b1e184e834294661b57b6a1cb47cd45741b0d9d7941fccc7f12"
+    },
+    {
+      "path": "docs/self-care/design/evidence/reports/web-seed-results.json",
+      "bytes": 53,
+      "modified_utc": "2026-10-22T13:35:34.232308+00:00",
+      "sha256": "ff1b1988977fdfb6e1d49233e8fd00b0dfba7489ae38b3dc3637febb3a37171b"
+    },
+    {
+      "path": "docs/self-care/design/evidence/reports/web-sleep.png",
+      "bytes": 252906,
+      "modified_utc": "2026-10-23T05:59:01.087493+00:00",
+      "sha256": "7d1cfefb57cf0db92fb7b102c9dae41afc5fcb63285a77f809d28ce6cd2f03c8"
+    },
+    {
+      "path": "docs/self-care/design/evidence/reports/web-study.png",
+      "bytes": 263552,
+      "modified_utc": "2026-10-23T05:59:02.041509+00:00",
+      "sha256": "6f81ac49f23594aef62e04c8b173c68062d2b4b88a1bd6845be7c72565a7a76d"
+    },
+    {
+      "path": "docs/self-care/design/evidence/reports/web-verify-native-results.json",
+      "bytes": 62,
+      "modified_utc": "2026-10-23T05:48:14.505785+00:00",
+      "sha256": "b81096a857c977daf5b71bf8946e9defd221540345c18ae0fc1a2951dbdcc4fd"
+    }
+  ]
+}

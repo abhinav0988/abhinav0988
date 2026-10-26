@@ -1,0 +1,736 @@
+{
+  "actions": [
+    {
+      "test": [
+        "mweb",
+        "smoke/salary.spec.ts",
+        "SMOKE-011 Salary Intelligence",
+        "sidebar route, profile, insufficient data, scenarios, practice feedback and mobile layout"
+      ],
+      "action": "Navigate",
+      "durationMs": 569
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/salary.spec.ts",
+        "SMOKE-011 Salary Intelligence",
+        "sidebar route, profile, insufficient data, scenarios, practice feedback and mobile layout"
+      ],
+      "action": "Navigate",
+      "durationMs": 202
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/salary.spec.ts",
+        "SMOKE-011 Salary Intelligence",
+        "sidebar route, profile, insufficient data, scenarios, practice feedback and mobile layout"
+      ],
+      "action": "Click",
+      "durationMs": 209
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/salary.spec.ts",
+        "SMOKE-011 Salary Intelligence",
+        "sidebar route, profile, insufficient data, scenarios, practice feedback and mobile layout"
+      ],
+      "action": "Click",
+      "durationMs": 106
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/salary.spec.ts",
+        "SMOKE-011 Salary Intelligence",
+        "sidebar route, profile, insufficient data, scenarios, practice feedback and mobile layout"
+      ],
+      "action": "Select",
+      "durationMs": 16
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/salary.spec.ts",
+        "SMOKE-011 Salary Intelligence",
+        "sidebar route, profile, insufficient data, scenarios, practice feedback and mobile layout"
+      ],
+      "action": "Click",
+      "durationMs": 67
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/salary.spec.ts",
+        "SMOKE-011 Salary Intelligence",
+        "sidebar route, profile, insufficient data, scenarios, practice feedback and mobile layout"
+      ],
+      "action": "Fill",
+      "durationMs": 251
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/salary.spec.ts",
+        "SMOKE-011 Salary Intelligence",
+        "sidebar route, profile, insufficient data, scenarios, practice feedback and mobile layout"
+      ],
+      "action": "Fill",
+      "durationMs": 27
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/salary.spec.ts",
+        "SMOKE-011 Salary Intelligence",
+        "sidebar route, profile, insufficient data, scenarios, practice feedback and mobile layout"
+      ],
+      "action": "Fill",
+      "durationMs": 25
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/salary.spec.ts",
+        "SMOKE-011 Salary Intelligence",
+        "sidebar route, profile, insufficient data, scenarios, practice feedback and mobile layout"
+      ],
+      "action": "Fill",
+      "durationMs": 45
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/salary.spec.ts",
+        "SMOKE-011 Salary Intelligence",
+        "sidebar route, profile, insufficient data, scenarios, practice feedback and mobile layout"
+      ],
+      "action": "Check",
+      "durationMs": 59
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/salary.spec.ts",
+        "SMOKE-011 Salary Intelligence",
+        "sidebar route, profile, insufficient data, scenarios, practice feedback and mobile layout"
+      ],
+      "action": "Click",
+      "durationMs": 80
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/salary.spec.ts",
+        "SMOKE-011 Salary Intelligence",
+        "sidebar route, profile, insufficient data, scenarios, practice feedback and mobile layout"
+      ],
+      "action": "Click",
+      "durationMs": 109
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/salary.spec.ts",
+        "SMOKE-011 Salary Intelligence",
+        "sidebar route, profile, insufficient data, scenarios, practice feedback and mobile layout"
+      ],
+      "action": "Select",
+      "durationMs": 29
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/salary.spec.ts",
+        "SMOKE-011 Salary Intelligence",
+        "sidebar route, profile, insufficient data, scenarios, practice feedback and mobile layout"
+      ],
+      "action": "Click",
+      "durationMs": 78
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/salary.spec.ts",
+        "SMOKE-011 Salary Intelligence",
+        "sidebar route, profile, insufficient data, scenarios, practice feedback and mobile layout"
+      ],
+      "action": "Click",
+      "durationMs": 505
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/salary.spec.ts",
+        "SMOKE-011 Salary Intelligence",
+        "sidebar route, profile, insufficient data, scenarios, practice feedback and mobile layout"
+      ],
+      "action": "Click",
+      "durationMs": 137
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/salary.spec.ts",
+        "SMOKE-011 Salary Intelligence",
+        "sidebar route, profile, insufficient data, scenarios, practice feedback and mobile layout"
+      ],
+      "action": "Fill",
+      "durationMs": 39
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/salary.spec.ts",
+        "SMOKE-011 Salary Intelligence",
+        "sidebar route, profile, insufficient data, scenarios, practice feedback and mobile layout"
+      ],
+      "action": "Click",
+      "durationMs": 46
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/salary.spec.ts",
+        "SMOKE-011 Salary Intelligence",
+        "sidebar route, profile, insufficient data, scenarios, practice feedback and mobile layout"
+      ],
+      "action": "Click",
+      "durationMs": 153
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/salary.spec.ts",
+        "SMOKE-011 Salary Intelligence",
+        "sidebar route, profile, insufficient data, scenarios, practice feedback and mobile layout"
+      ],
+      "action": "Click",
+      "durationMs": 63
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/salary.spec.ts",
+        "SMOKE-011 Salary Intelligence",
+        "sidebar route, profile, insufficient data, scenarios, practice feedback and mobile layout"
+      ],
+      "action": "Click",
+      "durationMs": 39
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/salary.spec.ts",
+        "SMOKE-011 Salary Intelligence",
+        "sidebar route, profile, insufficient data, scenarios, practice feedback and mobile layout"
+      ],
+      "action": "Navigate",
+      "durationMs": 151
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/salary.spec.ts",
+        "SMOKE-011 Salary Intelligence",
+        "every tab fits without horizontal overflow from desktop to small phones"
+      ],
+      "action": "Navigate",
+      "durationMs": 422
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/salary.spec.ts",
+        "SMOKE-011 Salary Intelligence",
+        "every tab fits without horizontal overflow from desktop to small phones"
+      ],
+      "action": "Navigate",
+      "durationMs": 281
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/salary.spec.ts",
+        "SMOKE-011 Salary Intelligence",
+        "every tab fits without horizontal overflow from desktop to small phones"
+      ],
+      "action": "Navigate",
+      "durationMs": 120
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/salary.spec.ts",
+        "SMOKE-011 Salary Intelligence",
+        "every tab fits without horizontal overflow from desktop to small phones"
+      ],
+      "action": "Navigate",
+      "durationMs": 137
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/salary.spec.ts",
+        "SMOKE-011 Salary Intelligence",
+        "every tab fits without horizontal overflow from desktop to small phones"
+      ],
+      "action": "Navigate",
+      "durationMs": 126
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/salary.spec.ts",
+        "SMOKE-011 Salary Intelligence",
+        "every tab fits without horizontal overflow from desktop to small phones"
+      ],
+      "action": "Navigate",
+      "durationMs": 119
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/salary.spec.ts",
+        "SMOKE-011 Salary Intelligence",
+        "every tab fits without horizontal overflow from desktop to small phones"
+      ],
+      "action": "Navigate",
+      "durationMs": 136
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/salary.spec.ts",
+        "SMOKE-011 Salary Intelligence",
+        "every tab fits without horizontal overflow from desktop to small phones"
+      ],
+      "action": "Navigate",
+      "durationMs": 146
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/salary.spec.ts",
+        "SMOKE-011 Salary Intelligence",
+        "every tab fits without horizontal overflow from desktop to small phones"
+      ],
+      "action": "Navigate",
+      "durationMs": 82
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/salary.spec.ts",
+        "SMOKE-011 Salary Intelligence",
+        "every tab fits without horizontal overflow from desktop to small phones"
+      ],
+      "action": "Navigate",
+      "durationMs": 113
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/salary.spec.ts",
+        "SMOKE-011 Salary Intelligence",
+        "every tab fits without horizontal overflow from desktop to small phones"
+      ],
+      "action": "Navigate",
+      "durationMs": 83
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/salary.spec.ts",
+        "SMOKE-011 Salary Intelligence",
+        "every tab fits without horizontal overflow from desktop to small phones"
+      ],
+      "action": "Navigate",
+      "durationMs": 106
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/salary.spec.ts",
+        "SMOKE-011 Salary Intelligence",
+        "every tab fits without horizontal overflow from desktop to small phones"
+      ],
+      "action": "Navigate",
+      "durationMs": 236
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/salary.spec.ts",
+        "SMOKE-011 Salary Intelligence",
+        "every tab fits without horizontal overflow from desktop to small phones"
+      ],
+      "action": "Navigate",
+      "durationMs": 94
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/salary.spec.ts",
+        "SMOKE-011 Salary Intelligence",
+        "every tab fits without horizontal overflow from desktop to small phones"
+      ],
+      "action": "Navigate",
+      "durationMs": 98
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/salary.spec.ts",
+        "SMOKE-011 Salary Intelligence",
+        "every tab fits without horizontal overflow from desktop to small phones"
+      ],
+      "action": "Navigate",
+      "durationMs": 116
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/salary.spec.ts",
+        "SMOKE-011 Salary Intelligence",
+        "every tab fits without horizontal overflow from desktop to small phones"
+      ],
+      "action": "Navigate",
+      "durationMs": 152
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/salary.spec.ts",
+        "SMOKE-011 Salary Intelligence",
+        "every tab fits without horizontal overflow from desktop to small phones"
+      ],
+      "action": "Navigate",
+      "durationMs": 325
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/salary.spec.ts",
+        "SMOKE-011 Salary Intelligence",
+        "every tab fits without horizontal overflow from desktop to small phones"
+      ],
+      "action": "Navigate",
+      "durationMs": 196
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/salary.spec.ts",
+        "SMOKE-011 Salary Intelligence",
+        "every tab fits without horizontal overflow from desktop to small phones"
+      ],
+      "action": "Navigate",
+      "durationMs": 91
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/salary.spec.ts",
+        "SMOKE-011 Salary Intelligence",
+        "every tab fits without horizontal overflow from desktop to small phones"
+      ],
+      "action": "Navigate",
+      "durationMs": 123
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/salary.spec.ts",
+        "SMOKE-011 Salary Intelligence",
+        "every tab fits without horizontal overflow from desktop to small phones"
+      ],
+      "action": "Navigate",
+      "durationMs": 88
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/salary.spec.ts",
+        "SMOKE-011 Salary Intelligence",
+        "every tab fits without horizontal overflow from desktop to small phones"
+      ],
+      "action": "Navigate",
+      "durationMs": 132
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/salary.spec.ts",
+        "SMOKE-011 Salary Intelligence",
+        "every tab fits without horizontal overflow from desktop to small phones"
+      ],
+      "action": "Navigate",
+      "durationMs": 93
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/salary.spec.ts",
+        "SMOKE-011 Salary Intelligence",
+        "every tab fits without horizontal overflow from desktop to small phones"
+      ],
+      "action": "Navigate",
+      "durationMs": 118
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/salary.spec.ts",
+        "SMOKE-011 Salary Intelligence",
+        "every tab fits without horizontal overflow from desktop to small phones"
+      ],
+      "action": "Navigate",
+      "durationMs": 92
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/salary.spec.ts",
+        "SMOKE-011 Salary Intelligence",
+        "every tab fits without horizontal overflow from desktop to small phones"
+      ],
+      "action": "Navigate",
+      "durationMs": 94
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/salary.spec.ts",
+        "SMOKE-011 Salary Intelligence",
+        "every tab fits without horizontal overflow from desktop to small phones"
+      ],
+      "action": "Navigate",
+      "durationMs": 138
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/salary.spec.ts",
+        "SMOKE-011 Salary Intelligence",
+        "every tab fits without horizontal overflow from desktop to small phones"
+      ],
+      "action": "Navigate",
+      "durationMs": 92
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/salary.spec.ts",
+        "SMOKE-011 Salary Intelligence",
+        "every tab fits without horizontal overflow from desktop to small phones"
+      ],
+      "action": "Navigate",
+      "durationMs": 209
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/salary.spec.ts",
+        "SMOKE-011 Salary Intelligence",
+        "every tab fits without horizontal overflow from desktop to small phones"
+      ],
+      "action": "Navigate",
+      "durationMs": 149
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/schedule.spec.ts",
+        "SMOKE-010 My Schedule",
+        "sidebar route, timeline actions, missed recovery and routines"
+      ],
+      "action": "Navigate",
+      "durationMs": 399
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/schedule.spec.ts",
+        "SMOKE-010 My Schedule",
+        "sidebar route, timeline actions, missed recovery and routines"
+      ],
+      "action": "Navigate",
+      "durationMs": 141
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/schedule.spec.ts",
+        "SMOKE-010 My Schedule",
+        "sidebar route, timeline actions, missed recovery and routines"
+      ],
+      "action": "Click",
+      "durationMs": 189
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/schedule.spec.ts",
+        "SMOKE-010 My Schedule",
+        "sidebar route, timeline actions, missed recovery and routines"
+      ],
+      "action": "Click",
+      "durationMs": 65
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/schedule.spec.ts",
+        "SMOKE-010 My Schedule",
+        "sidebar route, timeline actions, missed recovery and routines"
+      ],
+      "action": "Click",
+      "durationMs": 44
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/schedule.spec.ts",
+        "SMOKE-010 My Schedule",
+        "sidebar route, timeline actions, missed recovery and routines"
+      ],
+      "action": "Click",
+      "durationMs": 40
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/schedule.spec.ts",
+        "SMOKE-010 My Schedule",
+        "sidebar route, timeline actions, missed recovery and routines"
+      ],
+      "action": "Click",
+      "durationMs": 67
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/schedule.spec.ts",
+        "SMOKE-010 My Schedule",
+        "sidebar route, timeline actions, missed recovery and routines"
+      ],
+      "action": "Click",
+      "durationMs": 87
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/schedule.spec.ts",
+        "SMOKE-010 My Schedule",
+        "sidebar route, timeline actions, missed recovery and routines"
+      ],
+      "action": "Fill",
+      "durationMs": 16
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/schedule.spec.ts",
+        "SMOKE-010 My Schedule",
+        "sidebar route, timeline actions, missed recovery and routines"
+      ],
+      "action": "Click",
+      "durationMs": 50
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/schedule.spec.ts",
+        "SMOKE-010 My Schedule",
+        "sidebar route, timeline actions, missed recovery and routines"
+      ],
+      "action": "Click",
+      "durationMs": 54
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/schedule.spec.ts",
+        "SMOKE-010 My Schedule",
+        "sidebar route, timeline actions, missed recovery and routines"
+      ],
+      "action": "Click",
+      "durationMs": 113
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/schedule.spec.ts",
+        "SMOKE-010 My Schedule",
+        "sidebar route, timeline actions, missed recovery and routines"
+      ],
+      "action": "Click",
+      "durationMs": 409
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/schedule.spec.ts",
+        "SMOKE-010 My Schedule",
+        "sidebar route, timeline actions, missed recovery and routines"
+      ],
+      "action": "Click",
+      "durationMs": 285
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/schedule.spec.ts",
+        "SMOKE-010 My Schedule",
+        "sidebar route, timeline actions, missed recovery and routines"
+      ],
+      "action": "Click",
+      "durationMs": 390
+    },
+    {
+      "test": [
+        "mweb",
+        "smoke/schedule.spec.ts",
+        "SMOKE-010 My Schedule",
+        "sidebar route, timeline actions, missed recovery and routines"
+      ],
+      "action": "Reload",
+      "durationMs": 342
+    }
+  ],
+  "tests": [
+    {
+      "title": [
+        "",
+        "mweb",
+        "smoke/salary.spec.ts",
+        "SMOKE-011 Salary Intelligence",
+        "sidebar route, profile, insufficient data, scenarios, practice feedback and mobile layout"
+      ],
+      "status": "passed"
+    },
+    {
+      "title": [
+        "",
+        "mweb",
+        "smoke/salary.spec.ts",
+        "SMOKE-011 Salary Intelligence",
+        "every tab fits without horizontal overflow from desktop to small phones"
+      ],
+      "status": "passed"
+    },
+    {
+      "title": [
+        "",
+        "mweb",
+        "smoke/schedule.spec.ts",
+        "SMOKE-010 My Schedule",
+        "sidebar route, timeline actions, missed recovery and routines"
+      ],
+      "status": "passed"
+    }
+  ]
+}

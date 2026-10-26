@@ -1,0 +1,17 @@
+[
+  {
+    "width": 1440,
+    "icon": "Pill",
+    "passed": true
+  },
+  {
+    "width": 390,
+    "icon": "Pill",
+    "passed": true
+  },
+  {
+    "width": 320,
+    "icon": "Pill",
+    "passed": true
+  }
+]

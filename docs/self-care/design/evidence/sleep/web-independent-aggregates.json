@@ -1,0 +1,1121 @@
+{
+  "values": {
+    "7": {
+      "groups": {
+        "2026-10-20": 420,
+        "2026-10-19": 430,
+        "2026-10-18": 465
+      },
+      "average": 438.3333333333333,
+      "summary": {
+        "from": "2026-10-14",
+        "to": "2026-10-20",
+        "days": 7,
+        "daily": [
+          {
+            "module": "sleep",
+            "date": "2026-10-18",
+            "total": 465,
+            "completed": 1,
+            "planned": 0
+          },
+          {
+            "module": "appointments",
+            "date": "2026-10-19",
+            "total": 0,
+            "completed": 0,
+            "planned": 4
+          },
+          {
+            "module": "fitness",
+            "date": "2026-10-19",
+            "total": 0,
+            "completed": 0,
+            "planned": 3
+          },
+          {
+            "module": "reading",
+            "date": "2026-10-19",
+            "total": 0,
+            "completed": 0,
+            "planned": 2
+          },
+          {
+            "module": "skincare",
+            "date": "2026-10-19",
+            "total": 2,
+            "completed": 2,
+            "planned": 0
+          },
+          {
+            "module": "sleep",
+            "date": "2026-10-19",
+            "total": 430,
+            "completed": 1,
+            "planned": 0
+          },
+          {
+            "module": "water",
+            "date": "2026-10-19",
+            "total": 1500,
+            "completed": 2,
+            "planned": 0
+          },
+          {
+            "module": "appointments",
+            "date": "2026-10-20",
+            "total": 0,
+            "completed": 0,
+            "planned": 8
+          },
+          {
+            "module": "fitness",
+            "date": "2026-10-20",
+            "total": 0,
+            "completed": 0,
+            "planned": 4
+          },
+          {
+            "module": "reading",
+            "date": "2026-10-20",
+            "total": 0,
+            "completed": 0,
+            "planned": 6
+          },
+          {
+            "module": "skincare",
+            "date": "2026-10-20",
+            "total": 4,
+            "completed": 4,
+            "planned": 0
+          },
+          {
+            "module": "sleep",
+            "date": "2026-10-20",
+            "total": 420,
+            "completed": 1,
+            "planned": 0
+          },
+          {
+            "module": "water",
+            "date": "2026-10-20",
+            "total": 3000,
+            "completed": 4,
+            "planned": 0
+          }
+        ],
+        "goals": [
+          {
+            "module": "sleep",
+            "target": 450
+          },
+          {
+            "module": "water",
+            "target": 3000
+          },
+          {
+            "module": "study",
+            "target": 360
+          }
+        ],
+        "nutrition": {
+          "protein": 0,
+          "carbs": 0,
+          "fat": 0,
+          "fiber": 0
+        },
+        "inventory": [
+          {
+            "module": "health",
+            "count": 6
+          },
+          {
+            "module": "medicine",
+            "count": 6
+          },
+          {
+            "module": "reading",
+            "count": 6
+          },
+          {
+            "module": "skincare",
+            "count": 6
+          },
+          {
+            "module": "sleep",
+            "count": 1
+          }
+        ]
+      },
+      "insights": {
+        "from": "2026-10-14",
+        "to": "2026-10-20",
+        "stats": [
+          {
+            "module": "appointments",
+            "completed": 0,
+            "planned": 12,
+            "skipped": 0,
+            "cancelled": 0,
+            "overdue": 12,
+            "total": 0,
+            "pages": 0,
+            "calories": 0,
+            "average": null,
+            "activeItems": 0,
+            "finishedItems": 0
+          },
+          {
+            "module": "fitness",
+            "completed": 0,
+            "planned": 7,
+            "skipped": 0,
+            "cancelled": 0,
+            "overdue": 7,
+            "total": 0,
+            "pages": 0,
+            "calories": 0,
+            "average": null,
+            "activeItems": 0,
+            "finishedItems": 0
+          },
+          {
+            "completed": 0,
+            "planned": 8,
+            "skipped": 0,
+            "cancelled": 0,
+            "overdue": 6,
+            "total": 0,
+            "pages": 0,
+            "calories": 0,
+            "average": null,
+            "module": "reading",
+            "activeItems": 6,
+            "finishedItems": 0
+          },
+          {
+            "completed": 6,
+            "planned": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "overdue": 0,
+            "total": 6,
+            "pages": 0,
+            "calories": 0,
+            "average": 1,
+            "module": "skincare",
+            "activeItems": 6,
+            "finishedItems": 0
+          },
+          {
+            "completed": 3,
+            "planned": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "overdue": 0,
+            "total": 1315,
+            "pages": 0,
+            "calories": 0,
+            "average": 438.3333333333333,
+            "module": "sleep",
+            "activeItems": 1,
+            "finishedItems": 0
+          },
+          {
+            "module": "water",
+            "completed": 6,
+            "planned": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "overdue": 0,
+            "total": 4500,
+            "pages": 0,
+            "calories": 0,
+            "average": 750,
+            "activeItems": 0,
+            "finishedItems": 0
+          },
+          {
+            "completed": 0,
+            "planned": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "overdue": 0,
+            "total": 0,
+            "pages": 0,
+            "calories": 0,
+            "average": null,
+            "module": "health",
+            "activeItems": 6,
+            "finishedItems": 0
+          },
+          {
+            "completed": 0,
+            "planned": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "overdue": 0,
+            "total": 0,
+            "pages": 0,
+            "calories": 0,
+            "average": null,
+            "module": "medicine",
+            "activeItems": 6,
+            "finishedItems": 0
+          }
+        ],
+        "measurements": [
+          {
+            "module": "fitness",
+            "field": "bodyFat",
+            "value": 16,
+            "date": "2026-10-19",
+            "time": "22:22",
+            "average": 16,
+            "minimum": 16,
+            "maximum": 16
+          },
+          {
+            "module": "fitness",
+            "field": "bodyWeight",
+            "value": 69,
+            "date": "2026-10-19",
+            "time": "22:22",
+            "average": 69,
+            "minimum": 69,
+            "maximum": 69
+          },
+          {
+            "module": "fitness",
+            "field": "waist",
+            "value": 84,
+            "date": "2026-10-19",
+            "time": "22:22",
+            "average": 84,
+            "minimum": 84,
+            "maximum": 84
+          },
+          {
+            "module": "sleep",
+            "field": "deep",
+            "value": 90,
+            "date": "2026-10-20",
+            "time": "06:30",
+            "average": 90,
+            "minimum": 90,
+            "maximum": 90
+          },
+          {
+            "module": "sleep",
+            "field": "latency",
+            "value": 30,
+            "date": "2026-10-20",
+            "time": "06:30",
+            "average": 21.666666666666668,
+            "minimum": 15,
+            "maximum": 30
+          }
+        ],
+        "categories": [
+          {
+            "module": "fitness",
+            "category": "Other",
+            "count": 2,
+            "total": 0
+          },
+          {
+            "module": "health",
+            "category": "Vaccination",
+            "count": 6,
+            "total": 6
+          },
+          {
+            "module": "medicine",
+            "category": "Prescription",
+            "count": 6,
+            "total": 6
+          },
+          {
+            "module": "reading",
+            "category": "Other",
+            "count": 6,
+            "total": 6
+          },
+          {
+            "module": "skincare",
+            "category": "Other",
+            "count": 6,
+            "total": 6
+          },
+          {
+            "module": "skincare",
+            "category": "Other",
+            "count": 6,
+            "total": 6
+          },
+          {
+            "module": "sleep",
+            "category": "Other",
+            "count": 1,
+            "total": 0
+          },
+          {
+            "module": "sleep",
+            "category": "Other",
+            "count": 3,
+            "total": 1315
+          },
+          {
+            "module": "water",
+            "category": "Other",
+            "count": 6,
+            "total": 4500
+          }
+        ],
+        "habitStreaks": []
+      }
+    },
+    "30": {
+      "groups": {
+        "2026-10-20": 420,
+        "2026-10-19": 430,
+        "2026-10-18": 465
+      },
+      "average": 438.3333333333333,
+      "summary": {
+        "from": "2026-09-21",
+        "to": "2026-10-20",
+        "days": 30,
+        "daily": [
+          {
+            "module": "sleep",
+            "date": "2026-10-18",
+            "total": 465,
+            "completed": 1,
+            "planned": 0
+          },
+          {
+            "module": "appointments",
+            "date": "2026-10-19",
+            "total": 0,
+            "completed": 0,
+            "planned": 4
+          },
+          {
+            "module": "fitness",
+            "date": "2026-10-19",
+            "total": 0,
+            "completed": 0,
+            "planned": 3
+          },
+          {
+            "module": "reading",
+            "date": "2026-10-19",
+            "total": 0,
+            "completed": 0,
+            "planned": 2
+          },
+          {
+            "module": "skincare",
+            "date": "2026-10-19",
+            "total": 2,
+            "completed": 2,
+            "planned": 0
+          },
+          {
+            "module": "sleep",
+            "date": "2026-10-19",
+            "total": 430,
+            "completed": 1,
+            "planned": 0
+          },
+          {
+            "module": "water",
+            "date": "2026-10-19",
+            "total": 1500,
+            "completed": 2,
+            "planned": 0
+          },
+          {
+            "module": "appointments",
+            "date": "2026-10-20",
+            "total": 0,
+            "completed": 0,
+            "planned": 8
+          },
+          {
+            "module": "fitness",
+            "date": "2026-10-20",
+            "total": 0,
+            "completed": 0,
+            "planned": 4
+          },
+          {
+            "module": "reading",
+            "date": "2026-10-20",
+            "total": 0,
+            "completed": 0,
+            "planned": 6
+          },
+          {
+            "module": "skincare",
+            "date": "2026-10-20",
+            "total": 4,
+            "completed": 4,
+            "planned": 0
+          },
+          {
+            "module": "sleep",
+            "date": "2026-10-20",
+            "total": 420,
+            "completed": 1,
+            "planned": 0
+          },
+          {
+            "module": "water",
+            "date": "2026-10-20",
+            "total": 3000,
+            "completed": 4,
+            "planned": 0
+          }
+        ],
+        "goals": [
+          {
+            "module": "sleep",
+            "target": 450
+          },
+          {
+            "module": "water",
+            "target": 3000
+          },
+          {
+            "module": "study",
+            "target": 360
+          }
+        ],
+        "nutrition": {
+          "protein": 0,
+          "carbs": 0,
+          "fat": 0,
+          "fiber": 0
+        },
+        "inventory": [
+          {
+            "module": "health",
+            "count": 6
+          },
+          {
+            "module": "medicine",
+            "count": 6
+          },
+          {
+            "module": "reading",
+            "count": 6
+          },
+          {
+            "module": "skincare",
+            "count": 6
+          },
+          {
+            "module": "sleep",
+            "count": 1
+          }
+        ]
+      },
+      "insights": {
+        "from": "2026-09-21",
+        "to": "2026-10-20",
+        "stats": [
+          {
+            "module": "appointments",
+            "completed": 0,
+            "planned": 12,
+            "skipped": 0,
+            "cancelled": 0,
+            "overdue": 12,
+            "total": 0,
+            "pages": 0,
+            "calories": 0,
+            "average": null,
+            "activeItems": 0,
+            "finishedItems": 0
+          },
+          {
+            "module": "fitness",
+            "completed": 0,
+            "planned": 7,
+            "skipped": 0,
+            "cancelled": 0,
+            "overdue": 7,
+            "total": 0,
+            "pages": 0,
+            "calories": 0,
+            "average": null,
+            "activeItems": 0,
+            "finishedItems": 0
+          },
+          {
+            "completed": 0,
+            "planned": 8,
+            "skipped": 0,
+            "cancelled": 0,
+            "overdue": 6,
+            "total": 0,
+            "pages": 0,
+            "calories": 0,
+            "average": null,
+            "module": "reading",
+            "activeItems": 6,
+            "finishedItems": 0
+          },
+          {
+            "completed": 6,
+            "planned": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "overdue": 0,
+            "total": 6,
+            "pages": 0,
+            "calories": 0,
+            "average": 1,
+            "module": "skincare",
+            "activeItems": 6,
+            "finishedItems": 0
+          },
+          {
+            "completed": 3,
+            "planned": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "overdue": 0,
+            "total": 1315,
+            "pages": 0,
+            "calories": 0,
+            "average": 438.3333333333333,
+            "module": "sleep",
+            "activeItems": 1,
+            "finishedItems": 0
+          },
+          {
+            "module": "water",
+            "completed": 6,
+            "planned": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "overdue": 0,
+            "total": 4500,
+            "pages": 0,
+            "calories": 0,
+            "average": 750,
+            "activeItems": 0,
+            "finishedItems": 0
+          },
+          {
+            "completed": 0,
+            "planned": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "overdue": 0,
+            "total": 0,
+            "pages": 0,
+            "calories": 0,
+            "average": null,
+            "module": "health",
+            "activeItems": 6,
+            "finishedItems": 0
+          },
+          {
+            "completed": 0,
+            "planned": 0,
+            "skipped": 0,
+            "cancelled": 0,
+            "overdue": 0,
+            "total": 0,
+            "pages": 0,
+            "calories": 0,
+            "average": null,
+            "module": "medicine",
+            "activeItems": 6,
+            "finishedItems": 0
+          }
+        ],
+        "measurements": [
+          {
+            "module": "fitness",
+            "field": "bodyFat",
+            "value": 16,
+            "date": "2026-10-19",
+            "time": "22:22",
+            "average": 16,
+            "minimum": 16,
+            "maximum": 16
+          },
+          {
+            "module": "fitness",
+            "field": "bodyWeight",
+            "value": 69,
+            "date": "2026-10-19",
+            "time": "22:22",
+            "average": 69,
+            "minimum": 69,
+            "maximum": 69
+          },
+          {
+            "module": "fitness",
+            "field": "waist",
+            "value": 84,
+            "date": "2026-10-19",
+            "time": "22:22",
+            "average": 84,
+            "minimum": 84,
+            "maximum": 84
+          },
+          {
+            "module": "sleep",
+            "field": "deep",
+            "value": 90,
+            "date": "2026-10-20",
+            "time": "06:30",
+            "average": 90,
+            "minimum": 90,
+            "maximum": 90
+          },
+          {
+            "module": "sleep",
+            "field": "latency",
+            "value": 30,
+            "date": "2026-10-20",
+            "time": "06:30",
+            "average": 21.666666666666668,
+            "minimum": 15,
+            "maximum": 30
+          }
+        ],
+        "categories": [
+          {
+            "module": "fitness",
+            "category": "Other",
+            "count": 2,
+            "total": 0
+          },
+          {
+            "module": "health",
+            "category": "Vaccination",
+            "count": 6,
+            "total": 6
+          },
+          {
+            "module": "medicine",
+            "category": "Prescription",
+            "count": 6,
+            "total": 6
+          },
+          {
+            "module": "reading",
+            "category": "Other",
+            "count": 6,
+            "total": 6
+          },
+          {
+            "module": "skincare",
+            "category": "Other",
+            "count": 6,
+            "total": 6
+          },
+          {
+            "module": "skincare",
+            "category": "Other",
+            "count": 6,
+            "total": 6
+          },
+          {
+            "module": "sleep",
+            "category": "Other",
+            "count": 1,
+            "total": 0
+          },
+          {
+            "module": "sleep",
+            "category": "Other",
+            "count": 3,
+            "total": 1315
+          },
+          {
+            "module": "water",
+            "category": "Other",
+            "count": 6,
+            "total": 4500
+          }
+        ],
+        "habitStreaks": []
+      }
+    }
+  },
+  "schedule": {
+    "today": "2026-10-20",
+    "nowMinutes": 846,
+    "timezone": "Asia/Kolkata",
+    "items": [],
+    "interviews": [],
+    "events": [],
+    "care": [
+      {
+        "sourceId": "operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvflfdvb-ysmsqxcfkin-gw8352lvk8r",
+        "module": "skincare",
+        "title": "QA morning routine 1792434842451",
+        "date": "2026-10-20",
+        "time": "00:04",
+        "status": "completed",
+        "id": "self-care:operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvflfdvb-ysmsqxcfkin-gw8352lvk8r",
+        "source": "self-care",
+        "state": "completed",
+        "link": "/self-care/skincare?entry=operation%3A3c885bac-ab45-4da6-b4cd-cc3bfa26e29d%3Amvflfdvb-ysmsqxcfkin-gw8352lvk8r"
+      },
+      {
+        "sourceId": "operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvflfj14-4usm9waybhg-auhh6h6tcsb",
+        "module": "appointments",
+        "title": "Follow-up: QA audited visit 1792434846672",
+        "date": "2026-10-20",
+        "time": "00:04",
+        "status": "planned",
+        "id": "self-care:operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvflfj14-4usm9waybhg-auhh6h6tcsb",
+        "source": "self-care",
+        "state": "overdue",
+        "link": "/self-care/appointments?entry=operation%3A3c885bac-ab45-4da6-b4cd-cc3bfa26e29d%3Amvflfj14-4usm9waybhg-auhh6h6tcsb"
+      },
+      {
+        "sourceId": "operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvflfurx-38r6cve8vfl-j7k7u80r4t",
+        "module": "fitness",
+        "title": "QA saved set countdown 1792434865216",
+        "date": "2026-10-20",
+        "time": "00:04",
+        "status": "planned",
+        "id": "self-care:operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvflfurx-38r6cve8vfl-j7k7u80r4t",
+        "source": "self-care",
+        "state": "overdue",
+        "link": "/self-care/fitness?entry=operation%3A3c885bac-ab45-4da6-b4cd-cc3bfa26e29d%3Amvflfurx-38r6cve8vfl-j7k7u80r4t"
+      },
+      {
+        "sourceId": "operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvflfxsj-8qta0kmtc0l-dhr3zyn1jf8",
+        "module": "water",
+        "title": "E2E morning water 1792434869472",
+        "date": "2026-10-20",
+        "time": "00:04",
+        "status": "completed",
+        "id": "self-care:operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvflfxsj-8qta0kmtc0l-dhr3zyn1jf8",
+        "source": "self-care",
+        "state": "completed",
+        "link": "/self-care/water?entry=operation%3A3c885bac-ab45-4da6-b4cd-cc3bfa26e29d%3Amvflfxsj-8qta0kmtc0l-dhr3zyn1jf8"
+      },
+      {
+        "sourceId": "routine:operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvflg2ck-3jzfemyru1y-3g7cmgcvgf6:2026-10-20",
+        "module": "reading",
+        "title": "E2E reading book",
+        "date": "2026-10-20",
+        "time": "00:04",
+        "status": "planned",
+        "id": "self-care:routine:operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvflg2ck-3jzfemyru1y-3g7cmgcvgf6:2026-10-20",
+        "source": "self-care",
+        "state": "overdue",
+        "link": "/self-care/reading?entry=routine%3Aoperation%3A3c885bac-ab45-4da6-b4cd-cc3bfa26e29d%3Amvflg2ck-3jzfemyru1y-3g7cmgcvgf6%3A2026-10-20"
+      },
+      {
+        "sourceId": "operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvflvb6p-btvpqir66li-jwzs6vgwvue",
+        "module": "skincare",
+        "title": "QA morning routine 1792435585903",
+        "date": "2026-10-20",
+        "time": "00:16",
+        "status": "completed",
+        "id": "self-care:operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvflvb6p-btvpqir66li-jwzs6vgwvue",
+        "source": "self-care",
+        "state": "completed",
+        "link": "/self-care/skincare?entry=operation%3A3c885bac-ab45-4da6-b4cd-cc3bfa26e29d%3Amvflvb6p-btvpqir66li-jwzs6vgwvue"
+      },
+      {
+        "sourceId": "operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvflvfyy-z6k42kkzv2d-30acc1afazd",
+        "module": "appointments",
+        "title": "Follow-up: QA audited visit 1792435589558",
+        "date": "2026-10-20",
+        "time": "00:16",
+        "status": "planned",
+        "id": "self-care:operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvflvfyy-z6k42kkzv2d-30acc1afazd",
+        "source": "self-care",
+        "state": "overdue",
+        "link": "/self-care/appointments?entry=operation%3A3c885bac-ab45-4da6-b4cd-cc3bfa26e29d%3Amvflvfyy-z6k42kkzv2d-30acc1afazd"
+      },
+      {
+        "sourceId": "operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvflvrbb-6mkhrcv4wj-ydb94icrne",
+        "module": "fitness",
+        "title": "QA saved set countdown 1792435607259",
+        "date": "2026-10-20",
+        "time": "00:16",
+        "status": "planned",
+        "id": "self-care:operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvflvrbb-6mkhrcv4wj-ydb94icrne",
+        "source": "self-care",
+        "state": "overdue",
+        "link": "/self-care/fitness?entry=operation%3A3c885bac-ab45-4da6-b4cd-cc3bfa26e29d%3Amvflvrbb-6mkhrcv4wj-ydb94icrne"
+      },
+      {
+        "sourceId": "operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvflvu38-x3dl7im2g3g-fud3wjri96o",
+        "module": "water",
+        "title": "E2E morning water 1792435611279",
+        "date": "2026-10-20",
+        "time": "00:16",
+        "status": "completed",
+        "id": "self-care:operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvflvu38-x3dl7im2g3g-fud3wjri96o",
+        "source": "self-care",
+        "state": "completed",
+        "link": "/self-care/water?entry=operation%3A3c885bac-ab45-4da6-b4cd-cc3bfa26e29d%3Amvflvu38-x3dl7im2g3g-fud3wjri96o"
+      },
+      {
+        "sourceId": "routine:operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvflvxt6-w33ieoj9227-fhgn6c0pdn:2026-10-20",
+        "module": "reading",
+        "title": "E2E reading book",
+        "date": "2026-10-20",
+        "time": "00:16",
+        "status": "planned",
+        "id": "self-care:routine:operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvflvxt6-w33ieoj9227-fhgn6c0pdn:2026-10-20",
+        "source": "self-care",
+        "state": "overdue",
+        "link": "/self-care/reading?entry=routine%3Aoperation%3A3c885bac-ab45-4da6-b4cd-cc3bfa26e29d%3Amvflvxt6-w33ieoj9227-fhgn6c0pdn%3A2026-10-20"
+      },
+      {
+        "sourceId": "operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvgabjdn-tyqep8v8lqk-6pbur4rbqx5",
+        "module": "sleep",
+        "title": "QA Sleep 1792476653918 Android",
+        "date": "2026-10-20",
+        "time": "06:30",
+        "status": "completed",
+        "id": "self-care:operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvgabjdn-tyqep8v8lqk-6pbur4rbqx5",
+        "source": "self-care",
+        "state": "completed",
+        "link": "/self-care/sleep?entry=operation%3A3c885bac-ab45-4da6-b4cd-cc3bfa26e29d%3Amvgabjdn-tyqep8v8lqk-6pbur4rbqx5"
+      },
+      {
+        "sourceId": "routine:operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvgabkrg-d6vfbekql6f-z509fr887el:2026-10-20",
+        "module": "sleep",
+        "title": "QA Sleep 1792476653918 plan",
+        "date": "2026-10-20",
+        "time": "06:30",
+        "status": "completed",
+        "id": "self-care:routine:operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvgabkrg-d6vfbekql6f-z509fr887el:2026-10-20",
+        "source": "self-care",
+        "state": "completed",
+        "link": "/self-care/sleep?entry=routine%3Aoperation%3A3c885bac-ab45-4da6-b4cd-cc3bfa26e29d%3Amvgabkrg-d6vfbekql6f-z509fr887el%3A2026-10-20"
+      },
+      {
+        "sourceId": "operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvg7pcyj-gl7xl04dnw8-ihajqh8h5ml",
+        "module": "skincare",
+        "title": "QA morning routine 1792472259352",
+        "date": "2026-10-20",
+        "time": "10:27",
+        "status": "completed",
+        "id": "self-care:operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvg7pcyj-gl7xl04dnw8-ihajqh8h5ml",
+        "source": "self-care",
+        "state": "completed",
+        "link": "/self-care/skincare?entry=operation%3A3c885bac-ab45-4da6-b4cd-cc3bfa26e29d%3Amvg7pcyj-gl7xl04dnw8-ihajqh8h5ml"
+      },
+      {
+        "sourceId": "operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvg7pigw-k9diqk4joi-89w4medyecw",
+        "module": "appointments",
+        "title": "Follow-up: QA audited visit 1792472263751",
+        "date": "2026-10-20",
+        "time": "10:27",
+        "status": "planned",
+        "id": "self-care:operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvg7pigw-k9diqk4joi-89w4medyecw",
+        "source": "self-care",
+        "state": "overdue",
+        "link": "/self-care/appointments?entry=operation%3A3c885bac-ab45-4da6-b4cd-cc3bfa26e29d%3Amvg7pigw-k9diqk4joi-89w4medyecw"
+      },
+      {
+        "sourceId": "operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvg7pvax-94wtd0kcgbm-e6oc20xai4d",
+        "module": "fitness",
+        "title": "QA saved set countdown 1792472284144",
+        "date": "2026-10-20",
+        "time": "10:28",
+        "status": "planned",
+        "id": "self-care:operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvg7pvax-94wtd0kcgbm-e6oc20xai4d",
+        "source": "self-care",
+        "state": "overdue",
+        "link": "/self-care/fitness?entry=operation%3A3c885bac-ab45-4da6-b4cd-cc3bfa26e29d%3Amvg7pvax-94wtd0kcgbm-e6oc20xai4d"
+      },
+      {
+        "sourceId": "operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvg7pyek-3kdqen8lm9e-gmapjga27bn",
+        "module": "water",
+        "title": "E2E morning water 1792472288352",
+        "date": "2026-10-20",
+        "time": "10:28",
+        "status": "completed",
+        "id": "self-care:operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvg7pyek-3kdqen8lm9e-gmapjga27bn",
+        "source": "self-care",
+        "state": "completed",
+        "link": "/self-care/water?entry=operation%3A3c885bac-ab45-4da6-b4cd-cc3bfa26e29d%3Amvg7pyek-3kdqen8lm9e-gmapjga27bn"
+      },
+      {
+        "sourceId": "routine:operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvg7q2gm-u6yge0nfzk-tlk9eete0c:2026-10-20",
+        "module": "reading",
+        "title": "E2E reading book",
+        "date": "2026-10-20",
+        "time": "10:28",
+        "status": "planned",
+        "id": "self-care:routine:operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvg7q2gm-u6yge0nfzk-tlk9eete0c:2026-10-20",
+        "source": "self-care",
+        "state": "overdue",
+        "link": "/self-care/reading?entry=routine%3Aoperation%3A3c885bac-ab45-4da6-b4cd-cc3bfa26e29d%3Amvg7q2gm-u6yge0nfzk-tlk9eete0c%3A2026-10-20"
+      },
+      {
+        "sourceId": "operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvflfiai-lqjopnle14f-k6dlbgl1xsj",
+        "module": "appointments",
+        "title": "QA audited visit 1792434846672",
+        "date": "2026-10-20",
+        "time": "11:30",
+        "status": "planned",
+        "id": "self-care:operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvflfiai-lqjopnle14f-k6dlbgl1xsj",
+        "source": "self-care",
+        "state": "overdue",
+        "link": "/self-care/appointments?entry=operation%3A3c885bac-ab45-4da6-b4cd-cc3bfa26e29d%3Amvflfiai-lqjopnle14f-k6dlbgl1xsj"
+      },
+      {
+        "sourceId": "operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvflvfbc-xo99cy7nggq-1yio17zq6yb",
+        "module": "appointments",
+        "title": "QA audited visit 1792435589558",
+        "date": "2026-10-20",
+        "time": "11:30",
+        "status": "planned",
+        "id": "self-care:operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvflvfbc-xo99cy7nggq-1yio17zq6yb",
+        "source": "self-care",
+        "state": "overdue",
+        "link": "/self-care/appointments?entry=operation%3A3c885bac-ab45-4da6-b4cd-cc3bfa26e29d%3Amvflvfbc-xo99cy7nggq-1yio17zq6yb"
+      },
+      {
+        "sourceId": "operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvg7phlh-npeoor8odgq-5ifpf5i0s5",
+        "module": "appointments",
+        "title": "QA audited visit 1792472263751",
+        "date": "2026-10-20",
+        "time": "11:30",
+        "status": "planned",
+        "id": "self-care:operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvg7phlh-npeoor8odgq-5ifpf5i0s5",
+        "source": "self-care",
+        "state": "overdue",
+        "link": "/self-care/appointments?entry=operation%3A3c885bac-ab45-4da6-b4cd-cc3bfa26e29d%3Amvg7phlh-npeoor8odgq-5ifpf5i0s5"
+      },
+      {
+        "sourceId": "operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvgaez6c-z5b3ri5gl1-sagkyl487",
+        "module": "appointments",
+        "title": "QA audited visit 1792476811539",
+        "date": "2026-10-20",
+        "time": "11:30",
+        "status": "planned",
+        "id": "self-care:operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvgaez6c-z5b3ri5gl1-sagkyl487",
+        "source": "self-care",
+        "state": "overdue",
+        "link": "/self-care/appointments?entry=operation%3A3c885bac-ab45-4da6-b4cd-cc3bfa26e29d%3Amvgaez6c-z5b3ri5gl1-sagkyl487"
+      },
+      {
+        "sourceId": "operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvgaetr9-5a90stf0ahk-liof23sgdyo",
+        "module": "skincare",
+        "title": "QA morning routine 1792476806640",
+        "date": "2026-10-20",
+        "time": "11:43",
+        "status": "completed",
+        "id": "self-care:operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvgaetr9-5a90stf0ahk-liof23sgdyo",
+        "source": "self-care",
+        "state": "completed",
+        "link": "/self-care/skincare?entry=operation%3A3c885bac-ab45-4da6-b4cd-cc3bfa26e29d%3Amvgaetr9-5a90stf0ahk-liof23sgdyo"
+      },
+      {
+        "sourceId": "operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvgaezvf-6yakmvb8irh-og7ozirqpmm",
+        "module": "appointments",
+        "title": "Follow-up: QA audited visit 1792476811539",
+        "date": "2026-10-20",
+        "time": "11:43",
+        "status": "planned",
+        "id": "self-care:operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvgaezvf-6yakmvb8irh-og7ozirqpmm",
+        "source": "self-care",
+        "state": "overdue",
+        "link": "/self-care/appointments?entry=operation%3A3c885bac-ab45-4da6-b4cd-cc3bfa26e29d%3Amvgaezvf-6yakmvb8irh-og7ozirqpmm"
+      },
+      {
+        "sourceId": "operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvgafc5j-1wyzmy15fnu-339z4ptbcd3",
+        "module": "fitness",
+        "title": "QA saved set countdown 1792476831376",
+        "date": "2026-10-20",
+        "time": "11:43",
+        "status": "planned",
+        "id": "self-care:operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvgafc5j-1wyzmy15fnu-339z4ptbcd3",
+        "source": "self-care",
+        "state": "overdue",
+        "link": "/self-care/fitness?entry=operation%3A3c885bac-ab45-4da6-b4cd-cc3bfa26e29d%3Amvgafc5j-1wyzmy15fnu-339z4ptbcd3"
+      },
+      {
+        "sourceId": "operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvgafexp-ap0cuswes9i-7557jnqvblr",
+        "module": "water",
+        "title": "E2E morning water 1792476835522",
+        "date": "2026-10-20",
+        "time": "11:43",
+        "status": "completed",
+        "id": "self-care:operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvgafexp-ap0cuswes9i-7557jnqvblr",
+        "source": "self-care",
+        "state": "completed",
+        "link": "/self-care/water?entry=operation%3A3c885bac-ab45-4da6-b4cd-cc3bfa26e29d%3Amvgafexp-ap0cuswes9i-7557jnqvblr"
+      },
+      {
+        "sourceId": "routine:operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvgafiss-mepmocqmf6-a2ekvvqtgd:2026-10-20",
+        "module": "reading",
+        "title": "E2E reading book",
+        "date": "2026-10-20",
+        "time": "11:44",
+        "status": "planned",
+        "id": "self-care:routine:operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvgafiss-mepmocqmf6-a2ekvvqtgd:2026-10-20",
+        "source": "self-care",
+        "state": "overdue",
+        "link": "/self-care/reading?entry=routine%3Aoperation%3A3c885bac-ab45-4da6-b4cd-cc3bfa26e29d%3Amvgafiss-mepmocqmf6-a2ekvvqtgd%3A2026-10-20"
+      },
+      {
+        "sourceId": "routine:operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvfiljlb-xl7f24kgrup-zmm7eufzx7p:2026-10-20",
+        "module": "reading",
+        "title": "E2E reading book",
+        "date": "2026-10-20",
+        "time": "22:44",
+        "status": "planned",
+        "id": "self-care:routine:operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvfiljlb-xl7f24kgrup-zmm7eufzx7p:2026-10-20",
+        "source": "self-care",
+        "state": "planned",
+        "link": "/self-care/reading?entry=routine%3Aoperation%3A3c885bac-ab45-4da6-b4cd-cc3bfa26e29d%3Amvfiljlb-xl7f24kgrup-zmm7eufzx7p%3A2026-10-20"
+      },
+      {
+        "sourceId": "routine:operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvfkaeal-j4xp8buulbk-2p9dnrdvcwh:2026-10-20",
+        "module": "reading",
+        "title": "E2E reading book",
+        "date": "2026-10-20",
+        "time": "23:32",
+        "status": "planned",
+        "id": "self-care:routine:operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvfkaeal-j4xp8buulbk-2p9dnrdvcwh:2026-10-20",
+        "source": "self-care",
+        "state": "planned",
+        "link": "/self-care/reading?entry=routine%3Aoperation%3A3c885bac-ab45-4da6-b4cd-cc3bfa26e29d%3Amvfkaeal-j4xp8buulbk-2p9dnrdvcwh%3A2026-10-20"
+      }
+    ],
+    "days": [
+      {
+        "date": "2026-10-20",
+        "template": "weekday",
+        "workStart": "09:00",
+        "workEnd": "20:30",
+        "commuteMin": 0,
+        "studyStart": "21:00",
+        "studyEnd": "23:59",
+        "maxTasks": 6,
+        "studyTargetMin": 120,
+        "blocks": [
+          {
+            "start": "20:30",
+            "end": "21:00",
+            "label": "Dinner"
+          }
+        ]
+      }
+    ],
+    "overdueTotal": 0
+  }
+}

@@ -1,0 +1,6 @@
+[
+  {
+    "name": "Web book deletion returns404; all four known session/annotation IDs remain with null parent and metadata snapshots",
+    "status": "PASS"
+  }
+]

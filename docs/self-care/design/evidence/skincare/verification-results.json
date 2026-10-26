@@ -1,0 +1,218 @@
+{
+  "createdAt": "2026-10-20T05:49:41.595074+00:00",
+  "functionalStatus": "PASS in exercised local scope",
+  "visualStatus": "PARTIAL",
+  "regression": {
+    "api": {
+      "tests": 254,
+      "files": 21,
+      "skincareCases": 7
+    },
+    "android": {
+      "tests": 308,
+      "suites": 19,
+      "skincareCases": 6
+    },
+    "browser": {
+      "tests": 14,
+      "project": "chromium",
+      "dependencies": "--no-deps",
+      "scope": "Skincare plus existing Self-Care, Gym, Medicine scenarios"
+    },
+    "workspaceTypecheck": "PASS",
+    "workspaceLint": "PASS",
+    "expoLint": "PASS",
+    "webBuild": "PASS",
+    "diffWhitespace": "PASS"
+  },
+  "provenance": "Counts observed from actual completed commands. This JSON summarizes results; it is not a fabricated raw command transcript. Stage outcomes and unmodified screenshots are independently retained.",
+  "initialCorrections": [
+    "Native stray JSX text node corrected before final tests/captures",
+    "Cached native editor now waits for current server response; regression added",
+    "Test fixtures missing required CareEntry fields corrected for type checks",
+    "Unused Sparkles import removed to satisfy final lint",
+    "Browser select labels required prefix match; an earlier concurrent attempt overwrote the original successful creation JSON. Its failure is archived separately; the UI creation was repeated successfully with a separate isolated fixture, captured and cleaned under creation-replay/",
+    "Native picker needed visible full-display bounds and control label selection",
+    "Numeric input locator corrected; exact 72 and 4 values re-entered and independently asserted",
+    "Offline harness initially expected manual retry; actual existing paused mutation resumes once automatically",
+    "Long capture interrupted after all light/four dark; remaining dark captured in separate completed stage"
+  ],
+  "captureCoverage": {
+    "web": {
+      "layouts": 3,
+      "widths": [
+        1440,
+        390
+      ],
+      "dark": "Dashboard"
+    },
+    "android": {
+      "dedicatedLayouts": 8,
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "lowerViews": true
+    }
+  },
+  "historicalAttemptStages": [
+    "android-native-results.json",
+    "web-create-first-attempt-results.json"
+  ],
+  "successfulFinalStages": [
+    "web-create",
+    "web-verify",
+    "web-errors",
+    "web-capture",
+    "web-reconcile",
+    "web-removed",
+    "web-cleanup",
+    "android-continue",
+    "android-observe",
+    "android-verify",
+    "android-network",
+    "android-remove",
+    "android-deleted",
+    "android-cleanup-offline",
+    "android-capture-rest"
+  ],
+  "runtimeStages": {
+    "android-verify-results.json": [
+      {
+        "name": "Restart preserves web replacement, gallery upload and recorded concerns",
+        "status": "PASS"
+      }
+    ],
+    "android-capture-rest-results.json": [
+      {
+        "name": "Dark actual eight dedicated native layouts",
+        "status": "PASS"
+      }
+    ],
+    "web-removed-results.json": [
+      {
+        "name": "Android photo removal persists and website renders Serum fallback",
+        "status": "PASS"
+      }
+    ],
+    "android-cleanup-offline-results.json": [
+      {
+        "name": "Exact-title incidental offline-replay fixture cleaned; unrelated records preserved",
+        "status": "PASS"
+      }
+    ],
+    "web-create-first-attempt-results.json": [
+      {
+        "name": "Skincare create",
+        "status": "FAIL",
+        "error": "TimeoutError: locator.selectOption: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('dialog').getByLabel('Category', { exact: true })\u001b[22m\n"
+      }
+    ],
+    "android-network-results.json": [
+      {
+        "name": "Offline Android save pauses with input retained and no premature server write",
+        "status": "PASS"
+      },
+      {
+        "name": "Android paused write resumes automatically after reconnection and persists exactly one product",
+        "status": "PASS"
+      }
+    ],
+    "android-remove-results.json": [
+      {
+        "name": "Android image removal persists after restart with category fallback",
+        "status": "PASS"
+      }
+    ],
+    "web-create-results.json": [
+      {
+        "name": "Web creates actual synthetic serum product with original uploaded photograph",
+        "status": "PASS"
+      }
+    ],
+    "web-verify-results.json": [
+      {
+        "name": "Website verifies native photo/routine/completion/usage/concerns/reminder; replaces product image and uploads gallery test image",
+        "status": "PASS"
+      }
+    ],
+    "web-reconcile-results.json": [
+      {
+        "name": "Native and web uploaded bytes match original; completed routine opens from My Schedule; native reminder is visible in website settings; Reports renders",
+        "status": "PASS"
+      }
+    ],
+    "android-observe-results.json": [
+      {
+        "name": "Verified actual typed observation values 72 and 4 persist",
+        "status": "PASS"
+      }
+    ],
+    "web-capture-results.json": [
+      {
+        "name": "Actual three web layouts at desktop/narrow plus dark dashboard; no main overflow",
+        "status": "PASS"
+      }
+    ],
+    "android-native-results.json": [
+      {
+        "name": "Android reads exact web-created product",
+        "status": "PASS"
+      },
+      {
+        "name": "Android picker uploads product image and persists new key",
+        "status": "PASS"
+      },
+      {
+        "name": "Native native",
+        "status": "FAIL",
+        "error": "UI element missing: QA Skincare serum 1792472067828"
+      }
+    ],
+    "web-errors-results.json": [
+      {
+        "name": "Stale input retained; committed response lost then retry creates exactly one product",
+        "status": "PASS"
+      }
+    ],
+    "android-continue-results.json": [
+      {
+        "name": "Android creates morning routine and atomically completes a product step",
+        "status": "PASS"
+      },
+      {
+        "name": "Android logs persisted product usage",
+        "status": "PASS"
+      },
+      {
+        "name": "Android saves user-entered mood and concern rating",
+        "status": "PASS"
+      },
+      {
+        "name": "Android reminder persists timezone and enabled state",
+        "status": "PASS"
+      }
+    ],
+    "web-cleanup-results.json": [
+      {
+        "name": "Web product deletion retains usage and completed routine history; exact scoped synthetic records then cleaned",
+        "status": "PASS"
+      }
+    ],
+    "android-deleted-results.json": [
+      {
+        "name": "Android restart reconciles web product deletion",
+        "status": "PASS"
+      }
+    ]
+  },
+  "limits": [
+    "Development app and emulator, not signed release APK or physical device",
+    "No production operations or deployment",
+    "Direct camera capture not implemented; upload action is labelled Add Photo",
+    "No inferred medical scoring or adherence",
+    "Existing once/daily/weekly reminder recurrence; no simulated three-hour interval/master switch",
+    "Offline mutation memory survives reconnection, not certified durable across process death",
+    "Old unreferenced uploads remain private under existing storage lifecycle"
+  ]
+}

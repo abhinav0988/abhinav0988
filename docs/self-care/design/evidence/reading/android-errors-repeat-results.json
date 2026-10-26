@@ -1,0 +1,14 @@
+[
+  {
+    "name": "Actual native stale-version error retains unsaved author",
+    "status": "PASS"
+  },
+  {
+    "name": "Three rapid native book saves create exactly one record; exact disposable book removed",
+    "status": "PASS"
+  },
+  {
+    "name": "Actual Android reminder save persists enabled state, time and account timezone",
+    "status": "PASS"
+  }
+]

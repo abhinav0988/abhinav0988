@@ -1,0 +1,13 @@
+{
+  "id": "operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvflabv1-kbcji73wvcg-fqdbkllbkih",
+  "title": "QA Gym parity 1792434608497",
+  "date": "2026-10-20",
+  "goalId": "operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvflac82-ibdcjxdzj3d-lu271j3rl9c",
+  "measurementId": "operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvflaclc-rh8fotm3sw-0oh39707mhz",
+  "custom": {
+    "id": "operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvflju6v-zkj9feq8pin-wbzmw65x48e",
+    "title": "QA Gym acceptance custom 1792435052422",
+    "originalKey": "3c885bac-ab45-4da6-b4cd-cc3bfa26e29d/docs/b117c50a-aab2-4915-8697-addc4bea5393-seated-row.webp",
+    "replacedKey": "3c885bac-ab45-4da6-b4cd-cc3bfa26e29d/docs/d916f8c9-525c-470d-8161-a53fdb4cd686-gym-acceptance-replacement.webp"
+  }
+}

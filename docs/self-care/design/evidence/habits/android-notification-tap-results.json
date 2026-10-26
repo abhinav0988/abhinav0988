@@ -1,0 +1,6 @@
+[
+  {
+    "name": "Actual OS notification tap navigates to the matching native reminder details",
+    "status": "PASS"
+  }
+]

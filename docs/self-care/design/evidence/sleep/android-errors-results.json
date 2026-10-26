@@ -1,0 +1,14 @@
+[
+  {
+    "name": "Actual stale-version rejection retains unsaved native notes",
+    "status": "PASS"
+  },
+  {
+    "name": "Invalid latency cannot replace saved duration; corrected native save succeeds",
+    "status": "PASS"
+  },
+  {
+    "name": "Native user-defined plan completes without inventing sleep minutes",
+    "status": "PASS"
+  }
+]

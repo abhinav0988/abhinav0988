@@ -1,0 +1,51 @@
+[
+  {
+    "scenario": "Sign in for module parity with the current synthetic web account",
+    "status": "PASS"
+  },
+  {
+    "scenario": "Android reads web record and persists edit: medicine",
+    "status": "PASS"
+  },
+  {
+    "scenario": "Android reads web record and persists edit: water",
+    "status": "PASS"
+  },
+  {
+    "scenario": "Android reads web record and persists edit: food",
+    "status": "PASS"
+  },
+  {
+    "scenario": "Android reads web record and persists edit: fitness",
+    "status": "PASS"
+  },
+  {
+    "scenario": "Android reads web record and persists edit: skincare",
+    "status": "PASS"
+  },
+  {
+    "scenario": "Android reads web record and persists edit: sleep",
+    "status": "PASS"
+  },
+  {
+    "scenario": "Android reads web record and persists edit: reading",
+    "status": "PASS"
+  },
+  {
+    "scenario": "Android reads web record and persists edit: health",
+    "status": "PASS"
+  },
+  {
+    "scenario": "Android reads web record and persists edit: appointments",
+    "status": "PASS"
+  },
+  {
+    "scenario": "Android reads web record and persists edit: habits",
+    "status": "PASS"
+  },
+  {
+    "scenario": "Native workout set and rest deadline persist through restart and undo",
+    "status": "FAIL",
+    "error": "UI element missing: Undo set 1"
+  }
+]

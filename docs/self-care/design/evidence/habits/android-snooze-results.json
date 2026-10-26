@@ -1,0 +1,6 @@
+[
+  {
+    "name": "Repeated native snooze produces one persisted snooze and one native scheduled identifier",
+    "status": "PASS"
+  }
+]

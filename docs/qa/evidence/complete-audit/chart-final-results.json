@@ -1,0 +1,224 @@
+{
+  "config": {
+    "argv": [
+      "/home/abhinav/.nvm/versions/node/v22.22.3/bin/node",
+      "/home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/apps/web/node_modules/@playwright/test/cli.js",
+      "test",
+      "e2e/smoke/complete-chart-audit.spec.ts",
+      "--project=chromium",
+      "--no-deps",
+      "--reporter=json,./scripts/ui-audit-reporter.cjs",
+      "--output=../../docs/qa/evidence/complete-audit/chart-final-artifacts"
+    ],
+    "configFile": "/home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/apps/web/playwright.config.ts",
+    "rootDir": "/home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/apps/web/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/docs/qa/evidence/complete-audit/chart-final-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "setup",
+        "name": "setup",
+        "testDir": "/home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/apps/web/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "/auth\\.setup\\.ts/"
+        ],
+        "timeout": 90000
+      },
+      {
+        "outputDir": "/home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/docs/qa/evidence/complete-audit/chart-final-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/apps/web/e2e",
+        "testIgnore": [
+          "/auth\\.setup\\.ts/",
+          "/smoke\\/auth\\.spec\\.ts/",
+          "/prod\\//"
+        ],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 90000
+      },
+      {
+        "outputDir": "/home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/docs/qa/evidence/complete-audit/chart-final-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium-auth",
+        "name": "chromium-auth",
+        "testDir": "/home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/apps/web/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "/smoke\\/auth\\.spec\\.ts/"
+        ],
+        "timeout": 90000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json"
+      ],
+      [
+        "/home/abhinav/Videos/MyProjects/personalProject3/ProgressStack/apps/web/scripts/ui-audit-reporter.cjs"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "smoke/complete-chart-audit.spec.ts",
+      "file": "smoke/complete-chart-audit.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "populated report charts and tooltip at 320",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1617,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-23T09:02:55.190Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "384ca64c03775dc19df0-21b0dc3ce9fcb698ef43",
+          "file": "smoke/complete-chart-audit.spec.ts",
+          "line": 6,
+          "column": 35
+        },
+        {
+          "title": "populated report charts and tooltip at 390",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1546,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-23T09:02:56.885Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "384ca64c03775dc19df0-0f76ad49327639f4f5ce",
+          "file": "smoke/complete-chart-audit.spec.ts",
+          "line": 6,
+          "column": 35
+        },
+        {
+          "title": "populated report charts and tooltip at 1440",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1489,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-23T09:02:58.439Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "384ca64c03775dc19df0-eabfcbaecb1b29abe39e",
+          "file": "smoke/complete-chart-audit.spec.ts",
+          "line": 6,
+          "column": 35
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-10-23T09:02:54.749Z",
+    "duration": 5215.964999999999,
+    "expected": 3,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

@@ -1,0 +1,41 @@
+[
+  {
+    "scenario": "Actual Android dashboard reads web-completed task",
+    "status": "PASS"
+  },
+  {
+    "scenario": "android-02-task",
+    "status": "PASS",
+    "scope": "Actual route screenshot; operation evidence tracked separately"
+  },
+  {
+    "scenario": "android-03-topics",
+    "status": "PASS",
+    "scope": "Actual route screenshot; operation evidence tracked separately"
+  },
+  {
+    "scenario": "android-04-topic",
+    "status": "PASS",
+    "scope": "Actual route screenshot; operation evidence tracked separately"
+  },
+  {
+    "scenario": "android-06-notes",
+    "status": "PASS",
+    "scope": "Actual route screenshot; operation evidence tracked separately"
+  },
+  {
+    "scenario": "android-08-progress",
+    "status": "PASS",
+    "scope": "Actual route screenshot; operation evidence tracked separately"
+  },
+  {
+    "scenario": "Focus/break timer runtime",
+    "status": "BLOCKED",
+    "reason": "Persistent migration not approved/applied"
+  },
+  {
+    "scenario": "Practice test runtime",
+    "status": "BLOCKED",
+    "reason": "Persistent migration not approved/applied"
+  }
+]

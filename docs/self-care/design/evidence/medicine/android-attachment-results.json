@@ -1,0 +1,10 @@
+[
+  {
+    "name": "Native prescription picker uploads and saves PDF",
+    "status": "PASS"
+  },
+  {
+    "name": "Native authenticated prescription download opens Android sharing sheet",
+    "status": "PASS"
+  }
+]

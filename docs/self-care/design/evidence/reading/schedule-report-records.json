@@ -1,0 +1,630 @@
+{
+  "summary": {
+    "from": "2026-10-20",
+    "to": "2026-10-20",
+    "days": 1,
+    "daily": [
+      {
+        "module": "appointments",
+        "date": "2026-10-20",
+        "total": 0,
+        "completed": 0,
+        "planned": 10
+      },
+      {
+        "module": "fitness",
+        "date": "2026-10-20",
+        "total": 0,
+        "completed": 0,
+        "planned": 5
+      },
+      {
+        "module": "reading",
+        "date": "2026-10-20",
+        "total": 31.677666666666667,
+        "completed": 2,
+        "planned": 7
+      },
+      {
+        "module": "skincare",
+        "date": "2026-10-20",
+        "total": 5,
+        "completed": 5,
+        "planned": 0
+      },
+      {
+        "module": "water",
+        "date": "2026-10-20",
+        "total": 3750,
+        "completed": 5,
+        "planned": 0
+      }
+    ],
+    "goals": [
+      {
+        "module": "reading",
+        "target": 45
+      },
+      {
+        "module": "sleep",
+        "target": 480
+      },
+      {
+        "module": "water",
+        "target": 3000
+      },
+      {
+        "module": "study",
+        "target": 360
+      }
+    ],
+    "nutrition": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 0,
+      "fiber": 0
+    },
+    "inventory": [
+      {
+        "module": "health",
+        "count": 7
+      },
+      {
+        "module": "medicine",
+        "count": 7
+      },
+      {
+        "module": "reading",
+        "count": 9
+      },
+      {
+        "module": "skincare",
+        "count": 7
+      }
+    ]
+  },
+  "schedule": {
+    "today": "2026-10-20",
+    "nowMinutes": 949,
+    "timezone": "Asia/Kolkata",
+    "items": [],
+    "interviews": [],
+    "events": [],
+    "care": [
+      {
+        "sourceId": "operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvflfdvb-ysmsqxcfkin-gw8352lvk8r",
+        "module": "skincare",
+        "title": "QA morning routine 1792434842451",
+        "date": "2026-10-20",
+        "time": "00:04",
+        "status": "completed",
+        "id": "self-care:operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvflfdvb-ysmsqxcfkin-gw8352lvk8r",
+        "source": "self-care",
+        "state": "completed",
+        "link": "/self-care/skincare?entry=operation%3A3c885bac-ab45-4da6-b4cd-cc3bfa26e29d%3Amvflfdvb-ysmsqxcfkin-gw8352lvk8r"
+      },
+      {
+        "sourceId": "operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvflfj14-4usm9waybhg-auhh6h6tcsb",
+        "module": "appointments",
+        "title": "Follow-up: QA audited visit 1792434846672",
+        "date": "2026-10-20",
+        "time": "00:04",
+        "status": "planned",
+        "id": "self-care:operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvflfj14-4usm9waybhg-auhh6h6tcsb",
+        "source": "self-care",
+        "state": "overdue",
+        "link": "/self-care/appointments?entry=operation%3A3c885bac-ab45-4da6-b4cd-cc3bfa26e29d%3Amvflfj14-4usm9waybhg-auhh6h6tcsb"
+      },
+      {
+        "sourceId": "operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvflfurx-38r6cve8vfl-j7k7u80r4t",
+        "module": "fitness",
+        "title": "QA saved set countdown 1792434865216",
+        "date": "2026-10-20",
+        "time": "00:04",
+        "status": "planned",
+        "id": "self-care:operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvflfurx-38r6cve8vfl-j7k7u80r4t",
+        "source": "self-care",
+        "state": "overdue",
+        "link": "/self-care/fitness?entry=operation%3A3c885bac-ab45-4da6-b4cd-cc3bfa26e29d%3Amvflfurx-38r6cve8vfl-j7k7u80r4t"
+      },
+      {
+        "sourceId": "operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvflfxsj-8qta0kmtc0l-dhr3zyn1jf8",
+        "module": "water",
+        "title": "E2E morning water 1792434869472",
+        "date": "2026-10-20",
+        "time": "00:04",
+        "status": "completed",
+        "id": "self-care:operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvflfxsj-8qta0kmtc0l-dhr3zyn1jf8",
+        "source": "self-care",
+        "state": "completed",
+        "link": "/self-care/water?entry=operation%3A3c885bac-ab45-4da6-b4cd-cc3bfa26e29d%3Amvflfxsj-8qta0kmtc0l-dhr3zyn1jf8"
+      },
+      {
+        "sourceId": "routine:operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvflg2ck-3jzfemyru1y-3g7cmgcvgf6:2026-10-20",
+        "module": "reading",
+        "title": "E2E reading book",
+        "date": "2026-10-20",
+        "time": "00:04",
+        "status": "planned",
+        "id": "self-care:routine:operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvflg2ck-3jzfemyru1y-3g7cmgcvgf6:2026-10-20",
+        "source": "self-care",
+        "state": "overdue",
+        "link": "/self-care/reading?entry=routine%3Aoperation%3A3c885bac-ab45-4da6-b4cd-cc3bfa26e29d%3Amvflg2ck-3jzfemyru1y-3g7cmgcvgf6%3A2026-10-20"
+      },
+      {
+        "sourceId": "operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvflvb6p-btvpqir66li-jwzs6vgwvue",
+        "module": "skincare",
+        "title": "QA morning routine 1792435585903",
+        "date": "2026-10-20",
+        "time": "00:16",
+        "status": "completed",
+        "id": "self-care:operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvflvb6p-btvpqir66li-jwzs6vgwvue",
+        "source": "self-care",
+        "state": "completed",
+        "link": "/self-care/skincare?entry=operation%3A3c885bac-ab45-4da6-b4cd-cc3bfa26e29d%3Amvflvb6p-btvpqir66li-jwzs6vgwvue"
+      },
+      {
+        "sourceId": "operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvflvfyy-z6k42kkzv2d-30acc1afazd",
+        "module": "appointments",
+        "title": "Follow-up: QA audited visit 1792435589558",
+        "date": "2026-10-20",
+        "time": "00:16",
+        "status": "planned",
+        "id": "self-care:operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvflvfyy-z6k42kkzv2d-30acc1afazd",
+        "source": "self-care",
+        "state": "overdue",
+        "link": "/self-care/appointments?entry=operation%3A3c885bac-ab45-4da6-b4cd-cc3bfa26e29d%3Amvflvfyy-z6k42kkzv2d-30acc1afazd"
+      },
+      {
+        "sourceId": "operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvflvrbb-6mkhrcv4wj-ydb94icrne",
+        "module": "fitness",
+        "title": "QA saved set countdown 1792435607259",
+        "date": "2026-10-20",
+        "time": "00:16",
+        "status": "planned",
+        "id": "self-care:operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvflvrbb-6mkhrcv4wj-ydb94icrne",
+        "source": "self-care",
+        "state": "overdue",
+        "link": "/self-care/fitness?entry=operation%3A3c885bac-ab45-4da6-b4cd-cc3bfa26e29d%3Amvflvrbb-6mkhrcv4wj-ydb94icrne"
+      },
+      {
+        "sourceId": "operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvflvu38-x3dl7im2g3g-fud3wjri96o",
+        "module": "water",
+        "title": "E2E morning water 1792435611279",
+        "date": "2026-10-20",
+        "time": "00:16",
+        "status": "completed",
+        "id": "self-care:operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvflvu38-x3dl7im2g3g-fud3wjri96o",
+        "source": "self-care",
+        "state": "completed",
+        "link": "/self-care/water?entry=operation%3A3c885bac-ab45-4da6-b4cd-cc3bfa26e29d%3Amvflvu38-x3dl7im2g3g-fud3wjri96o"
+      },
+      {
+        "sourceId": "routine:operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvflvxt6-w33ieoj9227-fhgn6c0pdn:2026-10-20",
+        "module": "reading",
+        "title": "E2E reading book",
+        "date": "2026-10-20",
+        "time": "00:16",
+        "status": "planned",
+        "id": "self-care:routine:operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvflvxt6-w33ieoj9227-fhgn6c0pdn:2026-10-20",
+        "source": "self-care",
+        "state": "overdue",
+        "link": "/self-care/reading?entry=routine%3Aoperation%3A3c885bac-ab45-4da6-b4cd-cc3bfa26e29d%3Amvflvxt6-w33ieoj9227-fhgn6c0pdn%3A2026-10-20"
+      },
+      {
+        "sourceId": "routine:operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvgabkrg-d6vfbekql6f-z509fr887el:2026-10-20",
+        "module": "sleep",
+        "title": "QA Sleep 1792476653918 plan",
+        "date": "2026-10-20",
+        "time": "06:30",
+        "status": "cancelled",
+        "id": "self-care:routine:operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvgabkrg-d6vfbekql6f-z509fr887el:2026-10-20",
+        "source": "self-care",
+        "state": "cancelled",
+        "link": "/self-care/sleep?entry=routine%3Aoperation%3A3c885bac-ab45-4da6-b4cd-cc3bfa26e29d%3Amvgabkrg-d6vfbekql6f-z509fr887el%3A2026-10-20"
+      },
+      {
+        "sourceId": "operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvg7pcyj-gl7xl04dnw8-ihajqh8h5ml",
+        "module": "skincare",
+        "title": "QA morning routine 1792472259352",
+        "date": "2026-10-20",
+        "time": "10:27",
+        "status": "completed",
+        "id": "self-care:operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvg7pcyj-gl7xl04dnw8-ihajqh8h5ml",
+        "source": "self-care",
+        "state": "completed",
+        "link": "/self-care/skincare?entry=operation%3A3c885bac-ab45-4da6-b4cd-cc3bfa26e29d%3Amvg7pcyj-gl7xl04dnw8-ihajqh8h5ml"
+      },
+      {
+        "sourceId": "operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvg7pigw-k9diqk4joi-89w4medyecw",
+        "module": "appointments",
+        "title": "Follow-up: QA audited visit 1792472263751",
+        "date": "2026-10-20",
+        "time": "10:27",
+        "status": "planned",
+        "id": "self-care:operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvg7pigw-k9diqk4joi-89w4medyecw",
+        "source": "self-care",
+        "state": "overdue",
+        "link": "/self-care/appointments?entry=operation%3A3c885bac-ab45-4da6-b4cd-cc3bfa26e29d%3Amvg7pigw-k9diqk4joi-89w4medyecw"
+      },
+      {
+        "sourceId": "operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvg7pvax-94wtd0kcgbm-e6oc20xai4d",
+        "module": "fitness",
+        "title": "QA saved set countdown 1792472284144",
+        "date": "2026-10-20",
+        "time": "10:28",
+        "status": "planned",
+        "id": "self-care:operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvg7pvax-94wtd0kcgbm-e6oc20xai4d",
+        "source": "self-care",
+        "state": "overdue",
+        "link": "/self-care/fitness?entry=operation%3A3c885bac-ab45-4da6-b4cd-cc3bfa26e29d%3Amvg7pvax-94wtd0kcgbm-e6oc20xai4d"
+      },
+      {
+        "sourceId": "operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvg7pyek-3kdqen8lm9e-gmapjga27bn",
+        "module": "water",
+        "title": "E2E morning water 1792472288352",
+        "date": "2026-10-20",
+        "time": "10:28",
+        "status": "completed",
+        "id": "self-care:operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvg7pyek-3kdqen8lm9e-gmapjga27bn",
+        "source": "self-care",
+        "state": "completed",
+        "link": "/self-care/water?entry=operation%3A3c885bac-ab45-4da6-b4cd-cc3bfa26e29d%3Amvg7pyek-3kdqen8lm9e-gmapjga27bn"
+      },
+      {
+        "sourceId": "routine:operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvg7q2gm-u6yge0nfzk-tlk9eete0c:2026-10-20",
+        "module": "reading",
+        "title": "E2E reading book",
+        "date": "2026-10-20",
+        "time": "10:28",
+        "status": "planned",
+        "id": "self-care:routine:operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvg7q2gm-u6yge0nfzk-tlk9eete0c:2026-10-20",
+        "source": "self-care",
+        "state": "overdue",
+        "link": "/self-care/reading?entry=routine%3Aoperation%3A3c885bac-ab45-4da6-b4cd-cc3bfa26e29d%3Amvg7q2gm-u6yge0nfzk-tlk9eete0c%3A2026-10-20"
+      },
+      {
+        "sourceId": "operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvflfiai-lqjopnle14f-k6dlbgl1xsj",
+        "module": "appointments",
+        "title": "QA audited visit 1792434846672",
+        "date": "2026-10-20",
+        "time": "11:30",
+        "status": "planned",
+        "id": "self-care:operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvflfiai-lqjopnle14f-k6dlbgl1xsj",
+        "source": "self-care",
+        "state": "overdue",
+        "link": "/self-care/appointments?entry=operation%3A3c885bac-ab45-4da6-b4cd-cc3bfa26e29d%3Amvflfiai-lqjopnle14f-k6dlbgl1xsj"
+      },
+      {
+        "sourceId": "operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvflvfbc-xo99cy7nggq-1yio17zq6yb",
+        "module": "appointments",
+        "title": "QA audited visit 1792435589558",
+        "date": "2026-10-20",
+        "time": "11:30",
+        "status": "planned",
+        "id": "self-care:operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvflvfbc-xo99cy7nggq-1yio17zq6yb",
+        "source": "self-care",
+        "state": "overdue",
+        "link": "/self-care/appointments?entry=operation%3A3c885bac-ab45-4da6-b4cd-cc3bfa26e29d%3Amvflvfbc-xo99cy7nggq-1yio17zq6yb"
+      },
+      {
+        "sourceId": "operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvg7phlh-npeoor8odgq-5ifpf5i0s5",
+        "module": "appointments",
+        "title": "QA audited visit 1792472263751",
+        "date": "2026-10-20",
+        "time": "11:30",
+        "status": "planned",
+        "id": "self-care:operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvg7phlh-npeoor8odgq-5ifpf5i0s5",
+        "source": "self-care",
+        "state": "overdue",
+        "link": "/self-care/appointments?entry=operation%3A3c885bac-ab45-4da6-b4cd-cc3bfa26e29d%3Amvg7phlh-npeoor8odgq-5ifpf5i0s5"
+      },
+      {
+        "sourceId": "operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvgaez6c-z5b3ri5gl1-sagkyl487",
+        "module": "appointments",
+        "title": "QA audited visit 1792476811539",
+        "date": "2026-10-20",
+        "time": "11:30",
+        "status": "planned",
+        "id": "self-care:operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvgaez6c-z5b3ri5gl1-sagkyl487",
+        "source": "self-care",
+        "state": "overdue",
+        "link": "/self-care/appointments?entry=operation%3A3c885bac-ab45-4da6-b4cd-cc3bfa26e29d%3Amvgaez6c-z5b3ri5gl1-sagkyl487"
+      },
+      {
+        "sourceId": "operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvgiwa9u-c5s7n2nhz0l-c0jad54n3pk",
+        "module": "appointments",
+        "title": "QA audited visit 1792491056097",
+        "date": "2026-10-20",
+        "time": "11:30",
+        "status": "planned",
+        "id": "self-care:operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvgiwa9u-c5s7n2nhz0l-c0jad54n3pk",
+        "source": "self-care",
+        "state": "overdue",
+        "link": "/self-care/appointments?entry=operation%3A3c885bac-ab45-4da6-b4cd-cc3bfa26e29d%3Amvgiwa9u-c5s7n2nhz0l-c0jad54n3pk"
+      },
+      {
+        "sourceId": "operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvgaetr9-5a90stf0ahk-liof23sgdyo",
+        "module": "skincare",
+        "title": "QA morning routine 1792476806640",
+        "date": "2026-10-20",
+        "time": "11:43",
+        "status": "completed",
+        "id": "self-care:operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvgaetr9-5a90stf0ahk-liof23sgdyo",
+        "source": "self-care",
+        "state": "completed",
+        "link": "/self-care/skincare?entry=operation%3A3c885bac-ab45-4da6-b4cd-cc3bfa26e29d%3Amvgaetr9-5a90stf0ahk-liof23sgdyo"
+      },
+      {
+        "sourceId": "operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvgaezvf-6yakmvb8irh-og7ozirqpmm",
+        "module": "appointments",
+        "title": "Follow-up: QA audited visit 1792476811539",
+        "date": "2026-10-20",
+        "time": "11:43",
+        "status": "planned",
+        "id": "self-care:operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvgaezvf-6yakmvb8irh-og7ozirqpmm",
+        "source": "self-care",
+        "state": "overdue",
+        "link": "/self-care/appointments?entry=operation%3A3c885bac-ab45-4da6-b4cd-cc3bfa26e29d%3Amvgaezvf-6yakmvb8irh-og7ozirqpmm"
+      },
+      {
+        "sourceId": "operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvgafc5j-1wyzmy15fnu-339z4ptbcd3",
+        "module": "fitness",
+        "title": "QA saved set countdown 1792476831376",
+        "date": "2026-10-20",
+        "time": "11:43",
+        "status": "planned",
+        "id": "self-care:operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvgafc5j-1wyzmy15fnu-339z4ptbcd3",
+        "source": "self-care",
+        "state": "overdue",
+        "link": "/self-care/fitness?entry=operation%3A3c885bac-ab45-4da6-b4cd-cc3bfa26e29d%3Amvgafc5j-1wyzmy15fnu-339z4ptbcd3"
+      },
+      {
+        "sourceId": "operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvgafexp-ap0cuswes9i-7557jnqvblr",
+        "module": "water",
+        "title": "E2E morning water 1792476835522",
+        "date": "2026-10-20",
+        "time": "11:43",
+        "status": "completed",
+        "id": "self-care:operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvgafexp-ap0cuswes9i-7557jnqvblr",
+        "source": "self-care",
+        "state": "completed",
+        "link": "/self-care/water?entry=operation%3A3c885bac-ab45-4da6-b4cd-cc3bfa26e29d%3Amvgafexp-ap0cuswes9i-7557jnqvblr"
+      },
+      {
+        "sourceId": "routine:operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvgafiss-mepmocqmf6-a2ekvvqtgd:2026-10-20",
+        "module": "reading",
+        "title": "E2E reading book",
+        "date": "2026-10-20",
+        "time": "11:44",
+        "status": "planned",
+        "id": "self-care:routine:operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvgafiss-mepmocqmf6-a2ekvvqtgd:2026-10-20",
+        "source": "self-care",
+        "state": "overdue",
+        "link": "/self-care/reading?entry=routine%3Aoperation%3A3c885bac-ab45-4da6-b4cd-cc3bfa26e29d%3Amvgafiss-mepmocqmf6-a2ekvvqtgd%3A2026-10-20"
+      },
+      {
+        "sourceId": "operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvgiw50b-tjz0adbcu18-g1gvha29hpl",
+        "module": "skincare",
+        "title": "QA morning routine 1792491050962",
+        "date": "2026-10-20",
+        "time": "15:40",
+        "status": "completed",
+        "id": "self-care:operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvgiw50b-tjz0adbcu18-g1gvha29hpl",
+        "source": "self-care",
+        "state": "completed",
+        "link": "/self-care/skincare?entry=operation%3A3c885bac-ab45-4da6-b4cd-cc3bfa26e29d%3Amvgiw50b-tjz0adbcu18-g1gvha29hpl"
+      },
+      {
+        "sourceId": "operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvgiwbic-kzezsb858yc-tuwrfwcqvcr",
+        "module": "appointments",
+        "title": "Follow-up: QA audited visit 1792491056097",
+        "date": "2026-10-20",
+        "time": "15:41",
+        "status": "planned",
+        "id": "self-care:operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvgiwbic-kzezsb858yc-tuwrfwcqvcr",
+        "source": "self-care",
+        "state": "overdue",
+        "link": "/self-care/appointments?entry=operation%3A3c885bac-ab45-4da6-b4cd-cc3bfa26e29d%3Amvgiwbic-kzezsb858yc-tuwrfwcqvcr"
+      },
+      {
+        "sourceId": "operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvgiwmk9-fpr95w9qleu-fus03kmljjn",
+        "module": "fitness",
+        "title": "QA saved set countdown 1792491075197",
+        "date": "2026-10-20",
+        "time": "15:41",
+        "status": "planned",
+        "id": "self-care:operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvgiwmk9-fpr95w9qleu-fus03kmljjn",
+        "source": "self-care",
+        "state": "overdue",
+        "link": "/self-care/fitness?entry=operation%3A3c885bac-ab45-4da6-b4cd-cc3bfa26e29d%3Amvgiwmk9-fpr95w9qleu-fus03kmljjn"
+      },
+      {
+        "sourceId": "operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvgiwpbi-sizr5ji7wcr-g5soep6efrr",
+        "module": "water",
+        "title": "E2E morning water 1792491079072",
+        "date": "2026-10-20",
+        "time": "15:41",
+        "status": "completed",
+        "id": "self-care:operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvgiwpbi-sizr5ji7wcr-g5soep6efrr",
+        "source": "self-care",
+        "state": "completed",
+        "link": "/self-care/water?entry=operation%3A3c885bac-ab45-4da6-b4cd-cc3bfa26e29d%3Amvgiwpbi-sizr5ji7wcr-g5soep6efrr"
+      },
+      {
+        "sourceId": "routine:operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvgiwtex-txkg96e9lyp-l8ju8jmzmjk:2026-10-20",
+        "module": "reading",
+        "title": "E2E reading book",
+        "date": "2026-10-20",
+        "time": "15:41",
+        "status": "planned",
+        "id": "self-care:routine:operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvgiwtex-txkg96e9lyp-l8ju8jmzmjk:2026-10-20",
+        "source": "self-care",
+        "state": "overdue",
+        "link": "/self-care/reading?entry=routine%3Aoperation%3A3c885bac-ab45-4da6-b4cd-cc3bfa26e29d%3Amvgiwtex-txkg96e9lyp-l8ju8jmzmjk%3A2026-10-20"
+      },
+      {
+        "sourceId": "operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvgiar3o-9iqcuchm2aa-r1do1k93xa",
+        "module": "reading",
+        "title": "QA Field Notes 1792490053361",
+        "date": "2026-10-20",
+        "time": "19:00",
+        "status": "completed",
+        "id": "self-care:operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvgiar3o-9iqcuchm2aa-r1do1k93xa",
+        "source": "self-care",
+        "state": "completed",
+        "link": "/self-care/reading?entry=operation%3A3c885bac-ab45-4da6-b4cd-cc3bfa26e29d%3Amvgiar3o-9iqcuchm2aa-r1do1k93xa"
+      },
+      {
+        "sourceId": "operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvgiaspv-n4uzcwfqcp-er8f9xbqiom",
+        "module": "reading",
+        "title": "QA Field Notes 1792490053361",
+        "date": "2026-10-20",
+        "time": "19:00",
+        "status": "completed",
+        "id": "self-care:operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvgiaspv-n4uzcwfqcp-er8f9xbqiom",
+        "source": "self-care",
+        "state": "completed",
+        "link": "/self-care/reading?entry=operation%3A3c885bac-ab45-4da6-b4cd-cc3bfa26e29d%3Amvgiaspv-n4uzcwfqcp-er8f9xbqiom"
+      },
+      {
+        "sourceId": "operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvgiukh7-tx5bd1rx7c-56cje25jxrw",
+        "module": "reading",
+        "title": "QA Field Notes 1792490053361 Android",
+        "date": "2026-10-20",
+        "time": "19:00",
+        "status": "completed",
+        "id": "self-care:operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvgiukh7-tx5bd1rx7c-56cje25jxrw",
+        "source": "self-care",
+        "state": "completed",
+        "link": "/self-care/reading?entry=operation%3A3c885bac-ab45-4da6-b4cd-cc3bfa26e29d%3Amvgiukh7-tx5bd1rx7c-56cje25jxrw"
+      },
+      {
+        "sourceId": "operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvgiutj4-mkfa0qu6m1-alpch7p4m9w",
+        "module": "reading",
+        "title": "QA Field Notes 1792490053361 Android",
+        "date": "2026-10-20",
+        "time": "19:00",
+        "status": "completed",
+        "id": "self-care:operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvgiutj4-mkfa0qu6m1-alpch7p4m9w",
+        "source": "self-care",
+        "state": "completed",
+        "link": "/self-care/reading?entry=operation%3A3c885bac-ab45-4da6-b4cd-cc3bfa26e29d%3Amvgiutj4-mkfa0qu6m1-alpch7p4m9w"
+      },
+      {
+        "sourceId": "routine:operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvfiljlb-xl7f24kgrup-zmm7eufzx7p:2026-10-20",
+        "module": "reading",
+        "title": "E2E reading book",
+        "date": "2026-10-20",
+        "time": "22:44",
+        "status": "planned",
+        "id": "self-care:routine:operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvfiljlb-xl7f24kgrup-zmm7eufzx7p:2026-10-20",
+        "source": "self-care",
+        "state": "planned",
+        "link": "/self-care/reading?entry=routine%3Aoperation%3A3c885bac-ab45-4da6-b4cd-cc3bfa26e29d%3Amvfiljlb-xl7f24kgrup-zmm7eufzx7p%3A2026-10-20"
+      },
+      {
+        "sourceId": "routine:operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvfkaeal-j4xp8buulbk-2p9dnrdvcwh:2026-10-20",
+        "module": "reading",
+        "title": "E2E reading book",
+        "date": "2026-10-20",
+        "time": "23:32",
+        "status": "planned",
+        "id": "self-care:routine:operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvfkaeal-j4xp8buulbk-2p9dnrdvcwh:2026-10-20",
+        "source": "self-care",
+        "state": "planned",
+        "link": "/self-care/reading?entry=routine%3Aoperation%3A3c885bac-ab45-4da6-b4cd-cc3bfa26e29d%3Amvfkaeal-j4xp8buulbk-2p9dnrdvcwh%3A2026-10-20"
+      }
+    ],
+    "days": [
+      {
+        "date": "2026-10-20",
+        "template": "weekday",
+        "workStart": "09:00",
+        "workEnd": "20:30",
+        "commuteMin": 0,
+        "studyStart": "21:00",
+        "studyEnd": "23:59",
+        "maxTasks": 6,
+        "studyTargetMin": 120,
+        "blocks": [
+          {
+            "start": "20:30",
+            "end": "21:00",
+            "label": "Dinner"
+          }
+        ]
+      }
+    ],
+    "overdueTotal": 0
+  },
+  "included": [
+    {
+      "id": "operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvgiukh7-tx5bd1rx7c-56cje25jxrw",
+      "userId": "3c885bac-ab45-4da6-b4cd-cc3bfa26e29d",
+      "module": "reading",
+      "kind": "log",
+      "repeat": "none",
+      "title": "QA Field Notes 1792490053361 Android",
+      "date": "2026-10-20",
+      "time": "19:00",
+      "amount": 30,
+      "status": "completed",
+      "parentId": "operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvgiaqit-k7ujw2nws4-xh4wsjeufne",
+      "fileKey": "3c885bac-ab45-4da6-b4cd-cc3bfa26e29d/docs/b23a097d-5280-4626-aff1-ed92470e2841-reading-cover-a.png",
+      "fileName": "reading-cover-a.png",
+      "notes": "",
+      "details": {
+        "readingKind": "Session",
+        "pages": 15,
+        "pageStart": 45,
+        "startTime": "19:00",
+        "endTime": "19:30",
+        "sessionMode": "Manual",
+        "bookTitle": "QA Field Notes 1792490053361 Android",
+        "bookAuthor": "QA Android Author",
+        "bookCategory": "Technology",
+        "timezone": "Asia/Kolkata",
+        "pageEnd": 60,
+        "startDate": "2026-10-20",
+        "endDate": "2026-10-20"
+      },
+      "createdAt": 1792490980810,
+      "updatedAt": 1792490980810
+    },
+    {
+      "id": "operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvgiaspv-n4uzcwfqcp-er8f9xbqiom",
+      "userId": "3c885bac-ab45-4da6-b4cd-cc3bfa26e29d",
+      "module": "reading",
+      "kind": "log",
+      "repeat": "none",
+      "title": "QA Field Notes 1792490053361",
+      "date": "2026-10-20",
+      "time": "19:00",
+      "amount": 1.6776666666666666,
+      "status": "completed",
+      "parentId": "operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvgiaqit-k7ujw2nws4-xh4wsjeufne",
+      "fileKey": null,
+      "fileName": null,
+      "notes": "",
+      "details": {
+        "readingKind": "Session",
+        "pages": 0,
+        "pageStart": 45,
+        "startTime": "19:00",
+        "endTime": "19:30",
+        "sessionMode": "Timer",
+        "bookTitle": "QA Field Notes 1792490053361",
+        "bookAuthor": "QA Author",
+        "bookCategory": "Technology",
+        "timezone": "Asia/Kolkata",
+        "pageEnd": 45,
+        "sessionState": "completed",
+        "elapsedMs": 100660,
+        "startedAt": 0
+      },
+      "createdAt": 1792490058224,
+      "updatedAt": 1792490969791
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "actions": [
+    {
+      "kind": "deeplink",
+      "label": "r/companies"
+    },
+    {
+      "kind": "deeplink",
+      "label": "r/companies/edit"
+    },
+    {
+      "kind": "fill",
+      "label": "Company name"
+    },
+    {
+      "kind": "tap",
+      "label": "Create company"
+    },
+    {
+      "kind": "key",
+      "label": "detail Back to list"
+    },
+    {
+      "kind": "tap",
+      "label": "Native UI Audit Company"
+    }
+  ],
+  "checks": [
+    {
+      "name": "created company detail visible",
+      "passed": true
+    },
+    {
+      "name": "saved company visible in list",
+      "passed": true
+    },
+    {
+      "name": "detail reopens saved title",
+      "passed": true
+    }
+  ]
+}

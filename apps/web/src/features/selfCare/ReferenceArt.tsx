@@ -20,11 +20,11 @@ const MODULES = [
 type ArtKey = (typeof MODULES)[number];
 
 const sources: Record<ArtKey, string> = {
-  overview: new URL('../../assets/illustrations/care/overview.svg', import.meta.url).href,
-  medicine: new URL('../../assets/illustrations/care/medicine.svg', import.meta.url).href,
+  overview: new URL('../../assets/illustrations/care/overview-hero.png', import.meta.url).href,
+  medicine: new URL('../../assets/illustrations/care/medicine-hero.png', import.meta.url).href,
   water: new URL('../../assets/illustrations/care/water.svg', import.meta.url).href,
   food: new URL('../../assets/illustrations/care/food.svg', import.meta.url).href,
-  fitness: new URL('../../assets/illustrations/care/fitness.svg', import.meta.url).href,
+  fitness: new URL('../../../../../packages/shared/assets/gym/hero.webp', import.meta.url).href,
   skincare: new URL('../../assets/illustrations/care/skincare.svg', import.meta.url).href,
   sleep: new URL('../../assets/illustrations/care/sleep.svg', import.meta.url).href,
   reading: new URL('../../assets/illustrations/care/reading.svg', import.meta.url).href,
@@ -37,18 +37,19 @@ const sources: Record<ArtKey, string> = {
 
 /** Standalone module illustrations — no cropped mockup UI chrome. */
 export function ReferenceArt({ module }: { module: CareModule | 'overview' | 'reports' }) {
-  const [failed, setFailed] = useState(false);
+  const [failedSource, setFailedSource] = useState<string>();
   const key: ArtKey = MODULES.includes(module as ArtKey) ? (module as ArtKey) : 'overview';
-  const src = failed ? sources.overview : sources[key];
+  const src = failedSource === sources[key] ? new URL('../../assets/illustrations/care/overview.svg', import.meta.url).href : sources[key];
   return (
     <img
+      key={sources[key]}
       className="care-reference-art"
       src={src}
       alt=""
       aria-hidden="true"
       width={480}
       height={200}
-      onError={() => setFailed(true)}
+      onError={() => setFailedSource(sources[key])}
     />
   );
 }

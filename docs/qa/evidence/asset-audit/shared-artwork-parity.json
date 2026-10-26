@@ -1,0 +1,54 @@
+[
+  {
+    "module": "overview",
+    "equivalent": true
+  },
+  {
+    "module": "water",
+    "equivalent": true
+  },
+  {
+    "module": "medicine",
+    "equivalent": true
+  },
+  {
+    "module": "food",
+    "equivalent": true
+  },
+  {
+    "module": "fitness",
+    "equivalent": true
+  },
+  {
+    "module": "skincare",
+    "equivalent": false
+  },
+  {
+    "module": "sleep",
+    "equivalent": false
+  },
+  {
+    "module": "reading",
+    "equivalent": false
+  },
+  {
+    "module": "study",
+    "equivalent": true
+  },
+  {
+    "module": "health",
+    "equivalent": true
+  },
+  {
+    "module": "appointments",
+    "equivalent": true
+  },
+  {
+    "module": "habits",
+    "equivalent": true
+  },
+  {
+    "module": "reports",
+    "equivalent": true
+  }
+]

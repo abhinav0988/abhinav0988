@@ -1,3 +1,14 @@
+import {ReportsHome} from './reports/ReportScreens';
+import {HabitsHome} from './habits/HabitScreens';
+import { AppointmentsHome } from './appointments/AppointmentScreens';
+import { HealthDashboard, HealthVitals, HealthRecord } from './health/HealthScreens';
+import { ReadingDashboard, ReadingBook, ReadingSession, ReadingEditor } from './reading/ReadingScreens';
+import { SleepDashboard, SleepDetail } from './sleep/SleepScreens';
+import { SkincareDashboard } from './skincare/SkincareScreens';
+import { GymDashboard } from './fitness/GymScreens';
+import { MedicineForm } from './medicine/MedicineForm';
+import { MedicineDetail } from './medicine/MedicineScreens';
+import { OverviewModule } from './modules/OverviewModule';
 import { WorkflowDetail } from './WorkflowDetail';
 import { requestCareNotificationPermission } from './notifications';
 import { WorkflowFields } from './WorkflowFields';
@@ -7,7 +18,7 @@ import { FoodModule } from './modules/FoodModule';
 import { PremiumModule } from './modules/PremiumModule';
 import { CareHeroBanner } from './ui/CarePrimitives';
 import { useState } from 'react';
-import { View } from 'react-native';
+import { ScrollView, View } from 'react-native';
 import { Redirect, Stack as RouterStack, useLocalSearchParams, useRouter, type Href } from 'expo-router';
 import { useQuery } from '@tanstack/react-query';
 import { CARE, CARE_MODULES, CARE_STARTERS, careCsv, careEntrySchema, careFields, careProgress, careRange, careReminderSchema, validateCareDetails, type CareEntry, type CareInput, type CareModule, type CareReminder, type CareSummary } from '@progressstack/shared';
@@ -51,12 +62,20 @@ export function CareDashboard() {
   if (module === 'water') return <WaterModule />;
   if (module === 'medicine') return <MedicineModule />;
   if (module === 'food') return <FoodModule />;
+  if (module === 'fitness') return <GymDashboard />;
+  if (module === 'skincare') return <SkincareDashboard />;
+  if (module === 'reading') return <ReadingDashboard />;
+  if (module === 'sleep') return <SleepDashboard />;
+  if (module === 'appointments') return <AppointmentsHome />;
+  if (module === 'habits') return <HabitsHome />;
+  if (module === 'health') return <HealthDashboard />;
   if (module) return <PremiumModule module={module} />;
-  return <CareOverview reports={reports} />;
+  return reports ? <ReportsHome /> : <OverviewModule />;
 }
 
-function CareOverview({ reports }: { reports: boolean }) {
+export function CareOverview({ reports }: { reports: boolean }) {
   const router = useRouter();
+  const [reportCategory, setReportCategory] = useState<CareModule | 'all'>('all');
   const [customFrom, setCustomFrom] = useState('');
   const [exportError, setExportError] = useState('');
   const [period, setPeriod] = useState(reports ? '30' : '1');
@@ -116,8 +135,9 @@ function CareOverview({ reports }: { reports: boolean }) {
             />
           ) : null}
           {exportError ? <Text tone="danger">{exportError}</Text> : null}
+          <ScrollView horizontal showsHorizontalScrollIndicator={false}><Row><Button small title="Overview" variant={reportCategory === 'all' ? 'primary' : 'ghost'} onPress={() => setReportCategory('all')} />{CARE_MODULES.map(m => <Button small key={m} title={CARE[m].label} variant={reportCategory === m ? 'primary' : 'ghost'} onPress={() => setReportCategory(m)} />)}</Row></ScrollView>
           <Stack>
-            {CARE_MODULES.map((m) => {
+            {CARE_MODULES.filter(m => reportCategory === 'all' || reportCategory === m).map((m) => {
               const p = careProgress(summary.data, m);
               return (
                 <Card key={m} onPress={() => router.push(`/self-care/${m}` as Href)} accessibilityLabel={`Open ${CARE[m].label}`}>
@@ -163,11 +183,11 @@ function EditForm({ initial, id }: { initial: CareInput; id?: string }) {
     <Button title={uploading ? 'Uploading…' : 'Attach photo or PDF'} variant="secondary" disabled={uploading} onPress={async () => { setError(''); try { const file = await pickFile(['application/pdf', 'image/png', 'image/jpeg', 'image/webp']); if (!file) return; if (file.size != null && file.size > MAX_UPLOAD_BYTES) throw new Error('Choose a file smaller than 10 MB.'); setUploading(true); const result = await api.upload<{ key: string; fileName: string }>('/uploads', fileForm(file, { purpose: 'docs' })); setForm(f => ({ ...f, fileKey: result.key, fileName: result.fileName })); } catch (e) { setError((e as Error).message); } finally { setUploading(false); } }} />
     {form.fileKey && <><Text variant="caption">{form.fileName}</Text><Button title="Remove attachment" variant="ghost" onPress={() => setForm({ ...form, fileKey: null, fileName: null })} /></>}
     {error && <Text tone="danger" accessibilityRole="alert">{error}</Text>}{mutation.isError && <ErrorState compact error={mutation.error} />}
-    <Button testID="care-save" title="Save" loading={mutation.isPending} disabled={uploading} onPress={async () => { const result = careEntrySchema.safeParse(form); if (!result.success) { setError(result.error.issues[0].message); return; } const invalid = validateCareDetails(result.data); if (invalid) { setError(invalid); return; } setError(''); try { await mutation.mutateAsync({ action: 'save', id, data: result.data }); router.back(); } catch { /* Display mutation error. */ } }} />
+    <Button testID="care-save" title="Save" loading={mutation.isPending} disabled={uploading} onPress={async () => { const result = careEntrySchema.safeParse(form); if (!result.success) { setError(result.error.issues[0].message); return; } const invalid = validateCareDetails(result.data); if (invalid) { setError(invalid); return; } setError(''); try { await mutation.mutateAsync({ action: 'save', id, data: result.data }); if(router.canGoBack())router.back();else router.replace(`/self-care/${form.module}` as Href); } catch { /* Display mutation error. */ } }} />
   </Stack></Card></Screen>;
 }
 export function CareEdit() {
-  const { module, id, kind, parentId, amount, followUpOf } = useLocalSearchParams<{ module?: string; id?: string; kind?: string; parentId?: string; amount?: string; followUpOf?: string }>();
+  const { module, id, kind, parentId, amount, followUpOf, recordType } = useLocalSearchParams<{ module?: string; id?: string; kind?: string; parentId?: string; amount?: string; followUpOf?: string; recordType?: string }>();
   const existing = useQuery({ queryKey: ['self-care', 'entry', id ?? parentId], queryFn: () => api.get<CareEntry>(`/self-care/entries/${id ?? parentId}`), enabled: Boolean(id || parentId) });
   if ((id || parentId) && existing.isPending) return <LoadingState />;
   if (existing.isError) return <ErrorState error={existing.error} onRetry={() => existing.refetch()} />;
@@ -179,6 +199,11 @@ export function CareEdit() {
   else if (existing.data && parentId) initial = { ...initial, title: existing.data.title, amount: existing.data.amount, parentId, details: Object.fromEntries(Object.entries(existing.data.details).filter(([key]) => careFields(m, 'log').some(f => f.key === key))) };
   else if (amount && Number.isFinite(Number(amount))) initial.amount = Number(amount);
   if (followUpOf && initial.module === 'appointments' && !id) initial.details = { ...initial.details, followUpOf };
+  if (m === 'health' && initial.kind === 'log') return <HealthVitals/>;
+  if (m === 'health' && recordType && !id) initial.details = { ...initial.details, recordType };
+  if (m === 'medicine' && initial.kind === 'item') return <MedicineForm key={id ?? m} initial={initial} id={id} version={id ? existing.data?.updatedAt : undefined}/>;
+  if (m === 'medicine') return <Redirect href={{pathname:'/self-care/medicine-log',params:id?{id}:parentId?{parentId}:{}}}/>;
+  if (m === 'fitness') return <Redirect href={{pathname:'/self-care/gym-edit',params:{...(id?{id}:{}),mode:initial.kind==='log'?'workout':String(initial.details.fitnessKind)==='Goal'?'goal':String(initial.details.fitnessKind)==='Measurement'?'measurement':'custom',...(parentId&&existing.data?{exercise:existing.data.title,parentId}:{})}}}/>;
   return <EditForm key={id ?? parentId ?? m} initial={initial} id={id} />;
 }
 export function CareDetail() {
@@ -187,6 +212,11 @@ export function CareDetail() {
   const query = useQuery({ queryKey: ['self-care', 'entry', id], queryFn: () => api.get<CareEntry>(`/self-care/entries/${id}`), enabled: Boolean(id) });
   if (query.isPending) return <LoadingState />; if (query.isError) return <ErrorState error={query.error} onRetry={() => query.refetch()} />;
   const entry = query.data;
+  if (entry.module === 'health') return <HealthRecord/>;
+  if (entry.module === 'sleep' && entry.kind === 'log' && entry.details.sleepKind !== 'Plan') return <SleepDetail/>;
+  if (entry.module === 'medicine' && entry.kind === 'item') return <MedicineDetail entry={entry}/>;
+  if (entry.module === 'fitness') return <Redirect href={entry.kind==='log'?`/self-care/gym-workout?id=${encodeURIComponent(entry.id)}` as Href:entry.details.fitnessKind==='Goal'||entry.details.fitnessKind==='Measurement'?`/self-care/gym-edit?id=${encodeURIComponent(entry.id)}&mode=${entry.details.fitnessKind==='Goal'?'goal':'measurement'}` as Href:`/self-care/gym-exercise?exercise=${encodeURIComponent(entry.id)}` as Href}/>;
+  if(entry.module==='reading'&&entry.details.readingKind!=='Goals')return entry.kind==='item'?<ReadingBook/>:entry.details.readingKind==='Annotation'?<ReadingEditor/>:<ReadingSession/>;
   return <Screen><RouterStack.Screen options={{ title: entry.title }} /><Card><Stack><Row><CareIcon module={entry.module} /><Text variant="heading" style={{ flex: 1 }}>{entry.title}</Text><Badge label={entry.status} /></Row><Text tone="muted">{entry.date} · {entry.time}</Text><Text variant="display">{fmt(entry.amount)} {CARE[entry.module].unit}</Text>{careFields(entry.module, entry.kind).filter(f => entry.details[f.key] !== undefined).map(f => <View key={f.key}><Text variant="caption" tone="muted">{f.label}</Text><Text>{entry.details[f.key]}</Text></View>)}{entry.usage && <Text>{entry.usage.logs} logged sessions · {fmt(entry.usage.amount)} {CARE[entry.module].unit}</Text>}{entry.usage?.remaining != null && <Text>Remaining stock: {entry.usage.remaining}{entry.usage.remaining <= Number(entry.details.refillAt ?? 5) ? ' · Low stock' : ''}</Text>}{entry.module === 'reading' && entry.usage && <Text>Pages in logged sessions: {entry.usage.pages}</Text>}{entry.fileKey && <Button title={`Open ${entry.fileName ?? 'attachment'}`} variant="secondary" onPress={async () => { try { await openStoredFile(entry.fileKey!); } catch (e) { setFileError((e as Error).message); } }} />}{fileError && <Text tone="danger">{fileError}</Text>}<WorkflowDetail entry={entry} /><Text>{entry.notes || 'No notes added.'}</Text>{entry.module === 'appointments' && entry.kind === 'log' && <Button title="Schedule follow-up" variant="secondary" onPress={() => router.push(`/self-care/edit?module=appointments&followUpOf=${encodeURIComponent(entry.id)}` as Href)} />}<Button title="Edit" icon="create-outline" onPress={() => router.push(`/self-care/edit?id=${entry.id}` as Href)} />{entry.kind === 'item' && <Button title="Log activity" variant="secondary" onPress={() => router.push(`/self-care/edit?parentId=${entry.id}` as Href)} />}<Button title={entry.id.startsWith('routine:') ? 'Cancel occurrence' : 'Delete'} variant="danger" loading={mutation.isPending} onPress={async () => { if (await confirm(entry.id.startsWith('routine:') ? 'Cancel occurrence?' : 'Delete record?', entry.title)) { try { await mutation.mutateAsync({ action: 'delete', id: entry.id }); router.back(); } catch { /* Display mutation error. */ } } }} />{mutation.isError && <ErrorState compact error={mutation.error} />}</Stack></Card></Screen>;
 }
 function ReminderForm({ module, existing }: { module: CareModule; existing?: CareReminder }) {

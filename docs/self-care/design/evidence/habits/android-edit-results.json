@@ -1,0 +1,6 @@
+[
+  {
+    "name": "Native habit edit/completion persists canonical source and survives restart",
+    "status": "PASS"
+  }
+]

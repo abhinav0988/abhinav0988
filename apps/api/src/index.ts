@@ -1,3 +1,5 @@
+import { studyTimerRoutes } from './routes/studyTimer';
+import { studyPracticeRoutes } from './routes/studyPractice';
 import { selfCareRoutes } from './routes/selfCare';
 import { Hono } from 'hono';
 import { HTTPException } from 'hono/http-exception';
@@ -63,6 +65,8 @@ api.route('/documents', documentRoutes);
 api.route('/uploads', uploadRoutes);
 api.route('/files', fileRoutes);
 api.route('/study-topics', studyTopicRoutes);
+api.route('/study-practice', studyPracticeRoutes);
+api.route('/study-timer', studyTimerRoutes);
 api.route('/daily-logs', dailyLogRoutes);
 api.route('/targets', targetRoutes);
 api.route('/tasks', taskRoutes);

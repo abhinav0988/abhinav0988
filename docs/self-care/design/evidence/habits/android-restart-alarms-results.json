@@ -1,0 +1,6 @@
+[
+  {
+    "name": "App restart restores actual Android AlarmManager registrations, one per future source occurrence",
+    "status": "PASS"
+  }
+]

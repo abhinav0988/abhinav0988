@@ -1,0 +1,14 @@
+{
+  "checks": [
+    {
+      "name": "Appointment calendar selects date/history",
+      "status": "PASS"
+    }
+  ],
+  "theme": "Dark restored for the existing local account",
+  "operations": {
+    "navigation": 4,
+    "swipe": 52,
+    "tap": 2
+  }
+}

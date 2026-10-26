@@ -1,0 +1,125 @@
+{
+  "reference": {
+    "width": 1536,
+    "height": 1024,
+    "frequent_saturated_pixels": [
+      {
+        "hex": "#649DFD",
+        "pixels": 77
+      },
+      {
+        "hex": "#699FFD",
+        "pixels": 73
+      },
+      {
+        "hex": "#629CFD",
+        "pixels": 72
+      },
+      {
+        "hex": "#659DFD",
+        "pixels": 71
+      },
+      {
+        "hex": "#689FFD",
+        "pixels": 70
+      },
+      {
+        "hex": "#69A0FD",
+        "pixels": 69
+      },
+      {
+        "hex": "#639CFD",
+        "pixels": 68
+      },
+      {
+        "hex": "#69A0FE",
+        "pixels": 65
+      },
+      {
+        "hex": "#679FFD",
+        "pixels": 63
+      },
+      {
+        "hex": "#619BFD",
+        "pixels": 59
+      },
+      {
+        "hex": "#649CFD",
+        "pixels": 58
+      },
+      {
+        "hex": "#629BFD",
+        "pixels": 56
+      },
+      {
+        "hex": "#639DFD",
+        "pixels": 56
+      },
+      {
+        "hex": "#6AA0FE",
+        "pixels": 55
+      },
+      {
+        "hex": "#639DFE",
+        "pixels": 55
+      },
+      {
+        "hex": "#689FFE",
+        "pixels": 54
+      }
+    ]
+  },
+  "screenshots": [
+    {
+      "file": "web-1440.png",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "file": "web-390.png",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "file": "android-01-dashboard.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "file": "android-02-task.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "file": "android-03-topics.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "file": "android-04-topic.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "file": "android-05-timer.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "file": "android-06-notes.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "file": "android-07-practice.png",
+      "width": 1080,
+      "height": 2400
+    },
+    {
+      "file": "android-08-progress.png",
+      "width": 1080,
+      "height": 2400
+    }
+  ],
+  "scope": "Dimensions and source palette sampling only; no pixel-perfect parity claim."
+}

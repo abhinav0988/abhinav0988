@@ -1,0 +1,55 @@
+{
+ "actions": 12,
+ "results": [
+  {
+   "route": "auth:back-after-logout",
+   "ok": true,
+   "texts": [
+    "At a glance",
+    "Fri, Oct 23",
+    "Gmail",
+    "Photos",
+    "YouTube",
+    "Home",
+    "Phone",
+    "Messages"
+   ]
+  },
+  {
+   "route": "auth:login-seeded-account",
+   "ok": true,
+   "texts": [
+    "Customise dashboard",
+    "\uf48b",
+    "Search",
+    "\uf55f",
+    "Notifications",
+    "\uf47f",
+    "Good afternoon, Pass!",
+    "Track your job applications, learning progress and daily goals."
+   ]
+  },
+  {
+   "route": "/--switch",
+   "ok": false,
+   "errors": [
+    "Page not found"
+   ],
+   "offscreen": [],
+   "blank": false,
+   "title": [
+    "\uf37e",
+    "Page not found",
+    "This page doesn't exist.",
+    "Back to dashboard"
+   ],
+   "backAlive": true,
+   "backTo": [
+    "Customise dashboard",
+    "\uf48b",
+    "Search",
+    "\uf55f"
+   ]
+  }
+ ]
+}

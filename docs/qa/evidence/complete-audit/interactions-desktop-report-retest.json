@@ -1,0 +1,123 @@
+{
+  "actions": [
+    {
+      "test": [
+        "setup",
+        "auth.setup.ts",
+        "authenticate"
+      ],
+      "action": "Navigate",
+      "durationMs": 553
+    },
+    {
+      "test": [
+        "chromium",
+        "smoke/self-care-dashboard.spec.ts",
+        "dedicated appointment types prefill a persisted appointment and calendar date filters history"
+      ],
+      "action": "Navigate",
+      "durationMs": 437
+    },
+    {
+      "test": [
+        "chromium",
+        "smoke/self-care-dashboard.spec.ts",
+        "dedicated appointment types prefill a persisted appointment and calendar date filters history"
+      ],
+      "action": "Click",
+      "durationMs": 1145
+    },
+    {
+      "test": [
+        "chromium",
+        "smoke/self-care-dashboard.spec.ts",
+        "dedicated appointment types prefill a persisted appointment and calendar date filters history"
+      ],
+      "action": "Fill",
+      "durationMs": 25
+    },
+    {
+      "test": [
+        "chromium",
+        "smoke/self-care-dashboard.spec.ts",
+        "dedicated appointment types prefill a persisted appointment and calendar date filters history"
+      ],
+      "action": "Click",
+      "durationMs": 89
+    },
+    {
+      "test": [
+        "chromium",
+        "smoke/self-care-dashboard.spec.ts",
+        "dedicated appointment types prefill a persisted appointment and calendar date filters history"
+      ],
+      "action": "Click",
+      "durationMs": 81
+    },
+    {
+      "test": [
+        "chromium",
+        "smoke/self-care-dashboard.spec.ts",
+        "category reports switch to recorded data and insights failures offer retry"
+      ],
+      "action": "Navigate",
+      "durationMs": 344
+    },
+    {
+      "test": [
+        "chromium",
+        "smoke/self-care-dashboard.spec.ts",
+        "category reports switch to recorded data and insights failures offer retry"
+      ],
+      "action": "Click",
+      "durationMs": 1010
+    },
+    {
+      "test": [
+        "chromium",
+        "smoke/self-care-dashboard.spec.ts",
+        "category reports switch to recorded data and insights failures offer retry"
+      ],
+      "action": "Navigate",
+      "durationMs": 538
+    },
+    {
+      "test": [
+        "chromium",
+        "smoke/self-care-dashboard.spec.ts",
+        "category reports switch to recorded data and insights failures offer retry"
+      ],
+      "action": "Click",
+      "durationMs": 38
+    }
+  ],
+  "tests": [
+    {
+      "title": [
+        "",
+        "setup",
+        "auth.setup.ts",
+        "authenticate"
+      ],
+      "status": "passed"
+    },
+    {
+      "title": [
+        "",
+        "chromium",
+        "smoke/self-care-dashboard.spec.ts",
+        "dedicated appointment types prefill a persisted appointment and calendar date filters history"
+      ],
+      "status": "passed"
+    },
+    {
+      "title": [
+        "",
+        "chromium",
+        "smoke/self-care-dashboard.spec.ts",
+        "category reports switch to recorded data and insights failures offer retry"
+      ],
+      "status": "passed"
+    }
+  ]
+}

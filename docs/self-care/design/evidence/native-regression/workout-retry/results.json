@@ -1,0 +1,6 @@
+[
+  {
+    "scenario": "Native workout set and rest deadline persist through restart and undo",
+    "status": "PASS"
+  }
+]

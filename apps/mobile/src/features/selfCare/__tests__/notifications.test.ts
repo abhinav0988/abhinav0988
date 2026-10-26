@@ -1,12 +1,16 @@
+import {Platform} from 'react-native';
 import * as Notifications from 'expo-notifications';
 import { useSession } from '@/core/auth/session';
-import { syncDeviceReminders } from '../notifications';
+import {api} from '@/core/api/client';
+import { syncDeviceReminders, requestCareNotificationPermission, useDeviceReminderState } from '../notifications';
 
 jest.mock('expo-notifications', () => ({
+  setNotificationChannelAsync:jest.fn(), requestPermissionsAsync:jest.fn(), AndroidImportance:{DEFAULT:3},
   getPermissionsAsync: jest.fn(), getAllScheduledNotificationsAsync: jest.fn(),
   cancelScheduledNotificationAsync: jest.fn(), scheduleNotificationAsync: jest.fn(),
   SchedulableTriggerInputTypes: { DATE: 'date' },
 }));
+jest.mock('@/core/api/client',()=>({...jest.requireActual('@/core/api/client'),api:{get:jest.fn()}}));
 jest.mock('@/core/api/queryClient', () => ({ queryClient: { invalidateQueries: jest.fn() } }));
 const permission = Notifications.getPermissionsAsync as jest.Mock;
 const scheduled = Notifications.getAllScheduledNotificationsAsync as jest.Mock;
@@ -54,4 +58,43 @@ it('serializes rapid refreshes and ignores past notification times', async () =>
   expect(schedule).toHaveBeenCalledTimes(1);
   await syncDeviceReminders({ items: [{ ...item, id: 'care:past', at: Date.now()-1000 }] }, 'qa-user');
   expect(schedule).toHaveBeenCalledTimes(1);
+});
+
+it('registers the unchanged server plan immediately after granting notification permission',async()=>{
+ Object.defineProperty(Platform,'OS',{configurable:true,value:'android'});
+ (Notifications.requestPermissionsAsync as jest.Mock).mockResolvedValue({granted:true});
+ (api.get as jest.Mock).mockResolvedValue({items:[item]});
+ expect(await requestCareNotificationPermission()).toBe(true);
+ expect(schedule).toHaveBeenCalledWith(expect.objectContaining({identifier:item.id}));
+});
+it('reports a scheduling failure and recovers by reconciling the same plan',async()=>{
+
+ schedule.mockRejectedValueOnce(new Error('Synthetic OS scheduling failure'));
+ await expect(syncDeviceReminders({items:[item]},'qa-user')).rejects.toThrow('Synthetic OS scheduling failure');
+ expect(useDeviceReminderState.getState()).toMatchObject({state:'error',error:'Synthetic OS scheduling failure'});
+ await syncDeviceReminders({items:[item]},'qa-user');
+ expect(useDeviceReminderState.getState().state).toBe('scheduled');
+});
+it('reports OS cancellation failure without claiming synchronization',async()=>{
+ scheduled.mockResolvedValue([{identifier:'care:obsolete'}]);cancel.mockRejectedValueOnce(new Error('Synthetic OS cancellation failure'));
+ await expect(syncDeviceReminders({items:[]},'qa-user')).rejects.toThrow('Synthetic OS cancellation failure');
+ expect(useDeviceReminderState.getState().state).toBe('error');
+});
+it('restores future OS registrations on restart even if Expo retains the stored identifier',async()=>{scheduled.mockResolvedValue([{identifier:item.id}]);await syncDeviceReminders({items:[item]},'qa-user',true);expect(schedule).toHaveBeenCalledTimes(1);expect(schedule).toHaveBeenCalledWith(expect.objectContaining({identifier:item.id}));});
+
+it('counts only actual registrations when the plan includes elapsed grace-period occurrences',async()=>{
+ const elapsed={...item,id:'care:elapsed',at:Date.now()-60000};
+ await syncDeviceReminders({items:[elapsed,item]},'qa-user');
+ expect(useDeviceReminderState.getState()).toMatchObject({state:'scheduled',count:1});
+ scheduled.mockResolvedValue([{identifier:elapsed.id}]);
+ await syncDeviceReminders({items:[elapsed]},'qa-user',true);
+ expect(useDeviceReminderState.getState()).toMatchObject({state:'scheduled',count:1});
+ expect(schedule).toHaveBeenCalledTimes(1);
+});
+
+it('clears obsolete success counts if cancellation fails after a previous successful sync',async()=>{
+ await syncDeviceReminders({items:[item]},'qa-user');
+ scheduled.mockResolvedValue([{identifier:item.id}]);cancel.mockRejectedValueOnce(new Error('Cancellation failed'));
+ await expect(syncDeviceReminders({items:[]},'qa-user')).rejects.toThrow('Cancellation failed');
+ expect(useDeviceReminderState.getState()).toMatchObject({state:'error',count:0,lastSync:0});
 });

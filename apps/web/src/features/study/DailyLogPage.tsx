@@ -238,8 +238,8 @@ export function DailyLogPage() {
         <StatCard icon={<Users />} label="Interview Prep" value={fmtMinutes(byCat.interview_prep)} sub={`${pct(byCat.interview_prep ?? 0, total)}% of day`} tone="amber" />
       </div>
 
-      <div className="grid gap-4 xl:grid-cols-3">
-        <div className="space-y-4 xl:col-span-2">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-4 xl:grid-cols-3">
+        <div className="min-w-0 space-y-4 xl:col-span-2">
           <Card>
             <CardHeader title={`Logs for ${fmtDate(date, 'EEEE, dd MMM yyyy')}`} icon={<CalendarDays />} />
             <div className="px-5 pb-5">

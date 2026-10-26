@@ -1,0 +1,239 @@
+{
+  "edited": {
+    "id": "operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvgabjdn-tyqep8v8lqk-6pbur4rbqx5",
+    "userId": "3c885bac-ab45-4da6-b4cd-cc3bfa26e29d",
+    "module": "sleep",
+    "kind": "log",
+    "repeat": "none",
+    "title": "QA Sleep 1792476653918 Android",
+    "date": "2026-10-20",
+    "time": "06:30",
+    "amount": 420,
+    "status": "completed",
+    "parentId": null,
+    "fileKey": null,
+    "fileName": null,
+    "notes": "Synthetic local sleep QA; user-entered values, no device measurements.",
+    "details": {
+      "bedtime": "23:00",
+      "wakeTime": "06:30",
+      "bedDate": "2026-10-19",
+      "wakeDate": "2026-10-20",
+      "timezone": "Asia/Kolkata",
+      "includeAnalytics": "Yes",
+      "bedReminder": "No",
+      "quality": "Great",
+      "deep": 90,
+      "stageSource": "Synthetic QA manual input",
+      "caffeine": "One morning cup",
+      "screenMinutes": 60,
+      "stress": "Moderate",
+      "roomTemperature": 24,
+      "latency": 30
+    },
+    "createdAt": 1792476655848,
+    "updatedAt": 1792476806893
+  },
+  "scoped": [
+    {
+      "id": "operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvgabjdn-tyqep8v8lqk-6pbur4rbqx5",
+      "userId": "3c885bac-ab45-4da6-b4cd-cc3bfa26e29d",
+      "module": "sleep",
+      "kind": "log",
+      "repeat": "none",
+      "title": "QA Sleep 1792476653918 Android",
+      "date": "2026-10-20",
+      "time": "06:30",
+      "amount": 420,
+      "status": "completed",
+      "parentId": null,
+      "fileKey": null,
+      "fileName": null,
+      "notes": "Synthetic local sleep QA; user-entered values, no device measurements.",
+      "details": {
+        "bedtime": "23:00",
+        "wakeTime": "06:30",
+        "bedDate": "2026-10-19",
+        "wakeDate": "2026-10-20",
+        "timezone": "Asia/Kolkata",
+        "includeAnalytics": "Yes",
+        "bedReminder": "No",
+        "quality": "Great",
+        "deep": 90,
+        "stageSource": "Synthetic QA manual input",
+        "caffeine": "One morning cup",
+        "screenMinutes": 60,
+        "stress": "Moderate",
+        "roomTemperature": 24,
+        "latency": 30
+      },
+      "createdAt": 1792476655848,
+      "updatedAt": 1792476806893
+    },
+    {
+      "id": "operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvgabjrc-tb3blw7cltq-j17fzkn99te",
+      "userId": "3c885bac-ab45-4da6-b4cd-cc3bfa26e29d",
+      "module": "sleep",
+      "kind": "log",
+      "repeat": "none",
+      "title": "QA Sleep 1792476653918 night 1",
+      "date": "2026-10-19",
+      "time": "06:30",
+      "amount": 430,
+      "status": "completed",
+      "parentId": null,
+      "fileKey": null,
+      "fileName": null,
+      "notes": "Synthetic local sleep QA; user-entered values, no device measurements.",
+      "details": {
+        "bedtime": "23:00",
+        "wakeTime": "06:30",
+        "bedDate": "2026-10-18",
+        "wakeDate": "2026-10-19",
+        "timezone": "Asia/Kolkata",
+        "includeAnalytics": "Yes",
+        "bedReminder": "No",
+        "latency": 20,
+        "quality": "Fair"
+      },
+      "createdAt": 1792476656339,
+      "updatedAt": 1792476656339
+    },
+    {
+      "id": "operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvgabk6y-x0alkh7vt6f-ebu37ohujf",
+      "userId": "3c885bac-ab45-4da6-b4cd-cc3bfa26e29d",
+      "module": "sleep",
+      "kind": "log",
+      "repeat": "none",
+      "title": "QA Sleep 1792476653918 night 2",
+      "date": "2026-10-18",
+      "time": "06:30",
+      "amount": 465,
+      "status": "completed",
+      "parentId": null,
+      "fileKey": null,
+      "fileName": null,
+      "notes": "Synthetic local sleep QA; user-entered values, no device measurements.",
+      "details": {
+        "bedtime": "22:30",
+        "wakeTime": "06:30",
+        "bedDate": "2026-10-17",
+        "wakeDate": "2026-10-18",
+        "timezone": "Asia/Kolkata",
+        "includeAnalytics": "Yes",
+        "bedReminder": "No",
+        "latency": 15,
+        "quality": "Good"
+      },
+      "createdAt": 1792476656903,
+      "updatedAt": 1792476656903
+    }
+  ],
+  "rules": [
+    {
+      "id": "sleep:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:bedtime",
+      "userId": "3c885bac-ab45-4da6-b4cd-cc3bfa26e29d",
+      "module": "sleep",
+      "title": "Sleep Bedtime",
+      "date": "2026-10-20",
+      "time": "21:45",
+      "repeat": "daily",
+      "enabled": true,
+      "weekdays": "",
+      "timezone": "Asia/Kolkata",
+      "createdAt": 1792476820353,
+      "updatedAt": 1792476897643
+    }
+  ],
+  "summary": {
+    "from": "2026-10-20",
+    "to": "2026-10-20",
+    "days": 1,
+    "daily": [
+      {
+        "module": "appointments",
+        "date": "2026-10-20",
+        "total": 0,
+        "completed": 0,
+        "planned": 8
+      },
+      {
+        "module": "fitness",
+        "date": "2026-10-20",
+        "total": 0,
+        "completed": 0,
+        "planned": 4
+      },
+      {
+        "module": "reading",
+        "date": "2026-10-20",
+        "total": 0,
+        "completed": 0,
+        "planned": 6
+      },
+      {
+        "module": "skincare",
+        "date": "2026-10-20",
+        "total": 4,
+        "completed": 4,
+        "planned": 0
+      },
+      {
+        "module": "sleep",
+        "date": "2026-10-20",
+        "total": 420,
+        "completed": 1,
+        "planned": 0
+      },
+      {
+        "module": "water",
+        "date": "2026-10-20",
+        "total": 3000,
+        "completed": 4,
+        "planned": 0
+      }
+    ],
+    "goals": [
+      {
+        "module": "sleep",
+        "target": 450
+      },
+      {
+        "module": "water",
+        "target": 3000
+      },
+      {
+        "module": "study",
+        "target": 360
+      }
+    ],
+    "nutrition": {
+      "protein": 0,
+      "carbs": 0,
+      "fat": 0,
+      "fiber": 0
+    },
+    "inventory": [
+      {
+        "module": "health",
+        "count": 6
+      },
+      {
+        "module": "medicine",
+        "count": 6
+      },
+      {
+        "module": "reading",
+        "count": 6
+      },
+      {
+        "module": "skincare",
+        "count": 6
+      },
+      {
+        "module": "sleep",
+        "count": 1
+      }
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "name": "1440px light: compact form bounds, scrolling, add/remove time, pointer/keyboard reminder toggle, Cancel",
+    "status": "PASS"
+  },
+  {
+    "name": "390px light: compact form bounds, scrolling, add/remove time, pointer/keyboard reminder toggle, Cancel",
+    "status": "PASS"
+  },
+  {
+    "name": "360px light: compact form bounds, scrolling, add/remove time, pointer/keyboard reminder toggle, Cancel",
+    "status": "PASS"
+  },
+  {
+    "name": "1440px dark: compact form bounds, scrolling, add/remove time, pointer/keyboard reminder toggle, Cancel",
+    "status": "PASS"
+  },
+  {
+    "name": "390px dark: compact form bounds, scrolling, add/remove time, pointer/keyboard reminder toggle, Cancel",
+    "status": "PASS"
+  },
+  {
+    "name": "360px dark: compact form bounds, scrolling, add/remove time, pointer/keyboard reminder toggle, Cancel",
+    "status": "PASS"
+  }
+]

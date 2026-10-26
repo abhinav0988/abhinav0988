@@ -1,0 +1,22 @@
+{
+  "webScreens": 34,
+  "mwebScreens": 34,
+  "androidScreens": 52,
+  "directWebActions": 54,
+  "directMwebActions": 87,
+  "nativeActions": 122,
+  "suiteActionsMixedViewports": 1871,
+  "totalLoggedSuccessfulCommands": 2134,
+  "desktopTestsLatest": {
+    "passed": 116,
+    "skipped": 1
+  },
+  "mwebTestsLatest": {
+    "passed": 62,
+    "skipped": 1
+  },
+  "uniqueAppIssues": 6,
+  "fixedAppIssues": 6,
+  "openRegisteredAppIssues": 0,
+  "coverageComplete": false
+}

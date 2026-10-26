@@ -1,0 +1,14 @@
+[
+  {
+    "name": "Web-created medicine visible in Android list",
+    "status": "PASS"
+  },
+  {
+    "name": "Android edit saved",
+    "status": "PASS"
+  },
+  {
+    "name": "Android Take persisted via timeline",
+    "status": "PASS"
+  }
+]

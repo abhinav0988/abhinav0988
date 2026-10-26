@@ -1,0 +1,26 @@
+[
+  {
+    "name": "Chest category renders only matching exercises and anatomy",
+    "status": "PASS"
+  },
+  {
+    "name": "Exercise search filters the catalog",
+    "status": "PASS"
+  },
+  {
+    "name": "Saved custom photo survives Android process restart",
+    "status": "PASS"
+  },
+  {
+    "name": "Native photo replacement saves a new actual storage key and displays it",
+    "status": "PASS"
+  },
+  {
+    "name": "Replaced photo persists after Android restart",
+    "status": "PASS"
+  },
+  {
+    "name": "Removing custom photo persists and renders muscle fallback",
+    "status": "PASS"
+  }
+]

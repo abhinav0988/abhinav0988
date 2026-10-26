@@ -1,0 +1,10 @@
+[
+  {
+    "name": "Android reminder privacy and pause persist to web",
+    "status": "PASS"
+  },
+  {
+    "name": "Web schedule edit preserves previously completed dose and stock",
+    "status": "PASS"
+  }
+]

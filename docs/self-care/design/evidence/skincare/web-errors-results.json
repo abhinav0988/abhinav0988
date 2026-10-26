@@ -1,0 +1,6 @@
+[
+  {
+    "name": "Stale input retained; committed response lost then retry creates exactly one product",
+    "status": "PASS"
+  }
+]

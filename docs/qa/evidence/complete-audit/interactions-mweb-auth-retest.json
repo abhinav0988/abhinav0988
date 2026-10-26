@@ -1,0 +1,326 @@
+{
+  "actions": [
+    {
+      "test": [
+        "mweb-auth",
+        "smoke/auth.spec.ts",
+        "SMOKE-001 Authentication",
+        "signup → logout → login → invalid login → forgot-password"
+      ],
+      "action": "Navigate",
+      "durationMs": 265
+    },
+    {
+      "test": [
+        "mweb-auth",
+        "smoke/auth.spec.ts",
+        "SMOKE-001 Authentication",
+        "signup → logout → login → invalid login → forgot-password"
+      ],
+      "action": "Fill",
+      "durationMs": 361
+    },
+    {
+      "test": [
+        "mweb-auth",
+        "smoke/auth.spec.ts",
+        "SMOKE-001 Authentication",
+        "signup → logout → login → invalid login → forgot-password"
+      ],
+      "action": "Fill",
+      "durationMs": 7
+    },
+    {
+      "test": [
+        "mweb-auth",
+        "smoke/auth.spec.ts",
+        "SMOKE-001 Authentication",
+        "signup → logout → login → invalid login → forgot-password"
+      ],
+      "action": "Fill",
+      "durationMs": 17
+    },
+    {
+      "test": [
+        "mweb-auth",
+        "smoke/auth.spec.ts",
+        "SMOKE-001 Authentication",
+        "signup → logout → login → invalid login → forgot-password"
+      ],
+      "action": "Fill",
+      "durationMs": 10
+    },
+    {
+      "test": [
+        "mweb-auth",
+        "smoke/auth.spec.ts",
+        "SMOKE-001 Authentication",
+        "signup → logout → login → invalid login → forgot-password"
+      ],
+      "action": "Click",
+      "durationMs": 84
+    },
+    {
+      "test": [
+        "mweb-auth",
+        "smoke/auth.spec.ts",
+        "SMOKE-001 Authentication",
+        "signup → logout → login → invalid login → forgot-password"
+      ],
+      "action": "Click",
+      "durationMs": 54
+    },
+    {
+      "test": [
+        "mweb-auth",
+        "smoke/auth.spec.ts",
+        "SMOKE-001 Authentication",
+        "signup → logout → login → invalid login → forgot-password"
+      ],
+      "action": "Click",
+      "durationMs": 49
+    },
+    {
+      "test": [
+        "mweb-auth",
+        "smoke/auth.spec.ts",
+        "SMOKE-001 Authentication",
+        "signup → logout → login → invalid login → forgot-password"
+      ],
+      "action": "Navigate",
+      "durationMs": 114
+    },
+    {
+      "test": [
+        "mweb-auth",
+        "smoke/auth.spec.ts",
+        "SMOKE-001 Authentication",
+        "signup → logout → login → invalid login → forgot-password"
+      ],
+      "action": "Fill",
+      "durationMs": 73
+    },
+    {
+      "test": [
+        "mweb-auth",
+        "smoke/auth.spec.ts",
+        "SMOKE-001 Authentication",
+        "signup → logout → login → invalid login → forgot-password"
+      ],
+      "action": "Fill",
+      "durationMs": 12
+    },
+    {
+      "test": [
+        "mweb-auth",
+        "smoke/auth.spec.ts",
+        "SMOKE-001 Authentication",
+        "signup → logout → login → invalid login → forgot-password"
+      ],
+      "action": "Click",
+      "durationMs": 78
+    },
+    {
+      "test": [
+        "mweb-auth",
+        "smoke/auth.spec.ts",
+        "SMOKE-001 Authentication",
+        "signup → logout → login → invalid login → forgot-password"
+      ],
+      "action": "Click",
+      "durationMs": 42
+    },
+    {
+      "test": [
+        "mweb-auth",
+        "smoke/auth.spec.ts",
+        "SMOKE-001 Authentication",
+        "signup → logout → login → invalid login → forgot-password"
+      ],
+      "action": "Click",
+      "durationMs": 47
+    },
+    {
+      "test": [
+        "mweb-auth",
+        "smoke/auth.spec.ts",
+        "SMOKE-001 Authentication",
+        "signup → logout → login → invalid login → forgot-password"
+      ],
+      "action": "Navigate",
+      "durationMs": 97
+    },
+    {
+      "test": [
+        "mweb-auth",
+        "smoke/auth.spec.ts",
+        "SMOKE-001 Authentication",
+        "signup → logout → login → invalid login → forgot-password"
+      ],
+      "action": "Fill",
+      "durationMs": 111
+    },
+    {
+      "test": [
+        "mweb-auth",
+        "smoke/auth.spec.ts",
+        "SMOKE-001 Authentication",
+        "signup → logout → login → invalid login → forgot-password"
+      ],
+      "action": "Fill",
+      "durationMs": 8
+    },
+    {
+      "test": [
+        "mweb-auth",
+        "smoke/auth.spec.ts",
+        "SMOKE-001 Authentication",
+        "signup → logout → login → invalid login → forgot-password"
+      ],
+      "action": "Click",
+      "durationMs": 64
+    },
+    {
+      "test": [
+        "mweb-auth",
+        "smoke/auth.spec.ts",
+        "SMOKE-001 Authentication",
+        "signup → logout → login → invalid login → forgot-password"
+      ],
+      "action": "Click",
+      "durationMs": 42
+    },
+    {
+      "test": [
+        "mweb-auth",
+        "smoke/auth.spec.ts",
+        "SMOKE-001 Authentication",
+        "signup → logout → login → invalid login → forgot-password"
+      ],
+      "action": "Fill",
+      "durationMs": 8
+    },
+    {
+      "test": [
+        "mweb-auth",
+        "smoke/auth.spec.ts",
+        "SMOKE-001 Authentication",
+        "signup → logout → login → invalid login → forgot-password"
+      ],
+      "action": "Fill",
+      "durationMs": 34
+    },
+    {
+      "test": [
+        "mweb-auth",
+        "smoke/auth.spec.ts",
+        "SMOKE-001 Authentication",
+        "signup → logout → login → invalid login → forgot-password"
+      ],
+      "action": "Fill",
+      "durationMs": 6
+    },
+    {
+      "test": [
+        "mweb-auth",
+        "smoke/auth.spec.ts",
+        "SMOKE-001 Authentication",
+        "signup → logout → login → invalid login → forgot-password"
+      ],
+      "action": "Click",
+      "durationMs": 59
+    },
+    {
+      "test": [
+        "mweb-auth",
+        "smoke/auth.spec.ts",
+        "SMOKE-001 Authentication",
+        "signup → logout → login → invalid login → forgot-password"
+      ],
+      "action": "Fill",
+      "durationMs": 21
+    },
+    {
+      "test": [
+        "mweb-auth",
+        "smoke/auth.spec.ts",
+        "SMOKE-001 Authentication",
+        "signup → logout → login → invalid login → forgot-password"
+      ],
+      "action": "Click",
+      "durationMs": 53
+    },
+    {
+      "test": [
+        "mweb-auth",
+        "smoke/auth.spec.ts",
+        "SMOKE-001 Authentication",
+        "signup → logout → login → invalid login → forgot-password"
+      ],
+      "action": "Navigate",
+      "durationMs": 123
+    },
+    {
+      "test": [
+        "mweb-auth",
+        "smoke/auth.spec.ts",
+        "SMOKE-001 Authentication",
+        "signup → logout → login → invalid login → forgot-password"
+      ],
+      "action": "Fill",
+      "durationMs": 65
+    },
+    {
+      "test": [
+        "mweb-auth",
+        "smoke/auth.spec.ts",
+        "SMOKE-001 Authentication",
+        "signup → logout → login → invalid login → forgot-password"
+      ],
+      "action": "Fill",
+      "durationMs": 9
+    },
+    {
+      "test": [
+        "mweb-auth",
+        "smoke/auth.spec.ts",
+        "SMOKE-001 Authentication",
+        "signup → logout → login → invalid login → forgot-password"
+      ],
+      "action": "Click",
+      "durationMs": 52
+    },
+    {
+      "test": [
+        "mweb-auth",
+        "smoke/auth.spec.ts",
+        "SMOKE-001 Authentication",
+        "API signup establishes browser session"
+      ],
+      "action": "Navigate",
+      "durationMs": 294
+    }
+  ],
+  "tests": [
+    {
+      "title": [
+        "",
+        "mweb-auth",
+        "smoke/auth.spec.ts",
+        "SMOKE-001 Authentication",
+        "signup → logout → login → invalid login → forgot-password"
+      ],
+      "status": "passed"
+    },
+    {
+      "title": [
+        "",
+        "mweb-auth",
+        "smoke/auth.spec.ts",
+        "SMOKE-001 Authentication",
+        "API signup establishes browser session"
+      ],
+      "status": "passed"
+    }
+  ]
+}

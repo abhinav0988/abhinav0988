@@ -1,0 +1,98 @@
+[
+  {
+    "route": "/targets",
+    "vp": "320x568",
+    "clipped": [
+      {
+        "tag": "INPUT",
+        "type": "checkbox",
+        "text": "",
+        "right": 33,
+        "parentRight": 300,
+        "clipRight": 320,
+        "cls": ""
+      }
+    ],
+    "file": "_targets-320x568-before.png"
+  },
+  {
+    "route": "/targets",
+    "vp": "390x844",
+    "clipped": [
+      {
+        "tag": "INPUT",
+        "type": "checkbox",
+        "text": "",
+        "right": 33,
+        "parentRight": 370,
+        "clipRight": 390,
+        "cls": ""
+      }
+    ],
+    "file": "_targets-390x844-before.png"
+  },
+  {
+    "route": "/schedule",
+    "vp": "390x844",
+    "clipped": [
+      {
+        "tag": "INPUT",
+        "type": "checkbox",
+        "text": "",
+        "right": 21,
+        "parentRight": 370,
+        "clipRight": 390,
+        "cls": ""
+      }
+    ],
+    "file": "_schedule-390x844-before.png"
+  },
+  {
+    "route": "/schedule",
+    "vp": "1440x900",
+    "clipped": [
+      {
+        "tag": "INPUT",
+        "type": "checkbox",
+        "text": "",
+        "right": 973,
+        "parentRight": 1403,
+        "clipRight": 1427,
+        "cls": ""
+      }
+    ],
+    "file": "_schedule-1440x900-before.png"
+  },
+  {
+    "route": "/communication",
+    "vp": "390x844",
+    "clipped": [
+      {
+        "tag": "INPUT",
+        "type": "checkbox",
+        "text": "",
+        "right": 29,
+        "parentRight": 361,
+        "clipRight": 382,
+        "cls": ""
+      }
+    ],
+    "file": "_communication-390x844-before.png"
+  },
+  {
+    "route": "/communication",
+    "vp": "1440x900",
+    "clipped": [
+      {
+        "tag": "INPUT",
+        "type": "checkbox",
+        "text": "",
+        "right": 297,
+        "parentRight": 1143,
+        "clipRight": 1168,
+        "cls": ""
+      }
+    ],
+    "file": "_communication-1440x900-before.png"
+  }
+]

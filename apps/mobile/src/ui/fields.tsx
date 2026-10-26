@@ -113,7 +113,7 @@ export interface Option {
 const MAX_SHEET_OPTIONS = 150;
 
 /** Single choice from a list. Short lists render as chips; longer ones open a searchable sheet. */
-export function SelectField({ label, value, options, onChange, error, hint, required, placeholder = 'Select…', clearable = true, testID }: {
+export function SelectField({ label, value, options, onChange, error, hint, required, placeholder = 'Select…', clearable = true, testID, presentation }: {
   label: string;
   value: string;
   options: Option[];
@@ -124,13 +124,14 @@ export function SelectField({ label, value, options, onChange, error, hint, requ
   placeholder?: string;
   clearable?: boolean;
   testID?: string;
+  presentation?: 'chips' | 'select';
 }) {
   const [open, setOpen] = useState(false);
   const [q, setQ] = useState('');
   const { colors } = useTheme();
   const style = useInputStyle(error);
   const current = options.find((o) => o.value === value);
-  if (options.length <= 5) {
+  if (options.length <= 5 && presentation !== 'select') {
     return (
       <FieldShell label={label} error={error} hint={hint} required={required}>
         <Row wrap>
@@ -295,10 +296,10 @@ export function DateTimeField({ label, value, onChange, error, hint, required }:
   );
 }
 
-export function SwitchField({ label, value, onChange, hint }: { label: string; value: boolean; onChange: (v: boolean) => void; hint?: string }) {
+export function SwitchField({ label, value, onChange, hint, disabled }: { label: string; value: boolean; onChange: (v: boolean) => void; hint?: string; disabled?:boolean }) {
   const { colors } = useTheme();
   return (
-    <Pressable accessibilityRole="switch" accessibilityState={{ checked: value }} accessibilityLabel={label} onPress={() => onChange(!value)} style={{ minHeight: TOUCH, flexDirection: 'row', alignItems: 'center', gap: space.md }}>
+    <Pressable accessibilityRole="switch" disabled={disabled} accessibilityState={{ checked: value, disabled:!!disabled }} accessibilityLabel={label} onPress={() => onChange(!value)} style={{ minHeight: TOUCH, flexDirection: 'row', alignItems: 'center', gap: space.md }}>
       <View style={{ flex: 1 }}>
         <Text weight="500">{label}</Text>
         {hint ? (
@@ -307,7 +308,7 @@ export function SwitchField({ label, value, onChange, hint }: { label: string; v
           </Text>
         ) : null}
       </View>
-      <Switch value={value} onValueChange={onChange} trackColor={{ true: colors.primary, false: colors.input }} thumbColor="#FFFFFF" accessibilityElementsHidden importantForAccessibility="no" />
+      <Switch disabled={disabled} value={value} onValueChange={onChange} trackColor={{ true: colors.primary, false: colors.input }} thumbColor="#FFFFFF" accessibilityElementsHidden importantForAccessibility="no" />
     </Pressable>
   );
 }

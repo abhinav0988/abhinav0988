@@ -1,0 +1,18 @@
+[
+  {
+    "scenario": "Actual native Study editor reads structured web Notes as Markdown and saves canonical structured formatting",
+    "status": "PASS"
+  },
+  {
+    "scenario": "Actual canonical Notes detail deletes the exact synthetic Study note",
+    "status": "PASS"
+  },
+  {
+    "scenario": "Actual native Targets editor changes the canonical Study goal",
+    "status": "PASS"
+  },
+  {
+    "scenario": "Actual native Targets deletion removes the exact synthetic Study goal",
+    "status": "PASS"
+  }
+]

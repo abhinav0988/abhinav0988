@@ -24,7 +24,7 @@ public class DumpLiveHierarchy extends UiAutomatorTestCase {
   private static String text(CharSequence value){return value==null?"":value.toString();}
   private static void dump(AccessibilityNodeInfo node,XmlSerializer xml)throws Exception{
     Rect r=new Rect();node.getBoundsInScreen(r);xml.startTag("","node");
-    xml.attribute("","text",text(node.getText()));xml.attribute("","content-desc",text(node.getContentDescription()));xml.attribute("","resource-id",text(node.getViewIdResourceName()));
+    xml.attribute("","class",text(node.getClassName()));xml.attribute("","text",text(node.getText()));xml.attribute("","content-desc",text(node.getContentDescription()));xml.attribute("","resource-id",text(node.getViewIdResourceName()));
     xml.attribute("","enabled",String.valueOf(node.isEnabled()));xml.attribute("","checked",String.valueOf(node.isChecked()));xml.attribute("","bounds","["+r.left+","+r.top+"]["+r.right+","+r.bottom+"]");
     for(int i=0;i<node.getChildCount();i++){AccessibilityNodeInfo child=node.getChild(i);if(child!=null)dump(child,xml);}xml.endTag("","node");
   }

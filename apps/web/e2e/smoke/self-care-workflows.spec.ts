@@ -50,6 +50,7 @@ test('workout lifecycle survives a page reload and schedule opens its source', a
 test('workout set completion and rest deadline survive reload',async({page})=>{
   const title=`QA saved set countdown ${Date.now()}`;
   await page.goto('/self-care/fitness');
+  await page.locator('.care-browse-controls > summary').click();
   await page.getByRole('button',{name:'Add Activity',exact:true}).first().click();
   const dialog=page.getByRole('dialog');
   await dialog.getByLabel('Name',{exact:true}).fill(title);

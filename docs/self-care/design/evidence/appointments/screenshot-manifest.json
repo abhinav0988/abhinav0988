@@ -1,0 +1,176 @@
+[
+  {
+    "file": "/tmp/codex-clipboard-ffa9183b-d076-4b36-b3fa-01e27e61e38e.png",
+    "width": 1536,
+    "height": 1024,
+    "sha256": "02254117384349582a613e3a0265fc97725531e71b20a9f51942d2573358f897"
+  },
+  {
+    "file": "docs/self-care/design/evidence/appointments/android-add.png",
+    "width": 1080,
+    "height": 2400,
+    "sha256": "3821905f3019d01bbb9e7fca94a529da1553ba312b53719cce0761c41174caa9"
+  },
+  {
+    "file": "docs/self-care/design/evidence/appointments/android-calendar.png",
+    "width": 1080,
+    "height": 2400,
+    "sha256": "7a6a3baf1e31675a28b5bd2c9f3eb2db8a629e4355c4d3da4951a0791df1baa5"
+  },
+  {
+    "file": "docs/self-care/design/evidence/appointments/android-cancelled.png",
+    "width": 1080,
+    "height": 2400,
+    "sha256": "593654f18833f1db9ab693f3ecaf9a43e5526f9cbb24859bad36fa5d6bc7369e"
+  },
+  {
+    "file": "docs/self-care/design/evidence/appointments/android-details.png",
+    "width": 1080,
+    "height": 2400,
+    "sha256": "aefd9e44b129ed3873df92ca68b302c796b03c89e5246708cef59f6dca297fb8"
+  },
+  {
+    "file": "docs/self-care/design/evidence/appointments/android-edited.png",
+    "width": 1080,
+    "height": 2400,
+    "sha256": "59e566fdf613aae74de376cb58a2f842b0239cbc72006273a4208f025dceb3d1"
+  },
+  {
+    "file": "docs/self-care/design/evidence/appointments/android-failure-capture.png",
+    "width": 1080,
+    "height": 2400,
+    "sha256": "ebc373e02681f2d2ca8cef73b4fa648b3d22c162150ca8801fa9536c65a7a0b1"
+  },
+  {
+    "file": "docs/self-care/design/evidence/appointments/android-failure-edit.png",
+    "width": 1080,
+    "height": 2400,
+    "sha256": "8d456b0573dcf6fe7c5f05f651f1c0a8875ec090a5131ec326740373d6991db8"
+  },
+  {
+    "file": "docs/self-care/design/evidence/appointments/android-failure-login.png",
+    "width": 1080,
+    "height": 2400,
+    "sha256": "eb5c77951830d939808ab39de49304abed6f474573dfb0b8e1a07ab22b95d6fb"
+  },
+  {
+    "file": "docs/self-care/design/evidence/appointments/android-failure-notification-check.png",
+    "width": 1080,
+    "height": 2400,
+    "sha256": "08a015677e212b00c6b2112a6ee6ab809e7774a8b3876bcad87fbf13116bdede"
+  },
+  {
+    "file": "docs/self-care/design/evidence/appointments/android-history.png",
+    "width": 1080,
+    "height": 2400,
+    "sha256": "f70ab36ab802189dbe939a0c3c1cc9f85c309f121a6fd6e7589264d35d1ac832"
+  },
+  {
+    "file": "docs/self-care/design/evidence/appointments/android-home.png",
+    "width": 1080,
+    "height": 2400,
+    "sha256": "2edb0b4abe38e0e1a05951c6738fc40f24c20d7584ebf8583f2ce4b0b9986893"
+  },
+  {
+    "file": "docs/self-care/design/evidence/appointments/android-notification-delivered.png",
+    "width": 1080,
+    "height": 2400,
+    "sha256": "a66f0d5ba054e2df91b11b816c9060b34121035fb6500bc858fdb4af5cfca2cd"
+  },
+  {
+    "file": "docs/self-care/design/evidence/appointments/android-notification-permission.png",
+    "width": 1080,
+    "height": 2400,
+    "sha256": "ca2ab47c701d35028e4eef3e5f4c11b2227ec7153b26d3002b1e158debfcdd98"
+  },
+  {
+    "file": "docs/self-care/design/evidence/appointments/android-provider.png",
+    "width": 1080,
+    "height": 2400,
+    "sha256": "c973efea532db21c3f92ad0536f0f074c68b027ecb7349d50e5bb8938092e2d9"
+  },
+  {
+    "file": "docs/self-care/design/evidence/appointments/android-rapid-save.png",
+    "width": 1080,
+    "height": 2400,
+    "sha256": "c86368fda576a1b507bac7ca847b28a72f6b880fbfbc28b25de9b141bead7c07"
+  },
+  {
+    "file": "docs/self-care/design/evidence/appointments/android-reminder-edit.png",
+    "width": 1080,
+    "height": 2400,
+    "sha256": "c13354c656e6fcaf5f4156db4b1ed7d5845befa0d3b645dd8bd4319a6b48f9d3"
+  },
+  {
+    "file": "docs/self-care/design/evidence/appointments/android-reminders.png",
+    "width": 1080,
+    "height": 2400,
+    "sha256": "2a54dd061a97338d4e718354d4bfa3c176b8a9b45e9c50c1b4960a482e74d461"
+  },
+  {
+    "file": "docs/self-care/design/evidence/appointments/android-restart.png",
+    "width": 1080,
+    "height": 2400,
+    "sha256": "59e566fdf613aae74de376cb58a2f842b0239cbc72006273a4208f025dceb3d1"
+  },
+  {
+    "file": "docs/self-care/design/evidence/appointments/android-time.png",
+    "width": 1080,
+    "height": 2400,
+    "sha256": "0f1e67f9a798fb2a61d784d7d989140e6ab29a3125aa26f4621efba5e57139fb"
+  },
+  {
+    "file": "docs/self-care/design/evidence/appointments/failure-errors.png",
+    "width": 1440,
+    "height": 1000,
+    "sha256": "ffa5523cd0ae326a288183fb51585d73613d70911e143bfe8da7eedc1a750338"
+  },
+  {
+    "file": "docs/self-care/design/evidence/appointments/failure-verify-reminders.png",
+    "width": 1440,
+    "height": 1000,
+    "sha256": "1026ef60260510198d9629987e6d5843af4cec8b2487b929abd3b331ae5bfe77"
+  },
+  {
+    "file": "docs/self-care/design/evidence/appointments/web-1440-dashboard.png",
+    "width": 1440,
+    "height": 1000,
+    "sha256": "b244600a08503b9089fee0e81171ebb592368317cf66320408fa581535a8bba0"
+  },
+  {
+    "file": "docs/self-care/design/evidence/appointments/web-390-dashboard.png",
+    "width": 390,
+    "height": 1000,
+    "sha256": "dc39932526288740be014c27e2dfb8b8085fd58f3af12b02cdd69643c37fb38b"
+  },
+  {
+    "file": "docs/self-care/design/evidence/appointments/web-error.png",
+    "width": 1440,
+    "height": 1000,
+    "sha256": "3d26c46c1b8fd4456ebd0aff58d7363daadd66c4659b9cf640120cec5f9c18bb"
+  },
+  {
+    "file": "docs/self-care/design/evidence/appointments/web-native-cancel.png",
+    "width": 1440,
+    "height": 1000,
+    "sha256": "b188b1b2eb24f39d2c2ba7a95cd625be1c8b0c92b024520e7646a5cc17a9d204"
+  },
+  {
+    "file": "docs/self-care/design/evidence/appointments/web-native-edit.png",
+    "width": 1440,
+    "height": 1000,
+    "sha256": "604acb1eaa58d83b3b9173023885d3f6f249c6b7d3df2f69c1f9a6f8a293e432"
+  },
+  {
+    "file": "docs/self-care/design/evidence/appointments/web-native-reminder-edit.png",
+    "width": 1440,
+    "height": 1000,
+    "sha256": "55553fb4263ac49e1627ce2da09ab053b6144e52e0ebf5650e24ee2a6a904732"
+  },
+  {
+    "file": "docs/self-care/design/evidence/appointments/web-rescheduled.png",
+    "width": 1440,
+    "height": 1000,
+    "sha256": "18e721d31f054334ae35ac8eee91671f884afdee1a59169bb1b4a6124fc8fd51"
+  }
+]

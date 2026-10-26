@@ -1,0 +1,339 @@
+ M apps/api/src/index.ts
+ M apps/api/src/lib/careSchedule.ts
+ M apps/api/src/lib/crud.ts
+ M apps/api/src/lib/selfCareReminders.ts
+ M apps/api/src/lib/selfCareRoutines.ts
+ M apps/api/src/routes/careInsights.ts
+ M apps/api/src/routes/careNotifications.ts
+ M apps/api/src/routes/careWorkflows.ts
+ M apps/api/src/routes/selfCare.ts
+ M apps/api/src/routes/studyTopics.ts
+ M apps/api/src/routes/tasks.ts
+ M apps/mobile/scripts/android/DumpLiveHierarchy.java
+ M apps/mobile/src/app/(app)/(tabs)/study.tsx
+ M apps/mobile/src/app/(app)/_layout.tsx
+ M apps/mobile/src/core/__tests__/navigation.test.ts
+ M apps/mobile/src/core/navigation.ts
+ M apps/mobile/src/features/resources/hooks.ts
+ M apps/mobile/src/features/selfCare/RecordedInsights.tsx
+ M apps/mobile/src/features/selfCare/__tests__/notifications.test.ts
+ M apps/mobile/src/features/selfCare/__tests__/screens.test.tsx
+ M apps/mobile/src/features/selfCare/api.ts
+ M apps/mobile/src/features/selfCare/artwork.ts
+ M apps/mobile/src/features/selfCare/modules/FoodModule.tsx
+ M apps/mobile/src/features/selfCare/modules/MedicineModule.tsx
+ M apps/mobile/src/features/selfCare/modules/PremiumModule.tsx
+ M apps/mobile/src/features/selfCare/notifications.ts
+ M apps/mobile/src/features/selfCare/screens.tsx
+ M apps/mobile/src/features/selfCare/ui/CarePrimitives.tsx
+ M apps/mobile/src/ui/charts.tsx
+ M apps/mobile/src/ui/fields.tsx
+ M apps/web/e2e/smoke/auth.spec.ts
+ M apps/web/e2e/smoke/jobs.spec.ts
+ M apps/web/e2e/smoke/salary.spec.ts
+ M apps/web/e2e/smoke/schedule.spec.ts
+ M apps/web/e2e/smoke/self-care-dashboard.spec.ts
+ M apps/web/e2e/smoke/self-care-parity.spec.ts
+ M apps/web/e2e/smoke/self-care-reference-flows.spec.ts
+ M apps/web/e2e/smoke/self-care-workflows.spec.ts
+ M apps/web/e2e/smoke/self-care.spec.ts
+ M apps/web/src/assets/illustrations/care/appointments.svg
+ M apps/web/src/assets/illustrations/care/habits.svg
+ M apps/web/src/assets/illustrations/care/health.svg
+ M apps/web/src/assets/illustrations/care/medicine.svg
+ M apps/web/src/assets/illustrations/care/overview.svg
+ M apps/web/src/assets/illustrations/care/reading.svg
+ M apps/web/src/assets/illustrations/care/reports.svg
+ M apps/web/src/assets/illustrations/care/skincare.svg
+ M apps/web/src/assets/illustrations/care/sleep.svg
+ M apps/web/src/features/analytics/AnalyticsPage.tsx
+ M apps/web/src/features/content/ResourcesPage.tsx
+ M apps/web/src/features/selfCare/DedicatedDashboard.tsx
+ M apps/web/src/features/selfCare/MedicineDetailTabs.tsx
+ M apps/web/src/features/selfCare/RecordCollection.tsx
+ M apps/web/src/features/selfCare/ReferenceArt.tsx
+ M apps/web/src/features/selfCare/SelfCarePage.tsx
+ M apps/web/src/features/selfCare/api.ts
+ M apps/web/src/features/selfCare/selfCare.css
+ M apps/web/src/features/study/StudyPlanPage.tsx
+ D "jobtrackerDesign/ChatGPT Image Sep 30, 2026, 03_33_03 PM.png"
+ D "jobtrackerDesign/ChatGPT Image Sep 30, 2026, 03_46_53 PM.png"
+ D "jobtrackerDesign/ChatGPT Image Sep 30, 2026, 03_50_09 PM.png"
+ D "jobtrackerDesign/ChatGPT Image Sep 30, 2026, 03_53_53 PM.png"
+ D "jobtrackerDesign/ChatGPT Image Sep 30, 2026, 03_56_36 PM.png"
+ D "jobtrackerDesign/ChatGPT Image Sep 30, 2026, 04_01_24 PM.png"
+ D "jobtrackerDesign/ChatGPT Image Sep 30, 2026, 04_11_41 PM.png"
+ D "jobtrackerDesign/ChatGPT Image Sep 30, 2026, 04_18_04 PM.png"
+ D "jobtrackerDesign/ChatGPT Image Sep 30, 2026, 04_22_01 PM.png"
+ D "jobtrackerDesign/ChatGPT Image Sep 30, 2026, 04_24_33 PM.png"
+ D "jobtrackerDesign/ChatGPT Image Sep 30, 2026, 04_33_24 PM.png"
+ D "jobtrackerDesign/ChatGPT Image Sep 30, 2026, 04_38_09 PM.png"
+ D "jobtrackerDesign/ChatGPT Image Sep 30, 2026, 04_40_18 PM.png"
+ D "jobtrackerDesign/ChatGPT Image Sep 30, 2026, 04_41_40 PM.png"
+ D "jobtrackerDesign/ChatGPT Image Sep 30, 2026, 04_44_43 PM.png"
+ D "jobtrackerDesign/ChatGPT Image Sep 30, 2026, 04_46_25 PM.png"
+ D "jobtrackerDesign/ChatGPT Image Sep 30, 2026, 05_16_07 PM.png"
+ D "jobtrackerDesign/ChatGPT Image Sep 30, 2026, 05_17_44 PM.png"
+ D "jobtrackerDesign/ChatGPT Image Sep 30, 2026, 05_18_53 PM.png"
+ D "jobtrackerDesign/ChatGPT Image Sep 30, 2026, 06_48_15 PM.png"
+ D "jobtrackerDesign/ChatGPT Image Sep 30, 2026, 06_48_50 PM.png"
+ D "jobtrackerDesign/ChatGPT Image Sep 30, 2026, 06_50_08 PM.png"
+ D "jobtrackerDesign/ChatGPT Image Sep 30, 2026, 06_51_10 PM.png"
+ D "jobtrackerDesign/ChatGPT Image Sep 30, 2026, 06_51_55 PM.png"
+ D "jobtrackerDesign/ChatGPT Image Sep 30, 2026, 06_52_38 PM.png"
+ D "jobtrackerDesign/ChatGPT Image Sep 30, 2026, 07_27_01 PM.png"
+ D "jobtrackerDesign/ChatGPT Image Sep 30, 2026, 07_27_16 PM.png"
+ D "jobtrackerDesign/ChatGPT Image Sep 30, 2026, 07_27_35 PM.png"
+ D "jobtrackerDesign/ChatGPT Image Sep 30, 2026, 07_28_00 PM.png"
+ D "jobtrackerDesign/ChatGPT Image Sep 30, 2026, 07_28_07 PM.png"
+ D "jobtrackerDesign/ChatGPT Image Sep 30, 2026, 07_28_22 PM.png"
+ D "jobtrackerDesign/ChatGPT Image Sep 30, 2026, 07_28_48 PM.png"
+ D "jobtrackerDesign/ChatGPT Image Sep 30, 2026, 07_29_07 PM.png"
+ D "jobtrackerDesign/ChatGPT Image Sep 30, 2026, 07_29_23 PM.png"
+ D "jobtrackerDesign/ChatGPT Image Sep 30, 2026, 07_29_27 PM.png"
+ M packages/shared/src/careWorkflows.ts
+ M packages/shared/src/index.ts
+ M packages/shared/src/schemas.ts
+ M packages/shared/src/selfCare.ts
+ M packages/shared/src/types.ts
+ D "progressDesign/ProgressStack Food Tracker UI Mockup (1).png"
+?? apps/api/migrations/0020_study_practice.sql
+?? apps/api/src/lib/appointmentReminders.ts
+?? apps/api/src/lib/habitReminders.ts
+?? apps/api/src/lib/healthFiles.ts
+?? apps/api/src/lib/medicineReminders.ts
+?? apps/api/src/lib/sleepReminders.ts
+?? apps/api/src/routes/careReports.ts
+?? apps/api/src/routes/habits.ts
+?? apps/api/src/routes/studyPractice.ts
+?? apps/api/src/routes/studyTimer.ts
+?? apps/api/test/appointments-parity.test.ts
+?? apps/api/test/care-design.test.ts
+?? apps/api/test/gym-parity.test.ts
+?? apps/api/test/habits-parity.test.ts
+?? apps/api/test/health-parity.test.ts
+?? apps/api/test/medicine-parity.test.ts
+?? apps/api/test/reading-parity.test.ts
+?? apps/api/test/reports-parity.test.ts
+?? apps/api/test/skincare-parity.test.ts
+?? apps/api/test/sleep-parity.test.ts
+?? apps/api/test/study-parity.test.ts
+?? apps/mobile/assets/illustrations/
+?? apps/mobile/scripts/__pycache__/
+?? apps/mobile/scripts/appointments-parity-qa.py
+?? apps/mobile/scripts/asset-audit.py
+?? apps/mobile/scripts/complete-audit.py
+?? apps/mobile/scripts/fixtures/
+?? apps/mobile/scripts/gym-acceptance-capture.py
+?? apps/mobile/scripts/gym-acceptance.py
+?? apps/mobile/scripts/gym-final-capture.py
+?? apps/mobile/scripts/gym-final-delete.py
+?? apps/mobile/scripts/gym-final-panels.py
+?? apps/mobile/scripts/gym-image-final.py
+?? apps/mobile/scripts/gym-parity-cleanup.py
+?? apps/mobile/scripts/gym-parity-crud.py
+?? apps/mobile/scripts/gym-parity-finish.py
+?? apps/mobile/scripts/gym-parity-flow.py
+?? apps/mobile/scripts/gym-progress-final.py
+?? apps/mobile/scripts/gym-undo-resave.py
+?? apps/mobile/scripts/habits-parity-qa.py
+?? apps/mobile/scripts/health-parity-qa.py
+?? apps/mobile/scripts/medicine-parity-attachment.py
+?? apps/mobile/scripts/medicine-parity-corrections.py
+?? apps/mobile/scripts/medicine-parity-crud.py
+?? apps/mobile/scripts/medicine-parity-deletion.py
+?? apps/mobile/scripts/medicine-parity-finish.py
+?? apps/mobile/scripts/medicine-parity-flow.py
+?? apps/mobile/scripts/medicine-parity-reminders.py
+?? apps/mobile/scripts/reading-parity-qa.py
+?? apps/mobile/scripts/reports-parity-qa.py
+?? apps/mobile/scripts/skincare-parity-qa.py
+?? apps/mobile/scripts/sleep-notification-qa.py
+?? apps/mobile/scripts/sleep-parity-qa.py
+?? apps/mobile/scripts/study-canonical-qa.py
+?? apps/mobile/scripts/study-capture-qa.py
+?? apps/mobile/scripts/study-edit-qa.py
+?? apps/mobile/scripts/study-parity-qa.py
+?? apps/mobile/scripts/study-runtime-qa.py
+?? apps/mobile/src/app/(app)/self-care/appointment-add.tsx
+?? apps/mobile/src/app/(app)/self-care/appointment-calendar.tsx
+?? apps/mobile/src/app/(app)/self-care/appointment-details.tsx
+?? apps/mobile/src/app/(app)/self-care/appointment-history.tsx
+?? apps/mobile/src/app/(app)/self-care/appointment-provider.tsx
+?? apps/mobile/src/app/(app)/self-care/appointment-reminders.tsx
+?? apps/mobile/src/app/(app)/self-care/appointment-time.tsx
+?? apps/mobile/src/app/(app)/self-care/gym-edit.tsx
+?? apps/mobile/src/app/(app)/self-care/gym-exercise.tsx
+?? apps/mobile/src/app/(app)/self-care/gym-goals.tsx
+?? apps/mobile/src/app/(app)/self-care/gym-history.tsx
+?? apps/mobile/src/app/(app)/self-care/gym-library.tsx
+?? apps/mobile/src/app/(app)/self-care/gym-progress.tsx
+?? apps/mobile/src/app/(app)/self-care/gym-set.tsx
+?? apps/mobile/src/app/(app)/self-care/gym-workout.tsx
+?? apps/mobile/src/app/(app)/self-care/habit-calendar.tsx
+?? apps/mobile/src/app/(app)/self-care/habit-details.tsx
+?? apps/mobile/src/app/(app)/self-care/habit-edit.tsx
+?? apps/mobile/src/app/(app)/self-care/habit-insights.tsx
+?? apps/mobile/src/app/(app)/self-care/habit-reminder.tsx
+?? apps/mobile/src/app/(app)/self-care/habit-reminders.tsx
+?? apps/mobile/src/app/(app)/self-care/habit-settings.tsx
+?? apps/mobile/src/app/(app)/self-care/health-add.tsx
+?? apps/mobile/src/app/(app)/self-care/health-appointments.tsx
+?? apps/mobile/src/app/(app)/self-care/health-insights.tsx
+?? apps/mobile/src/app/(app)/self-care/health-medicines.tsx
+?? apps/mobile/src/app/(app)/self-care/health-record.tsx
+?? apps/mobile/src/app/(app)/self-care/health-timeline.tsx
+?? apps/mobile/src/app/(app)/self-care/health-vitals.tsx
+?? apps/mobile/src/app/(app)/self-care/medicine-history.tsx
+?? apps/mobile/src/app/(app)/self-care/medicine-inventory.tsx
+?? apps/mobile/src/app/(app)/self-care/medicine-log.tsx
+?? apps/mobile/src/app/(app)/self-care/medicine-settings.tsx
+?? apps/mobile/src/app/(app)/self-care/medicine-today.tsx
+?? apps/mobile/src/app/(app)/self-care/reading-book.tsx
+?? apps/mobile/src/app/(app)/self-care/reading-edit.tsx
+?? apps/mobile/src/app/(app)/self-care/reading-goals.tsx
+?? apps/mobile/src/app/(app)/self-care/reading-history.tsx
+?? apps/mobile/src/app/(app)/self-care/reading-insights.tsx
+?? apps/mobile/src/app/(app)/self-care/reading-library.tsx
+?? apps/mobile/src/app/(app)/self-care/reading-notes.tsx
+?? apps/mobile/src/app/(app)/self-care/reading-session.tsx
+?? apps/mobile/src/app/(app)/self-care/report-appointments.tsx
+?? apps/mobile/src/app/(app)/self-care/report-fitness.tsx
+?? apps/mobile/src/app/(app)/self-care/report-habits.tsx
+?? apps/mobile/src/app/(app)/self-care/report-health.tsx
+?? apps/mobile/src/app/(app)/self-care/report-nutrition.tsx
+?? apps/mobile/src/app/(app)/self-care/report-sleep.tsx
+?? apps/mobile/src/app/(app)/self-care/report-study.tsx
+?? apps/mobile/src/app/(app)/self-care/skin-edit.tsx
+?? apps/mobile/src/app/(app)/self-care/skin-log.tsx
+?? apps/mobile/src/app/(app)/self-care/skin-photos.tsx
+?? apps/mobile/src/app/(app)/self-care/skin-product.tsx
+?? apps/mobile/src/app/(app)/self-care/skin-progress.tsx
+?? apps/mobile/src/app/(app)/self-care/skin-reminders.tsx
+?? apps/mobile/src/app/(app)/self-care/skin-routine.tsx
+?? apps/mobile/src/app/(app)/self-care/sleep-detail.tsx
+?? apps/mobile/src/app/(app)/self-care/sleep-edit.tsx
+?? apps/mobile/src/app/(app)/self-care/sleep-history.tsx
+?? apps/mobile/src/app/(app)/self-care/sleep-insights.tsx
+?? apps/mobile/src/app/(app)/self-care/sleep-settings.tsx
+?? apps/mobile/src/app/(app)/self-care/sleep-tips.tsx
+?? apps/mobile/src/app/(app)/self-care/sleep-trends.tsx
+?? apps/mobile/src/app/(app)/study/_layout.tsx
+?? apps/mobile/src/app/(app)/study/notes.tsx
+?? apps/mobile/src/app/(app)/study/practice.tsx
+?? apps/mobile/src/app/(app)/study/progress.tsx
+?? apps/mobile/src/app/(app)/study/task.tsx
+?? apps/mobile/src/app/(app)/study/timer.tsx
+?? apps/mobile/src/app/(app)/study/topic.tsx
+?? apps/mobile/src/app/(app)/study/topics.tsx
+?? apps/mobile/src/features/selfCare/__tests__/appointments.test.tsx
+?? apps/mobile/src/features/selfCare/__tests__/gym.test.tsx
+?? apps/mobile/src/features/selfCare/__tests__/habits.test.tsx
+?? apps/mobile/src/features/selfCare/__tests__/health.test.tsx
+?? apps/mobile/src/features/selfCare/__tests__/medicine.test.tsx
+?? apps/mobile/src/features/selfCare/__tests__/reading.test.tsx
+?? apps/mobile/src/features/selfCare/__tests__/reports.test.tsx
+?? apps/mobile/src/features/selfCare/__tests__/skincare.test.tsx
+?? apps/mobile/src/features/selfCare/__tests__/sleep.test.tsx
+?? apps/mobile/src/features/selfCare/appointments/
+?? apps/mobile/src/features/selfCare/fitness/
+?? apps/mobile/src/features/selfCare/habits/
+?? apps/mobile/src/features/selfCare/health/
+?? apps/mobile/src/features/selfCare/medicine/
+?? apps/mobile/src/features/selfCare/modules/CategoryOverview.tsx
+?? apps/mobile/src/features/selfCare/modules/OverviewModule.tsx
+?? apps/mobile/src/features/selfCare/reading/
+?? apps/mobile/src/features/selfCare/reports/
+?? apps/mobile/src/features/selfCare/skincare/
+?? apps/mobile/src/features/selfCare/sleep/
+?? apps/mobile/src/features/study/
+?? apps/mobile/src/types/
+?? apps/web/e2e/smoke/complete-chart-audit.spec.ts
+?? apps/web/e2e/smoke/gym-parity.spec.ts
+?? apps/web/e2e/smoke/habits-lifecycle.spec.ts
+?? apps/web/e2e/smoke/medicine-parity.spec.ts
+?? apps/web/e2e/smoke/reading-parity.spec.ts
+?? apps/web/e2e/smoke/reports-parity.spec.ts
+?? apps/web/e2e/smoke/skincare-parity.spec.ts
+?? apps/web/e2e/smoke/sleep-parity.spec.ts
+?? apps/web/playwright.audit-mobile.config.ts
+?? apps/web/scripts/appointments-parity-qa.mjs
+?? apps/web/scripts/asset-audit.mjs
+?? apps/web/scripts/asset-detail-qa.mjs
+?? apps/web/scripts/asset-fallback-qa.mjs
+?? apps/web/scripts/auth-validation-qa.mjs
+?? apps/web/scripts/complete-ui-audit.mjs
+?? apps/web/scripts/dose-icon-qa.mjs
+?? apps/web/scripts/gym-acceptance-artifacts.mjs
+?? apps/web/scripts/gym-acceptance.mjs
+?? apps/web/scripts/gym-image-final.mjs
+?? apps/web/scripts/gym-panels-final.mjs
+?? apps/web/scripts/gym-parity-qa.mjs
+?? apps/web/scripts/gym-reconciliation-qa.mjs
+?? apps/web/scripts/gym-reference-comparison.mjs
+?? apps/web/scripts/habits-parity-qa.mjs
+?? apps/web/scripts/health-parity-qa.mjs
+?? apps/web/scripts/hero-fallback-qa.mjs
+?? apps/web/scripts/medicine-final-qa.mjs
+?? apps/web/scripts/medicine-form-layout-qa.mjs
+?? apps/web/scripts/medicine-parity-qa.mjs
+?? apps/web/scripts/reading-comparison.mjs
+?? apps/web/scripts/reading-evidence-seal.py
+?? apps/web/scripts/reading-parity-qa.mjs
+?? apps/web/scripts/reports-parity-qa.mjs
+?? apps/web/scripts/resource-label-qa.mjs
+?? apps/web/scripts/self-care-design-qa.mjs
+?? apps/web/scripts/skincare-comparison.mjs
+?? apps/web/scripts/skincare-parity-qa.mjs
+?? apps/web/scripts/sleep-comparison.mjs
+?? apps/web/scripts/sleep-evidence-seal.py
+?? apps/web/scripts/sleep-parity-qa.mjs
+?? apps/web/scripts/study-canonical-qa.mjs
+?? apps/web/scripts/study-parity-qa.mjs
+?? apps/web/scripts/study-runtime-qa.mjs
+?? apps/web/scripts/study-visual-measure.mjs
+?? apps/web/scripts/ui-audit-reporter.cjs
+?? apps/web/src/assets/illustrations/care/medicine-hero.png
+?? apps/web/src/assets/illustrations/care/overview-hero.png
+?? apps/web/src/components/shared/AssetImage.tsx
+?? apps/web/src/features/selfCare/AppointmentsDashboard.tsx
+?? apps/web/src/features/selfCare/GymDashboard.tsx
+?? apps/web/src/features/selfCare/GymMedia.tsx
+?? apps/web/src/features/selfCare/HabitsDashboard.tsx
+?? apps/web/src/features/selfCare/HealthDashboard.tsx
+?? apps/web/src/features/selfCare/MedicineDashboard.tsx
+?? apps/web/src/features/selfCare/MedicineFields.tsx
+?? apps/web/src/features/selfCare/ReadingDashboard.tsx
+?? apps/web/src/features/selfCare/ReportsDashboard.tsx
+?? apps/web/src/features/selfCare/SkincareDashboard.tsx
+?? apps/web/src/features/selfCare/SleepDashboard.tsx
+?? apps/web/src/features/selfCare/appointments.css
+?? apps/web/src/features/selfCare/habits.css
+?? apps/web/src/features/selfCare/health.css
+?? apps/web/src/features/selfCare/reading.css
+?? apps/web/src/features/selfCare/reports.css
+?? apps/web/src/features/selfCare/skincare.css
+?? apps/web/src/features/selfCare/sleep.css
+?? apps/web/src/features/study/StudyDashboard.tsx
+?? apps/web/src/features/study/StudyPractice.tsx
+?? apps/web/src/features/study/StudyTaskForm.tsx
+?? apps/web/src/features/study/study.css
+?? docs/mobile/evidence/android/full/fs-resume-empty.png
+?? docs/qa/
+?? docs/self-care/design/
+?? docs/self-care/evidence/android/overview-baseline.png
+?? docs/self-care/qa/
+?? docs/study/
+?? packages/shared/assets/
+?? packages/shared/src/appointments.ts
+?? packages/shared/src/careDesign.ts
+?? packages/shared/src/fitness.ts
+?? packages/shared/src/habits.ts
+?? packages/shared/src/health.ts
+?? packages/shared/src/medicine.ts
+?? packages/shared/src/reading.ts
+?? packages/shared/src/reports.ts
+?? packages/shared/src/skincare.ts
+?? packages/shared/src/sleep.ts
+?? packages/shared/src/study.ts
+?? packages/shared/src/studyPractice.ts

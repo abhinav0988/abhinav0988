@@ -1,0 +1,30 @@
+{
+  "date": "2026-10-22",
+  "scope": "Local synthetic appointments only",
+  "apiRegression": {
+    "files": 26,
+    "tests": 281,
+    "status": "PASS"
+  },
+  "finalAppointmentD1": {
+    "tests": 5,
+    "status": "PASS"
+  },
+  "nativeComponents": {
+    "suites": 24,
+    "tests": 409,
+    "status": "PASS"
+  },
+  "existingSelfCarePlaywright": {
+    "testsIncludingSetup": 3,
+    "status": "PASS"
+  },
+  "typecheck": "PASS",
+  "repositoryLint": "PASS",
+  "expoLint": "PASS",
+  "webBuild": "PASS",
+  "diffWhitespace": "PASS",
+  "acceptance": "PARTIAL",
+  "deployment": false,
+  "persistentMigrations": false
+}

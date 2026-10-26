@@ -3,6 +3,7 @@
  * category-colored heroes, rings, timelines, and library panels instead of the
  * generic CareDashboard chrome.
  */
+import { CategoryOverview } from './CategoryOverview';
 import { useState } from 'react';
 import { View } from 'react-native';
 import { Stack as RouterStack, useLocalSearchParams, useRouter, type Href } from 'expo-router';
@@ -19,7 +20,6 @@ import {
   CareFormSection,
   CareHeroBanner,
   CareHistoryList,
-  CareProgressRing,
   CareQuickAction,
   CareReminderRow,
   CareSection,
@@ -34,6 +34,7 @@ export function PremiumModule({ module }: { module: CareModule }) {
   const router = useRouter();
   const { view: initialView } = useLocalSearchParams<{ view?: string }>();
   const color = CARE[module].color;
+  const [calendarDate, setCalendarDate] = useState<string | null>(null);
   const [period, setPeriod] = useState('1');
   const [date, setDate] = useState(careToday());
   const [view, setView] = useState<'today' | 'history' | 'library' | 'reminders'>(
@@ -47,14 +48,14 @@ export function PremiumModule({ module }: { module: CareModule }) {
 
   const recentRange = careRange(date, 30);
   const recent = useCareSummary(recentRange.from, recentRange.to);
-  const range = careRange(date, view === 'history' && period === '1' ? 30 : Number(period));
+  const range = calendarDate ? { from: calendarDate, to: calendarDate } : careRange(date, view === 'history' && period === '1' ? 30 : Number(period));
   const summary = useCareSummary(range.from, range.to);
   const records = useCareEntries({
     module,
     kind: view === 'library' ? 'item' : 'log',
     ...(view === 'library'
       ? {}
-      : module === 'appointments' && view === 'today'
+      : module === 'appointments' && view === 'today' && !calendarDate
         ? { from: date, to: new Date(Date.parse(date) + 90 * 86400000).toISOString().slice(0, 10), status: 'planned' }
         : range),
     q: search,
@@ -91,6 +92,7 @@ export function PremiumModule({ module }: { module: CareModule }) {
         ]}
         onChange={(v) => {
           setPeriod(v);
+          setCalendarDate(null);
           setPage(1);
         }}
       />
@@ -98,7 +100,8 @@ export function PremiumModule({ module }: { module: CareModule }) {
         label="Through date"
         value={date}
         onChange={(v) => {
-          setDate(v);
+          setDate(v || careToday());
+          setCalendarDate(null);
           setPage(1);
         }}
       />
@@ -109,12 +112,8 @@ export function PremiumModule({ module }: { module: CareModule }) {
         <ErrorState error={summary.error} onRetry={() => summary.refetch()} />
       ) : summary.data ? (
         <>
-          <CareProgressRing
-            percent={careProgress(summary.data, module).percent}
-            color={color}
-            label={`${fmtAmount(careProgress(summary.data, module).total)} ${CARE[module].unit}`}
-            sublabel={`of ${fmtAmount(careProgress(summary.data, module).target * summary.data.days)} ${CARE[module].unit}`}
-          />
+          <CategoryOverview module={module} summary={summary.data} open={open} add={add} chooseDate={day => { setCalendarDate(day); setDate(day); setView('history'); setPeriod('1'); setPage(1); }} />
+          <RecordedInsights module={module} summary={summary.data} />
 
           <Row style={{ gap: 8, flexWrap: 'wrap' }}>
             <CareStatCard
@@ -304,8 +303,6 @@ export function PremiumModule({ module }: { module: CareModule }) {
               ) : null}
             </Stack>
           )}
-
-          <RecordedInsights module={module} summary={summary.data} />
 
           <CareChart
             title="Activity trend"

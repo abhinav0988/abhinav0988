@@ -33,7 +33,7 @@ export function RecordCollection({ rows, library, busy, open, edit, log, status 
         {row.fileKey && row.fileName && /\.(png|jpe?g|webp)$/i.test(row.fileName) && ['skincare', 'food', 'reading'].includes(row.module) ? <img className="care-record-photo" src={fileUrl(row.fileKey)!} alt={`${row.title} attachment`} loading="lazy" /> : <span className="care-record-symbol"><Icon size={22} /></span>}
         <div className="care-record-copy"><button className="care-row-title" onClick={() => open(row)}><strong>{row.title}</strong><small>{library ? description(row) || CARE[row.module].item : `${row.time} · ${number(row.amount)} ${CARE[row.module].unit}`}</small></button>{!library && <p>{description(row)}</p>}
           {library && row.module === 'reading' && totalPages > 0 && <div className="care-book-progress"><progress aria-label={`${row.title} reading progress`} value={pages} max={totalPages} /><small>{pages} / {totalPages} pages · Current page entered by you</small></div>}
-          {remaining != null && <p className={low ? 'care-stock-warning' : ''}>{number(remaining)} doses remaining{low ? ' · Low stock' : ''}</p>}
+          {remaining != null && <p className={low ? 'care-stock-warning' : ''}>{number(remaining)} {String(row.details.inventoryUnit??'doses')} remaining{low ? ' · Low stock' : ''}</p>}
           {row.notes && <p className="care-record-excerpt">{row.notes}</p>}
           <span className={`care-status ${row.status}`}>{row.status}</span>
         </div>

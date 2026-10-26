@@ -1,0 +1,165 @@
+[
+  {
+    "name": "Quick Log Meal",
+    "status": "PASS",
+    "visible": [
+      "Add Food",
+      "Sugar (g)",
+      "Sodium (mg)",
+      "Food items and portions",
+      "Food items & servings",
+      "Enter nutrition from your label per reference quantity, in the same unit as your portion.",
+      "Add food item",
+      "Notes",
+      "Attach photo or PDF",
+      "Save"
+    ]
+  },
+  {
+    "name": "Quick Log Workout",
+    "status": "PASS",
+    "visible": [
+      "Add Gym & Fitness",
+      "Reps",
+      "Weight lifted (kg)",
+      "Calories burned",
+      "Body weight (kg)",
+      "Body fat (%)",
+      "Exercises & sets",
+      "Add set",
+      "Notes",
+      "Attach photo or PDF",
+      "Save"
+    ]
+  },
+  {
+    "name": "Quick Log Medicine",
+    "status": "PASS",
+    "visible": [
+      "Add Medicine",
+      "1",
+      "Status",
+      "Planned",
+      "Completed",
+      "Skipped",
+      "Cancelled",
+      "Dose outcome",
+      "Taken",
+      "Skipped",
+      "Missed",
+      "Dosage",
+      "Correction reason (when correcting a dose)",
+      "Notes",
+      "Attach photo or PDF",
+      "Save"
+    ]
+  },
+  {
+    "name": "Quick Log Skincare",
+    "status": "PASS",
+    "visible": [
+      "Add Skincare",
+      "Routine",
+      "Morning",
+      "Night",
+      "Skin mood",
+      "Good",
+      "Dry",
+      "Oily",
+      "Sensitive",
+      "Breakout",
+      "Self-rated skin score",
+      "Routine products in application order",
+      "Add routine step",
+      "0 / 0 steps completed. Add products in the Skincare library first.",
+      "Notes",
+      "Attach photo or PDF",
+      "Save"
+    ]
+  },
+  {
+    "name": "Quick Log Sleep",
+    "status": "PASS",
+    "visible": [
+      "Add Sleep",
+      "Minutes to fall asleep",
+      "Deep sleep (minutes)",
+      "REM sleep (minutes)",
+      "Bed date (YYYY-MM-DD)",
+      "Wake date (YYYY-MM-DD)",
+      "Sleep timezone (IANA, e.g. Asia/Riyadh)",
+      "Notes",
+      "Attach photo or PDF",
+      "Save"
+    ]
+  },
+  {
+    "name": "Quick Log Reading",
+    "status": "PASS",
+    "visible": [
+      "Add Reading",
+      "Planned",
+      "Completed",
+      "Skipped",
+      "Cancelled",
+      "Pages read",
+      "Highlight / takeaway",
+      "Note type",
+      "Note",
+      "Highlight",
+      "Bookmark",
+      "Page",
+      "Notes",
+      "Attach photo or PDF",
+      "Save"
+    ]
+  },
+  {
+    "name": "Quick Log Water",
+    "status": "PASS",
+    "visible": [
+      "Add Water",
+      "Name *",
+      "Date *",
+      "\uf1d6",
+      "Oct 19, 2026",
+      "Time",
+      "\uf1d6",
+      "2:53 PM",
+      "Clear",
+      "Amount (ml)",
+      "250",
+      "Status",
+      "Planned",
+      "Completed",
+      "Skipped",
+      "Cancelled",
+      "Label",
+      "Select\u2026"
+    ]
+  },
+  {
+    "name": "Quick Log Study",
+    "status": "PASS",
+    "visible": [
+      "Add log entry",
+      "Study",
+      "Job Search",
+      "Interview Prep",
+      "Other",
+      "Date *",
+      "\uf1d6",
+      "Oct 19, 2026",
+      "Start time *",
+      "\uf1d6",
+      "Not set",
+      "End time *",
+      "\uf1d6",
+      "Not set",
+      "Study topic",
+      "Progress %",
+      "Mark as important",
+      "Tags"
+    ]
+  }
+]

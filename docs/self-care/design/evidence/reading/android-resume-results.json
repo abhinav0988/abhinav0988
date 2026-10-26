@@ -1,0 +1,6 @@
+[
+  {
+    "name": "Restart preserves paused timer; resume increases only active elapsed time; completion stores exact server minutes",
+    "status": "PASS"
+  }
+]

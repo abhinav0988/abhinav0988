@@ -98,7 +98,7 @@ export function FoodModule() {
             color={COLOR}
             size={180}
             label={`${fmtAmount(careProgress(summary.data, MODULE).total)} kcal`}
-            sublabel={`of ${fmtAmount(careProgress(summary.data, MODULE).target * summary.data.days)} kcal`}
+            sublabel={careProgress(summary.data, MODULE).target ? `of ${fmtAmount(careProgress(summary.data, MODULE).target * summary.data.days)} kcal` : 'No calorie goal set'}
           />
 
           <Row style={{ gap: 8, flexWrap: 'wrap' }}>

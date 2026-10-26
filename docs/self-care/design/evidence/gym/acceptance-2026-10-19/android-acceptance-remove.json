@@ -1,0 +1,6 @@
+[
+  {
+    "name": "Native photo removal persists after restart and renders relevant category fallback",
+    "status": "PASS"
+  }
+]

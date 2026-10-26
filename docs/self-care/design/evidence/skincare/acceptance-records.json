@@ -1,0 +1,144 @@
+{
+  "product": {
+    "id": "operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvg7l7qu-uqygvwqrvo8-pmbdryuf0b",
+    "userId": "3c885bac-ab45-4da6-b4cd-cc3bfa26e29d",
+    "module": "skincare",
+    "kind": "item",
+    "repeat": "none",
+    "title": "QA Skincare serum 1792472067828",
+    "date": "2026-10-20",
+    "time": "10:24",
+    "amount": 0,
+    "status": "active",
+    "parentId": null,
+    "fileKey": "3c885bac-ab45-4da6-b4cd-cc3bfa26e29d/docs/e51d0bbe-a5a1-49a8-8219-37e2154d3d38-skin-serum.png",
+    "fileName": "skin-serum.png",
+    "notes": "QA remote edit",
+    "details": {
+      "skincareKind": "Product",
+      "category": "Serum",
+      "skinType": "Normal",
+      "frequency": "Twice Daily",
+      "brand": "Synthetic QA unbranded",
+      "price": 699,
+      "purpose": "Brightening"
+    },
+    "createdAt": 1792472068487,
+    "updatedAt": 1792474019286,
+    "usage": {
+      "logs": 1,
+      "amount": 1,
+      "pages": 0,
+      "lastDate": "2026-10-20",
+      "remaining": null
+    }
+  },
+  "routine": {
+    "id": "operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvg8mf9n-y4yf4kvck2f-1zer9f938en",
+    "userId": "3c885bac-ab45-4da6-b4cd-cc3bfa26e29d",
+    "module": "skincare",
+    "kind": "log",
+    "repeat": "none",
+    "title": "Morning routine",
+    "date": "2026-10-20",
+    "time": "10:51",
+    "amount": 1,
+    "status": "completed",
+    "parentId": null,
+    "fileKey": null,
+    "fileName": null,
+    "notes": "",
+    "details": {
+      "skincareKind": "Routine",
+      "routine": "Morning",
+      "routineSteps": "[{\"productId\":\"operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvg7l7qu-uqygvwqrvo8-pmbdryuf0b\",\"quantity\":\"As directed\",\"completed\":true}]"
+    },
+    "createdAt": 1792473808545,
+    "updatedAt": 1792473814470
+  },
+  "logs": [
+    {
+      "id": "operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvg8r1id-i8a0ha20a5e-rfotkhawsj",
+      "userId": "3c885bac-ab45-4da6-b4cd-cc3bfa26e29d",
+      "module": "skincare",
+      "kind": "log",
+      "repeat": "none",
+      "title": "QA synthetic upload - not clinical photo",
+      "date": "2026-10-20",
+      "time": "10:56",
+      "amount": 0,
+      "status": "completed",
+      "parentId": null,
+      "fileKey": "3c885bac-ab45-4da6-b4cd-cc3bfa26e29d/docs/54f5bf47-e657-409b-936b-c9fb4b4eeac0-skin-serum.png",
+      "fileName": "skin-serum.png",
+      "notes": "",
+      "details": {
+        "skincareKind": "Photo",
+        "viewpoint": "Front"
+      },
+      "createdAt": 1792474019958,
+      "updatedAt": 1792474019958
+    },
+    {
+      "id": "operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvg8n4vq-4c8ltohex6n-cuf9seuc9xt",
+      "userId": "3c885bac-ab45-4da6-b4cd-cc3bfa26e29d",
+      "module": "skincare",
+      "kind": "log",
+      "repeat": "none",
+      "title": "QA personal observation",
+      "date": "2026-10-20",
+      "time": "10:53",
+      "amount": 0,
+      "status": "completed",
+      "parentId": null,
+      "fileKey": null,
+      "fileName": null,
+      "notes": "QA personal observation",
+      "details": {
+        "skincareKind": "Observation",
+        "mood": "Good",
+        "score": 72,
+        "glow": 4
+      },
+      "createdAt": 1792473841601,
+      "updatedAt": 1792473980585
+    },
+    {
+      "id": "operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvg8mom2-b713mxx9t28-no0i6tuc6am",
+      "userId": "3c885bac-ab45-4da6-b4cd-cc3bfa26e29d",
+      "module": "skincare",
+      "kind": "log",
+      "repeat": "none",
+      "title": "Product usage",
+      "date": "2026-10-20",
+      "time": "10:53",
+      "amount": 1,
+      "status": "completed",
+      "parentId": "operation:3c885bac-ab45-4da6-b4cd-cc3bfa26e29d:mvg7l7qu-uqygvwqrvo8-pmbdryuf0b",
+      "fileKey": null,
+      "fileName": null,
+      "notes": "",
+      "details": {
+        "skincareKind": "Usage",
+        "routine": "Morning"
+      },
+      "createdAt": 1792473820423,
+      "updatedAt": 1792473820423
+    }
+  ],
+  "reminder": {
+    "id": "9a0d2700-49af-499f-afb6-7a63aae30001",
+    "userId": "3c885bac-ab45-4da6-b4cd-cc3bfa26e29d",
+    "module": "skincare",
+    "title": "Morning Routine",
+    "date": "2026-10-20",
+    "time": "07:00",
+    "repeat": "daily",
+    "enabled": true,
+    "weekdays": "",
+    "timezone": "Asia/Kolkata",
+    "createdAt": 1792473847446,
+    "updatedAt": 1792473847446
+  },
+  "mediaSha256": "36d69c6db52c6c387d6f83701b5107cb4da7fb9c0a9c5625379e5d72fabdf7db"
+}

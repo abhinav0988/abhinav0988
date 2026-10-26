@@ -1,0 +1,112 @@
+[
+  {
+    "id": "bench-press",
+    "path": "packages/shared/assets/gym/bench-press.webp",
+    "width": 720,
+    "height": 480,
+    "bytes": 43646,
+    "sha256": "ca72128dc37e370080bdd43bd79d7d9ff47c066533d1f2b5ee296100b703e898",
+    "source": "/home/abhinav/.codex/generated_images/01a15326-768e-7733-8447-5912d454f4fd/exec-d4124bb0-cce3-42ed-8bdc-39aaa59cba79.png",
+    "provenance": "Original image generated with built-in imagegen; optimized WebP export"
+  },
+  {
+    "id": "bicep-curl",
+    "path": "packages/shared/assets/gym/bicep-curl.webp",
+    "width": 720,
+    "height": 480,
+    "bytes": 32658,
+    "sha256": "34a489ac29dbfd3fe6720cf2c250ccd346974a9d736471128417c52df534c811",
+    "source": "/home/abhinav/.codex/generated_images/01a15326-768e-7733-8447-5912d454f4fd/exec-5520611c-eadb-451c-b886-14b4f456b66e.png",
+    "provenance": "Original image generated with built-in imagegen; optimized WebP export"
+  },
+  {
+    "id": "hero",
+    "path": "packages/shared/assets/gym/hero.webp",
+    "width": 1200,
+    "height": 400,
+    "bytes": 35762,
+    "sha256": "6d33acf49a735550323d907f5844c8262d9b132223e20eaef030c77b951b4dc5",
+    "source": "/home/abhinav/.codex/generated_images/01a15326-768e-7733-8447-5912d454f4fd/exec-11ef33db-9fc6-49f6-bc90-529b473e4954.png",
+    "provenance": "Original image generated with built-in imagegen; optimized WebP export"
+  },
+  {
+    "id": "incline-dumbbell-press",
+    "path": "packages/shared/assets/gym/incline-dumbbell-press.webp",
+    "width": 720,
+    "height": 480,
+    "bytes": 34864,
+    "sha256": "12b3ae023a4b2ae19d512533b33fb4ad23464bdad09e6391538d9677d94ee456",
+    "source": "/home/abhinav/.codex/generated_images/01a15326-768e-7733-8447-5912d454f4fd/exec-a0552749-0d3b-4e1f-bbaa-a1b8d9fb8d02.png",
+    "provenance": "Original image generated with built-in imagegen; optimized WebP export"
+  },
+  {
+    "id": "lat-pulldown",
+    "path": "packages/shared/assets/gym/lat-pulldown.webp",
+    "width": 720,
+    "height": 480,
+    "bytes": 36018,
+    "sha256": "93ae2bf15bfd5c29e398f565848d81677dc90be0157a2baa369fb229476cf426",
+    "source": "/home/abhinav/.codex/generated_images/01a15326-768e-7733-8447-5912d454f4fd/exec-8b2ccb7e-e991-4f55-840a-ea652c360188.png",
+    "provenance": "Original image generated with built-in imagegen; optimized WebP export"
+  },
+  {
+    "id": "leg-press",
+    "path": "packages/shared/assets/gym/leg-press.webp",
+    "width": 720,
+    "height": 480,
+    "bytes": 46308,
+    "sha256": "e66a53ff2a0955489e079f4b1c7a234d90d9c55c30e0c524db27f72c8b7a09d6",
+    "source": "/home/abhinav/.codex/generated_images/01a15326-768e-7733-8447-5912d454f4fd/exec-9e6a69be-94fb-44a7-a4d7-6802822f683e.png",
+    "provenance": "Original image generated with built-in imagegen; optimized WebP export"
+  },
+  {
+    "id": "plank",
+    "path": "packages/shared/assets/gym/plank.webp",
+    "width": 720,
+    "height": 480,
+    "bytes": 20930,
+    "sha256": "3bef37a3df19e01f966d7f769a9be4c1ea14b2a3232286a80584057b5dc8a0e1",
+    "source": "/home/abhinav/.codex/generated_images/01a15326-768e-7733-8447-5912d454f4fd/exec-4d90cd25-78ef-434f-bd98-f9db62aea968.png",
+    "provenance": "Original image generated with built-in imagegen; optimized WebP export"
+  },
+  {
+    "id": "seated-row",
+    "path": "packages/shared/assets/gym/seated-row.webp",
+    "width": 720,
+    "height": 480,
+    "bytes": 44584,
+    "sha256": "1e6446440522d011cc77fd64ab0c45b86f613bdb06680b700b702bd2dc6a525f",
+    "source": "/home/abhinav/.codex/generated_images/01a15326-768e-7733-8447-5912d454f4fd/exec-8aa001fb-76da-4cb9-bcd9-ba753b1c20b7.png",
+    "provenance": "Original image generated with built-in imagegen; optimized WebP export"
+  },
+  {
+    "id": "shoulder-press",
+    "path": "packages/shared/assets/gym/shoulder-press.webp",
+    "width": 720,
+    "height": 480,
+    "bytes": 28022,
+    "sha256": "5ecd79cf428f905b662b18ed746ea041b10fe50cbab4ccbbddf9ff52a78d5182",
+    "source": "/home/abhinav/.codex/generated_images/01a15326-768e-7733-8447-5912d454f4fd/exec-52dce137-0d28-4c2e-b92d-b97ff77d18c6.png",
+    "provenance": "Original image generated with built-in imagegen; optimized WebP export"
+  },
+  {
+    "id": "squat",
+    "path": "packages/shared/assets/gym/squat.webp",
+    "width": 720,
+    "height": 480,
+    "bytes": 33646,
+    "sha256": "8ef35f225872eb1f478f449ff19d6a05d85a5d207b2e26ccbd9eaae0802e68f1",
+    "source": "/home/abhinav/.codex/generated_images/01a15326-768e-7733-8447-5912d454f4fd/exec-8b0a7158-be0c-4451-8b2f-4395250ea7ca.png",
+    "provenance": "Original image generated with built-in imagegen; optimized WebP export"
+  },
+  {
+    "id": "triceps-pushdown",
+    "path": "packages/shared/assets/gym/triceps-pushdown.webp",
+    "width": 720,
+    "height": 480,
+    "bytes": 28702,
+    "sha256": "659a5b5a5735af904e17326bae1d3e11190b12c26a43bf5103d8b0e49938a721",
+    "source": "/home/abhinav/.codex/generated_images/01a15326-768e-7733-8447-5912d454f4fd/exec-b9730606-d6d0-46d5-a39d-e9b1737b2ed6.png",
+    "provenance": "Original image generated with built-in imagegen; optimized WebP export"
+  }
+]

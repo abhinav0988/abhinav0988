@@ -1,0 +1,34 @@
+[
+  {
+    "name": "Light current-source renders of all eight layouts",
+    "status": "PASS"
+  },
+  {
+    "name": "Dark current-source renders of all eight layouts",
+    "status": "PASS"
+  },
+  {
+    "name": "Chest anatomy, filter and matching exercise photograph",
+    "status": "PASS"
+  },
+  {
+    "name": "Back anatomy, filter and matching exercise photograph",
+    "status": "PASS"
+  },
+  {
+    "name": "Shoulders anatomy, filter and matching exercise photograph",
+    "status": "PASS"
+  },
+  {
+    "name": "Arms anatomy, filter and matching exercise photograph",
+    "status": "PASS"
+  },
+  {
+    "name": "Legs anatomy, filter and matching exercise photograph",
+    "status": "PASS"
+  },
+  {
+    "name": "Core anatomy, filter and matching exercise photograph",
+    "status": "PASS"
+  }
+]

@@ -1,0 +1,7 @@
+[
+  {
+    "name": "Save committed but response lost; retry reuses operation ID and creates exactly one workout",
+    "status": "PASS",
+    "requests": 2
+  }
+]

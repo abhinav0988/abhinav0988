@@ -125,7 +125,7 @@ export const signupSchema = z.object({
 });
 export const loginSchema = z.object({
   email: z.string().trim().toLowerCase().email(),
-  password: z.string().min(1).max(128),
+  password: z.string().min(1, 'Enter your password').max(128, 'Password must be 128 characters or fewer'),
   remember: z.boolean().default(true),
 });
 export const forgotPasswordSchema = z.object({
@@ -279,7 +279,7 @@ const studyTopicFields = z.object({
 });
 const topicRange = orderedRange('startDate', 'targetDate', 'Target date must be on or after the start date');
 export const studyTopicSchema = studyTopicFields.superRefine(topicRange);
-export const studyTopicUpdateSchema = studyTopicFields.partial().superRefine(topicRange);
+export const studyTopicUpdateSchema = studyTopicFields.partial().extend({ version: z.number().int().optional() }).superRefine(topicRange);
 
 export const milestoneSchema = z.object({
   title: z.string().trim().min(1).max(200),

@@ -1,0 +1,30 @@
+[
+  {
+    "rangeDays": 7,
+    "status": "PASS",
+    "expectedDailyMinutes": {
+      "2026-10-20": 420,
+      "2026-10-19": 430,
+      "2026-10-18": 465
+    },
+    "actualSummaryDailyMinutes": {
+      "2026-10-18": 465,
+      "2026-10-19": 430,
+      "2026-10-20": 420
+    }
+  },
+  {
+    "rangeDays": 30,
+    "status": "PASS",
+    "expectedDailyMinutes": {
+      "2026-10-20": 420,
+      "2026-10-19": 430,
+      "2026-10-18": 465
+    },
+    "actualSummaryDailyMinutes": {
+      "2026-10-18": 465,
+      "2026-10-19": 430,
+      "2026-10-20": 420
+    }
+  }
+]

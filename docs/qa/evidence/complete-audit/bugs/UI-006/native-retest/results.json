@@ -1,0 +1,34 @@
+{
+  "actions": [
+    {
+      "kind": "deeplink",
+      "label": "more"
+    },
+    {
+      "kind": "swipe",
+      "label": "More scroll"
+    },
+    {
+      "kind": "tap",
+      "label": "Sign out"
+    },
+    {
+      "kind": "tap",
+      "label": "Sign out"
+    },
+    {
+      "kind": "deeplink",
+      "label": "login"
+    },
+    {
+      "kind": "tap",
+      "label": "Sign in"
+    }
+  ],
+  "checks": [
+    {
+      "name": "readable password validation",
+      "passed": false
+    }
+  ]
+}

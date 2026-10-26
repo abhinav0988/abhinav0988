@@ -1,0 +1,10 @@
+[
+  {
+    "name": "Native dose correction to Skipped restores inventory",
+    "status": "PASS"
+  },
+  {
+    "name": "Native correction back to Taken saves",
+    "status": "PASS"
+  }
+]

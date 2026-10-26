@@ -1,0 +1,10 @@
+[
+  {
+    "name": "Web-deleted medicine absent on Android",
+    "status": "PASS"
+  },
+  {
+    "name": "Completed dose remains in native history after medicine deletion",
+    "status": "PASS"
+  }
+]

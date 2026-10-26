@@ -107,7 +107,7 @@ export function Ring({ percent, size = 120, stroke = 12, color, label, sublabel 
           transform={`rotate(-90 ${size / 2} ${size / 2})`}
         />
       </Svg>
-      <Text variant="heading">{label ?? `${Math.round(p)}%`}</Text>
+      <Text variant="heading" numberOfLines={1} adjustsFontSizeToFit style={{ maxWidth: size - stroke * 3, fontSize: Math.min(22, size * .23), textAlign: 'center' }}>{label ?? `${Math.round(p)}%`}</Text>
       {sublabel ? (
         <Text variant="caption" tone="muted">
           {sublabel}

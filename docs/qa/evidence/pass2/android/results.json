@@ -1,0 +1,109 @@
+{
+ "actions": 10,
+ "results": [
+  {
+   "route": "/self-care/reading-edit",
+   "ok": true,
+   "errors": [],
+   "offscreen": [],
+   "blank": false,
+   "title": [
+    "Navigate up",
+    "Add Book",
+    "Manual entry. ISBN/online lookup is unavailable without a configured provider.",
+    "Book Title *"
+   ],
+   "backAlive": true,
+   "backTo": [
+    "Customise dashboard",
+    "\uf48b",
+    "Search",
+    "\uf55f"
+   ]
+  },
+  {
+   "route": "/self-care/habit-edit",
+   "ok": true,
+   "errors": [],
+   "offscreen": [],
+   "blank": false,
+   "title": [
+    "Navigate up",
+    "Add Habit",
+    "Habit name *",
+    "Habit name"
+   ],
+   "backAlive": true,
+   "backTo": [
+    "Customise dashboard",
+    "\uf48b",
+    "Search",
+    "\uf55f"
+   ]
+  },
+  {
+   "route": "/self-care/gym-edit",
+   "ok": true,
+   "errors": [],
+   "offscreen": [],
+   "blank": false,
+   "title": [
+    "Navigate up",
+    "Log Workout",
+    "Workout name *",
+    "Workout name"
+   ],
+   "backAlive": true,
+   "backTo": [
+    "Customise dashboard",
+    "\uf48b",
+    "Search",
+    "\uf55f"
+   ]
+  },
+  {
+   "route": "/self-care/reading-session",
+   "ok": false,
+   "errors": [
+    "Something went wrong"
+   ],
+   "offscreen": [],
+   "blank": false,
+   "title": [
+    "Navigate up",
+    "self-care/reading-session",
+    "\uf114",
+    "Something went wrong"
+   ],
+   "backAlive": true,
+   "backTo": [
+    "Customise dashboard",
+    "\uf48b",
+    "Search",
+    "\uf55f"
+   ]
+  },
+  {
+   "route": "/self-care/reading-edit",
+   "ok": false,
+   "errors": [
+    "Something went wrong"
+   ],
+   "offscreen": [],
+   "blank": false,
+   "title": [
+    "Navigate up",
+    "self-care/reading-edit",
+    "\uf114",
+    "Something went wrong"
+   ],
+   "backAlive": true,
+   "backTo": [
+    "Customise dashboard",
+    "\uf48b",
+    "Search",
+    "\uf55f"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,92 @@
+{
+  "uniqueFound": 5,
+  "uniqueFixed": 5,
+  "defects": [
+    {
+      "id": "IA-001",
+      "categories": [
+        "image",
+        "broken-image"
+      ],
+      "platforms": [
+        "web",
+        "mweb"
+      ],
+      "status": "fixed",
+      "beforeBroken": 1,
+      "afterBroken": 0,
+      "widths": [
+        1440,
+        390
+      ]
+    },
+    {
+      "id": "IA-002",
+      "categories": [
+        "card",
+        "responsive"
+      ],
+      "platforms": [
+        "web",
+        "mweb"
+      ],
+      "status": "fixed",
+      "labelWidthsVerified": [
+        320,
+        360,
+        375,
+        390,
+        414,
+        768,
+        1024,
+        1280,
+        1440,
+        1920
+      ]
+    },
+    {
+      "id": "IA-003",
+      "categories": [
+        "image"
+      ],
+      "platforms": [
+        "web",
+        "mweb"
+      ],
+      "status": "fixed",
+      "beforeCorrectFood": false,
+      "afterCorrectFood": true,
+      "faultSequenceWidth": 1440
+    },
+    {
+      "id": "IA-004",
+      "categories": [
+        "image",
+        "background-theme"
+      ],
+      "platforms": [
+        "android"
+      ],
+      "status": "fixed",
+      "nativeTitleVerified": "Medicine Tracker"
+    },
+    {
+      "id": "IA-005",
+      "categories": [
+        "icon"
+      ],
+      "platforms": [
+        "web",
+        "mweb"
+      ],
+      "status": "fixed",
+      "verifiedWidths": [
+        320,
+        390,
+        1440
+      ]
+    }
+  ],
+  "coverageComplete": false,
+  "remainingApplicationWideInconsistencies": "not established"
+}

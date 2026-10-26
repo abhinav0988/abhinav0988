@@ -1,0 +1,18 @@
+[
+  {
+    "name": "Start/Pause/Resume plus restart while running preserves server timestamps and elapsed time",
+    "status": "PASS"
+  },
+  {
+    "name": "Record/Undo/Edit/Re-complete persists atomic values without self-conflict",
+    "status": "PASS"
+  },
+  {
+    "name": "Actual native stale set save is rejected; unsaved input retained and server values protected",
+    "status": "PASS"
+  },
+  {
+    "name": "New acceptance goal and measurement edited through Android with exact-ID assertions",
+    "status": "PASS"
+  }
+]

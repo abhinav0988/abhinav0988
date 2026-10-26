@@ -1,0 +1,10 @@
+[
+  {
+    "name": "Actual Android log form persists15 pages/30 minutes and explicit45-to60 page range",
+    "status": "PASS"
+  },
+  {
+    "name": "Android creates persisted highlight without phantom reading minutes",
+    "status": "PASS"
+  }
+]

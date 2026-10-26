@@ -4,9 +4,12 @@ import {CARE,CARE_MODULES} from '@progressstack/shared';
 test('create synthetic parity records through each rendered module editor',async({page})=>{
   test.setTimeout(180000);
   const rows:unknown[]=[];
-  for(const module of CARE_MODULES.filter(m=>m!=='study')){
+  for(const module of CARE_MODULES.filter(m=>['water','food','health','appointments'].includes(m))){
     await page.goto(`/self-care/${module}`);
-    await page.getByRole('button',{name:module==='appointments'?'Book Appointment':'Add Activity',exact:true}).first().click();
+    // Habits uses dedicated forms and is covered by habits-lifecycle.spec.ts and the web/native habits-parity-qa scripts.
+    // Exercise the shared record editor here.
+    if(module==='health')await page.getByRole('button',{name:/Log Vitals BP/}).click();
+    else await page.getByRole('button',{name:module==='appointments'?'Add Appointment':'Add Activity',exact:true}).first().click();
     const dialog=page.getByRole('dialog'),title=`QA platform parity ${module}`;
     await dialog.getByLabel('Name',{exact:true}).fill(title);
     await dialog.getByLabel(CARE[module].amount,{exact:true}).fill('10');

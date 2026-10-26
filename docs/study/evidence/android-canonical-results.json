@@ -1,0 +1,14 @@
+[
+  {
+    "scenario": "Actual Android resource editor updates canonical Study Plan topic",
+    "status": "PASS"
+  },
+  {
+    "scenario": "Actual Android dedicated task form creates one canonical Schedule task",
+    "status": "PASS"
+  },
+  {
+    "scenario": "My Schedule navigation loads after native task creation; exact row independently verified via API",
+    "status": "PASS"
+  }
+]

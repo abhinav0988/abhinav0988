@@ -1,0 +1,1445 @@
+{
+  "version": 1,
+  "from": "2026-10-16",
+  "to": "2026-10-22",
+  "timezone": "Asia/Kolkata",
+  "days": 7,
+  "generatedAt": 1792736016092,
+  "policy": "Durations: Study uses Daily Log study sessions; Fitness and Reading use completed canonical Self-Care records. Overlapping Daily Log exercise/fitness/reading/sleep/self-care categories and all Schedule projections are excluded. Other Daily Log categories count once by source ID. Sleep is shown separately, not added to active time. Dates are inclusive local calendar dates; appointment instants are projected into the account timezone.",
+  "sections": [
+    {
+      "key": "overview",
+      "title": "Reports & Analytics",
+      "metrics": [
+        {
+          "key": "health",
+          "label": "Clinical health score",
+          "value": null,
+          "unit": "",
+          "caption": "No clinical score is calculated"
+        },
+        {
+          "key": "habits",
+          "label": "Active habits",
+          "value": 0,
+          "unit": "habits",
+          "caption": "Current library"
+        },
+        {
+          "key": "workouts",
+          "label": "Workout days",
+          "value": 0,
+          "unit": "days",
+          "caption": "Selected range"
+        },
+        {
+          "key": "sleep",
+          "label": "Average sleep",
+          "value": null,
+          "unit": "h",
+          "caption": "Selected range"
+        },
+        {
+          "key": "appointments",
+          "label": "Appointments",
+          "value": 0,
+          "unit": "visits",
+          "caption": "Selected range"
+        },
+        {
+          "key": "study",
+          "label": "Study duration",
+          "value": 0,
+          "unit": "min",
+          "caption": "Selected range"
+        },
+        {
+          "key": "reading",
+          "label": "Reading pages",
+          "value": 0,
+          "unit": "pages",
+          "caption": "Selected range"
+        },
+        {
+          "key": "medicine",
+          "label": "Recorded adherence",
+          "value": null,
+          "unit": "%",
+          "caption": "Taken / completed, skipped and past planned doses"
+        }
+      ],
+      "series": [
+        {
+          "key": "study",
+          "label": "Study",
+          "unit": "min",
+          "color": "#2563EB",
+          "points": [
+            {
+              "date": "2026-10-16",
+              "value": 0
+            },
+            {
+              "date": "2026-10-17",
+              "value": 0
+            },
+            {
+              "date": "2026-10-18",
+              "value": 0
+            },
+            {
+              "date": "2026-10-19",
+              "value": 0
+            },
+            {
+              "date": "2026-10-20",
+              "value": 0
+            },
+            {
+              "date": "2026-10-21",
+              "value": 0
+            },
+            {
+              "date": "2026-10-22",
+              "value": 0
+            }
+          ]
+        },
+        {
+          "key": "fitness",
+          "label": "Fitness",
+          "unit": "min",
+          "color": "#10B981",
+          "points": [
+            {
+              "date": "2026-10-16",
+              "value": 0
+            },
+            {
+              "date": "2026-10-17",
+              "value": 0
+            },
+            {
+              "date": "2026-10-18",
+              "value": 0
+            },
+            {
+              "date": "2026-10-19",
+              "value": 0
+            },
+            {
+              "date": "2026-10-20",
+              "value": 0
+            },
+            {
+              "date": "2026-10-21",
+              "value": 0
+            },
+            {
+              "date": "2026-10-22",
+              "value": 0
+            }
+          ]
+        },
+        {
+          "key": "reading",
+          "label": "Reading",
+          "unit": "min",
+          "color": "#F59E0B",
+          "points": [
+            {
+              "date": "2026-10-16",
+              "value": 0
+            },
+            {
+              "date": "2026-10-17",
+              "value": 0
+            },
+            {
+              "date": "2026-10-18",
+              "value": 0
+            },
+            {
+              "date": "2026-10-19",
+              "value": 0
+            },
+            {
+              "date": "2026-10-20",
+              "value": 0
+            },
+            {
+              "date": "2026-10-21",
+              "value": 0
+            },
+            {
+              "date": "2026-10-22",
+              "value": 0
+            }
+          ]
+        }
+      ],
+      "breakdown": []
+    },
+    {
+      "key": "health",
+      "title": "Health Report",
+      "metrics": [
+        {
+          "key": "systolic",
+          "label": "Systolic",
+          "value": null,
+          "unit": "mmHg",
+          "caption": "Not recorded in this range"
+        },
+        {
+          "key": "diastolic",
+          "label": "Diastolic",
+          "value": null,
+          "unit": "mmHg",
+          "caption": "Not recorded in this range"
+        },
+        {
+          "key": "heartRate",
+          "label": "Heart rate",
+          "value": null,
+          "unit": "bpm",
+          "caption": "Not recorded in this range"
+        },
+        {
+          "key": "weight",
+          "label": "Weight",
+          "value": null,
+          "unit": "kg",
+          "caption": "Not recorded in this range"
+        },
+        {
+          "key": "bodyFat",
+          "label": "Body fat",
+          "value": null,
+          "unit": "%",
+          "caption": "Not recorded in this range"
+        }
+      ],
+      "series": [
+        {
+          "key": "systolic",
+          "label": "Systolic",
+          "unit": "mmHg",
+          "color": "#2563EB",
+          "points": [
+            {
+              "date": "2026-10-16",
+              "value": null
+            },
+            {
+              "date": "2026-10-17",
+              "value": null
+            },
+            {
+              "date": "2026-10-18",
+              "value": null
+            },
+            {
+              "date": "2026-10-19",
+              "value": null
+            },
+            {
+              "date": "2026-10-20",
+              "value": null
+            },
+            {
+              "date": "2026-10-21",
+              "value": null
+            },
+            {
+              "date": "2026-10-22",
+              "value": null
+            }
+          ]
+        },
+        {
+          "key": "diastolic",
+          "label": "Diastolic",
+          "unit": "mmHg",
+          "color": "#F43F5E",
+          "points": [
+            {
+              "date": "2026-10-16",
+              "value": null
+            },
+            {
+              "date": "2026-10-17",
+              "value": null
+            },
+            {
+              "date": "2026-10-18",
+              "value": null
+            },
+            {
+              "date": "2026-10-19",
+              "value": null
+            },
+            {
+              "date": "2026-10-20",
+              "value": null
+            },
+            {
+              "date": "2026-10-21",
+              "value": null
+            },
+            {
+              "date": "2026-10-22",
+              "value": null
+            }
+          ]
+        },
+        {
+          "key": "heartRate",
+          "label": "Heart rate",
+          "unit": "bpm",
+          "color": "#F43F5E",
+          "points": [
+            {
+              "date": "2026-10-16",
+              "value": null
+            },
+            {
+              "date": "2026-10-17",
+              "value": null
+            },
+            {
+              "date": "2026-10-18",
+              "value": null
+            },
+            {
+              "date": "2026-10-19",
+              "value": null
+            },
+            {
+              "date": "2026-10-20",
+              "value": null
+            },
+            {
+              "date": "2026-10-21",
+              "value": null
+            },
+            {
+              "date": "2026-10-22",
+              "value": null
+            }
+          ]
+        },
+        {
+          "key": "weight",
+          "label": "Weight",
+          "unit": "kg",
+          "color": "#635BFF",
+          "points": [
+            {
+              "date": "2026-10-16",
+              "value": null
+            },
+            {
+              "date": "2026-10-17",
+              "value": null
+            },
+            {
+              "date": "2026-10-18",
+              "value": null
+            },
+            {
+              "date": "2026-10-19",
+              "value": null
+            },
+            {
+              "date": "2026-10-20",
+              "value": null
+            },
+            {
+              "date": "2026-10-21",
+              "value": null
+            },
+            {
+              "date": "2026-10-22",
+              "value": null
+            }
+          ]
+        },
+        {
+          "key": "bodyFat",
+          "label": "Body fat",
+          "unit": "%",
+          "color": "#8B5CF6",
+          "points": [
+            {
+              "date": "2026-10-16",
+              "value": null
+            },
+            {
+              "date": "2026-10-17",
+              "value": null
+            },
+            {
+              "date": "2026-10-18",
+              "value": null
+            },
+            {
+              "date": "2026-10-19",
+              "value": null
+            },
+            {
+              "date": "2026-10-20",
+              "value": null
+            },
+            {
+              "date": "2026-10-21",
+              "value": null
+            },
+            {
+              "date": "2026-10-22",
+              "value": null
+            }
+          ]
+        }
+      ],
+      "breakdown": []
+    },
+    {
+      "key": "fitness",
+      "title": "Fitness Report",
+      "metrics": [
+        {
+          "key": "days",
+          "label": "Workout days",
+          "value": 0,
+          "unit": "days",
+          "caption": "Selected range"
+        },
+        {
+          "key": "minutes",
+          "label": "Training duration",
+          "value": 0,
+          "unit": "min",
+          "caption": "Selected range"
+        },
+        {
+          "key": "calories",
+          "label": "Recorded calories",
+          "value": null,
+          "unit": "kcal",
+          "caption": "Selected range"
+        },
+        {
+          "key": "missed",
+          "label": "Missed workouts",
+          "value": 0,
+          "unit": "workouts",
+          "caption": "Selected range"
+        }
+      ],
+      "series": [
+        {
+          "key": "workouts",
+          "label": "Completed workouts",
+          "unit": "workouts",
+          "color": "#10B981",
+          "points": [
+            {
+              "date": "2026-10-16",
+              "value": 0
+            },
+            {
+              "date": "2026-10-17",
+              "value": 0
+            },
+            {
+              "date": "2026-10-18",
+              "value": 0
+            },
+            {
+              "date": "2026-10-19",
+              "value": 0
+            },
+            {
+              "date": "2026-10-20",
+              "value": 0
+            },
+            {
+              "date": "2026-10-21",
+              "value": 0
+            },
+            {
+              "date": "2026-10-22",
+              "value": 0
+            }
+          ]
+        },
+        {
+          "key": "fitness",
+          "label": "Training duration",
+          "unit": "min",
+          "color": "#10B981",
+          "points": [
+            {
+              "date": "2026-10-16",
+              "value": 0
+            },
+            {
+              "date": "2026-10-17",
+              "value": 0
+            },
+            {
+              "date": "2026-10-18",
+              "value": 0
+            },
+            {
+              "date": "2026-10-19",
+              "value": 0
+            },
+            {
+              "date": "2026-10-20",
+              "value": 0
+            },
+            {
+              "date": "2026-10-21",
+              "value": 0
+            },
+            {
+              "date": "2026-10-22",
+              "value": 0
+            }
+          ]
+        },
+        {
+          "key": "calories",
+          "label": "Recorded calories",
+          "unit": "kcal",
+          "color": "#F59E0B",
+          "points": [
+            {
+              "date": "2026-10-16",
+              "value": null
+            },
+            {
+              "date": "2026-10-17",
+              "value": null
+            },
+            {
+              "date": "2026-10-18",
+              "value": null
+            },
+            {
+              "date": "2026-10-19",
+              "value": null
+            },
+            {
+              "date": "2026-10-20",
+              "value": null
+            },
+            {
+              "date": "2026-10-21",
+              "value": null
+            },
+            {
+              "date": "2026-10-22",
+              "value": null
+            }
+          ]
+        }
+      ],
+      "breakdown": []
+    },
+    {
+      "key": "sleep",
+      "title": "Sleep Report",
+      "metrics": [
+        {
+          "key": "entries",
+          "label": "Sleep entries",
+          "value": 0,
+          "unit": "entries",
+          "caption": "Selected range"
+        },
+        {
+          "key": "average",
+          "label": "Average sleep",
+          "value": null,
+          "unit": "h",
+          "caption": "Selected range"
+        },
+        {
+          "key": "best",
+          "label": "Best recorded night",
+          "value": null,
+          "unit": "h",
+          "caption": "Selected range"
+        },
+        {
+          "key": "worst",
+          "label": "Shortest recorded night",
+          "value": null,
+          "unit": "h",
+          "caption": "Selected range"
+        },
+        {
+          "key": "goal",
+          "label": "Sleep goal",
+          "value": null,
+          "unit": "h",
+          "caption": "Saved goal"
+        },
+        {
+          "key": "quality",
+          "label": "Nights with recorded quality",
+          "value": 0,
+          "unit": "nights",
+          "caption": "Selected range"
+        },
+        {
+          "key": "atGoal",
+          "label": "Entries at sleep goal",
+          "value": null,
+          "unit": "entries",
+          "caption": "Selected range"
+        },
+        {
+          "key": "variation",
+          "label": "Duration variability",
+          "value": null,
+          "unit": "h",
+          "caption": "Standard deviation of recorded durations; lower means more consistent"
+        }
+      ],
+      "series": [
+        {
+          "key": "sleep",
+          "label": "Sleep duration",
+          "unit": "h",
+          "color": "#8B5CF6",
+          "points": [
+            {
+              "date": "2026-10-16",
+              "value": null
+            },
+            {
+              "date": "2026-10-17",
+              "value": null
+            },
+            {
+              "date": "2026-10-18",
+              "value": null
+            },
+            {
+              "date": "2026-10-19",
+              "value": null
+            },
+            {
+              "date": "2026-10-20",
+              "value": null
+            },
+            {
+              "date": "2026-10-21",
+              "value": null
+            },
+            {
+              "date": "2026-10-22",
+              "value": null
+            }
+          ]
+        },
+        {
+          "key": "deep",
+          "label": "Deep sleep",
+          "unit": "min",
+          "color": "#635BFF",
+          "points": [
+            {
+              "date": "2026-10-16",
+              "value": null
+            },
+            {
+              "date": "2026-10-17",
+              "value": null
+            },
+            {
+              "date": "2026-10-18",
+              "value": null
+            },
+            {
+              "date": "2026-10-19",
+              "value": null
+            },
+            {
+              "date": "2026-10-20",
+              "value": null
+            },
+            {
+              "date": "2026-10-21",
+              "value": null
+            },
+            {
+              "date": "2026-10-22",
+              "value": null
+            }
+          ]
+        },
+        {
+          "key": "rem",
+          "label": "REM sleep",
+          "unit": "min",
+          "color": "#A78BFA",
+          "points": [
+            {
+              "date": "2026-10-16",
+              "value": null
+            },
+            {
+              "date": "2026-10-17",
+              "value": null
+            },
+            {
+              "date": "2026-10-18",
+              "value": null
+            },
+            {
+              "date": "2026-10-19",
+              "value": null
+            },
+            {
+              "date": "2026-10-20",
+              "value": null
+            },
+            {
+              "date": "2026-10-21",
+              "value": null
+            },
+            {
+              "date": "2026-10-22",
+              "value": null
+            }
+          ]
+        },
+        {
+          "key": "light",
+          "label": "Light sleep",
+          "unit": "min",
+          "color": "#C4B5FD",
+          "points": [
+            {
+              "date": "2026-10-16",
+              "value": null
+            },
+            {
+              "date": "2026-10-17",
+              "value": null
+            },
+            {
+              "date": "2026-10-18",
+              "value": null
+            },
+            {
+              "date": "2026-10-19",
+              "value": null
+            },
+            {
+              "date": "2026-10-20",
+              "value": null
+            },
+            {
+              "date": "2026-10-21",
+              "value": null
+            },
+            {
+              "date": "2026-10-22",
+              "value": null
+            }
+          ]
+        }
+      ],
+      "breakdown": []
+    },
+    {
+      "key": "habits",
+      "title": "Habits Report",
+      "metrics": [
+        {
+          "key": "completion",
+          "label": "Completion rate",
+          "value": null,
+          "unit": "%",
+          "caption": "Completed / scheduled occurrences through today"
+        },
+        {
+          "key": "completed",
+          "label": "Completed",
+          "value": 0,
+          "unit": "occurrences",
+          "caption": "Selected range"
+        },
+        {
+          "key": "missed",
+          "label": "Missed",
+          "value": 0,
+          "unit": "occurrences",
+          "caption": "Selected range"
+        },
+        {
+          "key": "streak",
+          "label": "Best streak in range",
+          "value": 0,
+          "unit": "scheduled days",
+          "caption": "Selected range"
+        },
+        {
+          "key": "active",
+          "label": "Active habits",
+          "value": 0,
+          "unit": "habits",
+          "caption": "Current library"
+        }
+      ],
+      "series": [
+        {
+          "key": "completed",
+          "label": "Completed habits",
+          "unit": "occurrences",
+          "color": "#10B981",
+          "points": [
+            {
+              "date": "2026-10-16",
+              "value": 0
+            },
+            {
+              "date": "2026-10-17",
+              "value": 0
+            },
+            {
+              "date": "2026-10-18",
+              "value": 0
+            },
+            {
+              "date": "2026-10-19",
+              "value": 0
+            },
+            {
+              "date": "2026-10-20",
+              "value": 0
+            },
+            {
+              "date": "2026-10-21",
+              "value": 0
+            },
+            {
+              "date": "2026-10-22",
+              "value": 0
+            }
+          ]
+        },
+        {
+          "key": "missed",
+          "label": "Missed habits",
+          "unit": "occurrences",
+          "color": "#F43F5E",
+          "points": [
+            {
+              "date": "2026-10-16",
+              "value": 0
+            },
+            {
+              "date": "2026-10-17",
+              "value": 0
+            },
+            {
+              "date": "2026-10-18",
+              "value": 0
+            },
+            {
+              "date": "2026-10-19",
+              "value": 0
+            },
+            {
+              "date": "2026-10-20",
+              "value": 0
+            },
+            {
+              "date": "2026-10-21",
+              "value": 0
+            },
+            {
+              "date": "2026-10-22",
+              "value": 0
+            }
+          ]
+        }
+      ],
+      "breakdown": [
+        {
+          "label": "Health",
+          "color": "#F43F5E",
+          "value": 0
+        },
+        {
+          "label": "Fitness",
+          "color": "#10B981",
+          "value": 0
+        },
+        {
+          "label": "Productivity",
+          "color": "#2563EB",
+          "value": 0
+        },
+        {
+          "label": "Personal",
+          "color": "#635BFF",
+          "value": 0
+        },
+        {
+          "label": "Learning",
+          "color": "#F59E0B",
+          "value": 0
+        },
+        {
+          "label": "Custom",
+          "color": "#626C98",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "key": "appointments",
+      "title": "Appointments Report",
+      "metrics": [
+        {
+          "key": "total",
+          "label": "Appointments",
+          "value": 0,
+          "unit": "visits",
+          "caption": "Selected range"
+        },
+        {
+          "key": "upcoming",
+          "label": "Upcoming",
+          "value": 0,
+          "unit": "visits",
+          "caption": "Selected range"
+        },
+        {
+          "key": "overdue",
+          "label": "Past due / planned",
+          "value": 0,
+          "unit": "visits",
+          "caption": "Selected range"
+        },
+        {
+          "key": "completed",
+          "label": "Completed",
+          "value": 0,
+          "unit": "visits",
+          "caption": "Selected range"
+        },
+        {
+          "key": "planned",
+          "label": "All planned",
+          "value": 0,
+          "unit": "visits",
+          "caption": "Selected range"
+        },
+        {
+          "key": "cancelled",
+          "label": "Cancelled",
+          "value": 0,
+          "unit": "visits",
+          "caption": "Selected range"
+        },
+        {
+          "key": "skipped",
+          "label": "Skipped",
+          "value": 0,
+          "unit": "visits",
+          "caption": "Selected range"
+        }
+      ],
+      "series": [
+        {
+          "key": "completed",
+          "label": "Completed",
+          "unit": "visits",
+          "color": "#10B981",
+          "points": [
+            {
+              "date": "2026-10-16",
+              "value": 0
+            },
+            {
+              "date": "2026-10-17",
+              "value": 0
+            },
+            {
+              "date": "2026-10-18",
+              "value": 0
+            },
+            {
+              "date": "2026-10-19",
+              "value": 0
+            },
+            {
+              "date": "2026-10-20",
+              "value": 0
+            },
+            {
+              "date": "2026-10-21",
+              "value": 0
+            },
+            {
+              "date": "2026-10-22",
+              "value": 0
+            }
+          ]
+        },
+        {
+          "key": "planned",
+          "label": "Planned",
+          "unit": "visits",
+          "color": "#2563EB",
+          "points": [
+            {
+              "date": "2026-10-16",
+              "value": 0
+            },
+            {
+              "date": "2026-10-17",
+              "value": 0
+            },
+            {
+              "date": "2026-10-18",
+              "value": 0
+            },
+            {
+              "date": "2026-10-19",
+              "value": 0
+            },
+            {
+              "date": "2026-10-20",
+              "value": 0
+            },
+            {
+              "date": "2026-10-21",
+              "value": 0
+            },
+            {
+              "date": "2026-10-22",
+              "value": 0
+            }
+          ]
+        },
+        {
+          "key": "cancelled",
+          "label": "Cancelled",
+          "unit": "visits",
+          "color": "#F43F5E",
+          "points": [
+            {
+              "date": "2026-10-16",
+              "value": 0
+            },
+            {
+              "date": "2026-10-17",
+              "value": 0
+            },
+            {
+              "date": "2026-10-18",
+              "value": 0
+            },
+            {
+              "date": "2026-10-19",
+              "value": 0
+            },
+            {
+              "date": "2026-10-20",
+              "value": 0
+            },
+            {
+              "date": "2026-10-21",
+              "value": 0
+            },
+            {
+              "date": "2026-10-22",
+              "value": 0
+            }
+          ]
+        }
+      ],
+      "breakdown": []
+    },
+    {
+      "key": "study",
+      "title": "Study & Reading Report",
+      "metrics": [
+        {
+          "key": "study",
+          "label": "Study duration",
+          "value": 0,
+          "unit": "min",
+          "caption": "Canonical Daily Log study sessions only"
+        },
+        {
+          "key": "reading",
+          "label": "Reading duration",
+          "value": 0,
+          "unit": "min",
+          "caption": "Selected range"
+        },
+        {
+          "key": "pages",
+          "label": "Recorded reading pages",
+          "value": 0,
+          "unit": "pages",
+          "caption": "Selected range"
+        },
+        {
+          "key": "sessions",
+          "label": "Study sessions",
+          "value": 0,
+          "unit": "sessions",
+          "caption": "Selected range"
+        },
+        {
+          "key": "goal",
+          "label": "Daily study goal",
+          "value": 360,
+          "unit": "min",
+          "caption": "Canonical Study preferences"
+        },
+        {
+          "key": "progress",
+          "label": "Period study goal achieved",
+          "value": 0,
+          "unit": "%",
+          "caption": "Recorded study / saved daily goal × range days"
+        }
+      ],
+      "series": [
+        {
+          "key": "study",
+          "label": "Study duration",
+          "unit": "min",
+          "color": "#2563EB",
+          "points": [
+            {
+              "date": "2026-10-16",
+              "value": 0
+            },
+            {
+              "date": "2026-10-17",
+              "value": 0
+            },
+            {
+              "date": "2026-10-18",
+              "value": 0
+            },
+            {
+              "date": "2026-10-19",
+              "value": 0
+            },
+            {
+              "date": "2026-10-20",
+              "value": 0
+            },
+            {
+              "date": "2026-10-21",
+              "value": 0
+            },
+            {
+              "date": "2026-10-22",
+              "value": 0
+            }
+          ]
+        },
+        {
+          "key": "reading",
+          "label": "Reading duration",
+          "unit": "min",
+          "color": "#F59E0B",
+          "points": [
+            {
+              "date": "2026-10-16",
+              "value": 0
+            },
+            {
+              "date": "2026-10-17",
+              "value": 0
+            },
+            {
+              "date": "2026-10-18",
+              "value": 0
+            },
+            {
+              "date": "2026-10-19",
+              "value": 0
+            },
+            {
+              "date": "2026-10-20",
+              "value": 0
+            },
+            {
+              "date": "2026-10-21",
+              "value": 0
+            },
+            {
+              "date": "2026-10-22",
+              "value": 0
+            }
+          ]
+        }
+      ],
+      "breakdown": []
+    },
+    {
+      "key": "nutrition",
+      "title": "Nutrition & Water Report",
+      "metrics": [
+        {
+          "key": "water",
+          "label": "Average daily water",
+          "value": 0,
+          "unit": "L",
+          "caption": "Selected range"
+        },
+        {
+          "key": "waterGoal",
+          "label": "Water goal",
+          "value": 2.5,
+          "unit": "L",
+          "caption": "Default goal"
+        },
+        {
+          "key": "waterAchievement",
+          "label": "Water goal achieved",
+          "value": 0,
+          "unit": "%",
+          "caption": "Recorded intake / daily goal × selected days"
+        },
+        {
+          "key": "waterDays",
+          "label": "Days at water goal",
+          "value": 0,
+          "unit": "days",
+          "caption": "Selected range"
+        },
+        {
+          "key": "food",
+          "label": "Food logs",
+          "value": 0,
+          "unit": "meals",
+          "caption": "Selected range"
+        },
+        {
+          "key": "calories",
+          "label": "Recorded energy",
+          "value": 0,
+          "unit": "kcal",
+          "caption": "Selected range"
+        },
+        {
+          "key": "protein",
+          "label": "Protein",
+          "value": null,
+          "unit": "g",
+          "caption": "Selected range"
+        },
+        {
+          "key": "carbs",
+          "label": "Carbs",
+          "value": null,
+          "unit": "g",
+          "caption": "Selected range"
+        },
+        {
+          "key": "fat",
+          "label": "Fat",
+          "value": null,
+          "unit": "g",
+          "caption": "Selected range"
+        }
+      ],
+      "series": [
+        {
+          "key": "water",
+          "label": "Water intake",
+          "unit": "L",
+          "color": "#2563EB",
+          "points": [
+            {
+              "date": "2026-10-16",
+              "value": 0
+            },
+            {
+              "date": "2026-10-17",
+              "value": 0
+            },
+            {
+              "date": "2026-10-18",
+              "value": 0
+            },
+            {
+              "date": "2026-10-19",
+              "value": 0
+            },
+            {
+              "date": "2026-10-20",
+              "value": 0
+            },
+            {
+              "date": "2026-10-21",
+              "value": 0
+            },
+            {
+              "date": "2026-10-22",
+              "value": 0
+            }
+          ]
+        },
+        {
+          "key": "food",
+          "label": "Recorded energy",
+          "unit": "kcal",
+          "color": "#F59E0B",
+          "points": [
+            {
+              "date": "2026-10-16",
+              "value": 0
+            },
+            {
+              "date": "2026-10-17",
+              "value": 0
+            },
+            {
+              "date": "2026-10-18",
+              "value": 0
+            },
+            {
+              "date": "2026-10-19",
+              "value": 0
+            },
+            {
+              "date": "2026-10-20",
+              "value": 0
+            },
+            {
+              "date": "2026-10-21",
+              "value": 0
+            },
+            {
+              "date": "2026-10-22",
+              "value": 0
+            }
+          ]
+        }
+      ],
+      "breakdown": []
+    }
+  ],
+  "insights": [
+    "0 of 0 scheduled habit occurrences completed (0 missed).",
+    "No sleep recorded in this range.",
+    "0 workout days; 0 recorded minutes.",
+    "0 canonical study minutes.",
+    "0.00 L average daily water.",
+    "0 reading pages recorded."
+  ],
+  "durations": [],
+  "habits": [
+    {
+      "date": "2026-10-16",
+      "completed": 0,
+      "missed": 0,
+      "categories": {}
+    },
+    {
+      "date": "2026-10-17",
+      "completed": 0,
+      "missed": 0,
+      "categories": {}
+    },
+    {
+      "date": "2026-10-18",
+      "completed": 0,
+      "missed": 0,
+      "categories": {}
+    },
+    {
+      "date": "2026-10-19",
+      "completed": 0,
+      "missed": 0,
+      "categories": {}
+    },
+    {
+      "date": "2026-10-20",
+      "completed": 0,
+      "missed": 0,
+      "categories": {}
+    },
+    {
+      "date": "2026-10-21",
+      "completed": 0,
+      "missed": 0,
+      "categories": {}
+    },
+    {
+      "date": "2026-10-22",
+      "completed": 0,
+      "missed": 0,
+      "categories": {}
+    }
+  ],
+  "exportRows": [],
+  "topics": [],
+  "comparison": {
+    "from": "2026-10-09",
+    "to": "2026-10-15",
+    "metrics": [
+      {
+        "key": "health",
+        "previous": null,
+        "current": null,
+        "changePercent": null
+      },
+      {
+        "key": "workouts",
+        "previous": 0,
+        "current": 0,
+        "changePercent": null
+      },
+      {
+        "key": "sleep",
+        "previous": null,
+        "current": null,
+        "changePercent": null
+      },
+      {
+        "key": "appointments",
+        "previous": 0,
+        "current": 0,
+        "changePercent": null
+      },
+      {
+        "key": "study",
+        "previous": 0,
+        "current": 0,
+        "changePercent": null
+      },
+      {
+        "key": "reading",
+        "previous": 0,
+        "current": 0,
+        "changePercent": null
+      },
+      {
+        "key": "medicine",
+        "previous": null,
+        "current": null,
+        "changePercent": null
+      }
+    ]
+  }
+}

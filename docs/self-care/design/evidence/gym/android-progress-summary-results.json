@@ -1,0 +1,10 @@
+[
+  {
+    "name": "Light recorded Current / Start / Change summary with absent-change state",
+    "status": "PASS"
+  },
+  {
+    "name": "Dark recorded Current / Start / Change summary with absent-change state",
+    "status": "PASS"
+  }
+]

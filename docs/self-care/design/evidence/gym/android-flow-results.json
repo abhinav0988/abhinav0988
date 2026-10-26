@@ -1,0 +1,22 @@
+[
+  {
+    "name": "Web workout visible on dedicated Android dashboard",
+    "status": "PASS"
+  },
+  {
+    "name": "Android workout edit saved",
+    "status": "PASS"
+  },
+  {
+    "name": "Android adds catalog exercise to persisted workout",
+    "status": "PASS"
+  },
+  {
+    "name": "Android atomically saves set weight, reps and completion",
+    "status": "PASS"
+  },
+  {
+    "name": "Paused authoritative workout recovers after Android force-stop/restart",
+    "status": "PASS"
+  }
+]

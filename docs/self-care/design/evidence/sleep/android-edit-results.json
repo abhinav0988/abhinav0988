@@ -1,0 +1,15 @@
+[
+  {
+    "name": "Android reads web log and saves exact title, latency, quality and overnight duration",
+    "status": "PASS"
+  },
+  {
+    "name": "Android goal change persists to shared API",
+    "status": "PASS"
+  },
+  {
+    "name": "Sleep edit",
+    "status": "FAIL",
+    "error": ""
+  }
+]

@@ -20,7 +20,7 @@ test.describe('SMOKE-002 Company → Application → Interview', () => {
     await expect(page.getByText(company.name).first()).toBeVisible();
 
     await page.goto('/');
-    await expect(page.getByText(/companies applied|interviews/i).first()).toBeVisible();
+    await expect(page.locator('main').getByText('Companies Applied', { exact: true })).toBeVisible();
 
     await page.goto('/calendar');
     await expect(page.getByRole('heading', { name: /calendar/i })).toBeVisible();

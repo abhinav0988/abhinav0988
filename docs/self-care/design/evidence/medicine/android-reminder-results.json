@@ -1,0 +1,14 @@
+[
+  {
+    "name": "Native Snoozed action retains pending dose and unchanged stock",
+    "status": "PASS"
+  },
+  {
+    "name": "Repeated native Snooze taps retain one rule",
+    "status": "PASS"
+  },
+  {
+    "name": "Native cancel disables source and snoozed notification",
+    "status": "PASS"
+  }
+]

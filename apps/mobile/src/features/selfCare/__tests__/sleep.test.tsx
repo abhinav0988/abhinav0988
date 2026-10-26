@@ -1,0 +1,20 @@
+import { fireEvent, screen, waitFor } from '@testing-library/react-native';
+import { renderScreen } from '@/test/render';
+import { api } from '@/core/api/client';
+import { SleepDashboard, SleepForm, SleepHistory, SleepTrends, SleepInsights, SleepTips } from '../sleep/SleepScreens';
+import { sleepInput, sleepDuration, sleepDateOffset, type CareEntry } from '@progressstack/shared';
+import { careToday } from '../modules/careHelpers';
+jest.mock('@/core/api/client',()=>({...jest.requireActual('@/core/api/client'),api:{get:jest.fn(),post:jest.fn(),patch:jest.fn(),put:jest.fn(),del:jest.fn()}}));
+jest.mock('@/core/api/queryClient',()=>({queryClient:{clear:jest.fn(),invalidateQueries:jest.fn()}}));
+const get=api.get as jest.Mock,post=api.post as jest.Mock;
+const row={...sleepInput(careToday()),id:'sleep-a',userId:'qa',createdAt:1,updatedAt:123,amount:435,details:{...sleepInput(careToday()).details,quality:'Good',latency:15}} as CareEntry;
+beforeEach(()=>{jest.clearAllMocks();jest.requireMock('expo-router').useLocalSearchParams.mockReturnValue({});get.mockImplementation((path:string)=>Promise.resolve(path.includes('/summary')?{goals:[{module:'sleep',target:480}],daily:[],from:careToday(),to:careToday()}:path.includes('/reminders')?{items:[]}:{items:[row],total:1,page:1}));post.mockResolvedValue(row);});
+it('shows persisted duration/quality without inventing deep sleep',async()=>{await renderScreen(<SleepDashboard/>);expect(await screen.findByText('7h 15m')).toBeTruthy();expect(screen.getByText('Good')).toBeTruthy();expect(screen.getByText('Not recorded')).toBeTruthy();});
+it('saves explicit overnight dates with a stable operation ID and user notes',async()=>{await renderScreen(<SleepForm/>);await fireEvent.changeText(screen.getByLabelText('Notes'),'Actual user note');await fireEvent.press(screen.getByText('Save Sleep'));await waitFor(()=>expect(post).toHaveBeenCalledWith('/self-care/records',expect.objectContaining({input:expect.objectContaining({date:careToday(),notes:'Actual user note',details:expect.objectContaining({wakeDate:careToday(),includeAnalytics:'Yes'})})})));expect(post.mock.calls[0][1].input.details.quality).toBeUndefined();});
+it('retains unsaved input when a sleep save fails',async()=>{post.mockRejectedValueOnce(Error('Network request failed'));await renderScreen(<SleepForm/>);await fireEvent.changeText(screen.getByLabelText('Notes'),'Keep this note');await fireEvent.press(screen.getByText('Save Sleep'));expect(await screen.findByText('Network request failed')).toBeTruthy();expect(screen.getByLabelText('Notes').props.value).toBe('Keep this note');});
+it('preserves history even when a record is excluded from analytics',async()=>{get.mockImplementation((path:string)=>Promise.resolve(path.includes('/summary')?{goals:[],daily:[]}:path.includes('/reminders')?{items:[]}:{items:[{...row,details:{...row.details,includeAnalytics:'No'}}],total:1,page:1}));await renderScreen(<SleepHistory/>);expect(await screen.findByText('Good · Excluded from analytics')).toBeTruthy();});
+it('uses only actual daily values for trend and insight summaries',async()=>{await renderScreen(<SleepTrends/>);expect(await screen.findByText('7h 15m')).toBeTruthy();expect(screen.getByText('0 / 1 recorded days')).toBeTruthy();});
+it('shows quality as recorded categories rather than a clinical score',async()=>{await renderScreen(<SleepInsights/>);expect(await screen.findByText('Good: 1 logs')).toBeTruthy();expect(screen.queryByText('82 / 100')).toBeNull();});
+it('opens factual source-linked tip details without creating user activities',async()=>{await renderScreen(<SleepTips/>);await fireEvent.press(screen.getByText('Be mindful of caffeine'));expect(screen.getByText('Caffeine can interfere with sleep for hours. Consider its timing when reviewing your own routine.')).toBeTruthy();expect(post).not.toHaveBeenCalled();});
+
+it('rounds fractional averages across hour boundaries and tolerates an empty draft date',()=>{expect(sleepDuration(479.6)).toBe('8h 0m');expect(sleepDuration(435)).toBe('7h 15m');expect(sleepDateOffset('',-1)).toBe('');});

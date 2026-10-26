@@ -1,0 +1,552 @@
+{
+  "stats-chart-outline": [
+    "apps/mobile/src/features/salary/configs.tsx",
+    "apps/mobile/src/features/selfCare/screens.tsx",
+    "apps/mobile/src/features/selfCare/modules/OverviewModule.tsx",
+    "apps/mobile/src/app/(app)/salary/market.tsx",
+    "apps/mobile/src/app/(app)/salary/index.tsx",
+    "apps/mobile/src/app/(app)/salary/index.tsx",
+    "apps/mobile/src/app/(app)/salary/index.tsx",
+    "apps/mobile/src/app/(app)/(tabs)/more.tsx"
+  ],
+  "location": [
+    "apps/mobile/src/features/salary/configs.tsx",
+    "apps/mobile/src/features/salary/configs.tsx",
+    "apps/mobile/src/features/salary/configs.tsx",
+    "apps/mobile/src/features/career/configs.tsx"
+  ],
+  "document-attach-outline": [
+    "apps/mobile/src/features/salary/configs.tsx"
+  ],
+  "swap-horizontal-outline": [
+    "apps/mobile/src/features/salary/configs.tsx"
+  ],
+  "newspaper-outline": [
+    "apps/mobile/src/features/salary/configs.tsx"
+  ],
+  "list-outline": [
+    "apps/mobile/src/features/schedule/ScheduleHome.tsx"
+  ],
+  "checkmark-circle-outline": [
+    "apps/mobile/src/features/schedule/ScheduleHome.tsx",
+    "apps/mobile/src/features/selfCare/modules/WaterModule.tsx",
+    "apps/mobile/src/features/selfCare/modules/PremiumModule.tsx"
+  ],
+  "hourglass-outline": [
+    "apps/mobile/src/features/schedule/ScheduleHome.tsx",
+    "apps/mobile/src/features/career/summaries.tsx"
+  ],
+  "time-outline": [
+    "apps/mobile/src/features/schedule/ScheduleHome.tsx",
+    "apps/mobile/src/features/analytics/sections.tsx",
+    "apps/mobile/src/features/analytics/sections.tsx",
+    "apps/mobile/src/features/analytics/sections.tsx",
+    "apps/mobile/src/features/selfCare/modules/FoodModule.tsx",
+    "apps/mobile/src/features/selfCare/modules/WaterModule.tsx",
+    "apps/mobile/src/features/selfCare/modules/PremiumModule.tsx",
+    "apps/mobile/src/features/dashboard/DashboardScreen.tsx",
+    "apps/mobile/src/features/learning/configs.tsx",
+    "apps/mobile/src/app/(app)/settings/index.tsx"
+  ],
+  "close-circle-outline": [
+    "apps/mobile/src/features/schedule/ScheduleHome.tsx",
+    "apps/mobile/src/features/schedule/components.tsx",
+    "apps/mobile/src/features/analytics/sections.tsx",
+    "apps/mobile/src/features/dashboard/DashboardScreen.tsx",
+    "apps/mobile/src/app/(app)/schedule/missed.tsx",
+    "apps/mobile/src/app/(app)/(tabs)/jobs.tsx"
+  ],
+  "alert-circle-outline": [
+    "apps/mobile/src/features/schedule/ScheduleHome.tsx",
+    "apps/mobile/src/features/schedule/ScheduleHome.tsx",
+    "apps/mobile/src/features/analytics/sections.tsx",
+    "apps/mobile/src/app/(app)/salary/practice.tsx"
+  ],
+  "book-outline": [
+    "apps/mobile/src/features/schedule/ScheduleHome.tsx",
+    "apps/mobile/src/features/schedule/ScheduleHome.tsx",
+    "apps/mobile/src/features/dashboard/DashboardScreen.tsx",
+    "apps/mobile/src/features/dashboard/DashboardScreen.tsx",
+    "apps/mobile/src/features/dashboard/DashboardScreen.tsx",
+    "apps/mobile/src/features/learning/configs.tsx",
+    "apps/mobile/src/app/(app)/dev.tsx",
+    "apps/mobile/src/app/(app)/settings/index.tsx"
+  ],
+  "school-outline": [
+    "apps/mobile/src/features/schedule/ScheduleHome.tsx",
+    "apps/mobile/src/features/growth/summaries.tsx",
+    "apps/mobile/src/features/learning/ResourceExtras.tsx",
+    "apps/mobile/src/app/(auth)/index.tsx",
+    "apps/mobile/src/app/(app)/(tabs)/_layout.tsx"
+  ],
+  "calendar-outline": [
+    "apps/mobile/src/features/schedule/ScheduleHome.tsx",
+    "apps/mobile/src/features/schedule/ScheduleHome.tsx",
+    "apps/mobile/src/features/analytics/sections.tsx",
+    "apps/mobile/src/features/analytics/sections.tsx",
+    "apps/mobile/src/features/career/summaries.tsx",
+    "apps/mobile/src/features/growth/summaries.tsx",
+    "apps/mobile/src/features/dashboard/DashboardScreen.tsx",
+    "apps/mobile/src/features/learning/configs.tsx",
+    "apps/mobile/src/ui/fields.tsx",
+    "apps/mobile/src/app/(auth)/index.tsx",
+    "apps/mobile/src/app/(app)/salary/roadmap.tsx",
+    "apps/mobile/src/app/(app)/salary/offers.tsx",
+    "apps/mobile/src/app/(app)/(tabs)/_layout.tsx"
+  ],
+  "people-outline": [
+    "apps/mobile/src/features/schedule/ScheduleHome.tsx",
+    "apps/mobile/src/features/analytics/sections.tsx",
+    "apps/mobile/src/features/analytics/sections.tsx",
+    "apps/mobile/src/features/career/summaries.tsx",
+    "apps/mobile/src/features/career/configs.tsx",
+    "apps/mobile/src/features/dashboard/DashboardScreen.tsx",
+    "apps/mobile/src/features/dashboard/DashboardScreen.tsx",
+    "apps/mobile/src/app/(app)/settings/index.tsx",
+    "apps/mobile/src/app/(app)/(tabs)/jobs.tsx",
+    "apps/mobile/src/app/(app)/(tabs)/jobs.tsx"
+  ],
+  "add-circle-outline": [
+    "apps/mobile/src/features/schedule/ScheduleHome.tsx",
+    "apps/mobile/src/features/career/summaries.tsx"
+  ],
+  "map-outline": [
+    "apps/mobile/src/features/schedule/ScheduleHome.tsx"
+  ],
+  "pulse-outline": [
+    "apps/mobile/src/features/schedule/ScheduleHome.tsx",
+    "apps/mobile/src/features/growth/configs.tsx"
+  ],
+  "bar-chart-outline": [
+    "apps/mobile/src/features/schedule/ScheduleHome.tsx",
+    "apps/mobile/src/ui/charts.tsx",
+    "apps/mobile/src/app/(app)/schedule/report.tsx"
+  ],
+  "journal-outline": [
+    "apps/mobile/src/features/schedule/ScheduleHome.tsx",
+    "apps/mobile/src/features/growth/summaries.tsx",
+    "apps/mobile/src/features/growth/configs.tsx",
+    "apps/mobile/src/app/(app)/(tabs)/more.tsx"
+  ],
+  "options-outline": [
+    "apps/mobile/src/features/schedule/ScheduleHome.tsx",
+    "apps/mobile/src/features/dashboard/DashboardScreen.tsx",
+    "apps/mobile/src/app/(app)/settings/index.tsx",
+    "apps/mobile/src/app/(app)/salary/market.tsx"
+  ],
+  "repeat-outline": [
+    "apps/mobile/src/features/schedule/ScheduleHome.tsx",
+    "apps/mobile/src/features/schedule/ScheduleHome.tsx",
+    "apps/mobile/src/features/schedule/configs.tsx"
+  ],
+  "add": [
+    "apps/mobile/src/features/schedule/ScheduleHome.tsx",
+    "apps/mobile/src/features/common/LinkedList.tsx",
+    "apps/mobile/src/features/common/Milestones.tsx",
+    "apps/mobile/src/features/selfCare/habits/HabitScreens.tsx",
+    "apps/mobile/src/features/selfCare/habits/HabitScreens.tsx",
+    "apps/mobile/src/features/selfCare/appointments/AppointmentScreens.tsx",
+    "apps/mobile/src/features/selfCare/medicine/MedicineScreens.tsx",
+    "apps/mobile/src/features/selfCare/modules/WaterModule.tsx",
+    "apps/mobile/src/features/selfCare/modules/PremiumModule.tsx",
+    "apps/mobile/src/features/selfCare/health/HealthScreens.tsx",
+    "apps/mobile/src/features/selfCare/health/HealthScreens.tsx",
+    "apps/mobile/src/features/selfCare/health/HealthScreens.tsx",
+    "apps/mobile/src/features/growth/extras.tsx",
+    "apps/mobile/src/features/dashboard/DashboardScreen.tsx",
+    "apps/mobile/src/features/dashboard/DashboardScreen.tsx",
+    "apps/mobile/src/ui/states.tsx",
+    "apps/mobile/src/ui/primitives.tsx",
+    "apps/mobile/src/app/(app)/schedule/routines.tsx",
+    "apps/mobile/src/app/(app)/schedule/routines.tsx",
+    "apps/mobile/src/app/(app)/study/board.tsx"
+  ],
+  "barbell-outline": [
+    "apps/mobile/src/features/schedule/ScheduleHome.tsx"
+  ],
+  "play": [
+    "apps/mobile/src/features/schedule/components.tsx",
+    "apps/mobile/src/features/schedule/components.tsx"
+  ],
+  "pause": [
+    "apps/mobile/src/features/schedule/components.tsx"
+  ],
+  "checkmark-circle": [
+    "apps/mobile/src/features/schedule/components.tsx",
+    "apps/mobile/src/app/(app)/salary/practice.tsx",
+    "apps/mobile/src/app/(app)/schedule/missed.tsx"
+  ],
+  "calendar": [
+    "apps/mobile/src/features/schedule/components.tsx",
+    "apps/mobile/src/app/(app)/schedule/missed.tsx"
+  ],
+  "play-skip-forward": [
+    "apps/mobile/src/features/schedule/components.tsx",
+    "apps/mobile/src/app/(app)/schedule/missed.tsx"
+  ],
+  "refresh": [
+    "apps/mobile/src/features/schedule/components.tsx",
+    "apps/mobile/src/ui/states.tsx",
+    "apps/mobile/src/app/(app)/salary/practice.tsx",
+    "apps/mobile/src/app/(app)/salary/practice.tsx"
+  ],
+  "document-text-outline": [
+    "apps/mobile/src/features/schedule/components.tsx",
+    "apps/mobile/src/features/career/summaries.tsx",
+    "apps/mobile/src/features/selfCare/health/HealthScreens.tsx",
+    "apps/mobile/src/features/dashboard/DashboardScreen.tsx",
+    "apps/mobile/src/features/learning/configs.tsx",
+    "apps/mobile/src/app/(app)/salary/profile.tsx",
+    "apps/mobile/src/app/(app)/(tabs)/jobs.tsx"
+  ],
+  "create-outline": [
+    "apps/mobile/src/features/schedule/components.tsx",
+    "apps/mobile/src/features/resources/ResourceDetailScreen.tsx",
+    "apps/mobile/src/features/selfCare/screens.tsx",
+    "apps/mobile/src/features/dashboard/DashboardScreen.tsx",
+    "apps/mobile/src/app/(app)/salary/market.tsx",
+    "apps/mobile/src/app/(app)/salary/market.tsx",
+    "apps/mobile/src/app/(app)/salary/offers.tsx",
+    "apps/mobile/src/app/(app)/salary/offers.tsx"
+  ],
+  "open-outline": [
+    "apps/mobile/src/features/common/Documents.tsx",
+    "apps/mobile/src/features/learning/ResourceExtras.tsx"
+  ],
+  "trash-outline": [
+    "apps/mobile/src/features/common/Documents.tsx",
+    "apps/mobile/src/features/resources/ResourceFormScreen.tsx",
+    "apps/mobile/src/features/resources/ResourceDetailScreen.tsx",
+    "apps/mobile/src/app/(app)/settings/data.tsx",
+    "apps/mobile/src/app/(app)/salary/market.tsx",
+    "apps/mobile/src/app/(app)/salary/market.tsx",
+    "apps/mobile/src/app/(app)/salary/profile.tsx",
+    "apps/mobile/src/app/(app)/salary/offers.tsx",
+    "apps/mobile/src/app/(app)/salary/offers.tsx",
+    "apps/mobile/src/app/(app)/schedule/routines.tsx",
+    "apps/mobile/src/app/(app)/schedule/task/[id].tsx"
+  ],
+  "cloud-upload-outline": [
+    "apps/mobile/src/features/common/Documents.tsx"
+  ],
+  "ribbon-outline": [
+    "apps/mobile/src/features/common/AssessmentRecorder.tsx"
+  ],
+  "close": [
+    "apps/mobile/src/features/common/Milestones.tsx",
+    "apps/mobile/src/ui/Sheet.tsx",
+    "apps/mobile/src/ui/fields.tsx"
+  ],
+  "business-outline": [
+    "apps/mobile/src/features/analytics/sections.tsx",
+    "apps/mobile/src/features/analytics/sections.tsx",
+    "apps/mobile/src/features/career/configs.tsx",
+    "apps/mobile/src/features/dashboard/DashboardScreen.tsx",
+    "apps/mobile/src/features/dashboard/DashboardScreen.tsx",
+    "apps/mobile/src/app/(app)/(tabs)/jobs.tsx",
+    "apps/mobile/src/app/(app)/(tabs)/jobs.tsx"
+  ],
+  "trophy-outline": [
+    "apps/mobile/src/features/analytics/sections.tsx",
+    "apps/mobile/src/features/analytics/sections.tsx",
+    "apps/mobile/src/features/career/summaries.tsx",
+    "apps/mobile/src/features/career/summaries.tsx",
+    "apps/mobile/src/features/dashboard/DashboardScreen.tsx",
+    "apps/mobile/src/app/(app)/salary/index.tsx",
+    "apps/mobile/src/app/(app)/(tabs)/jobs.tsx"
+  ],
+  "flag-outline": [
+    "apps/mobile/src/features/analytics/sections.tsx",
+    "apps/mobile/src/features/analytics/sections.tsx",
+    "apps/mobile/src/features/dashboard/DashboardScreen.tsx",
+    "apps/mobile/src/features/learning/configs.tsx",
+    "apps/mobile/src/app/(app)/settings/index.tsx",
+    "apps/mobile/src/app/(app)/salary/index.tsx",
+    "apps/mobile/src/app/(app)/schedule/plans.tsx"
+  ],
+  "videocam-outline": [
+    "apps/mobile/src/features/analytics/sections.tsx"
+  ],
+  "checkmark-done-outline": [
+    "apps/mobile/src/features/analytics/sections.tsx",
+    "apps/mobile/src/features/career/summaries.tsx",
+    "apps/mobile/src/features/growth/summaries.tsx",
+    "apps/mobile/src/app/(app)/schedule/missed.tsx"
+  ],
+  "sparkles-outline": [
+    "apps/mobile/src/features/analytics/sections.tsx",
+    "apps/mobile/src/ui/states.tsx",
+    "apps/mobile/src/app/(app)/salary/practice.tsx",
+    "apps/mobile/src/app/(app)/schedule/missed.tsx"
+  ],
+  "layers": [
+    "apps/mobile/src/features/auth/AuthLayout.tsx"
+  ],
+  "chevron-forward": [
+    "apps/mobile/src/features/resources/ListRow.tsx",
+    "apps/mobile/src/features/selfCare/appointments/AppointmentScreens.tsx",
+    "apps/mobile/src/features/selfCare/appointments/AppointmentScreens.tsx",
+    "apps/mobile/src/features/selfCare/appointments/AppointmentScreens.tsx",
+    "apps/mobile/src/features/selfCare/appointments/AppointmentScreens.tsx",
+    "apps/mobile/src/features/selfCare/sleep/SleepScreens.tsx",
+    "apps/mobile/src/features/selfCare/medicine/MedicineScreens.tsx",
+    "apps/mobile/src/features/selfCare/modules/CategoryOverview.tsx",
+    "apps/mobile/src/features/selfCare/health/HealthScreens.tsx",
+    "apps/mobile/src/features/selfCare/health/HealthScreens.tsx",
+    "apps/mobile/src/features/dashboard/DashboardScreen.tsx",
+    "apps/mobile/src/features/shell/HubList.tsx",
+    "apps/mobile/src/features/study/StudyScreens.tsx",
+    "apps/mobile/src/app/(app)/calendar.tsx",
+    "apps/mobile/src/app/(app)/dev.tsx",
+    "apps/mobile/src/app/(app)/schedule/report.tsx",
+    "apps/mobile/src/app/(app)/schedule/agenda.tsx"
+  ],
+  "search": [
+    "apps/mobile/src/features/resources/ResourceListScreen.tsx",
+    "apps/mobile/src/features/shell/TabHeader.tsx",
+    "apps/mobile/src/app/(app)/search.tsx",
+    "apps/mobile/src/app/(app)/study/board.tsx"
+  ],
+  "search-outline": [
+    "apps/mobile/src/features/resources/ResourceListScreen.tsx",
+    "apps/mobile/src/app/(app)/search.tsx",
+    "apps/mobile/src/app/(app)/(tabs)/more.tsx"
+  ],
+  "swap-vertical": [
+    "apps/mobile/src/features/career/ApplicationExtras.tsx"
+  ],
+  "briefcase-outline": [
+    "apps/mobile/src/features/career/configs.tsx",
+    "apps/mobile/src/app/(auth)/index.tsx",
+    "apps/mobile/src/app/(app)/settings/index.tsx",
+    "apps/mobile/src/app/(app)/salary/index.tsx",
+    "apps/mobile/src/app/(app)/salary/offers.tsx",
+    "apps/mobile/src/app/(app)/(tabs)/_layout.tsx"
+  ],
+  "share-outline": [
+    "apps/mobile/src/features/selfCare/screens.tsx",
+    "apps/mobile/src/features/selfCare/health/HealthScreens.tsx",
+    "apps/mobile/src/features/selfCare/reports/ReportScreens.tsx",
+    "apps/mobile/src/app/(app)/salary/offers.tsx"
+  ],
+  "notifications-outline": [
+    "apps/mobile/src/features/selfCare/habits/HabitScreens.tsx",
+    "apps/mobile/src/features/selfCare/appointments/AppointmentScreens.tsx",
+    "apps/mobile/src/features/selfCare/modules/FoodModule.tsx",
+    "apps/mobile/src/features/selfCare/modules/WaterModule.tsx",
+    "apps/mobile/src/features/selfCare/modules/PremiumModule.tsx",
+    "apps/mobile/src/features/shell/TabHeader.tsx",
+    "apps/mobile/src/app/(app)/settings/index.tsx",
+    "apps/mobile/src/app/(app)/(tabs)/more.tsx"
+  ],
+  "chevron-back": [
+    "apps/mobile/src/features/selfCare/appointments/AppointmentScreens.tsx",
+    "apps/mobile/src/features/selfCare/medicine/MedicineScreens.tsx",
+    "apps/mobile/src/app/(app)/calendar.tsx",
+    "apps/mobile/src/app/(app)/schedule/report.tsx",
+    "apps/mobile/src/app/(app)/schedule/agenda.tsx"
+  ],
+  "alarm-outline": [
+    "apps/mobile/src/features/selfCare/sleep/SleepScreens.tsx"
+  ],
+  "moon-outline": [
+    "apps/mobile/src/features/selfCare/sleep/SleepScreens.tsx",
+    "apps/mobile/src/app/(app)/settings/appearance.tsx"
+  ],
+  "heart-outline": [
+    "apps/mobile/src/features/selfCare/ui/CarePrimitives.tsx",
+    "apps/mobile/src/app/(app)/(tabs)/more.tsx"
+  ],
+  "checkmark": [
+    "apps/mobile/src/features/selfCare/ui/CarePrimitives.tsx",
+    "apps/mobile/src/ui/fields.tsx",
+    "apps/mobile/src/app/(app)/settings/appearance.tsx"
+  ],
+  "nutrition-outline": [
+    "apps/mobile/src/features/selfCare/modules/FoodModule.tsx"
+  ],
+  "restaurant-outline": [
+    "apps/mobile/src/features/selfCare/modules/FoodModule.tsx"
+  ],
+  "bookmark-outline": [
+    "apps/mobile/src/features/selfCare/modules/FoodModule.tsx"
+  ],
+  "water-outline": [
+    "apps/mobile/src/features/selfCare/modules/WaterModule.tsx"
+  ],
+  "timer-outline": [
+    "apps/mobile/src/features/selfCare/modules/PremiumModule.tsx"
+  ],
+  "download-outline": [
+    "apps/mobile/src/features/selfCare/health/HealthScreens.tsx",
+    "apps/mobile/src/app/(app)/analytics.tsx",
+    "apps/mobile/src/app/(app)/settings/data.tsx"
+  ],
+  "git-commit-outline": [
+    "apps/mobile/src/features/growth/summaries.tsx",
+    "apps/mobile/src/app/(app)/dev.tsx",
+    "apps/mobile/src/app/(app)/(tabs)/more.tsx"
+  ],
+  "server-outline": [
+    "apps/mobile/src/features/growth/summaries.tsx",
+    "apps/mobile/src/features/growth/configs.tsx",
+    "apps/mobile/src/app/(app)/dev.tsx",
+    "apps/mobile/src/app/(app)/(tabs)/more.tsx"
+  ],
+  "rocket-outline": [
+    "apps/mobile/src/features/growth/summaries.tsx"
+  ],
+  "chatbubbles-outline": [
+    "apps/mobile/src/features/growth/summaries.tsx",
+    "apps/mobile/src/features/growth/configs.tsx",
+    "apps/mobile/src/app/(app)/salary/index.tsx",
+    "apps/mobile/src/app/(app)/(tabs)/more.tsx"
+  ],
+  "refresh-outline": [
+    "apps/mobile/src/features/growth/summaries.tsx"
+  ],
+  "git-branch-outline": [
+    "apps/mobile/src/features/growth/configs.tsx"
+  ],
+  "ticket": [
+    "apps/mobile/src/features/growth/configs.tsx"
+  ],
+  "body": [
+    "apps/mobile/src/features/growth/configs.tsx"
+  ],
+  "stop": [
+    "apps/mobile/src/features/study/StudyScreens.tsx"
+  ],
+  "checkbox-outline": [
+    "apps/mobile/src/features/learning/configs.tsx",
+    "apps/mobile/src/app/(app)/dev.tsx",
+    "apps/mobile/src/app/(app)/study/board.tsx"
+  ],
+  "library-outline": [
+    "apps/mobile/src/features/learning/configs.tsx",
+    "apps/mobile/src/features/learning/ResourceExtras.tsx",
+    "apps/mobile/src/app/(app)/schedule/plans.tsx"
+  ],
+  "chevron-down": [
+    "apps/mobile/src/ui/fields.tsx"
+  ],
+  "analytics-outline": [
+    "apps/mobile/src/ui/charts.tsx",
+    "apps/mobile/src/app/(app)/salary/profile.tsx"
+  ],
+  "help-circle-outline": [
+    "apps/mobile/src/ui/states.tsx"
+  ],
+  "cloud-offline-outline": [
+    "apps/mobile/src/ui/states.tsx"
+  ],
+  "home-outline": [
+    "apps/mobile/src/app/+not-found.tsx",
+    "apps/mobile/src/app/(app)/(tabs)/_layout.tsx"
+  ],
+  "trending-up-outline": [
+    "apps/mobile/src/app/(auth)/index.tsx",
+    "apps/mobile/src/app/(app)/salary/index.tsx"
+  ],
+  "notifications-off-outline": [
+    "apps/mobile/src/app/(app)/notifications.tsx"
+  ],
+  "close-circle": [
+    "apps/mobile/src/app/(app)/search.tsx",
+    "apps/mobile/src/app/(app)/salary/profile.tsx"
+  ],
+  "file-tray-outline": [
+    "apps/mobile/src/app/(app)/search.tsx"
+  ],
+  "calendar-clear-outline": [
+    "apps/mobile/src/app/(app)/calendar.tsx",
+    "apps/mobile/src/app/(app)/schedule/agenda.tsx"
+  ],
+  "sunny-outline": [
+    "apps/mobile/src/app/(app)/settings/appearance.tsx"
+  ],
+  "phone-portrait-outline": [
+    "apps/mobile/src/app/(app)/settings/appearance.tsx"
+  ],
+  "camera-outline": [
+    "apps/mobile/src/app/(app)/settings/profile.tsx"
+  ],
+  "person-outline": [
+    "apps/mobile/src/app/(app)/settings/index.tsx"
+  ],
+  "key-outline": [
+    "apps/mobile/src/app/(app)/settings/index.tsx"
+  ],
+  "color-palette-outline": [
+    "apps/mobile/src/app/(app)/settings/index.tsx"
+  ],
+  "link-outline": [
+    "apps/mobile/src/app/(app)/settings/index.tsx",
+    "apps/mobile/src/app/(app)/schedule/plans.tsx"
+  ],
+  "shield-checkmark-outline": [
+    "apps/mobile/src/app/(app)/settings/index.tsx"
+  ],
+  "filter-outline": [
+    "apps/mobile/src/app/(app)/salary/market.tsx"
+  ],
+  "save-outline": [
+    "apps/mobile/src/app/(app)/salary/profile.tsx"
+  ],
+  "attach-outline": [
+    "apps/mobile/src/app/(app)/salary/profile.tsx"
+  ],
+  "wallet-outline": [
+    "apps/mobile/src/app/(app)/salary/index.tsx"
+  ],
+  "person-add-outline": [
+    "apps/mobile/src/app/(app)/salary/index.tsx"
+  ],
+  "person-circle-outline": [
+    "apps/mobile/src/app/(app)/salary/index.tsx"
+  ],
+  "git-compare-outline": [
+    "apps/mobile/src/app/(app)/salary/index.tsx",
+    "apps/mobile/src/app/(app)/(tabs)/jobs.tsx"
+  ],
+  "trail-sign-outline": [
+    "apps/mobile/src/app/(app)/salary/index.tsx"
+  ],
+  "text-outline": [
+    "apps/mobile/src/app/(app)/salary/practice.tsx"
+  ],
+  "shield-outline": [
+    "apps/mobile/src/app/(app)/salary/practice.tsx"
+  ],
+  "arrow-forward": [
+    "apps/mobile/src/app/(app)/salary/practice.tsx"
+  ],
+  "repeat": [
+    "apps/mobile/src/app/(app)/salary/practice.tsx"
+  ],
+  "bed-outline": [
+    "apps/mobile/src/app/(app)/schedule/missed.tsx"
+  ],
+  "grid-outline": [
+    "apps/mobile/src/app/(app)/(tabs)/_layout.tsx"
+  ],
+  "cash-outline": [
+    "apps/mobile/src/app/(app)/(tabs)/jobs.tsx",
+    "apps/mobile/src/app/(app)/(tabs)/more.tsx"
+  ],
+  "calendar-number-outline": [
+    "apps/mobile/src/app/(app)/(tabs)/more.tsx"
+  ],
+  "speedometer-outline": [
+    "apps/mobile/src/app/(app)/(tabs)/more.tsx"
+  ],
+  "fitness-outline": [
+    "apps/mobile/src/app/(app)/(tabs)/more.tsx"
+  ],
+  "settings-outline": [
+    "apps/mobile/src/app/(app)/(tabs)/more.tsx"
+  ],
+  "log-out-outline": [
+    "apps/mobile/src/app/(app)/(tabs)/more.tsx"
+  ]
+}

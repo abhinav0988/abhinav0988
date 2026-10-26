@@ -1,0 +1,249 @@
+{
+  "createdAt": "2026-10-19T20:10:24.243533+00:00",
+  "scope": "Local API/D1, development web, Android API35 emulator; not production or release APK",
+  "initialFailures": {
+    "api": {
+      "passed": 243,
+      "total": 245,
+      "cause": "Two UTC-specific recurrence fixtures assumed UTC while account local date advanced; fixtures now explicitly UTC"
+    },
+    "browser": {
+      "passed": 11,
+      "total": 12,
+      "cause": "Gym fixture created UTC date while dashboard used account-local date; fixture now uses account timezone"
+    },
+    "qaHarness": "Exact select label locator did not include implicit option text; corrected selector and reran successfully"
+  },
+  "final": {
+    "api": {
+      "passed": 247,
+      "files": 20,
+      "gymCases": 10
+    },
+    "android": {
+      "passed": 288,
+      "suites": 18,
+      "gymCases": 7
+    },
+    "browser": {
+      "passed": 12,
+      "total": 12,
+      "note": "--no-deps preserves shared synthetic account"
+    },
+    "workspaceTypecheck": "PASS",
+    "workspaceLint": "PASS",
+    "expoLint": "PASS",
+    "webProductionBuild": "PASS",
+    "diffWhitespace": "PASS"
+  },
+  "resultProvenance": "Counts observed from actual completed command outputs during this acceptance run; this is a summary, not a reconstructed raw console log. Runtime JSON and screenshot files are independently retained.",
+  "runtimeStages": {
+    "android-acceptance-completed.json": [
+      {
+        "name": "Web completion reaches Android details, real history, progress and exact acceptance goal",
+        "status": "PASS"
+      }
+    ],
+    "android-acceptance-critical.json": [
+      {
+        "name": "Start/Pause/Resume plus restart while running preserves server timestamps and elapsed time",
+        "status": "PASS"
+      },
+      {
+        "name": "Record/Undo/Edit/Re-complete persists atomic values without self-conflict",
+        "status": "PASS"
+      },
+      {
+        "name": "Actual native stale set save is rejected; unsaved input retained and server values protected",
+        "status": "PASS"
+      },
+      {
+        "name": "New acceptance goal and measurement edited through Android with exact-ID assertions",
+        "status": "PASS"
+      }
+    ],
+    "android-acceptance-layouts.json": [
+      {
+        "name": "Light current-source renders of all eight layouts",
+        "status": "PASS"
+      },
+      {
+        "name": "Dark current-source renders of all eight layouts",
+        "status": "PASS"
+      },
+      {
+        "name": "Chest anatomy, filter and matching exercise photograph",
+        "status": "PASS"
+      },
+      {
+        "name": "Back anatomy, filter and matching exercise photograph",
+        "status": "PASS"
+      },
+      {
+        "name": "Shoulders anatomy, filter and matching exercise photograph",
+        "status": "PASS"
+      },
+      {
+        "name": "Arms anatomy, filter and matching exercise photograph",
+        "status": "PASS"
+      },
+      {
+        "name": "Legs anatomy, filter and matching exercise photograph",
+        "status": "PASS"
+      },
+      {
+        "name": "Core anatomy, filter and matching exercise photograph",
+        "status": "PASS"
+      }
+    ],
+    "android-acceptance-recover.json": [
+      {
+        "name": "Post-fix stale error appears once; explicit reload replaces unsaved input and re-save succeeds with refreshed version",
+        "status": "PASS"
+      }
+    ],
+    "android-acceptance-remove.json": [
+      {
+        "name": "Native photo removal persists after restart and renders relevant category fallback",
+        "status": "PASS"
+      }
+    ],
+    "android-acceptance-replace.json": [
+      {
+        "name": "Web-created custom photo appears on Android; native replacement persists after process restart",
+        "status": "PASS"
+      }
+    ],
+    "android-final-delete-results.json": [
+      {
+        "name": "Web deletion absent from native history after process restart",
+        "status": "PASS"
+      },
+      {
+        "name": "Deleted workout returns actual API 404 with retry action and no stale timer",
+        "status": "PASS"
+      }
+    ],
+    "android-flow-results.json": [
+      {
+        "name": "Web workout visible on dedicated Android dashboard",
+        "status": "PASS"
+      },
+      {
+        "name": "Android workout edit saved",
+        "status": "PASS"
+      },
+      {
+        "name": "Android adds catalog exercise to persisted workout",
+        "status": "PASS"
+      },
+      {
+        "name": "Android atomically saves set weight, reps and completion",
+        "status": "PASS"
+      },
+      {
+        "name": "Paused authoritative workout recovers after Android force-stop/restart",
+        "status": "PASS"
+      }
+    ],
+    "web-acceptance-cleanup.json": [
+      {
+        "name": "Only exact-ID synthetic custom exercise, goal and measurement acceptance fixtures deleted; missing records verified",
+        "status": "PASS"
+      }
+    ],
+    "web-acceptance-complete.json": [
+      {
+        "name": "Android workout, goal and measurement edits reach website; web completion appears in history and progress",
+        "status": "PASS"
+      }
+    ],
+    "web-acceptance-create-media.json": [
+      {
+        "name": "Website creates real custom photograph association; refresh retains library image",
+        "status": "PASS"
+      }
+    ],
+    "web-acceptance-insights.json": [
+      {
+        "name": "Goal card current count and percentage match actual completed workout records; auxiliary data does not inflate progress",
+        "status": "PASS",
+        "completedWorkouts": 1,
+        "target": 6,
+        "percent": 17
+      }
+    ],
+    "web-acceptance-removed.json": [
+      {
+        "name": "Android removed photo reconciles on website after fresh load",
+        "status": "PASS"
+      }
+    ],
+    "web-acceptance-replaced.json": [
+      {
+        "name": "Android replaced photo reconciles on website after fresh load and stored bytes match selected file",
+        "status": "PASS"
+      }
+    ],
+    "web-acceptance-retry-save.json": [
+      {
+        "name": "Save committed but response lost; retry reuses operation ID and creates exactly one workout",
+        "status": "PASS",
+        "requests": 2
+      }
+    ],
+    "web-capture-results.json": [
+      {
+        "name": "1440px actual Gym layouts and all 10 exercise photos",
+        "status": "PASS"
+      },
+      {
+        "name": "390px actual Gym layouts and all 10 exercise photos",
+        "status": "PASS"
+      }
+    ],
+    "web-create-results.json": [
+      {
+        "name": "Web UI creates planned workout with persisted exercise set",
+        "status": "PASS"
+      },
+      {
+        "name": "Web UI saves actual QA measurements and weekly goal without workout logs",
+        "status": "PASS"
+      },
+      {
+        "name": "1440px actual Gym layouts and all 10 exercise photos",
+        "status": "PASS"
+      },
+      {
+        "name": "390px actual Gym layouts and all 10 exercise photos",
+        "status": "PASS"
+      }
+    ],
+    "web-delete-results.json": [
+      {
+        "name": "Web confirmed workout deletion",
+        "status": "PASS"
+      }
+    ],
+    "web-reconciliation-active-results.json": [
+      {
+        "name": "My Schedule and Reports read real completed workout and exclude auxiliary records from workout totals",
+        "status": "PASS"
+      },
+      {
+        "name": "Actual My Schedule workout link opens persisted details",
+        "status": "PASS"
+      }
+    ],
+    "web-reconciliation-deleted-results.json": [
+      {
+        "name": "Deleted workout absent from persisted history and My Schedule",
+        "status": "PASS"
+      }
+    ]
+  },
+  "productCorrection": "Single native stale-set alert and explicit Reload saved set; successful actual post-fix emulator replay",
+  "cleanup": "Exact acceptance workout/custom exercise/goal/measurement deleted and deletion reconciled on both clients. Independent regression fixtures retained in isolated QA account.",
+  "visualStatus": "PARTIAL; three retained qualifications plus nonblocking long-goal-title overflow observation"
+}

@@ -1,0 +1,174 @@
+{
+  "android-attachment-results.json": [
+    {
+      "name": "Native prescription picker uploads and saves PDF",
+      "status": "PASS"
+    },
+    {
+      "name": "Native authenticated prescription download opens Android sharing sheet",
+      "status": "PASS"
+    }
+  ],
+  "android-correction-results.json": [
+    {
+      "name": "Native dose correction to Skipped restores inventory",
+      "status": "PASS"
+    },
+    {
+      "name": "Native correction back to Taken saves",
+      "status": "PASS"
+    }
+  ],
+  "android-crud-results.json": [
+    {
+      "name": "Native Add Medicine saves a new persisted item (previous stage)",
+      "status": "PASS"
+    },
+    {
+      "name": "Native completed status and list filter work",
+      "status": "PASS"
+    },
+    {
+      "name": "Native resume, pause and paused filter work",
+      "status": "PASS"
+    },
+    {
+      "name": "Native Delete Medicine removes the new record",
+      "status": "PASS"
+    }
+  ],
+  "android-deletion-results.json": [
+    {
+      "name": "Web-deleted medicine absent on Android",
+      "status": "PASS"
+    },
+    {
+      "name": "Completed dose remains in native history after medicine deletion",
+      "status": "PASS"
+    }
+  ],
+  "android-final-capture-results.json": [
+    {
+      "name": "Final native Log Dose renders inline outcome rows",
+      "status": "PASS"
+    },
+    {
+      "name": "Native Android permission control confirms notifications enabled",
+      "status": "PASS"
+    },
+    {
+      "name": "Original QA account dark theme and blue accent restored",
+      "status": "PASS"
+    }
+  ],
+  "android-finish-results.json": [
+    {
+      "name": "Web Undo and refill reflected as 35 tablets on Android",
+      "status": "PASS"
+    },
+    {
+      "name": "Android notification visibility changed and saved",
+      "status": "PASS"
+    },
+    {
+      "name": "Android pause action persisted",
+      "status": "PASS"
+    }
+  ],
+  "android-reminder-results.json": [
+    {
+      "name": "Native Snoozed action retains pending dose and unchanged stock",
+      "status": "PASS"
+    },
+    {
+      "name": "Repeated native Snooze taps retain one rule",
+      "status": "PASS"
+    },
+    {
+      "name": "Native cancel disables source and snoozed notification",
+      "status": "PASS"
+    }
+  ],
+  "android-results.json": [
+    {
+      "name": "Web-created medicine visible in Android list",
+      "status": "PASS"
+    },
+    {
+      "name": "Android edit saved",
+      "status": "PASS"
+    },
+    {
+      "name": "Android Take persisted via timeline",
+      "status": "PASS"
+    }
+  ],
+  "web-capture-results.json": [
+    {
+      "name": "Six real Medicine KPIs render",
+      "status": "PASS"
+    }
+  ],
+  "web-create-results.json": [
+    {
+      "name": "Web form creates medicine with two times and prescription",
+      "status": "PASS"
+    },
+    {
+      "name": "Six real Medicine KPIs render",
+      "status": "PASS"
+    }
+  ],
+  "web-delete-results.json": [
+    {
+      "name": "Web deletion removes medicine and linked rules while retaining completed history",
+      "status": "PASS"
+    }
+  ],
+  "web-final-results.json": [
+    {
+      "name": "Android reminder privacy and pause persist to web",
+      "status": "PASS"
+    },
+    {
+      "name": "Web schedule edit preserves previously completed dose and stock",
+      "status": "PASS"
+    }
+  ],
+  "web-verify-results.json": [
+    {
+      "name": "Android edit and Taken dose visible on web",
+      "status": "PASS"
+    },
+    {
+      "name": "Web Undo restores dose stock",
+      "status": "PASS"
+    }
+  ],
+  "web-form-layout-results.json": [
+    {
+      "name": "1440px light: compact form bounds, scrolling, add/remove time, pointer/keyboard reminder toggle, Cancel",
+      "status": "PASS"
+    },
+    {
+      "name": "390px light: compact form bounds, scrolling, add/remove time, pointer/keyboard reminder toggle, Cancel",
+      "status": "PASS"
+    },
+    {
+      "name": "360px light: compact form bounds, scrolling, add/remove time, pointer/keyboard reminder toggle, Cancel",
+      "status": "PASS"
+    },
+    {
+      "name": "1440px dark: compact form bounds, scrolling, add/remove time, pointer/keyboard reminder toggle, Cancel",
+      "status": "PASS"
+    },
+    {
+      "name": "390px dark: compact form bounds, scrolling, add/remove time, pointer/keyboard reminder toggle, Cancel",
+      "status": "PASS"
+    },
+    {
+      "name": "360px dark: compact form bounds, scrolling, add/remove time, pointer/keyboard reminder toggle, Cancel",
+      "status": "PASS"
+    }
+  ]
+}

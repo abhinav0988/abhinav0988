@@ -1,0 +1,54 @@
+{
+  "date": "2026-10-21",
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "actual": {
+    ".study-dashboard": {
+      "x": 264,
+      "y": 84,
+      "width": 1152,
+      "height": 795.1875
+    },
+    ".study-hero": {
+      "x": 264,
+      "y": 84,
+      "width": 860.5,
+      "height": 124
+    },
+    ".study-kpis": {
+      "x": 264,
+      "y": 222,
+      "width": 860.5,
+      "height": 121.1875
+    },
+    ".study-grid > .study-panel:first-child": {
+      "x": 264,
+      "y": 357.1875,
+      "width": 333,
+      "height": 420
+    },
+    ".study-grid > .study-stack:last-child": {
+      "x": 1138.5,
+      "y": 84,
+      "width": 277.5,
+      "height": 400
+    }
+  },
+  "reference": {
+    "width": 1536,
+    "height": 1024,
+    "observations": [
+      "Hero and six KPIs occupy the three main columns.",
+      "Current Topic/deadline rail begins level with the hero.",
+      "Reference sidebar and artwork differ from the existing application shell."
+    ]
+  },
+  "checks": [
+    "PASS: right rail begins level with hero",
+    "PASS: hero does not overlap right rail",
+    "PASS: no desktop horizontal overflow"
+  ],
+  "scope": "Measured actual DOM geometry and reference hierarchy; no pixel-perfect claim."
+}

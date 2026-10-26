@@ -164,11 +164,12 @@ registerCrud(studyTopicRoutes, {
   defaultDir: 'asc',
   taggable: true,
   hasUpdatedAt: true,
+  versionColumn: studyTopics.updatedAt,
   titleOf: (r) => r.name,
   searchBody: (r) => [r.description, r.notes, r.category].filter(Boolean).join(' '),
   prepare(_c, data, existing) {
     assertOrdered({ ...existing, ...data }, 'startDate', 'targetDate', 'Target date must be on or after the start date');
     return data;
   },
-  enrich: (c, rows) => withStudyProgress(c, rows, rows.length === 1),
+  enrich: (c, rows) => withStudyProgress(c, rows, true),
 });

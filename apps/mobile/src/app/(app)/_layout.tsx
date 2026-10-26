@@ -18,6 +18,7 @@ export default function AppLayout() {
       }}
     >
       <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+      <Stack.Screen name="study" options={{ headerShown: false }} />
     </Stack>
   );
 }

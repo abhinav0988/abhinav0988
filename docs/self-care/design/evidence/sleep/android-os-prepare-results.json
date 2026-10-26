@@ -1,0 +1,16 @@
+[
+  {
+    "name": "Bedtime and wake occurrences defer to actual quiet-hours end in the account timezone",
+    "status": "PASS",
+    "expectedAt": 1792484880000,
+    "timezone": "Asia/Kolkata"
+  },
+  {
+    "name": "Actual Android permission granted; repeated sync keeps identical occurrence identifiers",
+    "status": "PASS"
+  },
+  {
+    "name": "App restart reloads reminder rules and registers alarms before background delivery",
+    "status": "PASS"
+  }
+]

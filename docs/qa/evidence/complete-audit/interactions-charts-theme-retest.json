@@ -1,0 +1,168 @@
+{
+  "actions": [
+    {
+      "test": [
+        "chromium",
+        "smoke/complete-chart-audit.spec.ts",
+        "populated report charts and tooltip at 320"
+      ],
+      "action": "Navigate",
+      "durationMs": 348
+    },
+    {
+      "test": [
+        "chromium",
+        "smoke/complete-chart-audit.spec.ts",
+        "populated report charts and tooltip at 320"
+      ],
+      "action": "Scroll",
+      "durationMs": 22
+    },
+    {
+      "test": [
+        "chromium",
+        "smoke/complete-chart-audit.spec.ts",
+        "populated report charts and tooltip at 320"
+      ],
+      "action": "Scroll",
+      "durationMs": 23
+    },
+    {
+      "test": [
+        "chromium",
+        "smoke/complete-chart-audit.spec.ts",
+        "populated report charts and tooltip at 320"
+      ],
+      "action": "Scroll",
+      "durationMs": 41
+    },
+    {
+      "test": [
+        "chromium",
+        "smoke/complete-chart-audit.spec.ts",
+        "populated report charts and tooltip at 320"
+      ],
+      "action": "Scroll",
+      "durationMs": 25
+    },
+    {
+      "test": [
+        "chromium",
+        "smoke/complete-chart-audit.spec.ts",
+        "populated report charts and tooltip at 390"
+      ],
+      "action": "Navigate",
+      "durationMs": 245
+    },
+    {
+      "test": [
+        "chromium",
+        "smoke/complete-chart-audit.spec.ts",
+        "populated report charts and tooltip at 390"
+      ],
+      "action": "Scroll",
+      "durationMs": 33
+    },
+    {
+      "test": [
+        "chromium",
+        "smoke/complete-chart-audit.spec.ts",
+        "populated report charts and tooltip at 390"
+      ],
+      "action": "Scroll",
+      "durationMs": 25
+    },
+    {
+      "test": [
+        "chromium",
+        "smoke/complete-chart-audit.spec.ts",
+        "populated report charts and tooltip at 390"
+      ],
+      "action": "Scroll",
+      "durationMs": 27
+    },
+    {
+      "test": [
+        "chromium",
+        "smoke/complete-chart-audit.spec.ts",
+        "populated report charts and tooltip at 390"
+      ],
+      "action": "Scroll",
+      "durationMs": 28
+    },
+    {
+      "test": [
+        "chromium",
+        "smoke/complete-chart-audit.spec.ts",
+        "populated report charts and tooltip at 1440"
+      ],
+      "action": "Navigate",
+      "durationMs": 246
+    },
+    {
+      "test": [
+        "chromium",
+        "smoke/complete-chart-audit.spec.ts",
+        "populated report charts and tooltip at 1440"
+      ],
+      "action": "Scroll",
+      "durationMs": 33
+    },
+    {
+      "test": [
+        "chromium",
+        "smoke/complete-chart-audit.spec.ts",
+        "populated report charts and tooltip at 1440"
+      ],
+      "action": "Scroll",
+      "durationMs": 24
+    },
+    {
+      "test": [
+        "chromium",
+        "smoke/complete-chart-audit.spec.ts",
+        "populated report charts and tooltip at 1440"
+      ],
+      "action": "Scroll",
+      "durationMs": 27
+    },
+    {
+      "test": [
+        "chromium",
+        "smoke/complete-chart-audit.spec.ts",
+        "populated report charts and tooltip at 1440"
+      ],
+      "action": "Scroll",
+      "durationMs": 26
+    }
+  ],
+  "tests": [
+    {
+      "title": [
+        "",
+        "chromium",
+        "smoke/complete-chart-audit.spec.ts",
+        "populated report charts and tooltip at 320"
+      ],
+      "status": "passed"
+    },
+    {
+      "title": [
+        "",
+        "chromium",
+        "smoke/complete-chart-audit.spec.ts",
+        "populated report charts and tooltip at 390"
+      ],
+      "status": "passed"
+    },
+    {
+      "title": [
+        "",
+        "chromium",
+        "smoke/complete-chart-audit.spec.ts",
+        "populated report charts and tooltip at 1440"
+      ],
+      "status": "passed"
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "scope": "Actual local UI interactions and independent persisted API reads",
+  "workflows": [
+    {
+      "number": 1,
+      "name": "Web product creation read on Android",
+      "status": "PASS"
+    },
+    {
+      "number": 2,
+      "name": "Native image upload read on web with byte equality",
+      "status": "PASS"
+    },
+    {
+      "number": 3,
+      "name": "Web image replacement read after native restart",
+      "status": "PASS"
+    },
+    {
+      "number": 4,
+      "name": "Android dated Morning routine creation read on web",
+      "status": "PASS"
+    },
+    {
+      "number": 5,
+      "name": "Routine step completion read on both and Schedule source opens",
+      "status": "PASS"
+    },
+    {
+      "number": 6,
+      "name": "Native product usage appears in website history",
+      "status": "PASS"
+    },
+    {
+      "number": 7,
+      "name": "Web gallery upload appears on Android",
+      "status": "PASS"
+    },
+    {
+      "number": 8,
+      "name": "Exact native user concern values read on web",
+      "status": "PASS"
+    },
+    {
+      "number": 9,
+      "name": "Native reminder appears in website settings",
+      "status": "PASS"
+    },
+    {
+      "number": 10,
+      "name": "Product deletion retains history and reconciles on Android",
+      "status": "PASS"
+    },
+    {
+      "number": 11,
+      "name": "Restart and image removal persist across platforms",
+      "status": "PASS"
+    },
+    {
+      "number": 12,
+      "name": "Lost-response browser retry, stale protection and native offline resume",
+      "status": "PASS"
+    }
+  ],
+  "evidenceStages": [
+    "web-create",
+    "web-verify",
+    "web-errors",
+    "web-capture",
+    "web-reconcile",
+    "web-removed",
+    "web-cleanup",
+    "android-continue",
+    "android-observe",
+    "android-verify",
+    "android-network",
+    "android-remove",
+    "android-deleted",
+    "android-cleanup-offline",
+    "android-capture-rest"
+  ]
+}

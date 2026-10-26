@@ -3,7 +3,7 @@ import { and, asc, count, desc, eq, gte, inArray, like, lte, or, sql, type AnyCo
 import type { ZodTypeAny } from 'zod';
 import type { AppEnv } from '../env';
 import { logActivity } from './activity';
-import { defined, newId, notFound, now, parsePaging, validate } from './http';
+import { conflict, defined, newId, notFound, now, parsePaging, validate } from './http';
 import { indexEntity, removeFromIndex } from './search';
 import { attachTags, clearTags, setTags } from './tags';
 
@@ -31,6 +31,8 @@ export interface CrudOptions {
   defaultDir?: 'asc' | 'desc';
   taggable?: boolean;
   hasUpdatedAt?: boolean;
+  /** Optional version compare-and-swap for contracts that accept a version field. */
+  versionColumn?: AnyColumn;
   /** Set false when the router registers its own `GET /`. */
   list?: boolean;
   titleOf: (row: Row) => string;
@@ -44,6 +46,7 @@ export interface CrudOptions {
   afterUpdate?: (c: Ctx, row: Row, existing: Row, input: Record<string, unknown>) => Promise<void>;
   /** Runs before the row is deleted (cascades have not run yet). */
   beforeDelete?: (c: Ctx, existing: Row) => Promise<void>;
+  afterDelete?: (c: Ctx, existing: Row) => Promise<void>;
 }
 
 const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -129,6 +132,7 @@ export function registerCrud(router: Hono<AppEnv>, o: CrudOptions) {
     const userId = c.get('userId');
     const input = (c.req.valid as (t: 'json') => Record<string, unknown>)('json');
     const { tags: tagNames, ...rest } = input as { tags?: string[] } & Record<string, unknown>;
+
     const data = o.prepare ? await o.prepare(c, rest) : rest;
     const ts = now();
     const values = { ...data, id: newId(), userId, createdAt: ts, ...(o.hasUpdatedAt ? { updatedAt: ts } : {}) };
@@ -147,17 +151,19 @@ export function registerCrud(router: Hono<AppEnv>, o: CrudOptions) {
     const userId = c.get('userId');
     const existing = await getOwned(c, t, c.req.param('id'), o.noun);
     const input = (c.req.valid as (t: 'json') => Record<string, unknown>)('json');
-    const { tags: tagNames, ...rest } = input as { tags?: string[] } & Record<string, unknown>;
+    const { tags: tagNames, version, ...rest } = input as { tags?: string[]; version?: number } & Record<string, unknown>;
+    if (o.versionColumn && version !== undefined && version !== existing.updatedAt) throw conflict('Record changed on another device. Refresh before retrying.');
     const data = defined(o.prepare ? await o.prepare(c, defined(rest), existing) : rest);
 
     let row = existing;
     if (Object.keys(data).length || o.hasUpdatedAt) {
       [row] = (await db
         .update(t)
-        .set({ ...data, ...(o.hasUpdatedAt ? { updatedAt: now() } : {}) })
-        .where(and(eq(t.id, existing.id), eq(t.userId, userId)))
+        .set({ ...data, ...(o.hasUpdatedAt ? { updatedAt: Math.max(now(), Number(existing.updatedAt ?? 0) + 1) } : {}) })
+        .where(and(eq(t.id, existing.id), eq(t.userId, userId), o.versionColumn && version !== undefined ? eq(o.versionColumn, version) : undefined))
         .returning()) as Row[];
     }
+    if (!row) throw conflict('Record changed on another device. Refresh before retrying.');
     if (o.taggable && tagNames !== undefined) await setTags(db, userId, o.entityType, row.id, tagNames);
     if (o.afterUpdate) await o.afterUpdate(c, row, existing, input);
     const [out] = await finalize(c, [row]);
@@ -172,6 +178,7 @@ export function registerCrud(router: Hono<AppEnv>, o: CrudOptions) {
     const [full] = o.enrich ? await o.enrich(c, [existing]) : [existing];
     if (o.beforeDelete) await o.beforeDelete(c, existing);
     await db.delete(t).where(and(eq(t.id, existing.id), eq(t.userId, userId)));
+    if (o.afterDelete) await o.afterDelete(c, existing);
     if (o.taggable) await clearTags(db, o.entityType, existing.id);
     if (o.searchBody) await removeFromIndex(c.env.DB, o.entityType, existing.id);
     await logActivity(db, userId, 'deleted', `Deleted ${o.noun} "${o.titleOf(full)}"`, o.entityType, existing.id);

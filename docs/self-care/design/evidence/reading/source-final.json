@@ -1,0 +1,980 @@
+{
+  "sealedAt": "2026-10-20T10:46:54.871884+00:00",
+  "captureBaselineAt": "2026-10-20T10:23:45.671490+00:00",
+  "gitHead": "1b5250dd4e9d82f06aed05d067662a874fafd7e4",
+  "workingTree": "uncommitted; preserved existing work",
+  "sourceFiles": {
+    "apps/api/src/db/client.ts": "8cbfc4bf7f70ff91a4407aec219d50bd23b784421495d3156d9cd137edb7d2f9",
+    "apps/api/src/db/schema.ts": "9cf7291d011355d4089dc84e790e609cce9663e8f64037c7ab7ff577806897c6",
+    "apps/api/src/env.ts": "3129dfaf40fec995156214b978955642b4230c2076492e8a7da3935935356f45",
+    "apps/api/src/index.ts": "b87c38e8f457850afd22a5026c50470677598065b6260e7e14c9bedb511fbe85",
+    "apps/api/src/lib/activity.ts": "73838cd9bfbff91cc67d931c799deed562f516b324a0d4e42e3e1b512e9ce93c",
+    "apps/api/src/lib/careSchedule.ts": "c50c152d321b3ee3f0d0d8dfa455391b3882ca9f992ff0dc7b047a7c4bd3ba2e",
+    "apps/api/src/lib/crud.ts": "54c230af9beffefa8c0425aa0b115362e0f937e962222f37f0751f3a66b7f4bf",
+    "apps/api/src/lib/crypto.ts": "5734dd71eccaccc8e4f64a4940c840d2561e5aba6026a6fbecdc4c9779e8381e",
+    "apps/api/src/lib/dates.ts": "db71f71ed9cc1f2c225ca5063a7034e63b2a141fd938c387fbc4a04fe0533fb6",
+    "apps/api/src/lib/http.ts": "87897e8cc059ddec80c54458f9f4752d2acd627aa3b558cb93a72bfbe2a08a1a",
+    "apps/api/src/lib/learningLoop.ts": "324888442f1bbce12df3cb9ef72f3deec24bbe96339f466587038e6b516d7bec",
+    "apps/api/src/lib/medicineReminders.ts": "231c6e41d81495a2ddea7546b181d541c24c5329259da3727fd8fdfc7460e107",
+    "apps/api/src/lib/quietHours.ts": "34deb7b460b27d29b339b624fa049bce977838f22abe37b97cb985da70d4b863",
+    "apps/api/src/lib/rateLimit.ts": "0724a70468392c8afc95f356f99441bfba34b9e1aff5c12d151f684580343eec",
+    "apps/api/src/lib/salary.ts": "3bc3ec1151c8be7ad1499013d9a5062fa9949ac300e9d7c0e28b8c853f354689",
+    "apps/api/src/lib/schedule.ts": "76a0a2b469e12468c8850b033041a9f313a53fc9f4bc063541fa4456a8ef7a5f",
+    "apps/api/src/lib/scheduleJobs.ts": "d6b076a3f7c9ba3fe18c9a8e89efd5a8d011a2c6006cc7ad964835a1bba554e2",
+    "apps/api/src/lib/search.ts": "b2eaa1ea64ae09f83b125bed24d131c372626705a8f05513de46394f056549cd",
+    "apps/api/src/lib/selfCareReminders.ts": "57bc14b6fa441ef07a2d3f4d4f366bfa5b0c9a578213f9dee64a042cbcb5cf76",
+    "apps/api/src/lib/selfCareRoutines.ts": "c05862468ae60b838f6845bc0ac592c15b6c025770d8877d6c35845891587e03",
+    "apps/api/src/lib/session.ts": "0125c53f7951db10e4c916c59490c6d3faf6ae17c14fa40e5944f851bf03ae82",
+    "apps/api/src/lib/sleepReminders.ts": "d91e58c0c681cd38b3d3ff44ad8c26aeb587bb03454f36ec5b99feef585bdf49",
+    "apps/api/src/lib/streak.ts": "9ff4155838450871f1db021c4c2894342ed7e8fedaa3f8fdb34480918eddeaf7",
+    "apps/api/src/lib/tags.ts": "0f17c300cbe2ea7594547eb74e4d3a9f6992e80ce4dce030868dee7637921f63",
+    "apps/api/src/lib/users.ts": "8800b107c8a93d626773fbab8c9d0c9705a1d950cdf707b950f293f756e4eaef",
+    "apps/api/src/middleware/auth.ts": "8471f615fab954cd2d6c86dedd21518897b5c694d547ea0a26e44eb534de1721",
+    "apps/api/src/routes/analytics.ts": "af6e4066fd5b09003df3f5598b342e9c474b96e644d976bd39f1d78f5e3f325c",
+    "apps/api/src/routes/applications.ts": "f77a4a5eb67e922a5a73fdae1ba476d44080e25657cbe3f9cf9307fefe66c464",
+    "apps/api/src/routes/assessments.ts": "d2082f921822de4bc9adcd96ec63b000ff2430b3f3b4e6cd182c015d8270ee06",
+    "apps/api/src/routes/auth.ts": "722de8e8a5262f24d9b11b6208972793249b345a7818a449b067ad4fb0a358f6",
+    "apps/api/src/routes/careInsights.ts": "b060b37fd3f9cb5836dc52da5789ea2d45ac60673ac1fbb7b6ff038bc3d25f6d",
+    "apps/api/src/routes/careNotifications.ts": "778c54ec1f71f983df21a9b9ab64404ec3d2129382bc69f523c705db62b4e753",
+    "apps/api/src/routes/careWorkflows.ts": "a715ace2a04559ddac0b36261d2fa3eb0a7bf77a0924439474c61c76c981862f",
+    "apps/api/src/routes/communication.ts": "192ef2e51d5bea6c2cc9577fb699129046d68c4bf7be1fba05331c953a919ae0",
+    "apps/api/src/routes/companies.ts": "0e11df7535a88675c1d5f80cf32daf87b668afd637677d856a5d24fb093dd825",
+    "apps/api/src/routes/content.ts": "60e2f158260edf82f3e7cf603cd3ad2a300a5464a3996c27cccf316b5c4ed688",
+    "apps/api/src/routes/dailyLogs.ts": "da578f31ba9e1d7ced460789773933a3513351cf588609d200a9f02583194b49",
+    "apps/api/src/routes/dashboard.ts": "e1d66c6c5846369ba30d33f4b733e11261877f53e8355340f84df1ef32e38e86",
+    "apps/api/src/routes/devJournal.ts": "cce11a981553c371c3624ddc1129ed58c35bfa05f1f698f76ecc0127a922c0c1",
+    "apps/api/src/routes/feeds.ts": "92a07ec153c8d98609c87e354bf4adf05be713c733f53540100abb50955acb0a",
+    "apps/api/src/routes/files.ts": "206866d57537f9ee60039c9cbcfbd86bbed46a3fa55101a99747489a578485f7",
+    "apps/api/src/routes/interviews.ts": "6d0561f7b9fe98e3bd215d0a01e7768f526927ec57143efdbc4a12ad2bd35330",
+    "apps/api/src/routes/me.ts": "e5dd93beb507b8c722fadb1c39b0c48c5f60ecd451432bab7f4d3c1fa4dc617a",
+    "apps/api/src/routes/oauth.ts": "d7efde70c8549572a55bae1e62ed8700433693ab598ec33143ece3ade946b56a",
+    "apps/api/src/routes/salary.ts": "5c268761684a8441910bb8f8edc778140cb7fcaf48294134b242238ea8859ed6",
+    "apps/api/src/routes/schedule.ts": "8ce6880153fb871763982860a10889b9e67dc12e0d2ff9c9f62596950b7f71dd",
+    "apps/api/src/routes/selfCare.ts": "e11ffd425e8f78412e44aedd0264034e5bea5b0e04663fcb5fd3b17ca7bc0bfd",
+    "apps/api/src/routes/studyTopics.ts": "4fedf49877180214e52598c82f79116fe674c41bfa65efc25b3d89966e431fa5",
+    "apps/api/src/routes/targets.ts": "98526ee2db647484512419dd10ff06cbe401cd456f6cc956f69b052f63fdddd0",
+    "apps/api/src/routes/tasks.ts": "e2335625031d38f221e1bfb75fa3601c0d88e17b1ce258c28a58139be3291c2b",
+    "apps/api/src/scheduled.ts": "c25ba7b125e58bc1a8701294b7e7dc3f80c6bede444ed0ceb1aa2559aaa61572",
+    "apps/mobile/src/app/(app)/(tabs)/_layout.tsx": "c6a4176449a7a6d45cef8c15659783a553293823b1b1d2854262b30990f72d72",
+    "apps/mobile/src/app/(app)/(tabs)/index.tsx": "3d64d7d6b34599f6146d11ed042f18cbf42d6cb36949f00b0d06cca6e65e7957",
+    "apps/mobile/src/app/(app)/(tabs)/jobs.tsx": "c061ece3454159fa1616cd4c5dffd31b752a55075e4f52bd809fa078778daeb2",
+    "apps/mobile/src/app/(app)/(tabs)/more.tsx": "550013785f4fd17e7e8394c477381a46cc923a80a70f61c925b9ba3eab5df053",
+    "apps/mobile/src/app/(app)/(tabs)/schedule.tsx": "60f3a0a1b5c2e1d33008997cb3eeff2b4b9bf7518b17b0693bd260406f058c9d",
+    "apps/mobile/src/app/(app)/(tabs)/study.tsx": "f8c58089daee49a3e8150a4180909abe54642834e5fd61774608d395866d7601",
+    "apps/mobile/src/app/(app)/_layout.tsx": "55c8265271e1f57facfc66e9db8440dd13e744f38d65228a6182f27944a329c6",
+    "apps/mobile/src/app/(app)/analytics.tsx": "b60c6c44202f274e70d5e202af1fe2ed17f1b45adac89e99c80ecde4453fc117",
+    "apps/mobile/src/app/(app)/calendar.tsx": "5516ebaa4c1a9c7cc5466d8c5cc5e2b803b399b3f3072a7809efa4ddc86a32fa",
+    "apps/mobile/src/app/(app)/dashboard/customise.tsx": "966f956e7cc4740c01cc2524565106468aae8ac4647af61ff4f6946ddc469d60",
+    "apps/mobile/src/app/(app)/dev.tsx": "3012f0bb309193542e0c9c17e036b2384029526952f76e5fbb72e8b0058a14b5",
+    "apps/mobile/src/app/(app)/notifications.tsx": "6f09d7101db07d03c4c0fd6a2cec9974b218ae4dbaf79b0102f1cc9f6b324ddb",
+    "apps/mobile/src/app/(app)/r/[resource]/[id].tsx": "0d0efba0818b9070d2bd9bbf70bd92fb8953ba94860bb160c93f4c32ff6fae86",
+    "apps/mobile/src/app/(app)/r/[resource]/edit.tsx": "7af46b5f0b8ae87d5287e03497638e4f3dbb0408451fc72c9da3e1594f6f9e13",
+    "apps/mobile/src/app/(app)/r/[resource]/index.tsx": "5148645beae63a6dca1312a4bd6d6eaa4ebaad03763319694e92502fcb9159b9",
+    "apps/mobile/src/app/(app)/salary/__tests__/salary.screens.test.tsx": "ae88040ac195c1f07d49d707093cde60de44945a5794b4199ad70af378b87173",
+    "apps/mobile/src/app/(app)/salary/index.tsx": "2e4379dfe551140befe73cbc9d1976f6ec4ec14883b15d24c61fbfa710585a32",
+    "apps/mobile/src/app/(app)/salary/market.tsx": "59d617db1a4784a7dfb4e0680744701bec5cef10ed561fc483f48cd331886227",
+    "apps/mobile/src/app/(app)/salary/offers.tsx": "407299a36c0311abfc79bfc84a617b1a46df95ff3614a9ad000ff9da41ea2706",
+    "apps/mobile/src/app/(app)/salary/practice.tsx": "498d6700fb81043d2686687017d4821eb8b54825daf696b8245ea056bee04ce8",
+    "apps/mobile/src/app/(app)/salary/profile.tsx": "6103833216bc7ea9aca0a9276ffdd3fac066a9a759f042d6f124248eee3d7e04",
+    "apps/mobile/src/app/(app)/salary/roadmap.tsx": "7ea9e893f13d809f6fa49c9c24c8525f7704cde7b006a140f710069286631b6e",
+    "apps/mobile/src/app/(app)/schedule/agenda.tsx": "3f8aeaf68f55f97056473f5b60a009bbaa5a03aeca808d0cc2ca4a6a1e75fc89",
+    "apps/mobile/src/app/(app)/schedule/insights.tsx": "365569eb4bb850762fd96c1515b9884659033e2298b7bb61db7555537ed33940",
+    "apps/mobile/src/app/(app)/schedule/missed.tsx": "e16b6561208fd8f8448ce19dbd5d19d9c0c34cec1d28f4f464d31d3888ce13e0",
+    "apps/mobile/src/app/(app)/schedule/plans.tsx": "b2e4549da4de318295f3605755c8354b396a8e2e18084669b0f14fb94e648261",
+    "apps/mobile/src/app/(app)/schedule/report.tsx": "736db8ebf9e078b477c95477d5bac68231a884e2000e5e693e0d18fa5c963320",
+    "apps/mobile/src/app/(app)/schedule/review.tsx": "40fea69b0ffd083bbfe3667bb6c591e37f67aa02a06e4dc746db979d54db3462",
+    "apps/mobile/src/app/(app)/schedule/routines.tsx": "2787626cbc08be8e3c9f3c8243b7af6b9ee7a207feebea4cc1526a1165fc6715",
+    "apps/mobile/src/app/(app)/schedule/task/[id].tsx": "d31f6da81b47f8b492bc0aea78a70a5235cd2401f8c66c6da88e8d5991430865",
+    "apps/mobile/src/app/(app)/search.tsx": "01452b654087423f2c90097fa046219a65233cfb904a45a1cd1fa4123cc181b7",
+    "apps/mobile/src/app/(app)/self-care/[module].tsx": "22eec5738dc50bf603005a67a6b8e6bfc491e4ece56925ca88871f5214b93a09",
+    "apps/mobile/src/app/(app)/self-care/detail.tsx": "e33fcc37822eaff0d7984490aa0feb6697160b7eff836e779c48d4953f5ab9df",
+    "apps/mobile/src/app/(app)/self-care/edit.tsx": "a0a6c98b437c2216a45758c61c0ca83694a6d2356e33fc76347e4e463e2a7b1c",
+    "apps/mobile/src/app/(app)/self-care/gym-edit.tsx": "134e12f424dc79d870c6b2a593105b576695d468638c4e768431c7dfce0eb948",
+    "apps/mobile/src/app/(app)/self-care/gym-exercise.tsx": "8fdd18925b2112571d3dc2977bfc063a875e1c9cd239b67146e186e7615c095e",
+    "apps/mobile/src/app/(app)/self-care/gym-goals.tsx": "186dfd33f146fce25fd3a7cae9368afeb4a8120ef84bb78bafea98a6f3f6b883",
+    "apps/mobile/src/app/(app)/self-care/gym-history.tsx": "7070552e7e39c8d8f9e75f56068b027e5a983071595318653f86f904a2d31212",
+    "apps/mobile/src/app/(app)/self-care/gym-library.tsx": "f73067e42441489cf9b6645d3a8d5a10d9f12d2308ca30a52cede7b30f734d81",
+    "apps/mobile/src/app/(app)/self-care/gym-progress.tsx": "9e9684bf2fd5027cdeb2a3bbab78b7006b9cc6677e617e5f6d168cf35cb02438",
+    "apps/mobile/src/app/(app)/self-care/gym-set.tsx": "29c5736d6b05d4f5e08975bc23599f643e4aae67562be769fec6cd483ba5f636",
+    "apps/mobile/src/app/(app)/self-care/gym-workout.tsx": "00dc405e59fd7c89bdc3c261a510c44643f8075c3399a5ac75859835a58ed9c5",
+    "apps/mobile/src/app/(app)/self-care/index.tsx": "22eec5738dc50bf603005a67a6b8e6bfc491e4ece56925ca88871f5214b93a09",
+    "apps/mobile/src/app/(app)/self-care/medicine-history.tsx": "ae2e5b131ef984db920dff50af5226a76e6669b823e3fe2e3a206b4b22e956c5",
+    "apps/mobile/src/app/(app)/self-care/medicine-inventory.tsx": "d77064a068b860b0b007fcd3962d02df93974a21e19bea4c78ae7eaebd031bbe",
+    "apps/mobile/src/app/(app)/self-care/medicine-log.tsx": "7e00b4586b39fdb87c9075933202bbe419c822090a128937546b48d3a7d620e1",
+    "apps/mobile/src/app/(app)/self-care/medicine-settings.tsx": "c84849c939df49e1d289ffc1e11ddbc3cd16bc0a20abd5d27ccf76f891232d6a",
+    "apps/mobile/src/app/(app)/self-care/medicine-today.tsx": "fce315ac2055a274e6a32359ce85610e4196a776aa9a30ef74a709295ca9bf36",
+    "apps/mobile/src/app/(app)/self-care/reading-book.tsx": "165d99f1f900559e5ad3da4e10a26cbcd1930858ee5ad8bed3b3633a7925cb24",
+    "apps/mobile/src/app/(app)/self-care/reading-edit.tsx": "07f5ec140ce1637070dc16fbb83b9afc967964ccaed388871b197477a73837d0",
+    "apps/mobile/src/app/(app)/self-care/reading-goals.tsx": "d04beb2bcf89fe9e27854287734780e618154c268028992786d3688fb9cf2a64",
+    "apps/mobile/src/app/(app)/self-care/reading-history.tsx": "cb3fe873eb0c4ca72d65d6d0c64de78b8e19770f220649f3b306bbc6ee2db41d",
+    "apps/mobile/src/app/(app)/self-care/reading-insights.tsx": "6d88da79ec0fa06997d787e3059d20471b0aabfcf2b327865812fc1fdc2469c6",
+    "apps/mobile/src/app/(app)/self-care/reading-library.tsx": "ba113c3cf55cb9c1cc7118668be6c452370a237da012c9085493aaf80b5a2931",
+    "apps/mobile/src/app/(app)/self-care/reading-notes.tsx": "d8faf4d0ed9f03aa9107c3e77e9b5e8c82d6fa698715576b0d4d5ed86ce6bff6",
+    "apps/mobile/src/app/(app)/self-care/reading-session.tsx": "771c0a7566b3bf7cb98af355462a2867f0a8b16520e8b953c7b2068b1546b19a",
+    "apps/mobile/src/app/(app)/self-care/reminder.tsx": "dd67d72303c3397c6964eb48f4967f19a558058a37099da8f5a1a32660ceef9b",
+    "apps/mobile/src/app/(app)/self-care/skin-edit.tsx": "deb340cc5ef9d3173d831becad7846aa04e13e865803273526a1debcca30442a",
+    "apps/mobile/src/app/(app)/self-care/skin-log.tsx": "0e7a3ea88be476809d3acd94ede9b84f2150e039ac059784098f2c4e5f969b91",
+    "apps/mobile/src/app/(app)/self-care/skin-photos.tsx": "cc1085da1f4271a24cdf7e220ff73037433aecbfa421b13e019f054254a96474",
+    "apps/mobile/src/app/(app)/self-care/skin-product.tsx": "2b9ec7b145fba38a958e0cf07b4ae3493c2340f8a8568f4ebf8848ef1661f554",
+    "apps/mobile/src/app/(app)/self-care/skin-progress.tsx": "7732b258fea1268340f65a7104835f25ed82c35ad750032cf48ec89b71bcf874",
+    "apps/mobile/src/app/(app)/self-care/skin-reminders.tsx": "da3c18a13168f18e83ed6169e5175a4babc6201b58cd79b8766be4016bdd2eca",
+    "apps/mobile/src/app/(app)/self-care/skin-routine.tsx": "e5d1f2a8dcff6912310a46f4b734a3ac44aed5330198da09aff2891cc6173635",
+    "apps/mobile/src/app/(app)/self-care/sleep-detail.tsx": "c6f70c152e69ec84022ca3e190d62524ba9ee51092a74ff41b0cbff7b9542f67",
+    "apps/mobile/src/app/(app)/self-care/sleep-edit.tsx": "bc165b873403b25ce5bba3c7ad2dfde94c9a1e00cfaa70fca4566978fcd7a844",
+    "apps/mobile/src/app/(app)/self-care/sleep-history.tsx": "6af197989d8f85faf954f9847f50c0c192ab9ee29e6f74f4fc5e06677c06c289",
+    "apps/mobile/src/app/(app)/self-care/sleep-insights.tsx": "70094cb8cefd56b189e28fd597d0aeb5861b09ff377c856679625fa032e798bf",
+    "apps/mobile/src/app/(app)/self-care/sleep-settings.tsx": "bc34f75e0b9f62b777bf6ccabdd71beb1dd0b57df834063bf88e71ae3fc1ecc2",
+    "apps/mobile/src/app/(app)/self-care/sleep-tips.tsx": "e72f0cd2a68aa9c21c7cb5549e14f6bce9aa1642dd4b7aacfa75422e9eb10148",
+    "apps/mobile/src/app/(app)/self-care/sleep-trends.tsx": "f7f55bb6bea0706ed586339bc88d96ad2e3ae7a8baf089509ce6c489cffbd202",
+    "apps/mobile/src/app/(app)/settings/account.tsx": "b175bb2592d003c176061a59ef3a8dcec4b941fa2493e7f42a92d1f8962883ae",
+    "apps/mobile/src/app/(app)/settings/appearance.tsx": "d9b7c2819d06998af9cd1cdb29c5f7103bb241b9d6c80f7ad66a59381d3211f0",
+    "apps/mobile/src/app/(app)/settings/connections.tsx": "2cb2813da016330553731ec909d444d41fbd29427c77ca4962247efd4b4735dc",
+    "apps/mobile/src/app/(app)/settings/data.tsx": "7406452421ec65e72736727dc6ead42ffb773cf6a5820c35d0b12a4376487916",
+    "apps/mobile/src/app/(app)/settings/index.tsx": "8f7b270c71158f33d331457f5f7a379b4eec7cc2805ffec6e1dfb877139845af",
+    "apps/mobile/src/app/(app)/settings/notifications.tsx": "b52618d44be557ef1f8d5b129aaab418c99ea22192178b0474a54139641585b1",
+    "apps/mobile/src/app/(app)/settings/preferences.tsx": "967c3d62a437ff91cf6e111b2397454c56a99bb7335a27c78f5ef8953a9d6703",
+    "apps/mobile/src/app/(app)/settings/profile.tsx": "ad2b394529bd30cd14a292c5a53fb8e608d32da9254e6924dded21fc81a5d960",
+    "apps/mobile/src/app/(app)/study/board.tsx": "8bc6f65694bdc7733baef91dedbd03dc1f7193446c6fef64799ff228770be562",
+    "apps/mobile/src/app/(app)/study/productivity.tsx": "40151f125b957c02063c8b0384ad10eedec98ffc46f06b128d0d43f81d429741",
+    "apps/mobile/src/app/(auth)/_layout.tsx": "a96ee6c943a6fd8842a42f6159d6a0be14b829c4fea2e8035f03fe7ed2062ed3",
+    "apps/mobile/src/app/(auth)/forgot-password.tsx": "2fbac67eba57e4f05ce26d2d7b8ec3252971b3d90189519a5d7341e8aaf5f8d5",
+    "apps/mobile/src/app/(auth)/index.tsx": "f924b9a1beb8d7dec0bafdb47dbdb15a807f79061233107254f4812c50df12c5",
+    "apps/mobile/src/app/(auth)/login.tsx": "ecdcf84840c12ec3a11df60ca343093f4ff745b40a94b242a424d3c129b4b680",
+    "apps/mobile/src/app/(auth)/signup.tsx": "d1479f23bbf4f9529a575eedb3b2af72265a305ec867126ea1c23f7a26cf86c7",
+    "apps/mobile/src/app/+not-found.tsx": "df47c3c5b29f3370fbf524605c83e7e9ee891bcb2f5b930c1183ebeec552dac1",
+    "apps/mobile/src/app/__tests__/deeplinks.test.tsx": "1339a7f9790e0c4434553edc3f4f3eb570415a0fa912e5813e238fdb6c88b1fd",
+    "apps/mobile/src/app/__tests__/routes.smoke.test.tsx": "09b5af202fc6bf531a71bf0fa714d1c8a41f21f2f5dcbd4766f62cc1d45b123c",
+    "apps/mobile/src/app/_layout.tsx": "26da6d0204bb5d76ddbb65bccc13c57d1876750c75ffe1f188f1536b4c632e66",
+    "apps/mobile/src/core/__tests__/config.test.ts": "2f2398834134477c80c86d3b2b2d58002f97b8fe6a1fa7e3925d067dc42e6060",
+    "apps/mobile/src/core/__tests__/files.test.ts": "a0dd79c11a194d69c75ec8ffec02ec0e23bb02ab2808162bb883571599862312",
+    "apps/mobile/src/core/__tests__/format.test.ts": "4fe3b1a7a0fa7871904f12b60c3e8627fb29b60d58976d6b66d8a67a8b7d9a56",
+    "apps/mobile/src/core/__tests__/navigation.test.ts": "e51dd3a452fac835344ca66676435122d9637fadaf0fe2a20f06f0d7c8318d08",
+    "apps/mobile/src/core/__tests__/newIntentPlugin.test.ts": "055fc82ef2ed91d5293c5b09923d83e19bf886bdbae9dd4b2cdbe27c975db249",
+    "apps/mobile/src/core/__tests__/session.test.ts": "8c343d42fcedd6977745698eff6df92370d4c456ac9a448935237c5148444802",
+    "apps/mobile/src/core/api/client.ts": "9c5c022bdafa9a0a133cf0002be3d24cd715e76765ee533c10383182f4a39bcd",
+    "apps/mobile/src/core/api/queryClient.ts": "1dc99c71222d4d36308a902f6f25f0feb37565641c3c92c9be14bcc5389f4ae3",
+    "apps/mobile/src/core/api/useGet.ts": "301d99362ded12a81964e29c0d8ccc6d10cfbfd47782c2687e077f15c8dc5c84",
+    "apps/mobile/src/core/auth/session.ts": "ea10787405660579f2e418882628cbb343a0bc95f52a37b42a17bc2f7e40b402",
+    "apps/mobile/src/core/auth/tokenStore.ts": "0e9cd21e109b6c099072b6b2d2c014df38f0feee33cae0f2afcd3f4f23160ed0",
+    "apps/mobile/src/core/config.ts": "9eab0b97d39d90b581cb61f7f0d8d15d06b5a9a2784ef552db2ffba83236893a",
+    "apps/mobile/src/core/files.ts": "ce27c55fe3b66bfa32b7e56f9a959ecd19ce31d0035db7d0b694394bee006ec6",
+    "apps/mobile/src/core/format.ts": "cc1e9cf74978ea6c413fba35bae4bd2baa97e13a996c894d28c4dd615e05217a",
+    "apps/mobile/src/core/navigation.ts": "f40baf0c654309f55e2dd2f48e161800b5e6431a5f1acfa7ca1b17dcb15bd099",
+    "apps/mobile/src/core/useDebounced.ts": "af34a59943402d2a965b74637aa289079b9e5677eb4de612a8b3067ccc394414",
+    "apps/mobile/src/features/analytics/sections.tsx": "4a0042a1287f1dc2fc7329856587bd61cc336d666317407afd276bf28cce25e6",
+    "apps/mobile/src/features/auth/AuthLayout.tsx": "e25d22b87f49d4ceed7f80f641b3b50e2fbf23ee0ab357e7de764a32444cf630",
+    "apps/mobile/src/features/auth/useAuthForm.ts": "eeb2c72e6ea42f84e5f4fb507a10dcf9d91302d6c7ba897e1d29850cdb86c984",
+    "apps/mobile/src/features/career/ApplicationExtras.tsx": "17bcdfaf8ce867495d48842e877badb8f054b477cb05f9465a9d39aa4475f682",
+    "apps/mobile/src/features/career/configs.tsx": "c40dc5dd7fd01d54995e481dda6b0c5dde08013ae841dc1bd325c3b1d99a6196",
+    "apps/mobile/src/features/career/summaries.tsx": "a2273dee240ef2fad629c66bfedd9353c70795847c7da565d05cdbf5cb57a585",
+    "apps/mobile/src/features/common/AssessmentRecorder.tsx": "58958a85946eec818aa8ffa557e2e7a1a6c7800e24b7259263140cc88f4fc62a",
+    "apps/mobile/src/features/common/Documents.tsx": "b6604c3a1d1df5202e854ab2998c9cb1a5ea0f52cd838707e743575f8555fecd",
+    "apps/mobile/src/features/common/LinkedList.tsx": "128bb205b52de19394b264c7e0ab943c6d19f0ad14b1be5c6cc7b312abe7bddf",
+    "apps/mobile/src/features/common/Milestones.tsx": "896a07a23edf218cd49ca5b018f8cc5eeb2538b5ff32155281c22a151e1da45a",
+    "apps/mobile/src/features/common/StatStrip.tsx": "5d9099b08d12d438584af78899352c3884c1bf81600c50a2af8b7bc98c46d8a5",
+    "apps/mobile/src/features/common/__tests__/parity.test.tsx": "fe39a4b40340cabaf33ae4224a9c819c573e5a7c5c30fb2a8b04c0dcf9d07192",
+    "apps/mobile/src/features/dashboard/DashboardScreen.tsx": "218b05d22a767faca4707471c648bf2a46e7a4cb4594d6d9a92f4c00504981d5",
+    "apps/mobile/src/features/dashboard/types.ts": "ba4ddecc2e5c32cf5b58fff5a5e038855e610e4a6b02e15dd595dd214a7bb3fd",
+    "apps/mobile/src/features/growth/__tests__/journal.test.ts": "bf83f8149e9733589e498bc9ef2e1f83d2ae8bc3cd56c6578ea04ce91aad7bfe",
+    "apps/mobile/src/features/growth/configs.tsx": "a6754429d18b46f612e9a484088bc062ba586ce8cae254d2bbb1f7c2dac9801f",
+    "apps/mobile/src/features/growth/extras.tsx": "6b5726913e05724fac330f45ac501a5115080c70515fa7a8db189bc25930de70",
+    "apps/mobile/src/features/growth/summaries.tsx": "e2be564edad46f6dc740d956f4e5b0948ff2eeee53ac9a8de49779f684d8bed7",
+    "apps/mobile/src/features/learning/NoteView.tsx": "9a813469e09632fd47f3724e734eb22168a16ff1ae5ea8523d130939b7605dac",
+    "apps/mobile/src/features/learning/PlanDays.tsx": "8ad0fa3721fed2cb3bce66da9b0245ed66d5c745aa112fb78750750912538caf",
+    "apps/mobile/src/features/learning/ResourceExtras.tsx": "c4376398585ae0225c3d4bbe4b7ff88b09b9e371a30c39a6c4708ec9a8378426",
+    "apps/mobile/src/features/learning/configs.tsx": "18db9e65cb9ef149118afaf182fde2f4d876cac6c71d60c9c41afb737a20bf35",
+    "apps/mobile/src/features/learning/noteContent.ts": "4cc8d66226f70009f3ab14f596ef54b2e885c46697df940f20f14d96f4fdba76",
+    "apps/mobile/src/features/resources/FieldControl.tsx": "4277479f42bb7de448fdadb0c49b41fa4ddd4a100cc1a4380a71a3c71f9539ee",
+    "apps/mobile/src/features/resources/ListRow.tsx": "6f3703f03fab95a0ac3aadf1800272927a43ce83cb38aa5092e8e76ac56c3bba",
+    "apps/mobile/src/features/resources/ResourceDetailScreen.tsx": "698b556df859f0fbebb19acf2a95b2c7b0609bf7652fb0eacbf51d7e6f4f8dc3",
+    "apps/mobile/src/features/resources/ResourceFormScreen.tsx": "b37d7477902b49b766ecdf1550c41e6eaaa092f8685e4c473e5b3ea13997509a",
+    "apps/mobile/src/features/resources/ResourceListScreen.tsx": "23ad34ea088adcf12cc4e2a819f8b6ff1ce064303b157f0bd83d0a9a050ac549",
+    "apps/mobile/src/features/resources/__tests__/registry.test.ts": "46399bacfefb78e3e6c9be976554d19c980eb66e2c6dc01bc682492082f6c4a0",
+    "apps/mobile/src/features/resources/form.ts": "6fc0af14209d6f0c4ebd87801d342258eef7c9f7e6f1f0493f77343808bef5ec",
+    "apps/mobile/src/features/resources/hooks.ts": "77018486d07bfbd181f3969b0d16e4db15c961f6ab2c7888705fb935f558c517",
+    "apps/mobile/src/features/resources/lookup.ts": "03b1779923fcc140738de5ff11492d9ddb57ee04c450ab86a1eda4f968aa384c",
+    "apps/mobile/src/features/resources/params.ts": "82af7e414ab01f7d807f827df50835ef58b01bdb7d9f5c0cc794f62fbf3d6900",
+    "apps/mobile/src/features/resources/registry.ts": "2e34486f1fa191498b2afa84233543ca74b089c1e4fb176b0266fbee5df721d1",
+    "apps/mobile/src/features/resources/tones.ts": "e53647e00b128348850b2f8e88c6a4f36892c1527eb68d27daee3b462025fd07",
+    "apps/mobile/src/features/resources/types.ts": "1de22281453c9badf636cde740ddb68027fa1463cdeb2649093bf76f08112543",
+    "apps/mobile/src/features/salary/__tests__/helpers.test.ts": "5a5b54354282a46c46f8419745240174a707098fb44e5d0c203d8d15368d466a",
+    "apps/mobile/src/features/salary/api.ts": "a20261d9e02884029b4cb264b776a7cd27f06d1db36c8bd8c62f36e4451def9c",
+    "apps/mobile/src/features/salary/components.tsx": "f481c4630e6ce2ec2288450b5092b6f02bcdef4b1961d1e5696ca6d827060d8b",
+    "apps/mobile/src/features/salary/configs.tsx": "9d5fd8fab7ad18ee26deb2e8b760952c8da100e3cad5efb464b2b8e1008dd67f",
+    "apps/mobile/src/features/schedule/ScheduleHome.tsx": "0ca312262c705115189f657e402a70d1e59d6d4e707078aef2fba0ee93314d54",
+    "apps/mobile/src/features/schedule/__tests__/actions.test.tsx": "90828957d4bb487bbd9f58dd2aa37c0a294b5150d6558fdc98a55eef83340eb1",
+    "apps/mobile/src/features/schedule/api.ts": "61404d815eacacab4f8d4e152881d751e135b9a31ec7c3d4d9226f7c1cd28103",
+    "apps/mobile/src/features/schedule/components.tsx": "ff31adfea617cd05bcdaf2ba5bb85537c5c278508619c610eddeba71f7a2083c",
+    "apps/mobile/src/features/schedule/configs.tsx": "06a5c31dae5ac408ce842d12a57488e0bf2fbf0920ac764cee3c2f5bc89eefe1",
+    "apps/mobile/src/features/schedule/types.ts": "301eb7c7c0fc80f4f3735236897a99d104c92ecd246b6e3021cc9f16ebef2abf",
+    "apps/mobile/src/features/selfCare/InventoryAdjustment.tsx": "e668171f38080f6645da49ce4da8667627e5f02fbcaeeadda5b7a74fa4924ca6",
+    "apps/mobile/src/features/selfCare/RecordedInsights.tsx": "92c7392b8284acff205c3a1d8bef72b891ae237d463f58c34aa439032c380531",
+    "apps/mobile/src/features/selfCare/WaterInsights.tsx": "10b65ac7d99c3b0759743d4c97bc741599f0e1860c242245e61eefa292f3fa57",
+    "apps/mobile/src/features/selfCare/WorkflowDetail.tsx": "6df8f6338cb2e0cce55ac33581c63a2f53e9c136c3a3e07b5affca218def70b7",
+    "apps/mobile/src/features/selfCare/WorkflowFields.tsx": "bb1f367742da2e152a3bacea97e0cefa3485f40bf6e5554678dedc24c59a5e3a",
+    "apps/mobile/src/features/selfCare/__tests__/gym.test.tsx": "47bc41e02a3690a6ce6cdfa93ce0ee4236077cf26f7a6de010bc093a95cbd6c5",
+    "apps/mobile/src/features/selfCare/__tests__/medicine.test.tsx": "43feaa30a75678d9b7eaf9ed52640cb42a94113b17001b999995c6432ca0f3d6",
+    "apps/mobile/src/features/selfCare/__tests__/notifications.test.ts": "6a335efe8612227a20cef2ab16c6360d5356e384be3009098299e59b43746bb3",
+    "apps/mobile/src/features/selfCare/__tests__/reading.test.tsx": "35a7b0a4d4a8b0e1dc8c0d46b0bb3df4e36cb6485266562102514390218e3e49",
+    "apps/mobile/src/features/selfCare/__tests__/screens.test.tsx": "13f13d02172020fbc578b868d9d89620a35fdfca2545ab5a13e3e21e5cdb1e6f",
+    "apps/mobile/src/features/selfCare/__tests__/skincare.test.tsx": "bb1b5932e15b6ee9e5d0a0c9b1f8eb1a388a38ea9d3944287891b27f3315d4dc",
+    "apps/mobile/src/features/selfCare/__tests__/sleep.test.tsx": "7df87982352b0ee3cd8218726dd7549c0df920c59c03760b6af4602e6b30f053",
+    "apps/mobile/src/features/selfCare/api.ts": "5603fa65231cc97053104cfdc4e5fe4aa6c216cde5a73bbdc5c768d9cc5545b5",
+    "apps/mobile/src/features/selfCare/artwork.ts": "2d866372df7dacf292a0ca56190c26b0e69a0e601fbe2dc5db922d3280fde102",
+    "apps/mobile/src/features/selfCare/fitness/GymForm.tsx": "0de8e2e1f2793a9dc963643a3de02f6f6967df183423e56b4e228515c8703f68",
+    "apps/mobile/src/features/selfCare/fitness/GymScreens.tsx": "9d01ae47fc036a246acb0ccf603b416aa051cad7ee30a32ea8a1bbf34c3b5409",
+    "apps/mobile/src/features/selfCare/fitness/GymUI.tsx": "f3c7fa66ccc7c71e93cdbc6ce1b380f84450f0bbfa5b134cb6ac892546e48222",
+    "apps/mobile/src/features/selfCare/medicine/MedicineForm.tsx": "2b38623b2f24118298c72027da37fb3580f0cb50758aee2ed49371231e9a6913",
+    "apps/mobile/src/features/selfCare/medicine/MedicineScreens.tsx": "965cda899bea50aac6a234981b659dbf083a745a4ffb9805f53b2a69c434897f",
+    "apps/mobile/src/features/selfCare/medicine/MedicineUI.tsx": "d7fc43c0a351bb89f47a55ed98d070639b192e00fbf454c78d417661f5cb0939",
+    "apps/mobile/src/features/selfCare/modules/CategoryOverview.tsx": "0f80939d0542971fd7ba9f73555e261119ce1de2b3357839604b3bce41586aa6",
+    "apps/mobile/src/features/selfCare/modules/FoodModule.tsx": "fe855801c8d6dbaac43de5eb22f72b6dd8e2bd5079964b89663de5bde85ad7ca",
+    "apps/mobile/src/features/selfCare/modules/MedicineModule.tsx": "306e62d2d10cd89b9adb4eb61a47d405e8725b6197cced0b85123012f1336967",
+    "apps/mobile/src/features/selfCare/modules/OverviewModule.tsx": "05e6300ee9bd811910656478bca8e25252b88ecebe163dc369e10def975242b6",
+    "apps/mobile/src/features/selfCare/modules/PremiumModule.tsx": "04c807cbedd83b2a758e25f365df622eb4f1a832c7d1d7c00de0567b69fbf72b",
+    "apps/mobile/src/features/selfCare/modules/WaterModule.tsx": "898d2ac69c200341c9d3709efb347889070aa721c6de098e065a28927e7cf505",
+    "apps/mobile/src/features/selfCare/modules/careHelpers.ts": "81972504d4fea2737c13b04e52131c6d90d982a8847467fbdaf961f3fc77b1d0",
+    "apps/mobile/src/features/selfCare/notifications.ts": "4516c98e80c3e5409eb69e580eb45bd1fdb817f8743fffeafe36ae30173a2e6f",
+    "apps/mobile/src/features/selfCare/reading/ReadingScreens.tsx": "310ad421f44e449a5b9da82633f3ea5ba9640c48e1ceb2458781067dabfdc361",
+    "apps/mobile/src/features/selfCare/reading/ReadingUI.tsx": "4de211cd4ff75fc2cf5ea424ab922b1605e7a59aa5f1125c1aae5839516688d8",
+    "apps/mobile/src/features/selfCare/screens.tsx": "02f862b2bc399f065a1bd0e8c32c4a07e028648e3fa6cb3dadf676276e8895c3",
+    "apps/mobile/src/features/selfCare/skincare/SkincareScreens.tsx": "ee1d923130eca6ecd14cbd6d4a1e9c61e821a3143245c27916dc3621970fbba7",
+    "apps/mobile/src/features/selfCare/skincare/SkincareUI.tsx": "f2e04242c0d5338a904cd21dd06b12bbda54767797d6dc87d6c466394b12e144",
+    "apps/mobile/src/features/selfCare/sleep/SleepScreens.tsx": "add6a89b4f2dc1410c6574d6978f0745402ab82ce128195414590ef686e38ded",
+    "apps/mobile/src/features/selfCare/sleep/SleepUI.tsx": "4024aaedf104f57265490239b3c489250830f747a6fa915d6bfdfbc76ca69a28",
+    "apps/mobile/src/features/selfCare/ui/CarePrimitives.tsx": "506b883e9f33b730723393145f3a493b365b1c0f768c132c11136a8c9a7af83b",
+    "apps/mobile/src/features/settings/DashboardWidgetToggles.tsx": "65e48427f6a6a9d58892653929b91f3c4b12659959dbd49bb2389d254511cb65",
+    "apps/mobile/src/features/settings/UserAvatar.tsx": "1fe712c2732b444fc9dc47528683533d8bca72ebc0b593951747e63d605bdd72",
+    "apps/mobile/src/features/settings/api.ts": "8b764b31b1f8a69008ec1d2aa0496961b506bac714b43dd6ab8d4dfd1983ab58",
+    "apps/mobile/src/features/settings/usePreferenceSync.ts": "13caabcab64bf0aa653821329501b84ce02e92de5c1989fc41926533a5e2728f",
+    "apps/mobile/src/features/shell/HubList.tsx": "3599acaa8fc4e0850d466acf9477ddf6e3c990ef93b93d1c88f986355d1efa4b",
+    "apps/mobile/src/features/shell/TabHeader.tsx": "792660aa0e5d63482c486afe8720fdf6703d6d28f54cc91d0c60646642d0cbc6",
+    "apps/mobile/src/test/fixtures/salary.ts": "2111cefde9a1cbbe5147da3692fd7ae416f78eb671f3f1e459b1b485c589b153",
+    "apps/mobile/src/test/render.tsx": "8e14fbacbf692577c5e98064f5737b4b9fa9e29a5ac896b6ad76fd6f78d9c38e",
+    "apps/mobile/src/theme/ThemeProvider.tsx": "ff7b996617ba386e666370145bb9d3498dca49430bbcd605bdbc7c4a729029b6",
+    "apps/mobile/src/theme/appearance.ts": "57f0bbb9a2ffcf1f21d32917b1688bb914118b13bc07789ae8188b8a700b644a",
+    "apps/mobile/src/theme/tokens.ts": "04cc0b4d78590fa0967467db433357d683a5996fc4e2437490b3e965458cd99c",
+    "apps/mobile/src/types/assets.d.ts": "5b42ff75260efac4e22dc8579022c11a3102d6125f0950a625fc7660108821bf",
+    "apps/mobile/src/ui/IllustratedHeader.tsx": "6a322d3322eed37cb20525fc72f4dc9379ffb86e3189ba1d64949122d7825492",
+    "apps/mobile/src/ui/Screen.tsx": "40e8b32a8c1d03b13c5cf992abd2f7b0ad04d08dfdbddb7faeb91f4869402b3a",
+    "apps/mobile/src/ui/Sheet.tsx": "6b0a6978e14b3d303eaca2b8f4548134d0dd4c6749591f2b0238214ded4a4ca9",
+    "apps/mobile/src/ui/artworkCategory.ts": "0a8800e0fdf0f06936531754f7c9ae6269804c9f746e31007d384d133d8c2448",
+    "apps/mobile/src/ui/charts.tsx": "d92f93feb8f8c1a588a9565313d4a7f47b6d151ef363da05a065e808df53f2b9",
+    "apps/mobile/src/ui/confirm.ts": "bd6ad3a613a74cc72581fd2af93c54edc00cb1d110f3a8d8acb13d59bf758f26",
+    "apps/mobile/src/ui/fields.tsx": "76b4562da1434232cfc21238a3b27309ab6a543e2fdcdcc991bb35982078ae9b",
+    "apps/mobile/src/ui/illustrationArtwork.ts": "addbe589181662189faa01ae9b3b7e1ea00ed7c938840a72b2123c4e77ca3e72",
+    "apps/mobile/src/ui/primitives.tsx": "946048af1f25c2594ffb331777e91fe87930ede944b301ba1c668e1f479518a0",
+    "apps/mobile/src/ui/states.tsx": "83ab8cfa491d08fbf332bc3c103bbab5e9b4b5ce53b46ba03e84beabc67f023d",
+    "apps/web/src/app/router.tsx": "cf50f56e3b02508cc422c1373e330a79310e500ba11d6c11305045fae4ddd823",
+    "apps/web/src/assets/auth-hero.jpg": "6924eafe72b47481c233c313c268f7071510b696fdfdbf299e46c4079b9bb68b",
+    "apps/web/src/assets/dashboard-banner.jpg": "54fca7e82697e165e5b1512cf9543b2f5ee40c47ad15e2da932c8df8b3bf6eef",
+    "apps/web/src/assets/illustrations/analytics.svg": "4640aeb1e10431a95b4aaccc0eda291a4faace6a582a9e82d7cf5b203cb0d2c3",
+    "apps/web/src/assets/illustrations/applications.svg": "73a30c3bc9e8805fc0536b5c887be8b969944c20354a927e09d534b7bec2eb6d",
+    "apps/web/src/assets/illustrations/calendar.svg": "217d50e80eb2fe4019a1c96ab6457ea81412f80a657005cae07e9a26d1bdaad7",
+    "apps/web/src/assets/illustrations/care/appointments.svg": "632880232e40250bd4dbb1ac6e202f4e298f116c98936d8c6adb1fe5576857d3",
+    "apps/web/src/assets/illustrations/care/fitness.svg": "f8acd5455c02fac7a9eb6decb68f8e36c709e41073d145743146caa55404c32b",
+    "apps/web/src/assets/illustrations/care/food.svg": "4893fdef8e9ef38b80e1743a238c5ede379b99dd9395610829af412cc220c654",
+    "apps/web/src/assets/illustrations/care/habits.svg": "7b54506fa4414b1954347a4e391d38b28abb034f44ec3e57c9074cada46afc45",
+    "apps/web/src/assets/illustrations/care/health.svg": "593f757543d36a729e577523a931212be44f101970cf51dc234a7a9bfdc5f651",
+    "apps/web/src/assets/illustrations/care/medicine-hero.png": "2d78b00be6da0d92d780ad04701c4851ed885ce1efbbfa7131e6b068a2b15529",
+    "apps/web/src/assets/illustrations/care/medicine.svg": "3e01066ef217ab3b7111148817bb9a031ff0b9c33675c78b31c8a42e689bfa98",
+    "apps/web/src/assets/illustrations/care/overview-hero.png": "a6f7a5bba4f3cb8ce1c72fbe13411949ea5f753baaa059038848423b05264ba0",
+    "apps/web/src/assets/illustrations/care/overview.svg": "7516994a65e927513f21f0c1012a94c0ad7702fc65474835e4392ccb88f5198d",
+    "apps/web/src/assets/illustrations/care/reading.svg": "d5683c27cc3d0e9d87ba58f0ee7b32520d1a15323019507c603c8d7354597052",
+    "apps/web/src/assets/illustrations/care/reports.svg": "31e53c51273513bc31d29f4396acc2320cbe993a693887ee0c686fbd7198333d",
+    "apps/web/src/assets/illustrations/care/skincare.svg": "458a8c7a80c2e957f7b7bf2d56c3c6c854ec8cbc2a8cea3990a935d018301362",
+    "apps/web/src/assets/illustrations/care/sleep.svg": "4770ae2887e3dd2db6fb6f5d153b42ddaf82e92c83ab75ff9a041ec384f27b82",
+    "apps/web/src/assets/illustrations/care/study.svg": "f9ebe6c7648f426918a99c0cb2fb5d13a9bac79648d783cb42592fb76c59b912",
+    "apps/web/src/assets/illustrations/care/water.svg": "3807dee396d6130bcb9a18c98bb8768bdfc176e15bb40339c22a118fa797e01f",
+    "apps/web/src/assets/illustrations/code-changes.svg": "4e7481de2ff196481f8029e3d29508eb7890da433d462760ca63f7883d3fecf2",
+    "apps/web/src/assets/illustrations/communication.svg": "a9bea972b92c0ad1019010f141edb080ba53168bfd0a3f70bc5c419e502071f6",
+    "apps/web/src/assets/illustrations/companies.svg": "f6dd8db030145162d3191f226f07152072fa704a9d4170c774676c193468ae9e",
+    "apps/web/src/assets/illustrations/daily-log.svg": "cc98a95c8f81f6079d86a5eebd6bf64ad4d77651b26c9eda23e7bfb40317bc18",
+    "apps/web/src/assets/illustrations/dashboard.svg": "79efa93dec257b7b648ed7e6eae4cd44d080cbf6a30e00cca6afd1408ae31cba",
+    "apps/web/src/assets/illustrations/dev.svg": "da8d1aa01abc9a7903cdeb9f2433b5ec2f1bf80f4e3f5069a52c0c409cd2fa08",
+    "apps/web/src/assets/illustrations/interviews.svg": "6cd96b4cc0e7eb36e09372b729ceb10f717cb488a8c2eae484a16d7baedd3886",
+    "apps/web/src/assets/illustrations/journal.svg": "f5b3ae32d1d97ae3ebc7520298c925b21132303c42bd8a2f178bfc5844f5a534",
+    "apps/web/src/assets/illustrations/notes.svg": "6b4505eae5f65f7403a76f700c5d1db0ababadf4cf21b72520e8d7b2220d4a09",
+    "apps/web/src/assets/illustrations/resources.svg": "9d7b1baa3b701f8907b65e3c161fded1994910ad68c5393db94f76fe1f2b78d2",
+    "apps/web/src/assets/illustrations/salary-intelligence.svg": "305d8fbcdc5b750f1a720d553cd00a45768b55a1b4ca8f31b92e97151097548a",
+    "apps/web/src/assets/illustrations/schedule.svg": "7cb0b9b9fe098dd9e1ecca298423bce3dd1e5da28de5dc9cc21b5671297f4161",
+    "apps/web/src/assets/illustrations/settings.svg": "62587f7590a1797e416a36ee883b8af457e1b935b2622cbe46bb7bd7c3a38887",
+    "apps/web/src/assets/illustrations/study-plan.svg": "9b562c4d2a06a27a5d6d0b6b52bc3bccaadd67c733d04cbcd802a847096f27a1",
+    "apps/web/src/assets/illustrations/targets.svg": "dc069042a6771f446b45207f25f6d9bf000737dafe7dc42878541433e6a850fe",
+    "apps/web/src/assets/illustrations/tasks.svg": "1559907a3d3848096019da271604f5a2dc71f6a3ae2219c6421570e4ce0a9494",
+    "apps/web/src/assets/illustrations/weak-points.svg": "305d8fbcdc5b750f1a720d553cd00a45768b55a1b4ca8f31b92e97151097548a",
+    "apps/web/src/components/layout/AppShell.tsx": "f6d0b966e67f5971de16bf99453e20708cb0d722fbdca4eb05974d5c242fc17f",
+    "apps/web/src/components/layout/CommandMenu.tsx": "10c4db6c7aaff738728ebfaaaedf96197695c3a29b0dcc876de3ee44fed27113",
+    "apps/web/src/components/layout/nav.ts": "1667db3b2a6c2b33e1301b91dec2b4e2b4e44408b0918327cbcc12b134fdfc0f",
+    "apps/web/src/components/shared/CategoryArtwork.tsx": "c23835eb5b6d740083ba9deecc0d235c551573f5850e0354bccdec1bcc3d88a4",
+    "apps/web/src/components/shared/CompanyTypeahead.tsx": "bec566d2a2a108b9207cb19f70c29c7e90d4d45c125a55e0d216c080ebdd0bb7",
+    "apps/web/src/components/shared/DataTable.tsx": "1ddc3ddbe3f2af1da56dd4932724073d6de022cf218c7a9bc88fb0f772595436",
+    "apps/web/src/components/shared/FormSheet.tsx": "513da8b2ec2250a1495aaa35a3d6ec989e5c6ee0a53f74b112afb0d419f403ab",
+    "apps/web/src/components/shared/MiniCalendar.tsx": "a964df158225ec96c7be69a39395cd6cef4d4defefbfa28773c622ae6bf32fb0",
+    "apps/web/src/components/shared/QueryState.tsx": "b32d11d46989ee62c72e1888461d89053393c83bcdcb506be66e5ad621d449a1",
+    "apps/web/src/components/shared/StatCard.tsx": "bff6c3922cb10c7e07a73cafa3da344baf86e2ac66aa0196080744dbb8eb458b",
+    "apps/web/src/components/shared/TagInput.tsx": "d5be4954b3d3956cdaf9de09a318e4e05b49671ee7664344fc27d5d0d60b01db",
+    "apps/web/src/components/shared/badges.tsx": "0c240866535676dbfbd2a5695face7b7a6467582469fa24787aafe35df42d078",
+    "apps/web/src/components/shared/charts.tsx": "b6454b5f09697ed8d4324482a18b9c41a71a7e1bdcdaba02219933c21d29ba7b",
+    "apps/web/src/components/shared/confirm.tsx": "99173e7051683ec97dbd2551948262f1ceae52590c1ff3e342db9a583a2893ee",
+    "apps/web/src/components/ui/button.tsx": "6b0ef8d3675c1f26feaf09b6d12a0ad922f0b869cf3818fcc3b5460b65838ccf",
+    "apps/web/src/components/ui/form.tsx": "73efc704f340c4fa4e3ba0811bbf691883577fa2b040acee2838a66974e90414",
+    "apps/web/src/components/ui/misc.tsx": "d70802cf475b6ecb9eb7482ba65db1159e1f872f7e92fdd315a9c2c197c01c17",
+    "apps/web/src/components/ui/overlay.tsx": "2ea11d4fe1f7996ca62993218350928107aeeff61c4d2565cb01c34cce3de704",
+    "apps/web/src/features/analytics/AnalyticsPage.tsx": "993b243babbe9be34adb03ab01b127a3d2e1d8775e20638ded7291fc83591916",
+    "apps/web/src/features/auth/AuthPages.tsx": "7815696fb9ee8979d0e42865f416cc60edcacea60e3dda4df624bddecde2f469",
+    "apps/web/src/features/auth/AuthProvider.tsx": "61c5fd9c808beb4050bdf8b58225f6988ef7cfbd6cdd412dc25f62d87b9297b4",
+    "apps/web/src/features/auth/BrandMark.tsx": "59a4d8c39dec3fd62cfc1f1551dc83157efb42aff63a00ad9a36f54b4272980e",
+    "apps/web/src/features/content/CalendarPage.tsx": "395b7f070b5d8ccc8407b59799485f97b129b7bdf0fd53126d36b8dd18dea57c",
+    "apps/web/src/features/content/NoteEditor.tsx": "f17dc1b19b1e3aca439049151639cdc003cf0a7c1cf1fe440b5baf0493cb2527",
+    "apps/web/src/features/content/NotesPage.tsx": "5ffcbd05ad3baa1d9d041c6f7ed2bd9d6c6bc979e653f53995f2e1c9bc328011",
+    "apps/web/src/features/content/ResourcesPage.tsx": "e5c39b0780a2c43d1c48cc0c09b17a4bb05404bea82529467a52635a59b6a88d",
+    "apps/web/src/features/content/noteContent.ts": "4ace4e40202a398f5d039b9541452489ee36a2c4f66a470b778235ae31f27359",
+    "apps/web/src/features/dashboard/DashboardPage.tsx": "91cca4ebbf4af2b616b32ca90ac0b6450d7306d90a7b4d10bb3219a6524c47fd",
+    "apps/web/src/features/dashboard/widgets.ts": "250cbcb04e6ef101de05141423ea1c4330dbb22a9ca1f5a393a8c23f708d25f7",
+    "apps/web/src/features/dev/CodeChangesPage.tsx": "6e7f0c2a23c0ea6b9db00305c03de8f6370b20137b76fc76b94ab1b232a44f4a",
+    "apps/web/src/features/dev/CommunicationPage.tsx": "4601de94c60c3931d2393d0c3ed00129327a8adcf005625b204cdc0a15e3eb89",
+    "apps/web/src/features/dev/DevDashboardPage.tsx": "61f05809f33b5695a49bef7ed7a8272cd831a6cf45535e772f24f9a9d4f1d78a",
+    "apps/web/src/features/dev/JournalPage.tsx": "8e07ad4a1e29386b5ac55df17a4e728daa864c4e1d8c9223dbd2e5e32ed5cf72",
+    "apps/web/src/features/dev/WeakPointsPage.tsx": "525bd4d8d8cda09135611bff7c32391d1676f8fde3d35c362a9f144012a2c4cd",
+    "apps/web/src/features/goals/TargetsPage.tsx": "ead5507356de70adb915b33d19fdb8eec7aa0a25bd628093af6a883762f67e0d",
+    "apps/web/src/features/goals/TasksPage.tsx": "217e24623cc049d9e1adec90e99faa04d7087f9c2367cb610e63b3b2466d5f9c",
+    "apps/web/src/features/jobs/ApplicationsPage.tsx": "0398b3b9fdd783056d2595445539fc715cb2c762edae6f10c04be5c3a31797f6",
+    "apps/web/src/features/jobs/CompaniesPage.tsx": "bef9282816102c1169532707a2c866fe0f49d691b4198793ae6c0da8a2a0ee6b",
+    "apps/web/src/features/jobs/InterviewsPage.tsx": "a5b8b40a60213055356719dccf69df60048aefbe1d4e568218918b37229b408c",
+    "apps/web/src/features/jobs/shared.tsx": "07c4eee3e1aa97492fb7e3dfaa727f910e67514dc75b311363670500fd51aee4",
+    "apps/web/src/features/salary/Calculator.tsx": "d39c3b244bf70e9f2869fea04b26befa4587ebae5135f2b28896e27ebffb7ea3",
+    "apps/web/src/features/salary/MarketTab.tsx": "af720f1254bb72fee04936ff3f81eccb26ab9df4e74e3f815198c60d533ce499",
+    "apps/web/src/features/salary/OffersTab.tsx": "e3f734de6026f0c71398a0a050012f1128f539447f70d221ae9f1b9a7ec62829",
+    "apps/web/src/features/salary/OverviewTab.tsx": "5ddb85a6e33a33f990fa1c4ee4ab7a6d928e9f5cda6ab570b0b86d5af2cc65ff",
+    "apps/web/src/features/salary/PracticeTab.tsx": "c6cc4720ff24fcc03578aeabd7aae54dec49b306fd16d49dd145acdb3b1a12ba",
+    "apps/web/src/features/salary/ProfileTab.tsx": "4c207935a93d40d94f33ec63fdcc3104eb030fcce00319fd6be22896ed0492d1",
+    "apps/web/src/features/salary/ResumeSection.tsx": "7301a805c5d9cdf5f771009626d2fed9c248348bb3ccbfc216c574a9835c91c4",
+    "apps/web/src/features/salary/RoadmapTab.tsx": "25f23bdf5363eff64152429b94bde80b866bdfe7e3e31f4570d788bb01dc4845",
+    "apps/web/src/features/salary/SalaryPage.tsx": "b296c77e48ef03e7af4885d45169d3cfcde2e4e251931a97077dc12659eb6077",
+    "apps/web/src/features/salary/api.ts": "cddfb2eb25bd643f4d8bc62344b7edf917f56eb3cfd91f38b0c6f15e74883a81",
+    "apps/web/src/features/salary/resumePdf.ts": "bfa4d841c5bc01422a249c805dfa45d4403d2190bf50900b23432ed67503b411",
+    "apps/web/src/features/salary/shared.tsx": "e49cf33e19f52cfd8dbbb978b6a4c8d3dac2cb1e65ab4575a6680b752d9cfe0d",
+    "apps/web/src/features/schedule/CalendarTab.tsx": "53c8bce1d94226527aa8ee6be564d829e653af9e7155c17f974cfa5899390c10",
+    "apps/web/src/features/schedule/InsightsTab.tsx": "09b3782cdef28c636d561893b63605ca003d5b998b5e5907b74d423bb312d4ad",
+    "apps/web/src/features/schedule/MissedTab.tsx": "c67faa072bc3808dd3e2678defded0026d5cddd5b92d1096767c57da4a88bd55",
+    "apps/web/src/features/schedule/OverviewTab.tsx": "b27e7195187dd8ead7d1f65f9f28d7af3a3d8014789de5632aad35b2bedfb4ac",
+    "apps/web/src/features/schedule/PlansTab.tsx": "14ff3d0b53c04b09b095d8eab6798c6a63bb218d7e15d5f8222e701fbd0b9874",
+    "apps/web/src/features/schedule/RecurrenceSheet.tsx": "0a678c404980401527835e9d9213245439c472a794be7d3870088a95ac8809b9",
+    "apps/web/src/features/schedule/ReportsTab.tsx": "10586a5b909ad29124053af10e015658c3535d306fd27d1333d1744cb18cfe10",
+    "apps/web/src/features/schedule/ReviewTab.tsx": "adc639760532eeff0a550def8a657aef0301572f93f64ac92ed4e6c2e6dad20a",
+    "apps/web/src/features/schedule/RoutinesTab.tsx": "f2093c0eeaf0ada593d7540db631a40be89825f7ded24278b372f1f5a1f24049",
+    "apps/web/src/features/schedule/SchedulePage.tsx": "bfd50d984830a876d874e5ad061547e6d591af7ce63ff9de2fa0c15c78ded777",
+    "apps/web/src/features/schedule/ScheduleTaskSheet.tsx": "d59e66ca1d5a1dab2d4ca1b1dafb9e6245888fc07718e51c605db495961a0e77",
+    "apps/web/src/features/schedule/api.ts": "175d3c1518e2ef29f75f45dd8af4dc83f994cb9cd8f8df061ab10456c5f60041",
+    "apps/web/src/features/schedule/shared.tsx": "74bc2cb8bc32972f6a84ae0e10b3754e4b80b5f9d091b2327dd9d675d960dc46",
+    "apps/web/src/features/selfCare/DedicatedDashboard.tsx": "09661e31bd8760e47459a0a96f09a7118bf9f0fc0373448b692960f49de57d98",
+    "apps/web/src/features/selfCare/GymDashboard.tsx": "bf67f970921bcf17db8e4c5f6273ff5a75561bb755b136fdea1d6303291b24a1",
+    "apps/web/src/features/selfCare/GymMedia.tsx": "2e8303de19410aa434ec2e83bf717fddef9e3087e21f95f22b24350e70b94689",
+    "apps/web/src/features/selfCare/InventoryAdjustment.tsx": "5d7a97307b2784341ef6a4b11e02c06c36ecedecf05d30f36e6e7b10189d08f6",
+    "apps/web/src/features/selfCare/MedicineDashboard.tsx": "4af2346ff70fea0268e81bfad98ab73c12366ae295c1dff948b8bc9403d55dd4",
+    "apps/web/src/features/selfCare/MedicineDetailTabs.tsx": "a32467a142061ebd28df5314adc11f8868aaf5fdcb8241b63535aa591f658dca",
+    "apps/web/src/features/selfCare/MedicineFields.tsx": "a31e207e34e872bdb3a8514ef3821cee47964cdcadc5002eb5ba2a51c83a8bec",
+    "apps/web/src/features/selfCare/ReadingDashboard.tsx": "3c466b267bc2c26f2a3ccc99c85029cd96c5d9405ad39a4650f3b2583148e055",
+    "apps/web/src/features/selfCare/RecordCollection.tsx": "aed816e40c40e2b8a9c5f6b5af7c5836c4e6022188b8f6ef8475461b3a248b38",
+    "apps/web/src/features/selfCare/ReferenceArt.tsx": "ea38c2150d7e03694ac8c20a56ab274c24d83896b67f7cfbe948e64d2b72e3b2",
+    "apps/web/src/features/selfCare/SelfCarePage.tsx": "4f6396cee5167b8cbe5778af90efec33aa205957f977df67715c65c0d639f58e",
+    "apps/web/src/features/selfCare/SkincareDashboard.tsx": "a0033a41213c0b3a51bd78a4270453bdf27ea4a0daee94a0ac8095ba338e101a",
+    "apps/web/src/features/selfCare/SleepDashboard.tsx": "513e0e870e57303f3b443851bb3acad3335dac775a68ae97b7bbf09a08eaae75",
+    "apps/web/src/features/selfCare/WaterInsights.tsx": "88a8f26e3cd67b1bc1d9e8d661054f8d1fb63067bba853efc0a31cddd878509a",
+    "apps/web/src/features/selfCare/WorkflowDetail.tsx": "f3bc0aac262c0ca8a6562a76550a09fabd97a4219ade728249c1165c0f1f9102",
+    "apps/web/src/features/selfCare/WorkflowFields.tsx": "604c956014d6e8cae3b41cf588726045af73f54e0d32610c0f122cec209aaef1",
+    "apps/web/src/features/selfCare/api.ts": "14ee91eaf5504c8bcd4d3ec28c14cd8fe199ba8ab1ae51785a1ca780fb36b165",
+    "apps/web/src/features/selfCare/reading.css": "afa0ead3a24147b79928e9fee2baaa9ab844304e782edf2fe2558ff5d6724e17",
+    "apps/web/src/features/selfCare/selfCare.css": "4ef3ff0a1d906b75500f8238d8d5d9332ad5b41a4ff4fc2868fa2d196b938a27",
+    "apps/web/src/features/selfCare/skincare.css": "70c7dc998cc800398cbfa6ab52d623f2ed71a8e592388d10f2b9a634f2e922e7",
+    "apps/web/src/features/selfCare/sleep.css": "32fe720a1ce8b285eb8c75461d02535f8afce4ef9716094bc8a4c9f99b2bc755",
+    "apps/web/src/features/settings/SettingsPage.tsx": "1b202ed04c50ff9f9745991c04cc96b9d8d6b66a70923beb0e84fa95dda2a107",
+    "apps/web/src/features/study/DailyLogPage.tsx": "3430946c9c1dd48b68676257a9a607285dc360b2da0e3ebc2b548309bbe68faf",
+    "apps/web/src/features/study/StudyPlanPage.tsx": "371953e2e60f7dff1eb38ca54bc908a990c02549597c7f4f180487babfbd09f3",
+    "apps/web/src/index.css": "c7d2e560a874011c46a7deee4accf7eecf0ee49057969d9b516231d5ac3823c0",
+    "apps/web/src/lib/api.ts": "f81a8858128e300e13172a1843f3ad1b94f6f86e1d0dc779affba979358bb80a",
+    "apps/web/src/lib/format.ts": "7e180b08cb7f2d87bcb046fd7b35637999653e94cdc62741dc7f4491d7393882",
+    "apps/web/src/lib/queries.ts": "2fe366864ea9e8142405e6a0b62b9c260dcf15c9b848270dbe38d0d33e86bb28",
+    "apps/web/src/lib/resources.ts": "3377afa7b464a8f06cb4e1ef58386390a6f90f724a9e578c75fab35166823eb2",
+    "apps/web/src/lib/useDebounced.ts": "cc507f9316d6d602de89d90a6d6b101f459512e6bad4480aba2a09c7ec83d270",
+    "apps/web/src/lib/useSubmitOnce.ts": "0673392076ec569e6bcd57d1ce058e098261c87b1c9a328ab062e5d6dc5e45f9",
+    "apps/web/src/lib/useUrlState.ts": "8b98c4de70e57d2604bb00c68041ba15852d403933c48e1651291537ae00718b",
+    "apps/web/src/lib/utils.ts": "9304a861c8673bee09e0f12de31773abbde503b02e59dfd74763ddec2e37cf05",
+    "apps/web/src/main.tsx": "f103b02acd4e4e6aebcade87a959d5cbaf59d8ed4a800de9de263dbec23b6498",
+    "packages/shared/src/careDesign.ts": "cf37c411b1e592c6f11b0b0f73bf991886b4708c14ea0e66d95a6980a0a8b6f7",
+    "packages/shared/src/careInsights.ts": "8350f7c49a8cca8ae2ea77ef53e34ab2725bb3b57a8e2de853ae7c5b4c653c1b",
+    "packages/shared/src/careWorkflows.ts": "1615ef306f13fddc02a44bc75f0bead2dde6884563dcd9744cc5852757dd70d5",
+    "packages/shared/src/enums.ts": "e4df3193ec7e18f62e94a7129fc2cd84c4d37b4809830a28ec2b9c96bee51ed3",
+    "packages/shared/src/fitness.ts": "497345bb53e223a59fb2012348dd3e1027faaa34a910f8acd1bd44fb6cecfbf1",
+    "packages/shared/src/index.ts": "b688ece7356019f248c584e4fcee2b52823f6340daf53cec2b5effbaac4d2544",
+    "packages/shared/src/language.ts": "2b6ba8548d2435bc386633023739e53b61a767828af631b3f4f1f463d5a82bc1",
+    "packages/shared/src/medicine.ts": "799da572a42e4d054e9f62c7935a6fcd319141c082c5e9f2097ebaa1ee537442",
+    "packages/shared/src/negotiation.ts": "a1fd6bc0dec36f6b80d6844b27495e5ed751e0537d639cc4ecfbace6c11cada3",
+    "packages/shared/src/reading.ts": "15c6762bbbc126fb3e9bbe1e9e8260c096753e4523845dd0d3d86523f3eb1bf1",
+    "packages/shared/src/salary.ts": "2b48ffb7dee67f66747a7cc8abce9182fc4732718bbdc113dfc2e1393678bae7",
+    "packages/shared/src/schemas.ts": "11e4aa81a6b67dbc87c0a266b44498f26d44677148d4f15957e07dba7b69a2c1",
+    "packages/shared/src/selfCare.ts": "72f7c1cfc79b2ccbf8ac4dad302a973d6b2ebacd6ab33baefcebcae474a4b62e",
+    "packages/shared/src/skincare.ts": "d472168e9e9b349a1955d98d38558ed06edad98db4bdc17feaff7d79eef9d898",
+    "packages/shared/src/sleep.ts": "cb432bb80d8e9e65d83784849759eaed04d787cb573a98c19397c8679a98ba66",
+    "packages/shared/src/types.ts": "ff8b9a204271f18f7242c5c94834b0586f4fe30eecbe810a8b7607a55ab8010e"
+  },
+  "sourceUnchangedDuringFinalCaptures": true,
+  "evidenceFiles": {
+    "android-capture-completeness.json": {
+      "sha256": "603246283aa8b5dd6c7a0269ccf6f0a83088b3ebdeb8e11571add1e2c09a575f",
+      "bytes": 2410,
+      "modifiedAt": "2026-10-20T10:45:43.033782+00:00"
+    },
+    "android-capture-dark-a-results.json": {
+      "sha256": "5e14ddace07b6131675e27c9150f4cebdfa62e461bbfb81d797421396fe40d42",
+      "bytes": 86,
+      "modifiedAt": "2026-10-20T10:28:47.256867+00:00"
+    },
+    "android-capture-dark-b-results.json": {
+      "sha256": "375b3a42c5f9b6ea8f132592b99bd55c78468027ee0b058d877edfd93c320e04",
+      "bytes": 86,
+      "modifiedAt": "2026-10-20T10:30:24.918498+00:00"
+    },
+    "android-capture-light-a-results.json": {
+      "sha256": "099ff402423e0679287c726500d415dbc9428c231615c3c7ea5912d7acaff790",
+      "bytes": 87,
+      "modifiedAt": "2026-10-20T10:24:14.831313+00:00"
+    },
+    "android-capture-light-b-results.json": {
+      "sha256": "0056b8ba4f5083633cff01be62f2dd8681b206d6eff57b6672921bd5d321800a",
+      "bytes": 87,
+      "modifiedAt": "2026-10-20T10:26:59.865073+00:00"
+    },
+    "android-cleanup-restart-results.json": {
+      "sha256": "48acb65619799160abda258f5d90d45d5310689faeb9ce10b1882162922e3f77",
+      "bytes": 151,
+      "modifiedAt": "2026-10-20T10:45:49.323887+00:00"
+    },
+    "android-cleanup-resynchronized.png": {
+      "sha256": "fe9ec78ab7cdffecd700c8f2987a1dc07d1811f14fb335a94c98d14c7ebde479",
+      "bytes": 224054,
+      "modifiedAt": "2026-10-20T10:45:49.322887+00:00"
+    },
+    "android-cover-cache-hashes.json": {
+      "sha256": "83a1b81c2e4ca844c2ecd797807ca5b72b3af96b37db7cf049e1ac8f3e1901a2",
+      "bytes": 306,
+      "modifiedAt": "2026-10-20T10:18:06.846137+00:00"
+    },
+    "android-cover-edit-failure.png": {
+      "sha256": "cee7aa8fbee2bb6860fb33d2e5cf2c07f02aa25b70503c458b56695f2b639938",
+      "bytes": 26075,
+      "modifiedAt": "2026-10-20T09:58:32.599230+00:00"
+    },
+    "android-cover-edit-results.json": {
+      "sha256": "78e7254cb0a2682405f2111c670096a4e8d6fc0e5f2571af2f8517fd0455c82f",
+      "bytes": 128,
+      "modifiedAt": "2026-10-20T10:05:10.510654+00:00"
+    },
+    "android-cover-edit-saved.png": {
+      "sha256": "7e5b941f61b24d74151285fb4502e1d98dcaa4d9c65cdf88d2d4f968bca3b288",
+      "bytes": 288753,
+      "modifiedAt": "2026-10-20T10:05:10.509654+00:00"
+    },
+    "android-dark-01-bottom.png": {
+      "sha256": "8b939ea910972c2f3d4c791bb5e04d108f3df9026e5b1f76411caffa45372a16",
+      "bytes": 235446,
+      "modifiedAt": "2026-10-20T10:28:30.164582+00:00"
+    },
+    "android-dark-01.png": {
+      "sha256": "9b73d00d7c6bfadb36137cd7cdd81f8a65d2e2d40d013ba77c222602e92d7ded",
+      "bytes": 218118,
+      "modifiedAt": "2026-10-20T10:28:27.907544+00:00"
+    },
+    "android-dark-02-bottom.png": {
+      "sha256": "bd85c04cc23f8bb887e7408213444161f053fafa12f1cd5a0c054218a7e7aa97",
+      "bytes": 90764,
+      "modifiedAt": "2026-10-20T10:28:35.838677+00:00"
+    },
+    "android-dark-02.png": {
+      "sha256": "7bd0aff392ad9a5e284b6b13c756afb93aaa9847079d7b7c7b93409f22d81248",
+      "bytes": 135203,
+      "modifiedAt": "2026-10-20T10:28:34.397653+00:00"
+    },
+    "android-dark-03-bottom.png": {
+      "sha256": "2778a008addb50d54e19c93e744daedbfcad01d1c54877212926487c72c8e758",
+      "bytes": 172260,
+      "modifiedAt": "2026-10-20T10:28:41.534772+00:00"
+    },
+    "android-dark-03.png": {
+      "sha256": "dad462c564634c800863696faf20a046670b8f927c4e9ae6eb246c2487765a26",
+      "bytes": 174324,
+      "modifiedAt": "2026-10-20T10:28:40.121748+00:00"
+    },
+    "android-dark-04-bottom.png": {
+      "sha256": "540478b0d69ee90865927fa355313edb82e4312d343d5825556108322d9779c3",
+      "bytes": 135032,
+      "modifiedAt": "2026-10-20T10:28:47.253867+00:00"
+    },
+    "android-dark-04.png": {
+      "sha256": "0bd2003595b510f1f781cf69bd701c1b11d9d74e576670b28cba3a9081161420",
+      "bytes": 179329,
+      "modifiedAt": "2026-10-20T10:28:45.903845+00:00"
+    },
+    "android-dark-05-bottom.png": {
+      "sha256": "a6998c69842df964f2c8566a0bca7bc376b54833291c8e6b42c7bdcf8647cc9a",
+      "bytes": 215557,
+      "modifiedAt": "2026-10-20T10:30:05.383172+00:00"
+    },
+    "android-dark-05.png": {
+      "sha256": "56576c1b23f9b32941298bcff21f570b492b591d9a93906a0b7f3eb19d68b0ac",
+      "bytes": 254817,
+      "modifiedAt": "2026-10-20T10:30:03.877147+00:00"
+    },
+    "android-dark-06-bottom.png": {
+      "sha256": "2e8f0283577c1a40b71a3af50edbb2d71b307161adfc4a303afebd7420ddd677",
+      "bytes": 174437,
+      "modifiedAt": "2026-10-20T10:30:11.044266+00:00"
+    },
+    "android-dark-06.png": {
+      "sha256": "23301d317497a57159dd7b64adf2ad3eb00c4f2c956e4e420935dd77776d560d",
+      "bytes": 191477,
+      "modifiedAt": "2026-10-20T10:30:09.669244+00:00"
+    },
+    "android-dark-07-bottom.png": {
+      "sha256": "e3b1e5c4bb6dccb1cf13184a5bf115340675cabd3865f07749ea1cf56ebfd4d3",
+      "bytes": 165539,
+      "modifiedAt": "2026-10-20T10:30:16.786362+00:00"
+    },
+    "android-dark-07.png": {
+      "sha256": "98682e88554ef9b434e93f9955c81567d6f7ee4d359a669c995e47ad9392e071",
+      "bytes": 177197,
+      "modifiedAt": "2026-10-20T10:30:15.431340+00:00"
+    },
+    "android-dark-08-bottom.png": {
+      "sha256": "827e335fac2d55776dd7867dca43a88a630c31e714254f0c671f4d3f40431e7c",
+      "bytes": 175181,
+      "modifiedAt": "2026-10-20T10:30:22.427457+00:00"
+    },
+    "android-dark-08.png": {
+      "sha256": "827e335fac2d55776dd7867dca43a88a630c31e714254f0c671f4d3f40431e7c",
+      "bytes": 175181,
+      "modifiedAt": "2026-10-20T10:30:21.107435+00:00"
+    },
+    "android-deleted-book-highlight-retained.png": {
+      "sha256": "73b4d1ab0c2324b3a34063bec8c459e07f3acc48caa59978c339aa463c36c963",
+      "bytes": 134878,
+      "modifiedAt": "2026-10-20T10:34:57.920051+00:00"
+    },
+    "android-deleted-book-session-retained.png": {
+      "sha256": "d90c744c3ab4ef5dd0bb20a04ea876b4dfbff521ed1a357c89c51a5833a44a6c",
+      "bytes": 126395,
+      "modifiedAt": "2026-10-20T10:35:00.928101+00:00"
+    },
+    "android-deleted-results.json": {
+      "sha256": "cdd787b74b122776c8856799497f61246370ab0866d62a5aeb68cb9b672ed1a3",
+      "bytes": 158,
+      "modifiedAt": "2026-10-20T10:35:00.928101+00:00"
+    },
+    "android-errors-repeat-results.json": {
+      "sha256": "ea32aafa701d826780af264fe75e0750d15294527df2df29918274487940d654",
+      "bytes": 360,
+      "modifiedAt": "2026-10-20T10:12:44.482989+00:00"
+    },
+    "android-highlight-created.png": {
+      "sha256": "480ed5fc2459dd0a73a23218b386a2f45a0ba022b3e86ba95b8dc75fc7ecb009",
+      "bytes": 125568,
+      "modifiedAt": "2026-10-20T10:09:55.818264+00:00"
+    },
+    "android-light-01-bottom.png": {
+      "sha256": "cb3db23813fca7f0a66f2e59cc484eb70fa9c2938875b98e973a375d447c1446",
+      "bytes": 228357,
+      "modifiedAt": "2026-10-20T10:23:57.474023+00:00"
+    },
+    "android-light-01.png": {
+      "sha256": "e7fb581db6eeb5dff8db799bd2019891e95bcf48f98715abeb02b72c10f39b14",
+      "bytes": 212296,
+      "modifiedAt": "2026-10-20T10:23:55.214985+00:00"
+    },
+    "android-light-02-bottom.png": {
+      "sha256": "ffd86f91e239e025ab7de4778d2e5c3c5698c10ac37606e4c0f423bc8bfb4c17",
+      "bytes": 88582,
+      "modifiedAt": "2026-10-20T10:24:03.164118+00:00"
+    },
+    "android-light-02.png": {
+      "sha256": "05d72843cdb36b49aa47df1bda69bb5f29c2b69a475d2763c0c53a61705b4347",
+      "bytes": 133710,
+      "modifiedAt": "2026-10-20T10:24:01.752094+00:00"
+    },
+    "android-light-03-bottom.png": {
+      "sha256": "6459a28ce60c296ed082a691d928106dbb202a7d755c0011de9731a73894ddbe",
+      "bytes": 168436,
+      "modifiedAt": "2026-10-20T10:24:09.070217+00:00"
+    },
+    "android-light-03.png": {
+      "sha256": "38b26ffa779e387911441ffdb75dd025bba13816b43f09d427bc138bf9fcaef9",
+      "bytes": 172690,
+      "modifiedAt": "2026-10-20T10:24:07.646193+00:00"
+    },
+    "android-light-04-bottom.png": {
+      "sha256": "2534d4a2f39d0f7ca7071b7ceeccf7a1dea5a0b18601d32b980c1a4bb04b6c38",
+      "bytes": 133321,
+      "modifiedAt": "2026-10-20T10:24:14.830313+00:00"
+    },
+    "android-light-04.png": {
+      "sha256": "aad1247bab96042a7ff8ef353b147f24bc5d6b13cb6edc790175fd2b101a8be8",
+      "bytes": 179530,
+      "modifiedAt": "2026-10-20T10:24:13.474291+00:00"
+    },
+    "android-light-05-bottom.png": {
+      "sha256": "2a24a46c22930cf97901f9db99199aff67c5ddb74e2b07d99cd12fa0d434cc38",
+      "bytes": 211177,
+      "modifiedAt": "2026-10-20T10:26:43.091793+00:00"
+    },
+    "android-light-05.png": {
+      "sha256": "2cf6a4ef6f101aa922d4c790db81784f0fd4122f0fb5ec6166217cb387a45605",
+      "bytes": 251969,
+      "modifiedAt": "2026-10-20T10:26:41.590768+00:00"
+    },
+    "android-light-06-bottom.png": {
+      "sha256": "ba6ead28edf4e02e0a09787b459f974593b943678ad12ad48c12738ffb4fd5e3",
+      "bytes": 170620,
+      "modifiedAt": "2026-10-20T10:26:48.647886+00:00"
+    },
+    "android-light-06.png": {
+      "sha256": "a09df87fabce68c6b823f5c3d18ad2b61a93e0f400241838c5db91ba23d24f33",
+      "bytes": 186560,
+      "modifiedAt": "2026-10-20T10:26:47.304863+00:00"
+    },
+    "android-light-07-bottom.png": {
+      "sha256": "4c784e24adb74590de20b0c53226a28d7600a5d6351667426e3b02d6786cd49e",
+      "bytes": 162033,
+      "modifiedAt": "2026-10-20T10:26:54.335981+00:00"
+    },
+    "android-light-07.png": {
+      "sha256": "bdb2ecd7ea99080f934f7f8fda390a050f118e491c7ec0feddbc032ba5ea0422",
+      "bytes": 173911,
+      "modifiedAt": "2026-10-20T10:26:52.970958+00:00"
+    },
+    "android-light-08-bottom.png": {
+      "sha256": "af1ce570970df4b935700116e8e765c9e19349ac33fd6770ef0c0cbb07ef4577",
+      "bytes": 171476,
+      "modifiedAt": "2026-10-20T10:26:59.865073+00:00"
+    },
+    "android-light-08.png": {
+      "sha256": "af1ce570970df4b935700116e8e765c9e19349ac33fd6770ef0c0cbb07ef4577",
+      "bytes": 171476,
+      "modifiedAt": "2026-10-20T10:26:58.558051+00:00"
+    },
+    "android-log-note-results.json": {
+      "sha256": "307937b0644c3fcffe6765c41e4dd7e8ddb7de67176b649d8fdd6c9a2085f834",
+      "bytes": 243,
+      "modifiedAt": "2026-10-20T10:09:55.819263+00:00"
+    },
+    "android-pause-results.json": {
+      "sha256": "fa50f703bdc58ccd9fca3df82d5e491796fab87b2edf33e65c0ec929676e4d17",
+      "bytes": 443,
+      "modifiedAt": "2026-10-20T09:56:11.611954+00:00"
+    },
+    "android-reading-reminder-saved.png": {
+      "sha256": "c52cb7e562d8208575d3011c5fc29dd35e1f00c1d83d173b50faaaf8e0c7151b",
+      "bytes": 173193,
+      "modifiedAt": "2026-10-20T10:12:44.482989+00:00"
+    },
+    "android-removed-results.json": {
+      "sha256": "d9027b9683922f7d0e97d49e4a27a252048654e09d0f89e3c854f62e99899666",
+      "bytes": 123,
+      "modifiedAt": "2026-10-20T10:15:22.282540+00:00"
+    },
+    "android-replacement-results.json": {
+      "sha256": "3ebe0547881a9c89596e1a543ec9703b5c1d813e46ca25865f1de2ae4b45d263",
+      "bytes": 119,
+      "modifiedAt": "2026-10-20T10:18:06.846137+00:00"
+    },
+    "android-resume-results.json": {
+      "sha256": "c70929f24bde9774566b7f1bc8d5119ba51ddfa86693b23b414352d2ae19cdf2",
+      "bytes": 161,
+      "modifiedAt": "2026-10-20T10:09:32.824892+00:00"
+    },
+    "android-stale-author-retained.png": {
+      "sha256": "bd055d7dfdb52ae6d5759b5800950c621700973987fa1b03e41a32b86acddc2d",
+      "bytes": 175432,
+      "modifiedAt": "2026-10-20T10:12:20.270598+00:00"
+    },
+    "android-timer-completed-after-restart.png": {
+      "sha256": "480ed5fc2459dd0a73a23218b386a2f45a0ba022b3e86ba95b8dc75fc7ecb009",
+      "bytes": 125568,
+      "modifiedAt": "2026-10-20T10:09:32.824892+00:00"
+    },
+    "android-web-book-deleted-library.png": {
+      "sha256": "923aa7e51bf847700dc6a3bf5a5103b4fbdfb8c9be10316dcf4eb21ca34fbea9",
+      "bytes": 73468,
+      "modifiedAt": "2026-10-20T10:34:52.691964+00:00"
+    },
+    "android-web-cover-removed.png": {
+      "sha256": "94eeb933424c57f506ba5711b0a13e10dd63ded2a18ba1e2430ca4087a72697d",
+      "bytes": 179317,
+      "modifiedAt": "2026-10-20T10:15:22.282540+00:00"
+    },
+    "android-web-cover-replacement-after-restart.png": {
+      "sha256": "1d40e4f1f7dc6d0ed888da83882f9309143473d53f91e51e19957346a39c6e60",
+      "bytes": 172487,
+      "modifiedAt": "2026-10-20T10:18:06.805136+00:00"
+    },
+    "android-web-created-book.png": {
+      "sha256": "c8d154d43cddc55c5f0461f78e6a2b9121584e7d2109a2c389f24107424d026a",
+      "bytes": 220855,
+      "modifiedAt": "2026-10-20T09:56:02.525808+00:00"
+    },
+    "android-web-formatted-note.png": {
+      "sha256": "495b298ae8be6bb2cf68dd165eb6c7b6911809a3f2c2988039b0ffb13b3eaa2a",
+      "bytes": 135545,
+      "modifiedAt": "2026-10-20T09:56:11.610955+00:00"
+    },
+    "android-web-goals.png": {
+      "sha256": "2a83c0650a445b2e66675b79906cc7e6812b6a7505a23678656a491aee1dd002",
+      "bytes": 164211,
+      "modifiedAt": "2026-10-20T09:56:05.949863+00:00"
+    },
+    "android-web-timer-paused.png": {
+      "sha256": "ed4c5d06657cb68dccc7c05bfd1f1451fdfe18eb61773a689a18584f79f61ad5",
+      "bytes": 139883,
+      "modifiedAt": "2026-10-20T09:55:58.456742+00:00"
+    },
+    "api-reading-final.log": {
+      "sha256": "923df67e30aedac055cf8f2dda832c0b607de0fa08e47324db3258592ea9b547",
+      "bytes": 1009,
+      "modifiedAt": "2026-10-20T10:30:55.398007+00:00"
+    },
+    "api-regression.log": {
+      "sha256": "dc4385b08eccd1cd90eacc1031e99c7b81e50b4d6212f32f800ae1a69baaf72a",
+      "bytes": 26847,
+      "modifiedAt": "2026-10-20T10:30:55.398007+00:00"
+    },
+    "browser-reading-final.log": {
+      "sha256": "b19ffdb4618a09e6fac26771571ffa02f1fc35c4a9298f4b9554766b049c2776",
+      "bytes": 544,
+      "modifiedAt": "2026-10-20T10:30:55.398007+00:00"
+    },
+    "browser-regression.log": {
+      "sha256": "d3ad135088a8d37ed7afa8a57df7f50c1da54f59fea16e6dada9ef0fc695c722",
+      "bytes": 2960,
+      "modifiedAt": "2026-10-20T10:30:55.398007+00:00"
+    },
+    "cross-platform-records.json": {
+      "sha256": "0c5a0f4c50359d4c424f8c9019bfeaab0be41000f3eacf8ee1e8dd33a9cbe61f",
+      "bytes": 6308,
+      "modifiedAt": "2026-10-20T10:10:52.922186+00:00"
+    },
+    "deleted-book-retained-records.json": {
+      "sha256": "6f34fb832f61edd599e5d160af1adc9658910eed0aab17ae9cbb04e7a9849651",
+      "bytes": 3696,
+      "modifiedAt": "2026-10-20T10:37:11.407275+00:00"
+    },
+    "expo-lint.log": {
+      "sha256": "b8b37cd34d1b6fa6225cef9fb93cf8c0055eb33a09b5979b58e9543de77e291c",
+      "bytes": 109,
+      "modifiedAt": "2026-10-20T10:30:55.398007+00:00"
+    },
+    "lint.log": {
+      "sha256": "ed84766a260730d6c41aa97f51050304ba3df77627b0c7b124a383f681470139",
+      "bytes": 174,
+      "modifiedAt": "2026-10-20T10:30:55.398007+00:00"
+    },
+    "native-reading-final.log": {
+      "sha256": "87f9390dd591b8f22a2c9647f012fb05b0d7ed9ceaa03b65cfd132e90c2fd55b",
+      "bytes": 284,
+      "modifiedAt": "2026-10-20T10:30:55.398007+00:00"
+    },
+    "native-regression.log": {
+      "sha256": "0ca3b22cc0a9fe09f93092ecfe1af9be08fb5292e2131826778623e8f5cbab1c",
+      "bytes": 265,
+      "modifiedAt": "2026-10-20T10:30:55.398007+00:00"
+    },
+    "native-typecheck-final.log": {
+      "sha256": "99a3012c7662da6c68b0f3588db07d34eeecb7dda05686c88d8eea34d7e15470",
+      "bytes": 117,
+      "modifiedAt": "2026-10-20T10:30:55.398007+00:00"
+    },
+    "production-build.log": {
+      "sha256": "b53bac827a430029e20490f63fdd310974758153b00852ca2e2f5a0e781a5b18",
+      "bytes": 10135,
+      "modifiedAt": "2026-10-20T10:30:55.398007+00:00"
+    },
+    "qa-cover-a.png": {
+      "sha256": "45233d3b6881bca973ae206ebab4cb61d3d07bb1678d077d3dd18a338555de10",
+      "bytes": 13108,
+      "modifiedAt": "2026-10-20T09:54:13.540050+00:00"
+    },
+    "qa-cover-b.png": {
+      "sha256": "02eca6012e2128181498fac6a9fe0a3de0a458ca12da16dbb14e73a3e41d59aa",
+      "bytes": 15196,
+      "modifiedAt": "2026-10-20T09:54:13.634051+00:00"
+    },
+    "reference-board.png": {
+      "sha256": "f8a864f51d95c3da1eb84a921ac61faaef53486a385f70332516f406da6d6ff0",
+      "bytes": 1641009,
+      "modifiedAt": "2026-10-20T08:48:19.121387+00:00"
+    },
+    "reference-comparison.html": {
+      "sha256": "7e3205ffa29991fc89fc40b6841750cd5400f6e9cbacf5a074dee20a410bdf96",
+      "bytes": 5881,
+      "modifiedAt": "2026-10-20T10:27:49.016895+00:00"
+    },
+    "reference-versus-actual.png": {
+      "sha256": "e52ef621b026c70b29e03ed1422139be4e8070aedf5d91c34867e0ddebfc8647",
+      "bytes": 1657235,
+      "modifiedAt": "2026-10-20T10:27:49.815908+00:00"
+    },
+    "schedule-report-records.json": {
+      "sha256": "6e7011d945a560ac13170fb4a176dd5be72a89c4bd4f79636c45882d7a82ccbb",
+      "bytes": 26410,
+      "modifiedAt": "2026-10-20T10:19:08.188177+00:00"
+    },
+    "source-capture-baseline.json": {
+      "sha256": "4eeb210b7437d29ca9fc1491ee9e690fbe45f680c5d7e3abb2c10394cc25e8f6",
+      "bytes": 49472,
+      "modifiedAt": "2026-10-20T10:23:45.678825+00:00"
+    },
+    "typecheck.log": {
+      "sha256": "6a26d823f8c3a967d5107fa80f539a2ad66d8a3e10f657ab8c799cac78058a31",
+      "bytes": 426,
+      "modifiedAt": "2026-10-20T10:30:55.398007+00:00"
+    },
+    "web-1440-book-details.png": {
+      "sha256": "59d499188da84976d2f2d9088566951564be34befe08382e0bac3bec02348dde",
+      "bytes": 336425,
+      "modifiedAt": "2026-10-20T10:27:46.065845+00:00"
+    },
+    "web-1440-book-form.png": {
+      "sha256": "ada58443f8a1c4184ece6d7173e6cd8194c1bc789fe648eca33a20756c44561f",
+      "bytes": 310715,
+      "modifiedAt": "2026-10-20T10:27:45.488836+00:00"
+    },
+    "web-1440-dashboard.png": {
+      "sha256": "e7de68d7bb878f8e35be801a5d4797a6050b13cfda6fcae9dfd63bfdc6a843ac",
+      "bytes": 378236,
+      "modifiedAt": "2026-10-20T10:27:45.109829+00:00"
+    },
+    "web-390-book-details.png": {
+      "sha256": "9e8af9a7c3fee88bb055978bc613779b04bfa6d54ab6a9831b15292beac09897",
+      "bytes": 60580,
+      "modifiedAt": "2026-10-20T10:27:47.654872+00:00"
+    },
+    "web-390-book-form.png": {
+      "sha256": "5013d19719724db97f36e678b7f3faaa947ae89e052a841fdd94baf451fa6901",
+      "bytes": 38236,
+      "modifiedAt": "2026-10-20T10:27:47.333866+00:00"
+    },
+    "web-390-dashboard.png": {
+      "sha256": "8b008618b0b3cebad6aa7815e7cfcc8268c3bec83d37baf368451058c099498e",
+      "bytes": 119519,
+      "modifiedAt": "2026-10-20T10:27:47.161864+00:00"
+    },
+    "web-baseline.png": {
+      "sha256": "f791607a770dd8565ef372ac1514fb527f2b88f67a32610be372c4abc98f263f",
+      "bytes": 391482,
+      "modifiedAt": "2026-10-20T09:54:15.021074+00:00"
+    },
+    "web-book-deleted-history-retained.png": {
+      "sha256": "f8569ed6e5230d6ca86dba6d26ee6ae1b5beb7de424efc4978a8862c915c2a12",
+      "bytes": 377815,
+      "modifiedAt": "2026-10-20T10:37:11.406275+00:00"
+    },
+    "web-capture-results.json": {
+      "sha256": "49ff239f52f8690f3c708b98a6ca9088f6ca34de5737901e63fb403125fcfbbf",
+      "bytes": 143,
+      "modifiedAt": "2026-10-20T10:27:48.716889+00:00"
+    },
+    "web-cleanup-extra-results.json": {
+      "sha256": "f0102f03150ba8a63569b198948705dc714df5f1c1ef1c03fb19bc72a659c878",
+      "bytes": 161,
+      "modifiedAt": "2026-10-20T10:41:27.183531+00:00"
+    },
+    "web-cleanup-results.json": {
+      "sha256": "4ba7d98f36d077edee95976923a167a1612a76a5c487fe9bfc3c4ea51ebf90ad",
+      "bytes": 126,
+      "modifiedAt": "2026-10-20T10:37:12.071286+00:00"
+    },
+    "web-create-failure.png": {
+      "sha256": "3bd87cd2a3c828b39db135137064bd24ce540850e7d0f9d649050e12b0f77acb",
+      "bytes": 321397,
+      "modifiedAt": "2026-10-20T09:51:49.549727+00:00"
+    },
+    "web-create-results.json": {
+      "sha256": "06f59ef0953d39f13d4262c543bcc0eb41569a5fad78b8f3860fc216667e7ee3",
+      "bytes": 141,
+      "modifiedAt": "2026-10-20T09:54:19.178141+00:00"
+    },
+    "web-dark-dashboard.png": {
+      "sha256": "cec4dd41f1f78f2782dcaa3761fd9c67c4bd1d2e1955f10bf20affb97f5ee2d6",
+      "bytes": 92947,
+      "modifiedAt": "2026-10-20T10:27:48.715889+00:00"
+    },
+    "web-delete-failure.png": {
+      "sha256": "d928122708d5efce234463e94ca9ad28192b02062990fc76b55af70cc75e786d",
+      "bytes": 377857,
+      "modifiedAt": "2026-10-20T10:32:49.011902+00:00"
+    },
+    "web-delete-initial-parent-filter-results.json": {
+      "sha256": "13f7c65713861c8f16ba898de80ce1553e22de77d3edf195449b0e763c78e336",
+      "bytes": 169,
+      "modifiedAt": "2026-10-20T10:32:49.011902+00:00"
+    },
+    "web-delete-results.json": {
+      "sha256": "553992a9075c166a8579f6d0313035592125fa352dc3f6ec6329cfbb0cc379a6",
+      "bytes": 162,
+      "modifiedAt": "2026-10-20T10:37:11.407275+00:00"
+    },
+    "web-my-schedule.png": {
+      "sha256": "755c5629522b13f31455401b47ef72ddcf2b1d739b0c7747c96da765f26b1fea",
+      "bytes": 343454,
+      "modifiedAt": "2026-10-20T10:19:06.578150+00:00"
+    },
+    "web-native-cover-and-edit.png": {
+      "sha256": "0bb46c034ac23f1c1af7215a9665caf2a194f78c03cc0aa2bc05c6450e698560",
+      "bytes": 341149,
+      "modifiedAt": "2026-10-20T10:08:16.671661+00:00"
+    },
+    "web-native-reading-progress.png": {
+      "sha256": "a8e1daac3e2ddec1afeb3351fe7b9bd6056417f07630933812d5e845faeabdac",
+      "bytes": 340907,
+      "modifiedAt": "2026-10-20T10:10:52.895186+00:00"
+    },
+    "web-reconcile-results.json": {
+      "sha256": "95b191ae6d26b6e4568c5f845bf914b237bff72d21d926efe616dc28c76ba806",
+      "bytes": 154,
+      "modifiedAt": "2026-10-20T10:19:08.188177+00:00"
+    },
+    "web-remove-results.json": {
+      "sha256": "efc1e2a699427e1c6acc624b15e33dfe85e857f8e4a574722695a2416aa615a9",
+      "bytes": 109,
+      "modifiedAt": "2026-10-20T10:14:34.786772+00:00"
+    },
+    "web-replace-results.json": {
+      "sha256": "2afbb44c8addef450c960034b102abdd6591e5e3b1e873a019d3f871692e515d",
+      "bytes": 109,
+      "modifiedAt": "2026-10-20T10:16:26.581580+00:00"
+    },
+    "web-reports.png": {
+      "sha256": "c3e5f52f5a384c56bd587aa109d64c1597ad6f92e92212a8538c900075b0658f",
+      "bytes": 292992,
+      "modifiedAt": "2026-10-20T10:19:08.188177+00:00"
+    },
+    "web-timer-started.png": {
+      "sha256": "dc870c753ec430e2fdca2ef3a39ccfda9ffc8e4dc83b04a03f4e2085839336c7",
+      "bytes": 310808,
+      "modifiedAt": "2026-10-20T09:54:19.177140+00:00"
+    },
+    "web-verify-log-results.json": {
+      "sha256": "b57e8667c469a9d81dd802c535e1c438d5e48437306b2c31b0721c2628a5c54e",
+      "bytes": 160,
+      "modifiedAt": "2026-10-20T10:10:52.923186+00:00"
+    },
+    "web-verify-native-failure.png": {
+      "sha256": "0bb46c034ac23f1c1af7215a9665caf2a194f78c03cc0aa2bc05c6450e698560",
+      "bytes": 341149,
+      "modifiedAt": "2026-10-20T10:06:40.880114+00:00"
+    },
+    "web-verify-native-results.json": {
+      "sha256": "43fe04c065b894362bd9df67a5534723a57d718efcd42137a6c5f015dcb215d0",
+      "bytes": 132,
+      "modifiedAt": "2026-10-20T10:08:16.941666+00:00"
+    }
+  }
+}

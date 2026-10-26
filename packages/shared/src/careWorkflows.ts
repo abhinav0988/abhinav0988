@@ -18,7 +18,7 @@ export const skincareStepSchema = z.object({
 export const skincareStepsSchema = z.array(skincareStepSchema).max(30).refine(rows => new Set(rows.map(row => row.productId)).size === rows.length, 'Use each product once in a routine');
 export type SkincareStep = z.infer<typeof skincareStepSchema>;
 export const workoutActionSchema = z.object({ action: z.enum(['start','pause','resume','complete','cancel']), version: z.number().int().nonnegative() }).strict();
-export const workoutSetActionSchema = z.object({ index: z.number().int().min(0).max(99), completed: z.boolean(), version: z.number().int().nonnegative() }).strict();
+export const workoutSetActionSchema = z.object({ index: z.number().int().min(0).max(99), completed: z.boolean(), version: z.number().int().nonnegative(), weight: quantity.max(2000).optional(), reps: z.number().int().min(0).max(1000).optional(), unit: z.enum(['kg','lb']).optional() }).strict();
 export function mealTotals(items: MealItem[]) {
   const result = { calories: 0, protein: 0, carbs: 0, fat: 0, fiber: 0, sugar: 0, sodium: 0 };
   for (const item of items) for (const key of Object.keys(result) as (keyof typeof result)[]) result[key] += item[key] * item.quantity / item.basisQuantity;
@@ -49,6 +49,9 @@ export function normalizeCareWorkflow(input: CareInput): CareInput {
     details.routineSteps = JSON.stringify(steps);
     if (input.kind === 'log') amount = steps.filter(step => step.completed).length;
   }
+  if (input.module === 'skincare' && ['Observation','Photo'].includes(String(details.skincareKind))) amount = 0;
+  if(input.module==='reading'&&details.readingKind==='Annotation')amount=0;
+  if (input.module === 'sleep' && details.sleepKind === 'Plan') amount = 0;
   if (input.module === 'sleep' && input.kind === 'log' && details.bedtime && details.wakeTime && !details.bedDate) amount = sleepMinutes(String(details.bedtime), String(details.wakeTime), Number(details.latency ?? 0));
   if (input.kind === 'item' && details.weekdays) {
     if (!/^[0-6](,[0-6])*$/.test(String(details.weekdays))) throw new Error('Weekdays must be comma-separated numbers, Sunday 0 through Saturday 6');

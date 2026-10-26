@@ -1,0 +1,18 @@
+[
+  {
+    "name": "Actual Android resumes persisted web session view and pauses server-owned elapsed time",
+    "status": "PASS"
+  },
+  {
+    "name": "Android reads exact web-created manual book",
+    "status": "PASS"
+  },
+  {
+    "name": "Android reads exact web daily45/monthly4/yearly20 goals",
+    "status": "PASS"
+  },
+  {
+    "name": "Android reads web-created formatted note without counting it as a session",
+    "status": "PASS"
+  }
+]

@@ -204,7 +204,7 @@ export function CalendarPage() {
         ))}
       </div>
       {isError && <QueryError error={error} onRetry={() => refetch()} className="mb-4" />}
-      <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_320px]">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-4 xl:grid-cols-[minmax(0,1fr)_320px]">
         <Card className="overflow-hidden">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b px-4 py-3">
             <div className="flex items-center gap-2">

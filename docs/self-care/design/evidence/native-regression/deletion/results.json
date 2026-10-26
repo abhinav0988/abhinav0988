@@ -1,0 +1,42 @@
+[
+  {
+    "scenario": "Android observes web deletion: medicine",
+    "status": "PASS"
+  },
+  {
+    "scenario": "Android observes web deletion: water",
+    "status": "PASS"
+  },
+  {
+    "scenario": "Android observes web deletion: food",
+    "status": "PASS"
+  },
+  {
+    "scenario": "Android observes web deletion: fitness",
+    "status": "PASS"
+  },
+  {
+    "scenario": "Android observes web deletion: skincare",
+    "status": "PASS"
+  },
+  {
+    "scenario": "Android observes web deletion: sleep",
+    "status": "PASS"
+  },
+  {
+    "scenario": "Android observes web deletion: reading",
+    "status": "PASS"
+  },
+  {
+    "scenario": "Android observes web deletion: health",
+    "status": "PASS"
+  },
+  {
+    "scenario": "Android observes web deletion: appointments",
+    "status": "PASS"
+  },
+  {
+    "scenario": "Android observes web deletion: habits",
+    "status": "PASS"
+  }
+]

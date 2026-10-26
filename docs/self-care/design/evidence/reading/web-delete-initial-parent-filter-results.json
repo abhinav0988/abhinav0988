@@ -1,0 +1,7 @@
+[
+  {
+    "name": "Reading delete",
+    "status": "FAIL",
+    "error": "Error: expect(received).toBeGreaterThanOrEqual(expected)\n\nExpected: >= 4\nReceived:    0"
+  }
+]

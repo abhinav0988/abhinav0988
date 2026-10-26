@@ -1,0 +1,10 @@
+[
+  {
+    "name": "My Schedule and Reports read real completed workout and exclude auxiliary records from workout totals",
+    "status": "PASS"
+  },
+  {
+    "name": "Actual My Schedule workout link opens persisted details",
+    "status": "PASS"
+  }
+]

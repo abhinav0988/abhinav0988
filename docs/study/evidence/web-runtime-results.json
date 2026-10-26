@@ -1,0 +1,14 @@
+[
+  {
+    "name": "Actual browser timer start, break, reload recovery and pause use persisted state",
+    "status": "PASS"
+  },
+  {
+    "name": "Actual browser answers, next, submit, server score and incorrect-answer review reconcile Weak Points",
+    "status": "PASS"
+  },
+  {
+    "name": "Actual Targets form goal is displayed on Study dashboard",
+    "status": "PASS"
+  }
+]

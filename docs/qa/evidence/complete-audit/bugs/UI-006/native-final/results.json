@@ -1,0 +1,34 @@
+{
+  "actions": [
+    {
+      "kind": "tap",
+      "label": "Sign in"
+    },
+    {
+      "kind": "fill",
+      "label": "Email"
+    },
+    {
+      "kind": "fill",
+      "label": "Password"
+    },
+    {
+      "kind": "tap",
+      "label": "Sign in"
+    }
+  ],
+  "checks": [
+    {
+      "name": "readable password validation",
+      "passed": true
+    },
+    {
+      "name": "no library jargon",
+      "passed": true
+    },
+    {
+      "name": "successful login after validation fix",
+      "passed": true
+    }
+  ]
+}

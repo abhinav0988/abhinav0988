@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Chest filter and photo",
+    "status": "PASS"
+  },
+  {
+    "name": "Back filter and photo",
+    "status": "PASS"
+  },
+  {
+    "name": "Shoulders filter and photo",
+    "status": "PASS"
+  },
+  {
+    "name": "Arms filter and photo",
+    "status": "PASS"
+  },
+  {
+    "name": "Legs filter and photo",
+    "status": "PASS"
+  },
+  {
+    "name": "Core filter and photo",
+    "status": "PASS"
+  },
+  {
+    "name": "Native empty library search state",
+    "status": "PASS"
+  },
+  {
+    "name": "Native calorie metric and year range navigation",
+    "status": "PASS"
+  },
+  {
+    "name": "Native completed-goal empty state and active goals",
+    "status": "PASS"
+  },
+  {
+    "name": "Actual running workout pause and resume preserve server elapsed time",
+    "status": "PASS"
+  }
+]

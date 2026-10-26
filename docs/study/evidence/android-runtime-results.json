@@ -1,0 +1,18 @@
+[
+  {
+    "scenario": "Actual Android timer resumes, survives process restart and pauses persisted focus",
+    "status": "PASS"
+  },
+  {
+    "scenario": "Actual Android break controls and Stop & Log complete the same browser-created Schedule task",
+    "status": "PASS"
+  },
+  {
+    "scenario": "Actual Android practice answers, Previous/Next, submission and review use server results",
+    "status": "PASS"
+  },
+  {
+    "scenario": "Fresh actual Android screenshots captured for all eight layouts",
+    "status": "PASS"
+  }
+]

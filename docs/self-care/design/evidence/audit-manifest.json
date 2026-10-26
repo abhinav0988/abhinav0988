@@ -1,0 +1,33 @@
+{
+  "date": "2026-10-19",
+  "reference": "progressDesign/Pastel Self-Care Wellness Dashboard.png",
+  "viewports": {
+    "web": [
+      [
+        1440,
+        900
+      ],
+      [
+        390,
+        900
+      ]
+    ],
+    "android": [
+      1080,
+      2400
+    ]
+  },
+  "emulator": "NovaPlay_API35",
+  "heroSha256": "a6f7a5bba4f3cb8ce1c72fbe13411949ea5f753baaa059038848423b05264ba0",
+  "screenEvidenceCount": 221,
+  "overallVisualStatus": "PARTIAL",
+  "apiTests": 231,
+  "mobileTests": 250,
+  "browserMainPassed": 12,
+  "browserHandoffPassed": 1,
+  "nativeModuleEditPassed": 10,
+  "nativeDeletionPassed": 10,
+  "nativeWorkoutNonIdleRetry": "PASS",
+  "originalTimerReaderFailureRetained": true,
+  "reportLinkErrors": []
+}

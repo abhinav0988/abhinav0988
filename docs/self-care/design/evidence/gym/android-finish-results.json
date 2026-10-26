@@ -1,0 +1,18 @@
+[
+  {
+    "name": "Native goal edit persists target 6",
+    "status": "PASS"
+  },
+  {
+    "name": "Native body measurement edit persists 69 kg without workout history",
+    "status": "PASS"
+  },
+  {
+    "name": "Light actual renders of all eight Gym screens",
+    "status": "PASS"
+  },
+  {
+    "name": "Dark actual renders of all eight Gym screens",
+    "status": "PASS"
+  }
+]

@@ -1,0 +1,58 @@
+[
+  {
+    "route": "/companies",
+    "vp": "320x568",
+    "mainWidth": 320,
+    "mainScrollWidth": 320,
+    "roots": [],
+    "file": "_companies-320x568-after.png"
+  },
+  {
+    "route": "/companies",
+    "vp": "390x844",
+    "mainWidth": 390,
+    "mainScrollWidth": 390,
+    "roots": [],
+    "file": "_companies-390x844-after.png"
+  },
+  {
+    "route": "/interviews",
+    "vp": "390x844",
+    "mainWidth": 390,
+    "mainScrollWidth": 390,
+    "roots": [],
+    "file": "_interviews-390x844-after.png"
+  },
+  {
+    "route": "/targets",
+    "vp": "390x844",
+    "mainWidth": 390,
+    "mainScrollWidth": 390,
+    "roots": [],
+    "file": "_targets-390x844-after.png"
+  },
+  {
+    "route": "/resources",
+    "vp": "320x568",
+    "mainWidth": 320,
+    "mainScrollWidth": 320,
+    "roots": [],
+    "file": "_resources-320x568-after.png"
+  },
+  {
+    "route": "/analytics",
+    "vp": "390x844",
+    "mainWidth": 390,
+    "mainScrollWidth": 390,
+    "roots": [],
+    "file": "_analytics-390x844-after.png"
+  },
+  {
+    "route": "/analytics",
+    "vp": "320x568",
+    "mainWidth": 320,
+    "mainScrollWidth": 320,
+    "roots": [],
+    "file": "_analytics-320x568-after.png"
+  }
+]

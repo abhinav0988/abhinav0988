@@ -1,0 +1,17 @@
+[
+  {
+    "name": "Both Sleep notifications actually delivered in background after quiet hours, one active record per occurrence",
+    "status": "PASS",
+    "observedAt": 1792484949788,
+    "configuredAt": 1792484880000,
+    "delayMs": 69788
+  },
+  {
+    "name": "Disabling both Sleep reminders removes future occurrences from the resynchronized plan",
+    "status": "PASS"
+  },
+  {
+    "name": "Original reminder times/states and account quiet hours restored",
+    "status": "PASS"
+  }
+]

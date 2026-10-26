@@ -1,0 +1,1008 @@
+{
+  "results": [
+    {
+      "platform": "desktop",
+      "name": "required login validation",
+      "status": "PASS"
+    },
+    {
+      "platform": "desktop",
+      "name": "password visibility and invalid credentials",
+      "status": "PASS"
+    },
+    {
+      "platform": "desktop",
+      "name": "signup mismatch validation",
+      "status": "PASS"
+    },
+    {
+      "platform": "desktop",
+      "name": "login redirect and refresh",
+      "status": "PASS"
+    },
+    {
+      "platform": "desktop",
+      "name": "sidebar /",
+      "status": "PASS"
+    },
+    {
+      "platform": "desktop",
+      "name": "sidebar companies",
+      "status": "PASS"
+    },
+    {
+      "platform": "desktop",
+      "name": "sidebar applications",
+      "status": "PASS"
+    },
+    {
+      "platform": "desktop",
+      "name": "sidebar interviews",
+      "status": "PASS"
+    },
+    {
+      "platform": "desktop",
+      "name": "sidebar salary-intelligence",
+      "status": "PASS"
+    },
+    {
+      "platform": "desktop",
+      "name": "sidebar study-plan",
+      "status": "PASS"
+    },
+    {
+      "platform": "desktop",
+      "name": "sidebar daily-log",
+      "status": "PASS"
+    },
+    {
+      "platform": "desktop",
+      "name": "sidebar targets",
+      "status": "PASS"
+    },
+    {
+      "platform": "desktop",
+      "name": "sidebar schedule",
+      "status": "PASS"
+    },
+    {
+      "platform": "desktop",
+      "name": "sidebar tasks",
+      "status": "PASS"
+    },
+    {
+      "platform": "desktop",
+      "name": "sidebar analytics",
+      "status": "PASS"
+    },
+    {
+      "platform": "desktop",
+      "name": "sidebar calendar",
+      "status": "PASS"
+    },
+    {
+      "platform": "desktop",
+      "name": "sidebar notes",
+      "status": "PASS"
+    },
+    {
+      "platform": "desktop",
+      "name": "sidebar resources",
+      "status": "PASS"
+    },
+    {
+      "platform": "desktop",
+      "name": "sidebar dev",
+      "status": "PASS"
+    },
+    {
+      "platform": "desktop",
+      "name": "sidebar code-changes",
+      "status": "PASS"
+    },
+    {
+      "platform": "desktop",
+      "name": "sidebar journal",
+      "status": "PASS"
+    },
+    {
+      "platform": "desktop",
+      "name": "sidebar weak-points",
+      "status": "PASS"
+    },
+    {
+      "platform": "desktop",
+      "name": "sidebar communication",
+      "status": "PASS"
+    },
+    {
+      "platform": "desktop",
+      "name": "sidebar self-care",
+      "status": "PASS"
+    },
+    {
+      "platform": "desktop",
+      "name": "sidebar self-care/medicine",
+      "status": "PASS"
+    },
+    {
+      "platform": "desktop",
+      "name": "sidebar self-care/water",
+      "status": "PASS"
+    },
+    {
+      "platform": "desktop",
+      "name": "sidebar self-care/food",
+      "status": "PASS"
+    },
+    {
+      "platform": "desktop",
+      "name": "sidebar self-care/fitness",
+      "status": "PASS"
+    },
+    {
+      "platform": "desktop",
+      "name": "sidebar self-care/skincare",
+      "status": "PASS"
+    },
+    {
+      "platform": "desktop",
+      "name": "sidebar self-care/sleep",
+      "status": "PASS"
+    },
+    {
+      "platform": "desktop",
+      "name": "sidebar self-care/reading",
+      "status": "PASS"
+    },
+    {
+      "platform": "desktop",
+      "name": "sidebar self-care/study",
+      "status": "PASS"
+    },
+    {
+      "platform": "desktop",
+      "name": "sidebar self-care/health",
+      "status": "PASS"
+    },
+    {
+      "platform": "desktop",
+      "name": "sidebar self-care/appointments",
+      "status": "PASS"
+    },
+    {
+      "platform": "desktop",
+      "name": "sidebar self-care/habits",
+      "status": "PASS"
+    },
+    {
+      "platform": "desktop",
+      "name": "sidebar self-care/reports",
+      "status": "PASS"
+    },
+    {
+      "platform": "desktop",
+      "name": "browser back and forward",
+      "status": "PASS"
+    },
+    {
+      "platform": "mweb",
+      "name": "required login validation",
+      "status": "PASS"
+    },
+    {
+      "platform": "mweb",
+      "name": "password visibility and invalid credentials",
+      "status": "PASS"
+    },
+    {
+      "platform": "mweb",
+      "name": "signup mismatch validation",
+      "status": "PASS"
+    },
+    {
+      "platform": "mweb",
+      "name": "login redirect and refresh",
+      "status": "PASS"
+    },
+    {
+      "platform": "mweb",
+      "name": "sidebar /",
+      "status": "PASS"
+    },
+    {
+      "platform": "mweb",
+      "name": "sidebar companies",
+      "status": "PASS"
+    },
+    {
+      "platform": "mweb",
+      "name": "sidebar applications",
+      "status": "PASS"
+    },
+    {
+      "platform": "mweb",
+      "name": "sidebar interviews",
+      "status": "PASS"
+    },
+    {
+      "platform": "mweb",
+      "name": "sidebar salary-intelligence",
+      "status": "PASS"
+    },
+    {
+      "platform": "mweb",
+      "name": "sidebar study-plan",
+      "status": "PASS"
+    },
+    {
+      "platform": "mweb",
+      "name": "sidebar daily-log",
+      "status": "PASS"
+    },
+    {
+      "platform": "mweb",
+      "name": "sidebar targets",
+      "status": "PASS"
+    },
+    {
+      "platform": "mweb",
+      "name": "sidebar schedule",
+      "status": "PASS"
+    },
+    {
+      "platform": "mweb",
+      "name": "sidebar tasks",
+      "status": "PASS"
+    },
+    {
+      "platform": "mweb",
+      "name": "sidebar analytics",
+      "status": "PASS"
+    },
+    {
+      "platform": "mweb",
+      "name": "sidebar calendar",
+      "status": "PASS"
+    },
+    {
+      "platform": "mweb",
+      "name": "sidebar notes",
+      "status": "PASS"
+    },
+    {
+      "platform": "mweb",
+      "name": "sidebar resources",
+      "status": "PASS"
+    },
+    {
+      "platform": "mweb",
+      "name": "sidebar dev",
+      "status": "PASS"
+    },
+    {
+      "platform": "mweb",
+      "name": "sidebar code-changes",
+      "status": "PASS"
+    },
+    {
+      "platform": "mweb",
+      "name": "sidebar journal",
+      "status": "PASS"
+    },
+    {
+      "platform": "mweb",
+      "name": "sidebar weak-points",
+      "status": "PASS"
+    },
+    {
+      "platform": "mweb",
+      "name": "sidebar communication",
+      "status": "PASS"
+    },
+    {
+      "platform": "mweb",
+      "name": "sidebar self-care",
+      "status": "PASS"
+    },
+    {
+      "platform": "mweb",
+      "name": "sidebar self-care/medicine",
+      "status": "PASS"
+    },
+    {
+      "platform": "mweb",
+      "name": "sidebar self-care/water",
+      "status": "PASS"
+    },
+    {
+      "platform": "mweb",
+      "name": "sidebar self-care/food",
+      "status": "PASS"
+    },
+    {
+      "platform": "mweb",
+      "name": "sidebar self-care/fitness",
+      "status": "PASS"
+    },
+    {
+      "platform": "mweb",
+      "name": "sidebar self-care/skincare",
+      "status": "PASS"
+    },
+    {
+      "platform": "mweb",
+      "name": "sidebar self-care/sleep",
+      "status": "PASS"
+    },
+    {
+      "platform": "mweb",
+      "name": "sidebar self-care/reading",
+      "status": "PASS"
+    },
+    {
+      "platform": "mweb",
+      "name": "sidebar self-care/study",
+      "status": "PASS"
+    },
+    {
+      "platform": "mweb",
+      "name": "sidebar self-care/health",
+      "status": "PASS"
+    },
+    {
+      "platform": "mweb",
+      "name": "sidebar self-care/appointments",
+      "status": "PASS"
+    },
+    {
+      "platform": "mweb",
+      "name": "sidebar self-care/habits",
+      "status": "PASS"
+    },
+    {
+      "platform": "mweb",
+      "name": "sidebar self-care/reports",
+      "status": "PASS"
+    },
+    {
+      "platform": "mweb",
+      "name": "browser back and forward",
+      "status": "PASS"
+    }
+  ],
+  "actions": [
+    {
+      "platform": "desktop",
+      "name": "open login"
+    },
+    {
+      "platform": "desktop",
+      "name": "empty login submit"
+    },
+    {
+      "platform": "desktop",
+      "name": "fill login email"
+    },
+    {
+      "platform": "desktop",
+      "name": "fill incorrect password"
+    },
+    {
+      "platform": "desktop",
+      "name": "show password"
+    },
+    {
+      "platform": "desktop",
+      "name": "hide password"
+    },
+    {
+      "platform": "desktop",
+      "name": "submit invalid credentials"
+    },
+    {
+      "platform": "desktop",
+      "name": "open signup"
+    },
+    {
+      "platform": "desktop",
+      "name": "fill Enter your full name"
+    },
+    {
+      "platform": "desktop",
+      "name": "fill Enter your email address"
+    },
+    {
+      "platform": "desktop",
+      "name": "fill Create a password"
+    },
+    {
+      "platform": "desktop",
+      "name": "fill Confirm your password"
+    },
+    {
+      "platform": "desktop",
+      "name": "submit mismatch"
+    },
+    {
+      "platform": "desktop",
+      "name": "open protected Tasks"
+    },
+    {
+      "platform": "desktop",
+      "name": "login email"
+    },
+    {
+      "platform": "desktop",
+      "name": "login password"
+    },
+    {
+      "platform": "desktop",
+      "name": "valid login"
+    },
+    {
+      "platform": "desktop",
+      "name": "refresh session"
+    },
+    {
+      "platform": "desktop",
+      "name": "navigate "
+    },
+    {
+      "platform": "desktop",
+      "name": "navigate companies"
+    },
+    {
+      "platform": "desktop",
+      "name": "navigate applications"
+    },
+    {
+      "platform": "desktop",
+      "name": "navigate interviews"
+    },
+    {
+      "platform": "desktop",
+      "name": "navigate salary-intelligence"
+    },
+    {
+      "platform": "desktop",
+      "name": "navigate study-plan"
+    },
+    {
+      "platform": "desktop",
+      "name": "navigate daily-log"
+    },
+    {
+      "platform": "desktop",
+      "name": "navigate targets"
+    },
+    {
+      "platform": "desktop",
+      "name": "navigate schedule"
+    },
+    {
+      "platform": "desktop",
+      "name": "navigate tasks"
+    },
+    {
+      "platform": "desktop",
+      "name": "navigate analytics"
+    },
+    {
+      "platform": "desktop",
+      "name": "navigate calendar"
+    },
+    {
+      "platform": "desktop",
+      "name": "navigate notes"
+    },
+    {
+      "platform": "desktop",
+      "name": "navigate resources"
+    },
+    {
+      "platform": "desktop",
+      "name": "expand Dev Journal"
+    },
+    {
+      "platform": "desktop",
+      "name": "navigate dev"
+    },
+    {
+      "platform": "desktop",
+      "name": "navigate code-changes"
+    },
+    {
+      "platform": "desktop",
+      "name": "navigate journal"
+    },
+    {
+      "platform": "desktop",
+      "name": "navigate weak-points"
+    },
+    {
+      "platform": "desktop",
+      "name": "navigate communication"
+    },
+    {
+      "platform": "desktop",
+      "name": "expand Self-Care"
+    },
+    {
+      "platform": "desktop",
+      "name": "navigate self-care"
+    },
+    {
+      "platform": "desktop",
+      "name": "navigate self-care/medicine"
+    },
+    {
+      "platform": "desktop",
+      "name": "navigate self-care/water"
+    },
+    {
+      "platform": "desktop",
+      "name": "navigate self-care/food"
+    },
+    {
+      "platform": "desktop",
+      "name": "navigate self-care/fitness"
+    },
+    {
+      "platform": "desktop",
+      "name": "navigate self-care/skincare"
+    },
+    {
+      "platform": "desktop",
+      "name": "navigate self-care/sleep"
+    },
+    {
+      "platform": "desktop",
+      "name": "navigate self-care/reading"
+    },
+    {
+      "platform": "desktop",
+      "name": "navigate self-care/study"
+    },
+    {
+      "platform": "desktop",
+      "name": "navigate self-care/health"
+    },
+    {
+      "platform": "desktop",
+      "name": "navigate self-care/appointments"
+    },
+    {
+      "platform": "desktop",
+      "name": "navigate self-care/habits"
+    },
+    {
+      "platform": "desktop",
+      "name": "navigate self-care/reports"
+    },
+    {
+      "platform": "desktop",
+      "name": "go back"
+    },
+    {
+      "platform": "desktop",
+      "name": "go forward"
+    },
+    {
+      "platform": "mweb",
+      "name": "open login"
+    },
+    {
+      "platform": "mweb",
+      "name": "empty login submit"
+    },
+    {
+      "platform": "mweb",
+      "name": "fill login email"
+    },
+    {
+      "platform": "mweb",
+      "name": "fill incorrect password"
+    },
+    {
+      "platform": "mweb",
+      "name": "show password"
+    },
+    {
+      "platform": "mweb",
+      "name": "hide password"
+    },
+    {
+      "platform": "mweb",
+      "name": "submit invalid credentials"
+    },
+    {
+      "platform": "mweb",
+      "name": "open signup"
+    },
+    {
+      "platform": "mweb",
+      "name": "fill Enter your full name"
+    },
+    {
+      "platform": "mweb",
+      "name": "fill Enter your email address"
+    },
+    {
+      "platform": "mweb",
+      "name": "fill Create a password"
+    },
+    {
+      "platform": "mweb",
+      "name": "fill Confirm your password"
+    },
+    {
+      "platform": "mweb",
+      "name": "submit mismatch"
+    },
+    {
+      "platform": "mweb",
+      "name": "open protected Tasks"
+    },
+    {
+      "platform": "mweb",
+      "name": "login email"
+    },
+    {
+      "platform": "mweb",
+      "name": "login password"
+    },
+    {
+      "platform": "mweb",
+      "name": "valid login"
+    },
+    {
+      "platform": "mweb",
+      "name": "refresh session"
+    },
+    {
+      "platform": "mweb",
+      "name": "open navigation"
+    },
+    {
+      "platform": "mweb",
+      "name": "navigate "
+    },
+    {
+      "platform": "mweb",
+      "name": "open navigation"
+    },
+    {
+      "platform": "mweb",
+      "name": "navigate companies"
+    },
+    {
+      "platform": "mweb",
+      "name": "open navigation"
+    },
+    {
+      "platform": "mweb",
+      "name": "navigate applications"
+    },
+    {
+      "platform": "mweb",
+      "name": "open navigation"
+    },
+    {
+      "platform": "mweb",
+      "name": "navigate interviews"
+    },
+    {
+      "platform": "mweb",
+      "name": "open navigation"
+    },
+    {
+      "platform": "mweb",
+      "name": "navigate salary-intelligence"
+    },
+    {
+      "platform": "mweb",
+      "name": "open navigation"
+    },
+    {
+      "platform": "mweb",
+      "name": "navigate study-plan"
+    },
+    {
+      "platform": "mweb",
+      "name": "open navigation"
+    },
+    {
+      "platform": "mweb",
+      "name": "navigate daily-log"
+    },
+    {
+      "platform": "mweb",
+      "name": "open navigation"
+    },
+    {
+      "platform": "mweb",
+      "name": "navigate targets"
+    },
+    {
+      "platform": "mweb",
+      "name": "open navigation"
+    },
+    {
+      "platform": "mweb",
+      "name": "navigate schedule"
+    },
+    {
+      "platform": "mweb",
+      "name": "open navigation"
+    },
+    {
+      "platform": "mweb",
+      "name": "navigate tasks"
+    },
+    {
+      "platform": "mweb",
+      "name": "open navigation"
+    },
+    {
+      "platform": "mweb",
+      "name": "navigate analytics"
+    },
+    {
+      "platform": "mweb",
+      "name": "open navigation"
+    },
+    {
+      "platform": "mweb",
+      "name": "navigate calendar"
+    },
+    {
+      "platform": "mweb",
+      "name": "open navigation"
+    },
+    {
+      "platform": "mweb",
+      "name": "navigate notes"
+    },
+    {
+      "platform": "mweb",
+      "name": "open navigation"
+    },
+    {
+      "platform": "mweb",
+      "name": "navigate resources"
+    },
+    {
+      "platform": "mweb",
+      "name": "open navigation"
+    },
+    {
+      "platform": "mweb",
+      "name": "expand Dev Journal"
+    },
+    {
+      "platform": "mweb",
+      "name": "navigate dev"
+    },
+    {
+      "platform": "mweb",
+      "name": "open navigation"
+    },
+    {
+      "platform": "mweb",
+      "name": "navigate code-changes"
+    },
+    {
+      "platform": "mweb",
+      "name": "open navigation"
+    },
+    {
+      "platform": "mweb",
+      "name": "navigate journal"
+    },
+    {
+      "platform": "mweb",
+      "name": "open navigation"
+    },
+    {
+      "platform": "mweb",
+      "name": "navigate weak-points"
+    },
+    {
+      "platform": "mweb",
+      "name": "open navigation"
+    },
+    {
+      "platform": "mweb",
+      "name": "navigate communication"
+    },
+    {
+      "platform": "mweb",
+      "name": "open navigation"
+    },
+    {
+      "platform": "mweb",
+      "name": "expand Self-Care"
+    },
+    {
+      "platform": "mweb",
+      "name": "navigate self-care"
+    },
+    {
+      "platform": "mweb",
+      "name": "open navigation"
+    },
+    {
+      "platform": "mweb",
+      "name": "navigate self-care/medicine"
+    },
+    {
+      "platform": "mweb",
+      "name": "open navigation"
+    },
+    {
+      "platform": "mweb",
+      "name": "navigate self-care/water"
+    },
+    {
+      "platform": "mweb",
+      "name": "open navigation"
+    },
+    {
+      "platform": "mweb",
+      "name": "navigate self-care/food"
+    },
+    {
+      "platform": "mweb",
+      "name": "open navigation"
+    },
+    {
+      "platform": "mweb",
+      "name": "navigate self-care/fitness"
+    },
+    {
+      "platform": "mweb",
+      "name": "open navigation"
+    },
+    {
+      "platform": "mweb",
+      "name": "navigate self-care/skincare"
+    },
+    {
+      "platform": "mweb",
+      "name": "open navigation"
+    },
+    {
+      "platform": "mweb",
+      "name": "navigate self-care/sleep"
+    },
+    {
+      "platform": "mweb",
+      "name": "open navigation"
+    },
+    {
+      "platform": "mweb",
+      "name": "navigate self-care/reading"
+    },
+    {
+      "platform": "mweb",
+      "name": "open navigation"
+    },
+    {
+      "platform": "mweb",
+      "name": "navigate self-care/study"
+    },
+    {
+      "platform": "mweb",
+      "name": "open navigation"
+    },
+    {
+      "platform": "mweb",
+      "name": "expand Self-Care"
+    },
+    {
+      "platform": "mweb",
+      "name": "navigate self-care/health"
+    },
+    {
+      "platform": "mweb",
+      "name": "open navigation"
+    },
+    {
+      "platform": "mweb",
+      "name": "navigate self-care/appointments"
+    },
+    {
+      "platform": "mweb",
+      "name": "open navigation"
+    },
+    {
+      "platform": "mweb",
+      "name": "navigate self-care/habits"
+    },
+    {
+      "platform": "mweb",
+      "name": "open navigation"
+    },
+    {
+      "platform": "mweb",
+      "name": "navigate self-care/reports"
+    },
+    {
+      "platform": "mweb",
+      "name": "go back"
+    },
+    {
+      "platform": "mweb",
+      "name": "go forward"
+    }
+  ],
+  "screens": [
+    "desktop:/login",
+    "desktop:/signup",
+    "desktop:/",
+    "desktop:/companies",
+    "desktop:/applications",
+    "desktop:/interviews",
+    "desktop:/salary-intelligence",
+    "desktop:/study-plan",
+    "desktop:/daily-log",
+    "desktop:/targets",
+    "desktop:/schedule",
+    "desktop:/tasks",
+    "desktop:/analytics",
+    "desktop:/calendar",
+    "desktop:/notes",
+    "desktop:/resources",
+    "desktop:/dev",
+    "desktop:/code-changes",
+    "desktop:/journal",
+    "desktop:/weak-points",
+    "desktop:/communication",
+    "desktop:/self-care",
+    "desktop:/self-care/medicine",
+    "desktop:/self-care/water",
+    "desktop:/self-care/food",
+    "desktop:/self-care/fitness",
+    "desktop:/self-care/skincare",
+    "desktop:/self-care/sleep",
+    "desktop:/self-care/reading",
+    "desktop:/self-care/health",
+    "desktop:/self-care/appointments",
+    "desktop:/self-care/habits",
+    "desktop:/self-care/reports",
+    "mweb:/login",
+    "mweb:/signup",
+    "mweb:/",
+    "mweb:/companies",
+    "mweb:/applications",
+    "mweb:/interviews",
+    "mweb:/salary-intelligence",
+    "mweb:/study-plan",
+    "mweb:/daily-log",
+    "mweb:/targets",
+    "mweb:/schedule",
+    "mweb:/tasks",
+    "mweb:/analytics",
+    "mweb:/calendar",
+    "mweb:/notes",
+    "mweb:/resources",
+    "mweb:/dev",
+    "mweb:/code-changes",
+    "mweb:/journal",
+    "mweb:/weak-points",
+    "mweb:/communication",
+    "mweb:/self-care",
+    "mweb:/self-care/medicine",
+    "mweb:/self-care/water",
+    "mweb:/self-care/food",
+    "mweb:/self-care/fitness",
+    "mweb:/self-care/skincare",
+    "mweb:/self-care/sleep",
+    "mweb:/self-care/reading",
+    "mweb:/self-care/health",
+    "mweb:/self-care/appointments",
+    "mweb:/self-care/habits",
+    "mweb:/self-care/reports"
+  ]
+}

@@ -51,6 +51,8 @@ test.describe('SMOKE-001 Authentication', () => {
     const account = await signupViaApi(page.request);
     await page.goto('/');
     await expect(page).not.toHaveURL(/\/login/);
-    await expect(page.getByText(account.fullName.split(' ')[0], { exact: false }).first()).toBeVisible({ timeout: 20_000 });
+    const heading = page.locator('main').getByRole('heading').first();
+    await expect(heading).toBeVisible({ timeout: 20_000 });
+    await expect(heading).toContainText(account.fullName.split(' ')[0]);
   });
 });

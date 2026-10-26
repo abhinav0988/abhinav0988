@@ -1,0 +1,1362 @@
+{
+  "account": "ui-pass2-1792991679678@example.test",
+  "seeded": [
+    {
+      "path": "/companies",
+      "status": 201
+    },
+    {
+      "path": "/applications",
+      "status": 201
+    },
+    {
+      "path": "/tasks",
+      "status": 201
+    },
+    {
+      "path": "/notes",
+      "status": 400
+    },
+    {
+      "path": "/resources",
+      "status": 201
+    }
+  ],
+  "findings": [
+    {
+      "route": "/study-plan",
+      "viewport": "320x568",
+      "h1": "Study Tracker",
+      "issues": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ],
+      "shot": "study-plan-320x568.png"
+    },
+    {
+      "route": "/study-plan",
+      "viewport": "360x640",
+      "h1": "Study Tracker",
+      "issues": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ],
+      "shot": "study-plan-360x640.png"
+    },
+    {
+      "route": "/study-plan",
+      "viewport": "375x667",
+      "h1": "Study Tracker",
+      "issues": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ],
+      "shot": "study-plan-375x667.png"
+    },
+    {
+      "route": "/study-plan",
+      "viewport": "390x844",
+      "h1": "Study Tracker",
+      "issues": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ],
+      "shot": "study-plan-390x844.png"
+    },
+    {
+      "route": "/study-plan",
+      "viewport": "414x896",
+      "h1": "Study Tracker",
+      "issues": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ],
+      "shot": "study-plan-414x896.png"
+    },
+    {
+      "route": "/study-plan",
+      "viewport": "768x1024",
+      "h1": "Study Tracker",
+      "issues": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ],
+      "shot": "study-plan-768x1024.png"
+    },
+    {
+      "route": "/study-plan",
+      "viewport": "1024x768",
+      "h1": "Study Tracker",
+      "issues": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ],
+      "shot": "study-plan-1024x768.png"
+    },
+    {
+      "route": "/study-plan",
+      "viewport": "1280x720",
+      "h1": "Study Tracker",
+      "issues": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ],
+      "shot": "study-plan-1280x720.png"
+    },
+    {
+      "route": "/study-plan",
+      "viewport": "1440x900",
+      "h1": "Study Tracker",
+      "issues": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ],
+      "shot": "study-plan-1440x900.png"
+    },
+    {
+      "route": "/study-plan",
+      "viewport": "1920x1080",
+      "h1": "Study Tracker",
+      "issues": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ],
+      "shot": "study-plan-1920x1080.png"
+    }
+  ],
+  "dialogs": [
+    {
+      "route": "/",
+      "viewport": "320x568",
+      "button": "Add Task",
+      "opened": true,
+      "issues": [],
+      "title": "Add Task",
+      "hasSubmit": true,
+      "submitText": "Add Task",
+      "submitReachable": true,
+      "validationShown": 4,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/companies",
+      "viewport": "320x568",
+      "button": "Add Company",
+      "opened": true,
+      "issues": [],
+      "title": "Add Company",
+      "hasSubmit": true,
+      "submitText": "Add Company",
+      "submitReachable": true,
+      "validationShown": 6,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/applications",
+      "viewport": "320x568",
+      "button": "Add Application",
+      "opened": true,
+      "issues": [],
+      "title": "Add Application",
+      "hasSubmit": true,
+      "submitText": "Add Application",
+      "submitReachable": true,
+      "validationShown": 6,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/interviews",
+      "viewport": "320x568",
+      "button": "Add Interview",
+      "opened": true,
+      "issues": [],
+      "title": "Add Interview",
+      "hasSubmit": true,
+      "submitText": "Add Interview",
+      "submitReachable": true,
+      "validationShown": 7,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/salary-intelligence",
+      "viewport": "320x568",
+      "button": "Add benchmarks",
+      "opened": false
+    },
+    {
+      "route": "/study-plan",
+      "viewport": "320x568",
+      "button": "+ Add Task",
+      "opened": true,
+      "issues": [],
+      "title": "Add Study Task",
+      "hasSubmit": true,
+      "submitText": "Save Study Task",
+      "submitReachable": true,
+      "submitError": "TimeoutError: locator.click: Timeout 3000ms exceeded.\nCall log:\n  - waiting for locator('[role=dialog]').last().getByRol",
+      "validationShown": 0,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/daily-log",
+      "viewport": "320x568",
+      "button": "Add Log",
+      "opened": true,
+      "issues": [],
+      "title": "Add / Edit Log",
+      "hasSubmit": true,
+      "submitText": "Add Log",
+      "submitReachable": true,
+      "validationShown": 7,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/targets",
+      "viewport": "320x568",
+      "button": "Add Target",
+      "opened": true,
+      "issues": [
+        {
+          "kind": "dialog-control-clipped-x",
+          "text": ""
+        }
+      ],
+      "title": "Add / Edit Target",
+      "hasSubmit": true,
+      "submitText": "Add Target",
+      "submitReachable": true,
+      "validationShown": 12,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/schedule",
+      "viewport": "320x568",
+      "button": "Add recurring",
+      "opened": true,
+      "issues": [
+        {
+          "kind": "dialog-control-clipped-x",
+          "text": ""
+        }
+      ],
+      "title": "Add recurring schedule",
+      "hasSubmit": true,
+      "submitText": "Create schedule",
+      "submitReachable": true,
+      "validationShown": 8,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/tasks",
+      "viewport": "320x568",
+      "button": "Add Task",
+      "opened": true,
+      "issues": [],
+      "title": "Add Task",
+      "hasSubmit": true,
+      "submitText": "Add Task",
+      "submitReachable": true,
+      "validationShown": 4,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/calendar",
+      "viewport": "320x568",
+      "button": "Add Event",
+      "opened": true,
+      "issues": [],
+      "title": "Add Event",
+      "hasSubmit": true,
+      "submitText": "Add Event",
+      "submitReachable": true,
+      "validationShown": 5,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/notes",
+      "viewport": "320x568",
+      "button": "New Note",
+      "opened": false
+    },
+    {
+      "route": "/resources",
+      "viewport": "320x568",
+      "button": "Add Resource",
+      "opened": true,
+      "issues": [],
+      "title": "Add Resource",
+      "hasSubmit": true,
+      "submitText": "Add Resource",
+      "submitReachable": true,
+      "validationShown": 4,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/settings",
+      "viewport": "320x568",
+      "button": "Add Target",
+      "opened": true,
+      "issues": [
+        {
+          "kind": "dialog-control-clipped-x",
+          "text": ""
+        }
+      ],
+      "title": "Add / Edit Target",
+      "hasSubmit": true,
+      "submitText": "Add Target",
+      "submitReachable": true,
+      "validationShown": 12,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/code-changes",
+      "viewport": "320x568",
+      "button": "Add Code Change",
+      "opened": true,
+      "issues": [],
+      "title": "Add Code Change",
+      "hasSubmit": true,
+      "submitText": "Add",
+      "submitReachable": true,
+      "submitError": "TimeoutError: locator.click: Timeout 3000ms exceeded.\nCall log:\n  - waiting for locator('[role=dialog]').last().getByRol",
+      "validationShown": 6,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/journal",
+      "viewport": "320x568",
+      "button": "New Entry",
+      "opened": true,
+      "issues": [],
+      "title": "New Journal Entry",
+      "hasSubmit": true,
+      "submitText": "Add",
+      "submitReachable": true,
+      "validationShown": 3,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/weak-points",
+      "viewport": "320x568",
+      "button": "Record assessment",
+      "opened": true,
+      "issues": [],
+      "title": "Record assessment",
+      "hasSubmit": true,
+      "submitText": "Save score",
+      "submitReachable": true,
+      "submitError": "TimeoutError: locator.click: Timeout 3000ms exceeded.\nCall log:\n  - waiting for locator('[role=dialog]').last().getByRol",
+      "validationShown": 3,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/communication",
+      "viewport": "320x568",
+      "button": "Add Entry",
+      "opened": true,
+      "issues": [
+        {
+          "kind": "dialog-control-clipped-x",
+          "text": ""
+        }
+      ],
+      "title": "Add Communication Entry",
+      "hasSubmit": true,
+      "submitText": "Add",
+      "submitReachable": true,
+      "validationShown": 1,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/self-care",
+      "viewport": "320x568",
+      "button": "Add Activity",
+      "opened": true,
+      "issues": [],
+      "title": "Add Water Log",
+      "hasSubmit": true,
+      "submitText": "Save Log",
+      "submitReachable": true,
+      "validationShown": 0,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/self-care/medicine",
+      "viewport": "320x568",
+      "button": "Log dose",
+      "opened": true,
+      "issues": [],
+      "title": "Add Medicine Log",
+      "hasSubmit": true,
+      "submitText": "Save Log",
+      "submitReachable": true,
+      "validationShown": 0,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/self-care/water",
+      "viewport": "320x568",
+      "button": "Add Activity",
+      "opened": true,
+      "issues": [],
+      "title": "Add Water Log",
+      "hasSubmit": true,
+      "submitText": "Save Log",
+      "submitReachable": true,
+      "validationShown": 0,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/self-care/food",
+      "viewport": "320x568",
+      "button": "Add Activity",
+      "opened": true,
+      "issues": [],
+      "title": "Add Food Log",
+      "hasSubmit": true,
+      "submitText": "Add food item",
+      "submitReachable": true,
+      "validationShown": 0,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/self-care/fitness",
+      "viewport": "320x568",
+      "button": "Add",
+      "opened": true,
+      "issues": [],
+      "title": "Body Measurements",
+      "hasSubmit": true,
+      "submitText": "Save Measurements",
+      "submitReachable": true,
+      "validationShown": 1,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/self-care/skincare",
+      "viewport": "320x568",
+      "button": "Add Activity",
+      "opened": true,
+      "issues": [],
+      "title": "Add Skincare Log",
+      "hasSubmit": true,
+      "submitText": "Add routine step",
+      "submitReachable": true,
+      "submitError": "TimeoutError: locator.click: Timeout 3000ms exceeded.\nCall log:\n  - waiting for locator('[role=dialog]').last().getByRol",
+      "validationShown": 0,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/self-care/sleep",
+      "viewport": "320x568",
+      "button": "Add Activity",
+      "opened": true,
+      "issues": [],
+      "title": "Add Sleep Log",
+      "hasSubmit": true,
+      "submitText": "Save Log",
+      "submitReachable": true,
+      "validationShown": 0,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/self-care/reading",
+      "viewport": "320x568",
+      "button": "Add Activity",
+      "opened": true,
+      "issues": [],
+      "title": "Add Reading Log",
+      "hasSubmit": true,
+      "submitText": "Save Log",
+      "submitReachable": true,
+      "validationShown": 0,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/self-care/health",
+      "viewport": "320x568",
+      "button": "Add Record\nUpload reports",
+      "opened": true,
+      "issues": [],
+      "title": "Add Health record",
+      "hasSubmit": true,
+      "submitText": "Save Health record",
+      "submitReachable": true,
+      "validationShown": 0,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/self-care/appointments",
+      "viewport": "320x568",
+      "button": "+ Add Appointment",
+      "opened": true,
+      "issues": [],
+      "title": "Add Appointments Log",
+      "hasSubmit": true,
+      "submitText": "Save Log",
+      "submitReachable": true,
+      "validationShown": 0,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/self-care/habits",
+      "viewport": "320x568",
+      "button": "Add Habit",
+      "opened": true,
+      "issues": [],
+      "title": "Add Habit",
+      "hasSubmit": true,
+      "submitText": "Save Habit",
+      "submitReachable": true,
+      "validationShown": 0,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/",
+      "viewport": "390x844",
+      "button": "Add Task",
+      "opened": true,
+      "issues": [],
+      "title": "Add Task",
+      "hasSubmit": true,
+      "submitText": "Add Task",
+      "submitReachable": true,
+      "validationShown": 4,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/companies",
+      "viewport": "390x844",
+      "button": "Add Company",
+      "opened": true,
+      "issues": [],
+      "title": "Add Company",
+      "hasSubmit": true,
+      "submitText": "Add Company",
+      "submitReachable": true,
+      "validationShown": 6,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/applications",
+      "viewport": "390x844",
+      "button": "Add Application",
+      "opened": true,
+      "issues": [],
+      "title": "Add Application",
+      "hasSubmit": true,
+      "submitText": "Add Application",
+      "submitReachable": true,
+      "validationShown": 6,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/interviews",
+      "viewport": "390x844",
+      "button": "Add Interview",
+      "opened": true,
+      "issues": [],
+      "title": "Add Interview",
+      "hasSubmit": true,
+      "submitText": "Add Interview",
+      "submitReachable": true,
+      "validationShown": 7,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/salary-intelligence",
+      "viewport": "390x844",
+      "button": "Add benchmarks",
+      "opened": false
+    },
+    {
+      "route": "/study-plan",
+      "viewport": "390x844",
+      "button": "+ Add Task",
+      "opened": true,
+      "issues": [],
+      "title": "Add Study Task",
+      "hasSubmit": true,
+      "submitText": "Save Study Task",
+      "submitReachable": true,
+      "submitError": "TimeoutError: locator.click: Timeout 3000ms exceeded.\nCall log:\n  - waiting for locator('[role=dialog]').last().getByRol",
+      "validationShown": 0,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/daily-log",
+      "viewport": "390x844",
+      "button": "Add Log",
+      "opened": true,
+      "issues": [],
+      "title": "Add / Edit Log",
+      "hasSubmit": true,
+      "submitText": "Add Log",
+      "submitReachable": true,
+      "validationShown": 7,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/targets",
+      "viewport": "390x844",
+      "button": "Add Target",
+      "opened": true,
+      "issues": [
+        {
+          "kind": "dialog-control-clipped-x",
+          "text": ""
+        }
+      ],
+      "title": "Add / Edit Target",
+      "hasSubmit": true,
+      "submitText": "Add Target",
+      "submitReachable": true,
+      "validationShown": 12,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/schedule",
+      "viewport": "390x844",
+      "button": "Add recurring",
+      "opened": true,
+      "issues": [
+        {
+          "kind": "dialog-control-clipped-x",
+          "text": ""
+        }
+      ],
+      "title": "Add recurring schedule",
+      "hasSubmit": true,
+      "submitText": "Create schedule",
+      "submitReachable": true,
+      "validationShown": 8,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/tasks",
+      "viewport": "390x844",
+      "button": "Add Task",
+      "opened": true,
+      "issues": [],
+      "title": "Add Task",
+      "hasSubmit": true,
+      "submitText": "Add Task",
+      "submitReachable": true,
+      "validationShown": 4,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/calendar",
+      "viewport": "390x844",
+      "button": "Add Event",
+      "opened": true,
+      "issues": [],
+      "title": "Add Event",
+      "hasSubmit": true,
+      "submitText": "Add Event",
+      "submitReachable": true,
+      "validationShown": 5,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/notes",
+      "viewport": "390x844",
+      "button": "New Note",
+      "opened": false
+    },
+    {
+      "route": "/resources",
+      "viewport": "390x844",
+      "button": "Add Resource",
+      "opened": true,
+      "issues": [],
+      "title": "Add Resource",
+      "hasSubmit": true,
+      "submitText": "Add Resource",
+      "submitReachable": true,
+      "validationShown": 4,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/settings",
+      "viewport": "390x844",
+      "button": "Add Target",
+      "opened": true,
+      "issues": [
+        {
+          "kind": "dialog-control-clipped-x",
+          "text": ""
+        }
+      ],
+      "title": "Add / Edit Target",
+      "hasSubmit": true,
+      "submitText": "Add Target",
+      "submitReachable": true,
+      "validationShown": 12,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/code-changes",
+      "viewport": "390x844",
+      "button": "Add Code Change",
+      "opened": true,
+      "issues": [],
+      "title": "Add Code Change",
+      "hasSubmit": true,
+      "submitText": "Add",
+      "submitReachable": true,
+      "submitError": "TimeoutError: locator.click: Timeout 3000ms exceeded.\nCall log:\n  - waiting for locator('[role=dialog]').last().getByRol",
+      "validationShown": 6,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/journal",
+      "viewport": "390x844",
+      "button": "New Entry",
+      "opened": true,
+      "issues": [],
+      "title": "New Journal Entry",
+      "hasSubmit": true,
+      "submitText": "Add",
+      "submitReachable": true,
+      "validationShown": 3,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/weak-points",
+      "viewport": "390x844",
+      "button": "Record assessment",
+      "opened": true,
+      "issues": [],
+      "title": "Record assessment",
+      "hasSubmit": true,
+      "submitText": "Save score",
+      "submitReachable": true,
+      "submitError": "TimeoutError: locator.click: Timeout 3000ms exceeded.\nCall log:\n  - waiting for locator('[role=dialog]').last().getByRol",
+      "validationShown": 3,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/communication",
+      "viewport": "390x844",
+      "button": "Add Entry",
+      "opened": true,
+      "issues": [
+        {
+          "kind": "dialog-control-clipped-x",
+          "text": ""
+        }
+      ],
+      "title": "Add Communication Entry",
+      "hasSubmit": true,
+      "submitText": "Add",
+      "submitReachable": true,
+      "validationShown": 1,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/self-care",
+      "viewport": "390x844",
+      "button": "Add Activity",
+      "opened": true,
+      "issues": [],
+      "title": "Add Water Log",
+      "hasSubmit": true,
+      "submitText": "Save Log",
+      "submitReachable": true,
+      "validationShown": 0,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/self-care/medicine",
+      "viewport": "390x844",
+      "button": "Log dose",
+      "opened": true,
+      "issues": [],
+      "title": "Add Medicine Log",
+      "hasSubmit": true,
+      "submitText": "Save Log",
+      "submitReachable": true,
+      "validationShown": 0,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/self-care/water",
+      "viewport": "390x844",
+      "button": "Add Activity",
+      "opened": true,
+      "issues": [],
+      "title": "Add Water Log",
+      "hasSubmit": true,
+      "submitText": "Save Log",
+      "submitReachable": true,
+      "validationShown": 0,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/self-care/food",
+      "viewport": "390x844",
+      "button": "Add Activity",
+      "opened": true,
+      "issues": [],
+      "title": "Add Food Log",
+      "hasSubmit": true,
+      "submitText": "Add food item",
+      "submitReachable": true,
+      "validationShown": 0,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/self-care/fitness",
+      "viewport": "390x844",
+      "button": "Add",
+      "opened": true,
+      "issues": [],
+      "title": "Body Measurements",
+      "hasSubmit": true,
+      "submitText": "Save Measurements",
+      "submitReachable": true,
+      "validationShown": 1,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/self-care/skincare",
+      "viewport": "390x844",
+      "button": "Add Activity",
+      "opened": true,
+      "issues": [],
+      "title": "Add Skincare Log",
+      "hasSubmit": true,
+      "submitText": "Add routine step",
+      "submitReachable": true,
+      "submitError": "TimeoutError: locator.click: Timeout 3000ms exceeded.\nCall log:\n  - waiting for locator('[role=dialog]').last().getByRol",
+      "validationShown": 0,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/self-care/sleep",
+      "viewport": "390x844",
+      "button": "Add Activity",
+      "opened": true,
+      "issues": [],
+      "title": "Add Sleep Log",
+      "hasSubmit": true,
+      "submitText": "Save Log",
+      "submitReachable": true,
+      "validationShown": 0,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/self-care/reading",
+      "viewport": "390x844",
+      "button": "Add Activity",
+      "opened": true,
+      "issues": [],
+      "title": "Add Reading Log",
+      "hasSubmit": true,
+      "submitText": "Save Log",
+      "submitReachable": true,
+      "validationShown": 0,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/self-care/health",
+      "viewport": "390x844",
+      "button": "Add Record\nUpload reports",
+      "opened": true,
+      "issues": [],
+      "title": "Add Health record",
+      "hasSubmit": true,
+      "submitText": "Save Health record",
+      "submitReachable": true,
+      "validationShown": 0,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/self-care/appointments",
+      "viewport": "390x844",
+      "button": "+ Add Appointment",
+      "opened": true,
+      "issues": [],
+      "title": "Add Appointments Log",
+      "hasSubmit": true,
+      "submitText": "Save Log",
+      "submitReachable": true,
+      "validationShown": 0,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/self-care/habits",
+      "viewport": "390x844",
+      "button": "Add Habit",
+      "opened": true,
+      "issues": [],
+      "title": "Add Habit",
+      "hasSubmit": true,
+      "submitText": "Save Habit",
+      "submitReachable": true,
+      "validationShown": 0,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/",
+      "viewport": "1440x900",
+      "button": "Add Task",
+      "opened": true,
+      "issues": [],
+      "title": "Add Task",
+      "hasSubmit": true,
+      "submitText": "Add Task",
+      "submitReachable": true,
+      "validationShown": 4,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/companies",
+      "viewport": "1440x900",
+      "button": "Add Company",
+      "opened": true,
+      "issues": [],
+      "title": "Add Company",
+      "hasSubmit": true,
+      "submitText": "Add Company",
+      "submitReachable": true,
+      "validationShown": 6,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/applications",
+      "viewport": "1440x900",
+      "button": "Add Application",
+      "opened": true,
+      "issues": [],
+      "title": "Add Application",
+      "hasSubmit": true,
+      "submitText": "Add Application",
+      "submitReachable": true,
+      "validationShown": 6,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/interviews",
+      "viewport": "1440x900",
+      "button": "Add Interview",
+      "opened": true,
+      "issues": [],
+      "title": "Add Interview",
+      "hasSubmit": true,
+      "submitText": "Add Interview",
+      "submitReachable": true,
+      "validationShown": 7,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/salary-intelligence",
+      "viewport": "1440x900",
+      "button": "Add benchmarks",
+      "opened": false
+    },
+    {
+      "route": "/study-plan",
+      "viewport": "1440x900",
+      "button": "+ Add Task",
+      "opened": true,
+      "issues": [],
+      "title": "Add Study Task",
+      "hasSubmit": true,
+      "submitText": "Save Study Task",
+      "submitReachable": true,
+      "submitError": "TimeoutError: locator.click: Timeout 3000ms exceeded.\nCall log:\n  - waiting for locator('[role=dialog]').last().getByRol",
+      "validationShown": 0,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/daily-log",
+      "viewport": "1440x900",
+      "button": "Add Log",
+      "opened": true,
+      "issues": [],
+      "title": "Add / Edit Log",
+      "hasSubmit": true,
+      "submitText": "Add Log",
+      "submitReachable": true,
+      "validationShown": 7,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/targets",
+      "viewport": "1440x900",
+      "button": "Add Target",
+      "opened": true,
+      "issues": [],
+      "title": "Add / Edit Target",
+      "hasSubmit": true,
+      "submitText": "Add Target",
+      "submitReachable": true,
+      "validationShown": 12,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/schedule",
+      "viewport": "1440x900",
+      "button": "Add recurring",
+      "opened": true,
+      "issues": [
+        {
+          "kind": "dialog-control-clipped-x",
+          "text": ""
+        }
+      ],
+      "title": "Add recurring schedule",
+      "hasSubmit": true,
+      "submitText": "Create schedule",
+      "submitReachable": true,
+      "validationShown": 8,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/tasks",
+      "viewport": "1440x900",
+      "button": "Add Task",
+      "opened": true,
+      "issues": [],
+      "title": "Add Task",
+      "hasSubmit": true,
+      "submitText": "Add Task",
+      "submitReachable": true,
+      "validationShown": 4,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/calendar",
+      "viewport": "1440x900",
+      "button": "Add Event",
+      "opened": true,
+      "issues": [],
+      "title": "Add Event",
+      "hasSubmit": true,
+      "submitText": "Add Event",
+      "submitReachable": true,
+      "validationShown": 5,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/notes",
+      "viewport": "1440x900",
+      "button": "New Note",
+      "opened": false
+    },
+    {
+      "route": "/resources",
+      "viewport": "1440x900",
+      "button": "Add Resource",
+      "opened": true,
+      "issues": [],
+      "title": "Add Resource",
+      "hasSubmit": true,
+      "submitText": "Add Resource",
+      "submitReachable": true,
+      "validationShown": 4,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/settings",
+      "viewport": "1440x900",
+      "button": "Add Target",
+      "opened": true,
+      "issues": [],
+      "title": "Add / Edit Target",
+      "hasSubmit": true,
+      "submitText": "Add Target",
+      "submitReachable": true,
+      "validationShown": 12,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/code-changes",
+      "viewport": "1440x900",
+      "button": "Add Code Change",
+      "opened": true,
+      "issues": [],
+      "title": "Add Code Change",
+      "hasSubmit": true,
+      "submitText": "Add",
+      "submitReachable": true,
+      "submitError": "TimeoutError: locator.click: Timeout 3000ms exceeded.\nCall log:\n  - waiting for locator('[role=dialog]').last().getByRol",
+      "validationShown": 6,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/journal",
+      "viewport": "1440x900",
+      "button": "New Entry",
+      "opened": true,
+      "issues": [],
+      "title": "New Journal Entry",
+      "hasSubmit": true,
+      "submitText": "Add",
+      "submitReachable": true,
+      "validationShown": 3,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/weak-points",
+      "viewport": "1440x900",
+      "button": "Record assessment",
+      "opened": true,
+      "issues": [],
+      "title": "Record assessment",
+      "hasSubmit": true,
+      "submitText": "Save score",
+      "submitReachable": true,
+      "submitError": "TimeoutError: locator.click: Timeout 3000ms exceeded.\nCall log:\n  - waiting for locator('[role=dialog]').last().getByRol",
+      "validationShown": 3,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/communication",
+      "viewport": "1440x900",
+      "button": "Add Entry",
+      "opened": true,
+      "issues": [
+        {
+          "kind": "dialog-control-clipped-x",
+          "text": ""
+        }
+      ],
+      "title": "Add Communication Entry",
+      "hasSubmit": true,
+      "submitText": "Add",
+      "submitReachable": true,
+      "validationShown": 1,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/self-care",
+      "viewport": "1440x900",
+      "button": "Add Activity",
+      "opened": true,
+      "issues": [],
+      "title": "Add Water Log",
+      "hasSubmit": true,
+      "submitText": "Save Log",
+      "submitReachable": true,
+      "validationShown": 0,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/self-care/medicine",
+      "viewport": "1440x900",
+      "button": "Log dose",
+      "opened": true,
+      "issues": [],
+      "title": "Add Medicine Log",
+      "hasSubmit": true,
+      "submitText": "Save Log",
+      "submitReachable": true,
+      "validationShown": 0,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/self-care/water",
+      "viewport": "1440x900",
+      "button": "Add Activity",
+      "opened": true,
+      "issues": [],
+      "title": "Add Water Log",
+      "hasSubmit": true,
+      "submitText": "Save Log",
+      "submitReachable": true,
+      "validationShown": 0,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/self-care/food",
+      "viewport": "1440x900",
+      "button": "Add Activity",
+      "opened": true,
+      "issues": [],
+      "title": "Add Food Log",
+      "hasSubmit": true,
+      "submitText": "Add food item",
+      "submitReachable": true,
+      "validationShown": 0,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/self-care/fitness",
+      "viewport": "1440x900",
+      "button": "Add",
+      "opened": true,
+      "issues": [],
+      "title": "Body Measurements",
+      "hasSubmit": true,
+      "submitText": "Save Measurements",
+      "submitReachable": true,
+      "validationShown": 1,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/self-care/skincare",
+      "viewport": "1440x900",
+      "button": "Add Activity",
+      "opened": true,
+      "issues": [],
+      "title": "Add Skincare Log",
+      "hasSubmit": true,
+      "submitText": "Add routine step",
+      "submitReachable": true,
+      "submitError": "TimeoutError: locator.click: Timeout 3000ms exceeded.\nCall log:\n  - waiting for locator('[role=dialog]').last().getByRol",
+      "validationShown": 0,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/self-care/sleep",
+      "viewport": "1440x900",
+      "button": "Add Activity",
+      "opened": true,
+      "issues": [],
+      "title": "Add Sleep Log",
+      "hasSubmit": true,
+      "submitText": "Save Log",
+      "submitReachable": true,
+      "validationShown": 0,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/self-care/reading",
+      "viewport": "1440x900",
+      "button": "Add Activity",
+      "opened": true,
+      "issues": [],
+      "title": "Add Reading Log",
+      "hasSubmit": true,
+      "submitText": "Save Log",
+      "submitReachable": true,
+      "validationShown": 0,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/self-care/health",
+      "viewport": "1440x900",
+      "button": "Add Record\nUpload reports",
+      "opened": true,
+      "issues": [],
+      "title": "Add Health record",
+      "hasSubmit": true,
+      "submitText": "Save Health record",
+      "submitReachable": true,
+      "validationShown": 0,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/self-care/appointments",
+      "viewport": "1440x900",
+      "button": "+ Add Appointment",
+      "opened": true,
+      "issues": [],
+      "title": "Add Appointments Log",
+      "hasSubmit": true,
+      "submitText": "Save Log",
+      "submitReachable": true,
+      "validationShown": 0,
+      "stillOpen": true,
+      "closedOnEscape": true
+    },
+    {
+      "route": "/self-care/habits",
+      "viewport": "1440x900",
+      "button": "Add Habit",
+      "opened": true,
+      "issues": [],
+      "title": "Add Habit",
+      "hasSubmit": true,
+      "submitText": "Save Habit",
+      "submitReachable": true,
+      "validationShown": 0,
+      "stillOpen": true,
+      "closedOnEscape": true
+    }
+  ],
+  "actionCount": 554
+}

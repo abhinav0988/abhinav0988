@@ -326,8 +326,8 @@ export function InterviewsPage() {
       <Card className="mb-5">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b px-4 py-3">
           <PillTabs value={tab} onChange={(v) => { setTab(v); setPage(1); }} items={TABS.map((t) => ({ ...t, count: t.value ? (sc[t.value] ?? 0) : stats?.total }))} />
-          <div className="flex items-center gap-2">
-          <div className="w-60">
+          <div className="flex w-full min-w-0 flex-wrap items-center gap-2 sm:w-auto sm:flex-nowrap">
+          <div className="min-w-0 basis-full sm:w-60 sm:basis-auto">
             <Input icon={<Search />} placeholder="Search interviews..." value={q} onChange={(e) => { setQ(e.target.value); setPage(1); }} />
           </div>
             <DropdownMenu>

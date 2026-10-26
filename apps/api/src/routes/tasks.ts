@@ -1,4 +1,7 @@
 import { Hono } from 'hono';
+import { z } from 'zod';
+import { and, eq } from 'drizzle-orm';
+import { conflict, validate } from '../lib/http';
 import { taskSchema, taskUpdateSchema, type TaskStatus } from '@progressstack/shared';
 import { studyTopics, targets, tasks } from '../db/schema';
 import type { AppEnv } from '../env';
@@ -30,6 +33,46 @@ function syncTaskStatus(data: Row, isCreate: boolean, existing?: Row): Row {
 }
 
 export const taskRoutes = new Hono<AppEnv>();
+
+// Retry-safe creation still writes the canonical task, never a separate Study session.
+taskRoutes.post(
+  '/study-session',
+  validate('json', taskSchema.extend({ operationId: z.string().min(8).max(120), studyTopicId: z.string().min(1).max(64) })),
+  async (c) => {
+    const { operationId, ...b } = c.req.valid('json'),
+      userId = c.get('userId');
+    await getOwned(c, studyTopics, b.studyTopicId, 'study topic');
+    if (b.targetId) await getOwned(c, targets, b.targetId, 'target');
+    if (!['study', 'revision', 'dsa', 'system_design'].includes(b.category ?? '')) throw conflict('Choose a study activity category');
+    const hash = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`${userId}:study-task:${operationId}`))),
+      id = [...hash].map((n) => n.toString(16).padStart(2, '0')).join(''),
+      db = c.get('db');
+    await db
+      .insert(tasks)
+      .values({ ...b, id, userId, status: 'pending', done: false, createdAt: Date.now() })
+      .onConflictDoNothing();
+    const [row] = await db
+      .select()
+      .from(tasks)
+      .where(and(eq(tasks.id, id), eq(tasks.userId, userId)));
+    if (!row) throw conflict('Task save conflicted; reload before retrying');
+    for (const field of [
+      'title',
+      'category',
+      'studyTopicId',
+      'targetId',
+      'dueDate',
+      'dueTime',
+      'durationMin',
+      'notes',
+      'reminderMin',
+    ] as const) {
+      if ((row[field] ?? null) !== (b[field] ?? null))
+        throw conflict('This save request belongs to a different task draft. Reload before retrying.');
+    }
+    return c.json(row, 201);
+  },
+);
 
 registerCrud(taskRoutes, {
   table: tasks,

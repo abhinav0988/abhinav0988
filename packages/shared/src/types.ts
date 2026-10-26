@@ -149,6 +149,7 @@ export interface StudyMilestone {
 }
 
 export interface StudyTopic extends Owned, Tagged {
+  updatedAt?: number;
   name: string;
   category: string;
   description: string | null;

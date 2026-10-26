@@ -1,0 +1,10 @@
+# Skincare image asset inventory
+
+- Primary reference: `evidence/skincare/reference-board.png`, preserved supplied board; never used as an application asset.
+- Web hero: `apps/web/src/assets/illustrations/care/skincare.svg`. Original editable vector illustration, refined with a vanity mirror, person applying skincare, bottles and plants; lavender/blue/sage palette. No reference-board crops or copied brand artwork.
+- Shared packaging paths: `packages/shared/src/skincare.ts` (`SKIN_PACKAGING`). Seven original category silhouettes: pump cleanser, toner, serum dropper, moisturizer jar, sunscreen tube, eye cream tube and generic bottle. Matching SVG paths render on web and Android. Explicit category fallback illustrations, not purported branded photographs.
+- Uploaded product images: existing private `/uploads` and owned file retrieval. Product association is `fileKey`/`fileName`; web lazy loading and native authenticated disk cache. New upload keys invalidate media identity. Error fallback is category packaging.
+- Progress photographs: uploaded files on records explicitly typed `Photo`, with saved Front/Left/Right/Other metadata; never populated from product attachments or sample faces. No automatic clinical analysis.
+- Synthetic QA photograph: `apps/mobile/scripts/fixtures/skincare-serum-qa.png`. Original imagegen output, unbranded amber serum bottle; generated 2026-10-20 for isolated upload tests. It is not a real branded product or automatically inserted into any user library. The gallery test labels it explicitly as a synthetic upload, not a clinical skin photo. Source output: `exec-76ab8d17-21fb-412c-b43d-9a393f116a25.png`.
+
+Removing/replacing an attachment changes the persisted record association. Historical uploads remain private under the existing object-storage lifecycle; automatic garbage collection of unreferenced objects is not introduced. Product deletion preserves usage history and is rejected while a pending routine/template still references the product. No binary image data is stored in D1.

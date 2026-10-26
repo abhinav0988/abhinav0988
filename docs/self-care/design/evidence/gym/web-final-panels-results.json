@@ -1,0 +1,14 @@
+[
+  {
+    "name": "Progress frequency, recorded-calorie metric and year range navigate actual data",
+    "status": "PASS"
+  },
+  {
+    "name": "History date filtering renders honest empty state",
+    "status": "PASS"
+  },
+  {
+    "name": "Real browser API-error state recovers through Retry",
+    "status": "PASS"
+  }
+]

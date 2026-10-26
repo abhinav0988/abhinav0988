@@ -1,0 +1,6 @@
+[
+  {
+    "name": "Actual native confirmed deletion removes backend rule and every matching source/snooze native identifier",
+    "status": "PASS"
+  }
+]

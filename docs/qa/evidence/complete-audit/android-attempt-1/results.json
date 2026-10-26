@@ -1,0 +1,23 @@
+{
+  "actions": [
+    {
+      "kind": "deeplink",
+      "label": "more"
+    },
+    {
+      "kind": "swipe",
+      "label": "More scroll"
+    },
+    {
+      "kind": "tap",
+      "label": "Sign out"
+    }
+  ],
+  "checks": [
+    {
+      "name": "execution",
+      "passed": false,
+      "error": "('missing', 'Sign out')"
+    }
+  ]
+}

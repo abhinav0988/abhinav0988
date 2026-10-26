@@ -1,0 +1,9 @@
+[
+  {
+    "name": "Goal card current count and percentage match actual completed workout records; auxiliary data does not inflate progress",
+    "status": "PASS",
+    "completedWorkouts": 1,
+    "target": 6,
+    "percent": 17
+  }
+]

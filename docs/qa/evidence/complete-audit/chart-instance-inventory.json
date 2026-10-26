@@ -1,0 +1,182 @@
+[
+  {
+    "module": "overview",
+    "width": 1440,
+    "chartInstances": 1
+  },
+  {
+    "module": "medicine",
+    "width": 1440,
+    "chartInstances": 1
+  },
+  {
+    "module": "water",
+    "width": 1440,
+    "chartInstances": 1
+  },
+  {
+    "module": "food",
+    "width": 1440,
+    "chartInstances": 1
+  },
+  {
+    "module": "fitness",
+    "width": 1440,
+    "chartInstances": 0
+  },
+  {
+    "module": "skincare",
+    "width": 1440,
+    "chartInstances": 0
+  },
+  {
+    "module": "sleep",
+    "width": 1440,
+    "chartInstances": 0
+  },
+  {
+    "module": "reading",
+    "width": 1440,
+    "chartInstances": 0
+  },
+  {
+    "module": "health",
+    "width": 1440,
+    "chartInstances": 0
+  },
+  {
+    "module": "appointments",
+    "width": 1440,
+    "chartInstances": 0
+  },
+  {
+    "module": "habits",
+    "width": 1440,
+    "chartInstances": 0
+  },
+  {
+    "module": "reports",
+    "width": 1440,
+    "chartInstances": 2
+  },
+  {
+    "module": "overview",
+    "width": 390,
+    "chartInstances": 1
+  },
+  {
+    "module": "medicine",
+    "width": 390,
+    "chartInstances": 1
+  },
+  {
+    "module": "water",
+    "width": 390,
+    "chartInstances": 1
+  },
+  {
+    "module": "food",
+    "width": 390,
+    "chartInstances": 1
+  },
+  {
+    "module": "fitness",
+    "width": 390,
+    "chartInstances": 0
+  },
+  {
+    "module": "skincare",
+    "width": 390,
+    "chartInstances": 0
+  },
+  {
+    "module": "sleep",
+    "width": 390,
+    "chartInstances": 0
+  },
+  {
+    "module": "reading",
+    "width": 390,
+    "chartInstances": 0
+  },
+  {
+    "module": "health",
+    "width": 390,
+    "chartInstances": 0
+  },
+  {
+    "module": "appointments",
+    "width": 390,
+    "chartInstances": 0
+  },
+  {
+    "module": "habits",
+    "width": 390,
+    "chartInstances": 0
+  },
+  {
+    "module": "reports",
+    "width": 390,
+    "chartInstances": 2
+  },
+  {
+    "module": "overview",
+    "width": 320,
+    "chartInstances": 1
+  },
+  {
+    "module": "medicine",
+    "width": 320,
+    "chartInstances": 1
+  },
+  {
+    "module": "water",
+    "width": 320,
+    "chartInstances": 1
+  },
+  {
+    "module": "food",
+    "width": 320,
+    "chartInstances": 1
+  },
+  {
+    "module": "fitness",
+    "width": 320,
+    "chartInstances": 0
+  },
+  {
+    "module": "skincare",
+    "width": 320,
+    "chartInstances": 0
+  },
+  {
+    "module": "sleep",
+    "width": 320,
+    "chartInstances": 0
+  },
+  {
+    "module": "reading",
+    "width": 320,
+    "chartInstances": 0
+  },
+  {
+    "module": "health",
+    "width": 320,
+    "chartInstances": 0
+  },
+  {
+    "module": "appointments",
+    "width": 320,
+    "chartInstances": 0
+  },
+  {
+    "module": "habits",
+    "width": 320,
+    "chartInstances": 0
+  },
+  {
+    "module": "reports",
+    "width": 320,
+    "chartInstances": 2
+  }
+]

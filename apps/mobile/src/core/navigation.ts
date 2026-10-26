@@ -77,12 +77,18 @@ export function webLinkToHref(link: string | null | undefined): Href | null {
     if (SALARY_TABS.has(tab)) return `/salary/${tab}` as Href;
   }
   if (segment === 'self-care') {
+    if(path==='/self-care/reports'&&['health','fitness','sleep','habits','appointments','study','nutrition'].includes(params.get('tab')??''))return `/self-care/report-${params.get('tab')}` as Href;
+    if(path==='/self-care/habits'&&params.get('reminder'))return `/self-care/habit-reminder?id=${encodeURIComponent(params.get('reminder')!)}` as Href;
     const entry = params.get('entry');
-    if (entry) return `/self-care/detail?id=${encodeURIComponent(entry)}` as Href;
+    if (entry) return `${path==='/self-care/appointments'?'/self-care/appointment-details':'/self-care/detail'}?id=${encodeURIComponent(entry)}` as Href;
     const tracker = path.split('/').filter(Boolean)[1];
     if (!tracker) return '/self-care' as Href;
     if (tracker === 'reports' || CARE_MODULES.some(m => m === tracker)) {
       const view = params.get('view');
+      if(tracker==='habits'&&view==='insights')return '/self-care/habit-insights' as Href;
+      if(tracker==='habits'&&view==='reminders')return '/self-care/habit-reminders' as Href;
+      if(tracker==='appointments'&&view==='reminders')return '/self-care/appointment-reminders' as Href;
+      if (tracker === 'sleep' && view === 'reminders') return '/self-care/sleep-settings' as Href;
       const allowed = view && ['today', 'history', 'library', 'reminders', 'upcoming', 'insights'].includes(view) ? `?view=${encodeURIComponent(view)}` : '';
       return `${path}${allowed}` as Href;
     }

@@ -1,0 +1,6 @@
+[
+  {
+    "name": "Deleted web sleep log becomes unavailable and is absent after native restart",
+    "status": "PASS"
+  }
+]

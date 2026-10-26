@@ -1,0 +1,129 @@
+{
+  "note": "Original 121-route results.json was overwritten by a partial retest. This file reconstructs coverage from retained screenshots and later retest JSON only.",
+  "routeScreenshots": 123,
+  "authResults": [
+    {
+      "route": "auth:back-after-logout",
+      "ok": true
+    },
+    {
+      "route": "auth:login-seeded-account",
+      "ok": true
+    }
+  ],
+  "retestedRoutes": {
+    "/self-care/gym-workout": {
+      "ok": true,
+      "errors": [],
+      "title": [
+        "Navigate up",
+        "Workout",
+        "Choose a workout from your history."
+      ]
+    },
+    "/self-care/gym-edit": {
+      "ok": true,
+      "errors": [],
+      "title": [
+        "Navigate up",
+        "Log Workout",
+        "Workout name *"
+      ]
+    },
+    "/self-care/reading-session": {
+      "ok": true,
+      "errors": [],
+      "title": [
+        "Navigate up",
+        "Reading Session",
+        "Choose a planned reading session from Today's Plan."
+      ]
+    },
+    "/self-care/reading-edit": {
+      "ok": true,
+      "errors": [],
+      "title": [
+        "Navigate up",
+        "Add Book",
+        "Manual entry. ISBN/online lookup is unavailable without a configured provider."
+      ]
+    },
+    "/self-care/reading-book": {
+      "ok": true,
+      "errors": [],
+      "title": [
+        "Navigate up",
+        "Book Details",
+        "Choose a book from your library."
+      ]
+    },
+    "/self-care/sleep-detail": {
+      "ok": true,
+      "errors": [],
+      "title": [
+        "Navigate up",
+        "Sleep Details",
+        "Choose a night from your sleep history."
+      ]
+    },
+    "/self-care/health-timeline": {
+      "ok": true,
+      "errors": [],
+      "title": [
+        "Navigate up",
+        "Health Timeline",
+        "Month containing date"
+      ]
+    },
+    "/self-care/health-vitals": {
+      "ok": true,
+      "errors": [],
+      "title": [
+        "Navigate up",
+        "Log Vitals",
+        "Blood Pressure"
+      ]
+    },
+    "/self-care/habit-settings": {
+      "ok": true,
+      "errors": [],
+      "title": [
+        "Navigate up",
+        "Habits Settings",
+        "Saved reminder preferences are separate from Android delivery. Notification permission is blocked."
+      ]
+    },
+    "/self-care/habit-edit": {
+      "ok": true,
+      "errors": [],
+      "title": [
+        "Navigate up",
+        "Add Habit",
+        "Habit name *"
+      ]
+    },
+    "/self-care/gym-history": {
+      "ok": true,
+      "errors": [],
+      "title": [
+        "Navigate up",
+        "Workout History",
+        "From date"
+      ]
+    }
+  },
+  "originalSweepFromSessionLog": {
+    "routes": 121,
+    "actions": 243,
+    "initiallyFailing": [
+      "/",
+      "/self-care/gym-workout",
+      "/self-care/gym-edit",
+      "/self-care/reading-session",
+      "/self-care/reading-edit",
+      "/self-care/health-vitals",
+      "/self-care/habit-edit"
+    ],
+    "homeBackAliveFalseWasDeviceExitNotCrash": true
+  }
+}

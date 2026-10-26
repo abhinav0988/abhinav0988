@@ -1,0 +1,201 @@
+{
+  "date": "2026-10-21",
+  "scope": "Final Study source/report/screenshot seal; older evidence files are historical and may show failed or blocked attempts.",
+  "files": [
+    {
+      "path": "apps/web/src/features/study/StudyDashboard.tsx",
+      "sha256": "1f1b5ed4bcb58e32ee3446898f64594d51c8ad282ec52e77a7237003f1aed3b3",
+      "bytes": 21094
+    },
+    {
+      "path": "apps/web/src/features/study/StudyPractice.tsx",
+      "sha256": "75e9748357784344957223eccbce139e46c74415b375e9e7ef73e9192617096f",
+      "bytes": 9668
+    },
+    {
+      "path": "apps/web/src/features/study/StudyTaskForm.tsx",
+      "sha256": "08f7c3f28092730f919d6951d95986c0a0987720e2bd39258d1abb06c213511a",
+      "bytes": 3895
+    },
+    {
+      "path": "apps/web/src/features/study/StudyPlanPage.tsx",
+      "sha256": "f33f2f705d26e7286b1461f017e35ac4abe9660384c98a873356dbb5b6038780",
+      "bytes": 21301
+    },
+    {
+      "path": "apps/web/src/features/study/study.css",
+      "sha256": "52626ee4c881718eaa5df2df034b5bb38a8a630e1a0cadbb3a758512e3816268",
+      "bytes": 12475
+    },
+    {
+      "path": "apps/web/src/features/study/DailyLogPage.tsx",
+      "sha256": "3430946c9c1dd48b68676257a9a607285dc360b2da0e3ebc2b548309bbe68faf",
+      "bytes": 15351
+    },
+    {
+      "path": "apps/mobile/src/features/study/StudyScreens.tsx",
+      "sha256": "57856c9787e1435363de33ceebb0c941b0bb0783ae13ae7ec4bd8e3834c1fbed",
+      "bytes": 26267
+    },
+    {
+      "path": "apps/mobile/src/features/study/StudyPractice.tsx",
+      "sha256": "5caa5433aff2fb37835d339007ee18197af4fc79ac06b2f4da2946d69d295cc1",
+      "bytes": 10758
+    },
+    {
+      "path": "packages/shared/src/study.ts",
+      "sha256": "9011f14602c92b615cd799f4dfd926cf05d55d89c4734f3481b100659ee997d1",
+      "bytes": 3365
+    },
+    {
+      "path": "packages/shared/src/studyPractice.ts",
+      "sha256": "42cf07c329067d054dc0c71d66bcec6ccf3d25f4400916821925bcd73d510b5f",
+      "bytes": 1804
+    },
+    {
+      "path": "docs/study/STUDY_FINAL_ACCEPTANCE.md",
+      "sha256": "f4dd8a7acc21319d8da3089d2da31f8b16037532c4f1a521465ca3456ad94e88",
+      "bytes": 6026
+    },
+    {
+      "path": "docs/study/STUDY_MIGRATION_REVIEW.md",
+      "sha256": "5adf17e06466c1b3c58cf3046ca87baccc9227581bdb27d8ed2e9e7de9ca60e8",
+      "bytes": 1765
+    },
+    {
+      "path": "docs/study/STUDY_REFERENCE_GAP_MATRIX.md",
+      "sha256": "faa7627f0d4c1b3d91e68aa8a7809bb8bc863a6e07c33509c3518603fe41d7ca",
+      "bytes": 7594
+    },
+    {
+      "path": "docs/study/STUDY_WEB_VISUAL_QA.md",
+      "sha256": "7d983ac4ebd9ee6656852c5eadedc6fa6863ce1f2962a7ce660f2bee423bad0e",
+      "bytes": 2669
+    },
+    {
+      "path": "docs/study/STUDY_REFERENCE_PARITY.md",
+      "sha256": "c575ec12a6bc35869e3be4163ed748a2bd2313b0f74054315b00ea378115795a",
+      "bytes": 3559
+    },
+    {
+      "path": "docs/study/STUDY_INTEGRATION_QA.md",
+      "sha256": "bdaebef76d86ac7c9f77ed8cc053f39848308a2405c9573022757e462580db78",
+      "bytes": 3142
+    },
+    {
+      "path": "docs/study/STUDY_ANDROID_VISUAL_QA.md",
+      "sha256": "178944d1d84ea41eab1b59deec6bd93ef58113f5b886e7bebdc380431ba785c0",
+      "bytes": 3371
+    },
+    {
+      "path": "docs/study/STUDY_BACKEND_QA.md",
+      "sha256": "b7847611d0d094714132f8a87cc581e9da09b6e5c1764d933e7fe663cd67f012",
+      "bytes": 1598
+    },
+    {
+      "path": "docs/study/evidence/web-1440.png",
+      "sha256": "2d7019f61be150e52cc486fcd769010db542d5bb9f80c3b9142805ff700d915c",
+      "bytes": 319301
+    },
+    {
+      "path": "docs/study/evidence/web-390.png",
+      "sha256": "e0d71ea0b02073926b59092a7df08d37eb48a2de3270a703b45d2477791ebfc4",
+      "bytes": 97760
+    },
+    {
+      "path": "docs/study/evidence/android-01-dashboard.png",
+      "sha256": "882f6bef91eb232a03c416a7ced2cce0e2ce9145e62e62189e907f0dd15a0276",
+      "bytes": 233432
+    },
+    {
+      "path": "docs/study/evidence/android-02-task.png",
+      "sha256": "a3831649889c13cd6b62727272ff219383dcd661ec787114bb2fcb895ef4b273",
+      "bytes": 149746
+    },
+    {
+      "path": "docs/study/evidence/android-03-topics.png",
+      "sha256": "f709459e6497ccdb3b169a1bbc633551418029f285b0247bbe818b6138ddf23b",
+      "bytes": 117869
+    },
+    {
+      "path": "docs/study/evidence/android-04-topic.png",
+      "sha256": "42b67f36bb7061f8f6bb8a3d4982234ca3186724a582610878212c331303ea26",
+      "bytes": 183818
+    },
+    {
+      "path": "docs/study/evidence/android-05-timer.png",
+      "sha256": "77d4be7d751710d862fb0b06e751ab98dad9255ed9d694b97734149be6e096f4",
+      "bytes": 153656
+    },
+    {
+      "path": "docs/study/evidence/android-06-notes.png",
+      "sha256": "eb89bea9f38f82d52e019ac02149ab3b51c2683c6a76ca3f47864eaca936cca7",
+      "bytes": 124621
+    },
+    {
+      "path": "docs/study/evidence/android-07-practice.png",
+      "sha256": "3c23fd2cc97368ce241306201a43e96f7ec475dfe525938d951ceaf566bd937e",
+      "bytes": 127150
+    },
+    {
+      "path": "docs/study/evidence/android-08-progress.png",
+      "sha256": "7dfa104cc2554643e0befa9f3bfeedc57f5df9f377e4d2bce3e73bd022fa6927",
+      "bytes": 150805
+    },
+    {
+      "path": "docs/study/evidence/web-runtime-results.json",
+      "sha256": "8e9b83ab2f4d07eba3cd876106e7130372d2a1d28f4477023d28c3ea194758f3",
+      "bytes": 376
+    },
+    {
+      "path": "docs/study/evidence/android-runtime-results.json",
+      "sha256": "232d4322f3a475f82087c932fed6440ccd4ad318c32f4eafd1c66decc833fbc2",
+      "bytes": 526
+    },
+    {
+      "path": "docs/study/evidence/android-initial-results.json",
+      "sha256": "1627c00bdf0ddcfae199b75da414089475b85fcdd4ccbc95e1ad30dd1953d315",
+      "bytes": 344
+    },
+    {
+      "path": "docs/study/evidence/android-canonical-results.json",
+      "sha256": "45a9ea5c282a43daf2b00f79eebdccc08b0163962bd8a643c9cf102ca6bf1743",
+      "bytes": 384
+    },
+    {
+      "path": "docs/study/evidence/web-create-results.json",
+      "sha256": "826c3b39ef3b0f2fc87150b8940283373561150f6218abd874858c846dbacbf5",
+      "bytes": 96
+    },
+    {
+      "path": "docs/study/evidence/android-edit-results.json",
+      "sha256": "b1bf474bdc4476836986338371f5c3ca36d381caf0d640c584797450eba6d755",
+      "bytes": 507
+    },
+    {
+      "path": "docs/study/evidence/android-capture-results.json",
+      "sha256": "d55b4f7289b421548de4a01fd951ca4032276788b296e412560fa683ccb24c7b",
+      "bytes": 1099
+    },
+    {
+      "path": "docs/study/evidence/web-capture-results.json",
+      "sha256": "de69d87ee7a66cc347dd8b5b5cc87b595c07936d0e6e455e2dcfe83d556e3c52",
+      "bytes": 186
+    },
+    {
+      "path": "docs/study/evidence/web-canonical-results.json",
+      "sha256": "5fc48043642086e32b79f502c1dbbe9b1565bb90dcd9143737c7bb9cd0d59c1f",
+      "bytes": 649
+    },
+    {
+      "path": "docs/study/evidence/web-verify-native-results.json",
+      "sha256": "52b1f56fcb87a03430528a3c3ac0e07333cd17fb333289745bcdb0af775450ec",
+      "bytes": 109
+    },
+    {
+      "path": "docs/study/evidence/web-layout-measurements.json",
+      "sha256": "a583ff9d510d2358f3e97741fbe14809874562e82d1116f0cb4f416b9de7a50f",
+      "bytes": 1224
+    }
+  ]
+}

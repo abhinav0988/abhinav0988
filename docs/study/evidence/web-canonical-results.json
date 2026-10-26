@@ -1,0 +1,22 @@
+[
+  {
+    "name": "Web reads canonical topic edit, completed milestone and Note created on actual Android",
+    "status": "PASS"
+  },
+  {
+    "name": "Actual web completion updates the canonical Android-created Schedule task",
+    "status": "PASS"
+  },
+  {
+    "name": "Actual network abort preserves Study task draft; rapid retry creates exactly one canonical task",
+    "status": "PASS"
+  },
+  {
+    "name": "Deleting the exact synthetic task reconciles Calendar without stale events",
+    "status": "PASS"
+  },
+  {
+    "name": "Actual Targets UI creates a goal that appears on Study dashboard using the same record ID",
+    "status": "PASS"
+  }
+]

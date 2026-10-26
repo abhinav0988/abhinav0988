@@ -1,6 +1,10 @@
+import {syncHabitReminders} from '../lib/habitReminders';
+import { syncAppointmentReminders } from '../lib/appointmentReminders';
+import { saveSleepReminder, syncSleepBedReminder } from '../lib/sleepReminders';
 import { Hono } from 'hono';
+import { GYM_CATALOG } from '@progressstack/shared';
 import { z } from 'zod';
-import { careEntrySchema, normalizeCareWorkflow, parseCareArray, validateCareDetails, workoutActionSchema, workoutSetActionSchema, workoutSetsSchema, type SkincareStep, type CareInput } from '@progressstack/shared';
+import { careEntrySchema, careReminderSchema, normalizeCareWorkflow, parseCareArray, validateCareDetails, workoutActionSchema, workoutSetActionSchema, workoutSetsSchema, type SkincareStep, type CareInput } from '@progressstack/shared';
 import { careEntries } from '../db/schema';
 import type { AppEnv } from '../env';
 import { getOwned, type Ctx } from '../lib/crud';
@@ -13,11 +17,34 @@ export async function prepareCareWorkflow(c: Ctx, input: CareInput, existing?: {
   try { data = normalizeCareWorkflow(input); } catch (error) { throw badRequest(error instanceof Error ? error.message : 'Invalid workflow data'); }
   if (data.module === 'study') throw badRequest('Use Study Plan and Daily Log to record study activity');
   const issue = validateCareDetails(data); if (issue) throw badRequest(issue);
-  if (data.fileKey && (!data.fileKey.startsWith(`${c.get('userId')}/`) || !(await c.env.FILES.head(data.fileKey)))) throw badRequest('Attachment not found in your account');
+  if (data.fileKey) {
+    if (!data.fileKey.startsWith(`${c.get('userId')}/`)) throw badRequest('Attachment not found in your account');
+    const file = await c.env.FILES.head(data.fileKey);
+    if (!file) throw badRequest('Attachment not found in your account');
+    if(data.module==='reading'&&data.details.readingKind==='Book'&&!['image/jpeg','image/png','image/webp'].includes(file.httpMetadata?.contentType??''))throw badRequest('Choose a JPG, PNG or WebP book cover');
+    if ((data.module === 'skincare' || data.module === 'fitness' && data.details.fitnessKind === 'Exercise') && !['image/jpeg','image/png','image/webp'].includes(file.httpMetadata?.contentType ?? '')) throw badRequest('Choose a JPG, PNG or WebP exercise photo');
+  }
   if (data.parentId) {
     const parent = await getOwned(c, careEntries, data.parentId, 'library item');
     if (data.kind !== 'log' || parent.kind !== 'item' || parent.module !== data.module) throw badRequest('Choose a library item from the same tracker');
   }
+  if(data.module==='reading'&&data.kind==='item'&&data.details.readingKind!=='Goals'&&data.status==='completed'&&!data.details.finishedDate)data.details={...data.details,finishedDate:String(existing?.details.finishedDate||localParts(Date.now(),c.get('tz')).date)};
+  if(data.module==='reading'&&data.parentId){
+    const book=await getOwned(c,careEntries,data.parentId,'book');
+    if(book.details.readingKind&&book.details.readingKind!=='Book')throw badRequest('Choose a book from your library');
+    data.details={...data.details,bookTitle:book.title,bookAuthor:String(book.details.author??''),bookCategory:String(book.details.category??'Other')};
+    if(data.details.readingKind!=='Annotation'&&data.details.pageStart!==undefined){const end=Number(data.details.pageStart)+Number(data.details.pages??0);if(book.details.totalPages&&end>Number(book.details.totalPages))throw badRequest('Session pages exceed total book pages');data.details.pageEnd=end;}
+    if(data.details.page!==undefined&&book.details.totalPages&&Number(data.details.page)>Number(book.details.totalPages))throw badRequest('Note page exceeds total book pages');
+  }
+  if(data.module==='reading'&&data.details.sessionMode==='Manual'&&!existing?.details.sessionState){
+    if(!data.details.startTime||!data.details.endTime)throw badRequest('Enter reading start and end times');
+    const timezone=String(data.details.timezone||c.get('tz')),startDate=String(data.details.startDate||data.date),endDate=String(data.details.endDate||(String(data.details.endTime)<String(data.details.startTime)?addDays(startDate,1):startDate));
+    const start=zonedTimeToUtc(startDate,String(data.details.startTime),timezone),end=zonedTimeToUtc(endDate,String(data.details.endTime),timezone),window=(end-start)/60000;
+    if(localParts(start,timezone).time!==data.details.startTime||localParts(end,timezone).time!==data.details.endTime)throw badRequest('Choose an existing local reading time');
+    if(window<=0||window>1440||data.amount<=0||data.amount>window)throw badRequest('Reading minutes must be positive and fit within a session of at most 24 hours');
+    data.details={...data.details,startDate,endDate,timezone};
+  }
+  if(data.module==='appointments'&&data.kind==='log'){data.details={...data.details,timezone:String(data.details.timezone||existing?.details.timezone||c.get('tz'))};const issue=validateCareDetails(data);if(issue)throw badRequest(issue);}
   if (data.module === 'appointments' && data.details.followUpOf) {
     const prior = await getOwned(c, careEntries, String(data.details.followUpOf), 'previous appointment');
     if (prior.module !== 'appointments' || prior.kind !== 'log') throw badRequest('Follow-up must refer to an appointment in your account');
@@ -25,8 +52,12 @@ export async function prepareCareWorkflow(c: Ctx, input: CareInput, existing?: {
   if (data.module === 'skincare' && data.details.routineSteps !== undefined) {
     for (const step of parseCareArray<SkincareStep>(data.details.routineSteps)) {
       const product = await getOwned(c, careEntries, step.productId, 'skincare product');
-      if (product.module !== 'skincare' || product.kind !== 'item') throw badRequest('Choose products from your skincare library');
+      if (product.module !== 'skincare' || product.kind !== 'item' || (product.details.skincareKind === 'Routine' || product.details.routineSteps !== undefined)) throw badRequest('Choose products from your skincare library');
     }
+  }
+  if (data.module === 'skincare' && data.parentId && data.details.skincareKind === 'Usage') {
+    const product = await getOwned(c, careEntries, data.parentId, 'product');
+    if ((product.details.skincareKind === 'Routine' || product.details.routineSteps !== undefined)) throw badRequest('Choose a product, not a routine');
   }
   if (data.module === 'fitness' || data.module === 'reading') {
     const stateKey = data.module === 'reading' ? 'sessionState' : 'workoutState';
@@ -48,7 +79,7 @@ export async function prepareCareWorkflow(c: Ctx, input: CareInput, existing?: {
     if (startParts.date !== bedDate || startParts.time !== bedtime || endParts.date !== wakeDate || endParts.time !== wakeTime) throw badRequest('Sleep time falls in a daylight-saving gap. Choose an existing local time.');
     const asleep = (end - start) / 60000 - Number(data.details.latency ?? 0);
     if (asleep <= 0 || asleep > 1440) throw badRequest('Sleep duration must be positive and at most 24 hours');
-    if (Number(data.details.deep ?? 0) + Number(data.details.rem ?? 0) > asleep) throw badRequest('Reported sleep stages cannot exceed total time asleep');
+    if (Number(data.details.deep ?? 0) + Number(data.details.rem ?? 0) + Number(data.details.light ?? 0) > asleep) throw badRequest('Reported sleep stages cannot exceed total time asleep');
     data = { ...data, amount: asleep, details: { ...data.details, timezone, bedDate, wakeDate } };
   }
   // Outcome maps Taken/Missed/Skipped onto status, but never overrides an explicit cancellation.
@@ -58,6 +89,8 @@ export async function prepareCareWorkflow(c: Ctx, input: CareInput, existing?: {
   return data;
 }
 export const careWorkflowRoutes = new Hono<AppEnv>();
+careWorkflowRoutes.put('/sleep/reminders/:type', validate('json',careReminderSchema.pick({date:true,time:true,timezone:true,enabled:true})),async c=>{const type=c.req.param('type');if(type!=='bedtime'&&type!=='wake')throw badRequest('Choose bedtime or wake');return c.json(await saveSleepReminder(c,type,c.req.valid('json')));});
+careWorkflowRoutes.get('/fitness/exercises', c => c.json({ items: GYM_CATALOG }));
 careWorkflowRoutes.post('/entries/:id/inventory-action', validate('json', z.object({
   delta: z.number().finite().min(-100000).max(100000).refine(value => value !== 0, 'Enter a nonzero stock adjustment'),
   reason: z.string().trim().min(1).max(500), version: z.number().int().nonnegative(),
@@ -84,6 +117,9 @@ careWorkflowRoutes.post('/records', validate('json', z.object({ operationId: z.s
   const savedInput = careEntrySchema.parse(Object.fromEntries(Object.keys(careEntrySchema.shape).map(key => [key, row[key]])));
   if (JSON.stringify(savedInput) !== JSON.stringify(data)) throw conflict('Operation ID was already used for a different record');
   if (data.kind === 'item') await syncCareRoutines(c.env.DB, now, id);
+  await syncHabitReminders(c,row);
+  await syncSleepBedReminder(c,row);
+  await syncAppointmentReminders(c,row);
   return c.json(row, 201);
 });
 careWorkflowRoutes.get('/entries/:id/audit', async c => {
@@ -94,7 +130,7 @@ careWorkflowRoutes.get('/entries/:id/audit', async c => {
 const sessionAction = new Hono<AppEnv>();
 sessionAction.post('/', validate('json', workoutActionSchema), async c => {
   const row = await getOwned(c, careEntries, c.req.param('id') ?? '', 'session');
-  if (!['fitness', 'reading'].includes(row.module) || row.kind !== 'log') throw badRequest('Choose a workout or reading log');
+  if (row.details.readingKind==='Annotation'||!['fitness', 'reading'].includes(row.module) || row.kind !== 'log') throw badRequest('Choose a workout or reading log');
   const { action, version } = c.req.valid('json');
   const stateKey = row.module === 'reading' ? 'sessionState' : 'workoutState';
   const state = String(row.details[stateKey] ?? (row.status === 'completed' ? 'completed' : row.status === 'cancelled' ? 'cancelled' : 'planned'));
@@ -115,10 +151,10 @@ careWorkflowRoutes.post('/entries/:id/set-action', validate('json', workoutSetAc
   const row = await getOwned(c, careEntries, c.req.param('id'), 'workout');
   if (row.module !== 'fitness' || row.kind !== 'log') throw badRequest('Choose a workout log');
   if (row.status === 'cancelled') throw conflict('A cancelled workout cannot be changed');
-  const { index, completed, version } = c.req.valid('json');
+  const { index, completed, version, weight, reps, unit } = c.req.valid('json');
   const sets = workoutSetsSchema.parse(JSON.parse(String(row.details.workoutSets ?? '[]')));
   if (!sets[index]) throw badRequest('Workout set not found');
-  sets[index] = { ...sets[index], completed };
+  sets[index] = { ...sets[index], completed, ...(weight !== undefined ? {weight} : {}), ...(reps !== undefined ? {reps} : {}), ...(unit !== undefined ? {unit} : {}) };
   const now = Date.now();
   const details = { ...row.details, workoutSets: JSON.stringify(sets), restUntil: completed && row.details.workoutState === 'in_progress' ? now + sets[index].restSeconds * 1000 : 0 };
   const result = await c.env.DB.prepare('UPDATE care_entries SET details = ?, updated_at = ? WHERE id = ? AND user_id = ? AND updated_at = ?').bind(JSON.stringify(details), Math.max(now, version + 1), row.id, c.get('userId'), version).run();

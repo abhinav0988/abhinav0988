@@ -1,0 +1,27 @@
+[
+  {
+    "name": "build",
+    "exitCode": 0,
+    "log": "docs/qa/evidence/complete-audit/logs/build-final.log"
+  },
+  {
+    "name": "typecheck",
+    "exitCode": 0,
+    "log": "docs/qa/evidence/complete-audit/logs/typecheck-final.log"
+  },
+  {
+    "name": "lint",
+    "exitCode": 0,
+    "log": "docs/qa/evidence/complete-audit/logs/lint-final.log"
+  },
+  {
+    "name": "mobile-lint",
+    "exitCode": 0,
+    "log": "docs/qa/evidence/complete-audit/logs/mobile-lint-final.log"
+  },
+  {
+    "name": "native-components",
+    "exitCode": 0,
+    "log": "docs/qa/evidence/complete-audit/logs/native-components-final.log"
+  }
+]

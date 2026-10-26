@@ -239,8 +239,8 @@ export function CompaniesPage() {
             }}
             items={TABS.map((t) => ({ ...t, count: t.value ? t.value.split(',').reduce((s, k) => s + (sc[k] ?? 0), 0) : list.data?.total }))}
           />
-          <div className="flex items-center gap-2">
-            <div className="w-56">
+          <div className="flex w-full min-w-0 flex-wrap items-center gap-2 sm:w-auto sm:flex-nowrap">
+            <div className="min-w-0 basis-full sm:w-56 sm:basis-auto">
               <Input icon={<Search />} placeholder="Search companies..." value={q} onChange={(e) => { setQ(e.target.value); setPage(1); }} />
             </div>
             <DropdownMenu>
@@ -265,7 +265,7 @@ export function CompaniesPage() {
             </DropdownMenu>
             <Select
               aria-label="Sort companies"
-              className="w-32"
+              className="min-w-0 flex-1 sm:w-32 sm:flex-none"
               value={sort}
               onChange={(e) => setSort(e.target.value)}
               options={[

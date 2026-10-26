@@ -1,0 +1,23 @@
+[
+  {
+    "name": "Chest anatomy, correct exercise photos and search",
+    "status": "PASS"
+  },
+  {
+    "name": "Failed upload recovers; custom photo persists after refresh",
+    "status": "PASS"
+  },
+  {
+    "name": "Replacement stores new object key and survives refresh",
+    "status": "PASS"
+  },
+  {
+    "name": "Remove photo persists and category fallback renders",
+    "status": "PASS"
+  },
+  {
+    "name": "Missing file response renders category fallback",
+    "status": "PASS",
+    "fileKey": "3c885bac-ab45-4da6-b4cd-cc3bfa26e29d/docs/35071adf-b128-404e-9e22-e80522a1f5ce-seated-row.webp"
+  }
+]
