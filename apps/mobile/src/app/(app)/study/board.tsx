@@ -140,7 +140,7 @@ export default function TaskBoard() {
       ) : !tasks.data ? (
         <LoadingState />
       ) : !tasks.data.items.length ? (
-        <EmptyState icon="checkbox-outline" title="No tasks" body="Add tasks to plan your day." />
+        <EmptyState compact icon="checkbox-outline" title="No tasks" body="Add tasks to plan your day." />
       ) : (
         <>
           {groups

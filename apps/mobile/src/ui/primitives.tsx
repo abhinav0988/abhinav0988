@@ -169,6 +169,7 @@ export function IconButton({ icon, label, onPress, color, size = 22, testID }: {
 
 export function Chip({ label, selected, onPress, color, testID }: { label: string; selected?: boolean; onPress?: () => void; color?: string; testID?: string }) {
   const { colors } = useTheme();
+  const selectedBg = selected ? color ?? colors.primary : colors.card;
   const fg = selected ? colors.onPrimary : color ?? colors.text;
   return (
     <Pressable
@@ -181,18 +182,18 @@ export function Chip({ label, selected, onPress, color, testID }: { label: strin
     >
       <View
         style={{
-          minHeight: TOUCH,
-          paddingHorizontal: 16,
-          paddingVertical: 12,
+          minHeight: 40,
+          paddingHorizontal: 14,
+          paddingVertical: 8,
           borderRadius: 14,
           justifyContent: 'center',
           alignItems: 'center',
-          backgroundColor: selected ? colors.primary : colors.card,
+          backgroundColor: selectedBg,
           borderWidth: selected ? 0 : 1.5,
           borderColor: colors.border,
         }}
       >
-        <Text variant="small" weight={selected ? '700' : '600'} style={{ color: fg }}>
+        <Text variant="small" weight={selected ? '700' : '600'} numberOfLines={1} style={{ color: fg }}>
           {label}
         </Text>
       </View>
@@ -307,7 +308,7 @@ export function Fab({ onPress, label, icon = 'add', testID }: { onPress: () => v
         width: 58,
         height: 58,
         borderRadius: 29,
-        backgroundColor: colors.primary,
+        overflow: 'hidden',
         alignItems: 'center',
         justifyContent: 'center',
         elevation: 6,
@@ -319,6 +320,7 @@ export function Fab({ onPress, label, icon = 'add', testID }: { onPress: () => v
         transform: [{ scale: pressed ? 0.96 : 1 }],
       })}
     >
+      <Gradient colors={PREMIUM.gradient} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} />
       <Ionicons name={icon} size={28} color={colors.onPrimary} />
     </Pressable>
   );

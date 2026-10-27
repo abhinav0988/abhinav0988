@@ -28,19 +28,23 @@ function FieldShell({ label, error, hint, required, children }: { label: string;
   );
 }
 
-function useInputStyle(error?: string, multiline?: boolean) {
+function useInputStyle(error?: string, multiline?: boolean, focused?: boolean) {
   const { colors, fontScale } = useTheme();
   return {
     minHeight: multiline ? 110 : 52,
     borderWidth: 1.5,
-    borderColor: error ? colors.danger : colors.border,
+    borderColor: error ? colors.danger : focused ? colors.primary : colors.border,
     borderRadius: 14,
     paddingHorizontal: space.md,
-    paddingVertical: multiline ? space.md : 0,
+    // Android clips glyphs with paddingVertical:0 + system font padding.
+    paddingVertical: multiline ? space.md : Platform.OS === 'android' ? 12 : 0,
     backgroundColor: colors.card,
     color: colors.text,
     fontSize: 15 * fontScale,
     textAlignVertical: multiline ? ('top' as const) : ('center' as const),
+    ...(Platform.OS === 'android'
+      ? { underlineColorAndroid: 'transparent' as const, includeFontPadding: false }
+      : null),
   };
 }
 
@@ -53,9 +57,10 @@ export interface TextFieldProps extends Omit<TextInputProps, 'value' | 'onChange
   required?: boolean;
 }
 
-export function TextField({ label, value, onChangeText, error, hint, required, multiline, ...rest }: TextFieldProps) {
+export function TextField({ label, value, onChangeText, error, hint, required, multiline, onFocus, onBlur, ...rest }: TextFieldProps) {
   const { colors } = useTheme();
-  const style = useInputStyle(error, multiline);
+  const [focused, setFocused] = useState(false);
+  const style = useInputStyle(error, multiline, focused);
   return (
     <FieldShell label={label} error={error} hint={hint} required={required}>
       <TextInput
@@ -65,6 +70,14 @@ export function TextField({ label, value, onChangeText, error, hint, required, m
         multiline={multiline}
         placeholderTextColor={colors.textMuted}
         style={style}
+        onFocus={(e) => {
+          setFocused(true);
+          onFocus?.(e);
+        }}
+        onBlur={(e) => {
+          setFocused(false);
+          onBlur?.(e);
+        }}
         {...rest}
       />
     </FieldShell>
@@ -73,9 +86,10 @@ export function TextField({ label, value, onChangeText, error, hint, required, m
 
 export function PasswordField(props: Omit<TextFieldProps, 'secureTextEntry'>) {
   const [shown, setShown] = useState(false);
+  const [focused, setFocused] = useState(false);
   const { colors } = useTheme();
-  const style = useInputStyle(props.error);
-  const { label, value, onChangeText, error, hint, required, ...rest } = props;
+  const style = useInputStyle(props.error, false, focused);
+  const { label, value, onChangeText, error, hint, required, onFocus, onBlur, ...rest } = props;
   return (
     <FieldShell label={label} error={error} hint={hint} required={required}>
       <View style={{ justifyContent: 'center' }}>
@@ -88,6 +102,14 @@ export function PasswordField(props: Omit<TextFieldProps, 'secureTextEntry'>) {
           autoCorrect={false}
           placeholderTextColor={colors.textFaint}
           style={[style, { paddingRight: 52 }]}
+          onFocus={(e) => {
+            setFocused(true);
+            onFocus?.(e);
+          }}
+          onBlur={(e) => {
+            setFocused(false);
+            onBlur?.(e);
+          }}
           {...rest}
         />
         <Pressable

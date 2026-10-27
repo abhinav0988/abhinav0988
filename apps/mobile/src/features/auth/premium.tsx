@@ -1,6 +1,6 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import type { ComponentProps, ReactNode } from 'react';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   ActivityIndicator,
   Animated,
@@ -112,6 +112,8 @@ export function PremiumTextInput({
   error,
   leftIcon,
   right,
+  onFocus,
+  onBlur,
   ...props
 }: TextInputProps & {
   label: string;
@@ -119,6 +121,7 @@ export function PremiumTextInput({
   leftIcon?: ComponentProps<typeof Ionicons>['name'];
   right?: ReactNode;
 }) {
+  const [focused, setFocused] = useState(false);
   return (
     <View style={{ gap: 6 }}>
       <Text variant="caption" weight="600" style={{ color: premium.muted }}>
@@ -127,7 +130,7 @@ export function PremiumTextInput({
       <View
         style={[
           styles.inputWrap,
-          error ? { borderColor: premium.danger } : null,
+          error ? { borderColor: premium.danger } : focused ? { borderColor: premium.blue } : null,
           props.editable === false ? { opacity: 0.7 } : null,
         ]}
       >
@@ -136,6 +139,15 @@ export function PremiumTextInput({
           placeholderTextColor="#9AA6C8"
           style={styles.input}
           accessibilityLabel={label}
+          underlineColorAndroid="transparent"
+          onFocus={(e) => {
+            setFocused(true);
+            onFocus?.(e);
+          }}
+          onBlur={(e) => {
+            setFocused(false);
+            onBlur?.(e);
+          }}
           {...props}
         />
         {right}

@@ -11,7 +11,7 @@ import { openStoredFile } from '@/core/files';
 import { useSession } from '@/core/auth/session';
 import { useSavePreferences } from '@/features/settings/api';
 import { Screen } from '@/ui/Screen';
-import { Badge, Card, Row, Stack, Text } from '@/ui/primitives';
+import { Badge, Card, Fab, Row, Stack, Text } from '@/ui/primitives';
 import { DateField, SelectField, SwitchField, TextField, TimeField } from '@/ui/fields';
 import { ErrorState, LoadingState } from '@/ui/states';
 import { useTheme } from '@/theme/ThemeProvider';
@@ -35,11 +35,12 @@ export function MedicineList() {
     const router = useRouter(), [status, setStatus] = useState('all');
     const list = useCareEntries({ module: 'medicine', kind: 'item', limit: 500, all: true });
     const rows = (list.data?.items ?? []).filter(row => status === 'all' || row.status === status);
-    return <Screen testID="self-care-medicine" onRefresh={() => list.refetch()} overlay={<View style={{ position: 'absolute', right: 22, bottom: 26 }}><Button title="Add medicine" icon="add" onPress={() => router.push(path('edit', '?module=medicine&kind=item'))}/></View>}><RouterStack.Screen options={{ title: 'Medicine' }}/>
+    const add = () => router.push(path('edit', '?module=medicine&kind=item'));
+    return <Screen testID="self-care-medicine" onRefresh={() => list.refetch()} overlay={<Fab label="Add medicine" onPress={add} testID="medicine-add-fab" />}><RouterStack.Screen options={{ title: 'Medicine' }}/>
     <CareHeroBanner module="medicine" title="Medicine Tracker" subtitle="Track your medicines, doses and health routine."/>
     <Segmented value={status} options={['all', 'active', 'completed', 'paused'].map(value => ({ value, label: value[0].toUpperCase() + value.slice(1) }))} onChange={setStatus}/>
     <Row wrap><Button small title="Today's medicines" variant="secondary" onPress={() => router.push(path('medicine-today'))}/><Button small title="History" variant="ghost" onPress={() => router.push(path('medicine-history'))}/><Button small title="Inventory" variant="ghost" onPress={() => router.push(path('medicine-inventory'))}/><Button small title="Reminders" variant="ghost" onPress={() => router.push(path('medicine-settings'))}/></Row>
-    {list.isPending ? <LoadingState /> : list.error ? <ErrorState error={list.error} onRetry={() => list.refetch()}/> : rows.length ? rows.map(row => <Card key={row.id} onPress={() => router.push(path('detail', `?id=${encodeURIComponent(row.id)}`))} accessibilityLabel={row.title}><Row><CareIcon module="medicine"/><View style={{ flex: 1 }}><Text weight="700">{row.title}</Text><Text variant="caption" tone="muted">{String(row.details.dosage ?? `${row.amount} dose`)} · {row.repeat === 'none' ? 'As needed' : row.repeat}</Text><Text variant="caption" tone="muted">{String(row.details.instructions ?? 'As prescribed')}</Text>{medicineLowStock(row) && <Badge label="Low stock" tone="warning"/>}</View><Badge label={row.status} tone={row.status === 'active' ? 'success' : 'neutral'}/></Row></Card>) : <CareEmptyState title="No medicines" body="Keep your prescription instructions, dose schedule and stock together." actionLabel="Add medicine" onAction={() => router.push(path('edit', '?module=medicine&kind=item'))}/>}
+    {list.isPending ? <LoadingState /> : list.error ? <ErrorState error={list.error} onRetry={() => list.refetch()}/> : rows.length ? rows.map(row => <Card key={row.id} onPress={() => router.push(path('detail', `?id=${encodeURIComponent(row.id)}`))} accessibilityLabel={row.title}><Row><CareIcon module="medicine"/><View style={{ flex: 1 }}><Text weight="700">{row.title}</Text><Text variant="caption" tone="muted">{String(row.details.dosage ?? `${row.amount} dose`)} · {row.repeat === 'none' ? 'As needed' : row.repeat}</Text><Text variant="caption" tone="muted">{String(row.details.instructions ?? 'As prescribed')}</Text>{medicineLowStock(row) && <Badge label="Low stock" tone="warning"/>}</View><Badge label={row.status} tone={row.status === 'active' ? 'success' : 'neutral'}/></Row></Card>) : <CareEmptyState title="No medicines" body="Keep your prescription instructions, dose schedule and stock together." />}
   </Screen>;
 }
 export function MedicineToday() {

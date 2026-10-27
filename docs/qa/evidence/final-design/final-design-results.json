@@ -1,0 +1,1169 @@
+{
+  "routes_attempted": 78,
+  "pass": 81,
+  "blocked": 0,
+  "fail": 4,
+  "partial": 0,
+  "not_tested": 0,
+  "results": [
+    {
+      "id": "tab-schedule",
+      "kind": "tab",
+      "status": "PASS"
+    },
+    {
+      "id": "tab-jobs",
+      "kind": "tab",
+      "status": "PASS"
+    },
+    {
+      "id": "tab-study",
+      "kind": "tab",
+      "status": "PASS"
+    },
+    {
+      "id": "tab-more",
+      "kind": "tab",
+      "status": "PASS"
+    },
+    {
+      "id": "tab-home",
+      "kind": "tab",
+      "status": "PASS"
+    },
+    {
+      "id": "auth/login",
+      "route": "login",
+      "status": "PASS",
+      "texts_sample": [
+        "\uf451",
+        "ProgressStack",
+        "\uf47f",
+        "Good morning, QA! \ud83d\udc4b",
+        "Track your job applications, learning progress and daily goals.",
+        "\uf103",
+        "Add Application",
+        "\uf1a6"
+      ]
+    },
+    {
+      "id": "auth/signup",
+      "route": "signup",
+      "status": "PASS",
+      "texts_sample": [
+        "\uf451",
+        "ProgressStack",
+        "\uf47f",
+        "Good morning, QA! \ud83d\udc4b",
+        "Track your job applications, learning progress and daily goals.",
+        "\uf103",
+        "Add Application",
+        "\uf1a6"
+      ]
+    },
+    {
+      "id": "auth/forgot-password",
+      "route": "forgot-password",
+      "status": "PASS",
+      "texts_sample": [
+        "\uf451",
+        "ProgressStack",
+        "\uf47f",
+        "Good morning, QA! \ud83d\udc4b",
+        "Track your job applications, learning progress and daily goals.",
+        "\uf103",
+        "Add Application",
+        "\uf1a6"
+      ]
+    },
+    {
+      "id": "tabs/home",
+      "route": "",
+      "status": "PASS",
+      "texts_sample": [
+        "\uf451",
+        "ProgressStack",
+        "\uf47f",
+        "Good morning, QA! \ud83d\udc4b",
+        "Track your job applications, learning progress and daily goals.",
+        "\uf103",
+        "Add Application",
+        "\uf1a6"
+      ]
+    },
+    {
+      "id": "tabs/jobs",
+      "route": "(tabs)/jobs",
+      "status": "FAIL",
+      "error": "Command '['adb', 'shell', 'am', 'start', '-a', 'android.intent.action.VIEW', '-d', 'progressstack:///(tabs)/jobs', 'com.progressstack.app']' returned non-zero exit status 1."
+    },
+    {
+      "id": "tabs/study",
+      "route": "(tabs)/study",
+      "status": "FAIL",
+      "error": "Command '['adb', 'shell', 'am', 'start', '-a', 'android.intent.action.VIEW', '-d', 'progressstack:///(tabs)/study', 'com.progressstack.app']' returned non-zero exit status 1."
+    },
+    {
+      "id": "tabs/schedule",
+      "route": "(tabs)/schedule",
+      "status": "FAIL",
+      "error": "Command '['adb', 'shell', 'am', 'start', '-a', 'android.intent.action.VIEW', '-d', 'progressstack:///(tabs)/schedule', 'com.progressstack.app']' returned non-zero exit status 1."
+    },
+    {
+      "id": "tabs/more",
+      "route": "(tabs)/more",
+      "status": "FAIL",
+      "error": "Command '['adb', 'shell', 'am', 'start', '-a', 'android.intent.action.VIEW', '-d', 'progressstack:///(tabs)/more', 'com.progressstack.app']' returned non-zero exit status 1."
+    },
+    {
+      "id": "crud/companies-list",
+      "route": "r/companies",
+      "status": "PASS",
+      "texts_sample": [
+        "Companies (5)",
+        "Companies",
+        "\uf55f",
+        "Search companies",
+        "All statuses",
+        "Applied",
+        "OA Round",
+        "Technical"
+      ]
+    },
+    {
+      "id": "crud/companies-edit",
+      "route": "r/companies/edit",
+      "status": "PASS",
+      "texts_sample": [
+        "Add company",
+        "Company name *",
+        "Website",
+        "https://",
+        "Industry",
+        "Company size",
+        "Select\u2026",
+        "\uf232"
+      ]
+    },
+    {
+      "id": "crud/applications-list",
+      "route": "r/applications",
+      "status": "PASS",
+      "texts_sample": [
+        "Applications (4)",
+        "Applications",
+        "\uf2b4",
+        "Total",
+        "4",
+        "\uf105",
+        "New this month",
+        "3"
+      ]
+    },
+    {
+      "id": "crud/interviews-list",
+      "route": "r/interviews",
+      "status": "PASS",
+      "texts_sample": [
+        "Interviews (1)",
+        "Interviews",
+        "\uf4a3",
+        "Total",
+        "1",
+        "\uf1d6",
+        "Next 7 days",
+        "1"
+      ]
+    },
+    {
+      "id": "crud/tasks-list",
+      "route": "r/tasks",
+      "status": "PASS",
+      "texts_sample": [
+        "Tasks (1)",
+        "Tasks",
+        "\uf55f",
+        "Search tasks",
+        "All statuses",
+        "Pending",
+        "Complete",
+        "Cancel"
+      ]
+    },
+    {
+      "id": "crud/targets-list",
+      "route": "r/targets",
+      "status": "PASS",
+      "texts_sample": [
+        "Goals (1)",
+        "Goals",
+        "\uf55f",
+        "Search goals",
+        "All categories",
+        "Job Search",
+        "Study",
+        "Interview"
+      ]
+    },
+    {
+      "id": "crud/notes-list",
+      "route": "r/notes",
+      "status": "PASS",
+      "texts_sample": [
+        "Notes (1)",
+        "Notes",
+        "\uf55f",
+        "Search notes",
+        "All categories",
+        "Study",
+        "Interview",
+        "Company"
+      ]
+    },
+    {
+      "id": "crud/resources-list",
+      "route": "r/resources",
+      "status": "PASS",
+      "texts_sample": [
+        "Resources (3)",
+        "Resources",
+        "\uf3b6",
+        "All resources",
+        "3",
+        "Backend",
+        "2",
+        "Others"
+      ]
+    },
+    {
+      "id": "crud/study-topics-list",
+      "route": "r/study-topics",
+      "status": "PASS",
+      "texts_sample": [
+        "Study plan (1)",
+        "Study plan",
+        "\uf55f",
+        "Search study plan",
+        "All statuses",
+        "Not Started",
+        "In Progress",
+        "Completed"
+      ]
+    },
+    {
+      "id": "crud/daily-logs-list",
+      "route": "r/daily-logs",
+      "status": "PASS",
+      "texts_sample": [
+        "Daily log (5)",
+        "Daily log",
+        "\uf55f",
+        "Search daily log",
+        "All categories",
+        "Study",
+        "Job Search",
+        "Interview Prep"
+      ]
+    },
+    {
+      "id": "crud/calendar-events-list",
+      "route": "r/calendar-events",
+      "status": "PASS",
+      "texts_sample": [
+        "Events",
+        "Events",
+        "\uf55f",
+        "Search events",
+        "All types",
+        "Job Application",
+        "Interview",
+        "Study"
+      ]
+    },
+    {
+      "id": "crud/code-changes-list",
+      "route": "r/code-changes",
+      "status": "PASS",
+      "texts_sample": [
+        "Code changes (1)",
+        "Code changes",
+        "\uf33e",
+        "Total changes",
+        "1",
+        "\uf1d6",
+        "This week",
+        "1"
+      ]
+    },
+    {
+      "id": "crud/journal-list",
+      "route": "r/journal",
+      "status": "PASS",
+      "texts_sample": [
+        "Journal (1)",
+        "Journal",
+        "\uf3a1",
+        "Entries this month",
+        "1",
+        "Work",
+        "1",
+        "\uf55f"
+      ]
+    },
+    {
+      "id": "crud/communication-list",
+      "route": "r/communication",
+      "status": "PASS",
+      "texts_sample": [
+        "Communication (1)",
+        "Communication",
+        "\uf218",
+        "Total",
+        "1",
+        "\uf225",
+        "Practiced",
+        "0"
+      ]
+    },
+    {
+      "id": "crud/weak-points-list",
+      "route": "r/weak-points",
+      "status": "PASS",
+      "texts_sample": [
+        "Weak points (1)",
+        "Weak points",
+        "\uf55f",
+        "Search weak points",
+        "All statuses",
+        "Not Started",
+        "In Progress",
+        "Improving"
+      ]
+    },
+    {
+      "id": "crud/microservices-list",
+      "route": "r/microservices",
+      "status": "PASS",
+      "texts_sample": [
+        "Microservices (1)",
+        "Microservices",
+        "\uf55f",
+        "Search microservices",
+        "\uf569",
+        "progressstack-api",
+        "\uf23b",
+        "1 changes"
+      ]
+    },
+    {
+      "id": "dedicated/analytics",
+      "route": "analytics",
+      "status": "PASS",
+      "texts_sample": [
+        "Analytics",
+        "\uf2ba",
+        "CSV",
+        "Analytics",
+        "Overview",
+        "Applications",
+        "Interviews",
+        "Study"
+      ]
+    },
+    {
+      "id": "dedicated/calendar",
+      "route": "calendar",
+      "status": "PASS",
+      "texts_sample": [
+        "Calendar",
+        "Calendar",
+        "Job Application",
+        "Interview",
+        "Study",
+        "Personal",
+        "Follow-up",
+        "Task"
+      ]
+    },
+    {
+      "id": "dedicated/search",
+      "route": "search",
+      "status": "PASS",
+      "texts_sample": [
+        "Search",
+        "Search",
+        "\uf55f",
+        "Companies, applications, notes, topics\u2026",
+        "Search everything",
+        "Type at least 2 characters to search across your job search, study, notes and growth records."
+      ]
+    },
+    {
+      "id": "dedicated/notifications",
+      "route": "notifications",
+      "status": "PASS",
+      "texts_sample": [
+        "Notifications",
+        "Notifications",
+        "You're all caught up",
+        "Interview, follow-up, target and task reminders will show up here."
+      ]
+    },
+    {
+      "id": "dedicated/dev",
+      "route": "dev",
+      "status": "PASS",
+      "texts_sample": [
+        "Dev dashboard",
+        "Developer Dashboard",
+        "\uf33e",
+        "Code changes this week",
+        "1",
+        "\uf569",
+        "Services touched",
+        "1"
+      ]
+    },
+    {
+      "id": "dedicated/dashboard-customise",
+      "route": "dashboard/customise",
+      "status": "PASS",
+      "texts_sample": [
+        "Customise dashboard",
+        "Turn widgets on or off. Changes save to your account and also apply to the website dashboard.",
+        "Key metrics",
+        "Today's schedule",
+        "Study goal",
+        "Daily study goal: 6 hours",
+        "Quick actions",
+        "Recent applications"
+      ]
+    },
+    {
+      "id": "study/topics",
+      "route": "study/topics",
+      "status": "PASS",
+      "texts_sample": [
+        "Back",
+        "Study Topics",
+        "Add",
+        "Search topics",
+        "All",
+        "frontend",
+        "\uf26f",
+        "React Native Patterns"
+      ]
+    },
+    {
+      "id": "study/board",
+      "route": "study/board",
+      "status": "PASS",
+      "texts_sample": [
+        "Task board",
+        "\uf1d6",
+        "Due today",
+        "0",
+        "\uf114",
+        "Overdue",
+        "1",
+        "\uf3bf"
+      ]
+    },
+    {
+      "id": "study/timer",
+      "route": "study/timer",
+      "status": "PASS",
+      "texts_sample": [
+        "Back",
+        "Study Timer",
+        "No open study task. Add a session to begin.",
+        "Add Study Task"
+      ]
+    },
+    {
+      "id": "study/practice",
+      "route": "study/practice",
+      "status": "PASS",
+      "texts_sample": [
+        "Back",
+        "Practice Test",
+        "Create Test",
+        "Use your saved questions. No generated scores or sample tests.",
+        "No tests saved. Create a test with your own questions and answer key.",
+        "Recent Attempts"
+      ]
+    },
+    {
+      "id": "study/progress",
+      "route": "study/progress",
+      "status": "PASS",
+      "texts_sample": [
+        "Back",
+        "Progress & Goals",
+        "Hours",
+        "Topics",
+        "Tests",
+        "Goals",
+        "Daily",
+        "Weekly"
+      ]
+    },
+    {
+      "id": "study/productivity",
+      "route": "study/productivity",
+      "status": "PASS",
+      "texts_sample": [
+        "Weekly productivity",
+        "0%",
+        "of daily goal",
+        "Today",
+        "0m of 6h",
+        "Streak 1 day",
+        "\uf1d6",
+        "This week"
+      ]
+    },
+    {
+      "id": "study/notes",
+      "route": "study/notes",
+      "status": "PASS",
+      "texts_sample": [
+        "Back",
+        "Study Notes",
+        "Notes Title",
+        "Topic",
+        "React Native Patterns",
+        "Markdown \u00b7 # headings \u00b7 **bold** \u00b7 *italic* \u00b7 - lists",
+        "Notes Content",
+        "Save Note"
+      ]
+    },
+    {
+      "id": "schedule/agenda",
+      "route": "schedule/agenda",
+      "status": "PASS",
+      "texts_sample": [
+        "Calendar & agenda",
+        "\uf229",
+        "Oct 27, 2026 \u2013 Nov 2, 2026",
+        "\uf23b",
+        "Today",
+        "Next 7 days",
+        "Next 14 days",
+        "All states"
+      ]
+    },
+    {
+      "id": "schedule/plans",
+      "route": "schedule/plans",
+      "status": "PASS",
+      "texts_sample": [
+        "Study plans",
+        "Goals (1)",
+        "Study topics (1)",
+        "Apply to 5 companies",
+        "Oct 26, 2026 \u2192 Nov 2, 2026 \u00b7 6 days left",
+        "In Progress",
+        "No tasks are linked to this goal yet, so progress cannot be measured."
+      ]
+    },
+    {
+      "id": "schedule/routines",
+      "route": "schedule/routines",
+      "status": "PASS",
+      "texts_sample": [
+        "Routine templates",
+        "Office hours, study windows and daily limits. Recovery and conflict checks use these.",
+        "Automatic recovery",
+        "When on, the hourly job moves missed study, practice and application tasks into the next free slot. When off, missed work waits for you on Missed & overdue.",
+        "Weekly pattern",
+        "Sun *",
+        "Sunday",
+        "\uf232"
+      ]
+    },
+    {
+      "id": "schedule/missed",
+      "route": "schedule/missed",
+      "status": "PASS",
+      "texts_sample": [
+        "Missed & overdue",
+        "Tasks from the last 60 days whose time passed without a start, completion or skip. Future tasks are never marked missed.",
+        "All (1)",
+        "Missed today (0)",
+        "Yesterday (1)",
+        "Overdue (1)",
+        "Polish Companies empty CTA",
+        "Missed"
+      ]
+    },
+    {
+      "id": "schedule/review",
+      "route": "schedule/review",
+      "status": "PASS",
+      "texts_sample": [
+        "Daily review",
+        "Review date *",
+        "\uf1d6",
+        "Oct 27, 2026",
+        "Today or an earlier day",
+        "The day in tasks",
+        "Tue, Oct 27",
+        "Study time tracked: 0m"
+      ]
+    },
+    {
+      "id": "schedule/report",
+      "route": "schedule/report",
+      "status": "PASS",
+      "texts_sample": [
+        "Reports",
+        "Weekly",
+        "Monthly",
+        "\uf229",
+        "Oct 26, 2026 \u2013 Nov 1, 2026",
+        "\uf23b",
+        "Completion (to date)",
+        "0%"
+      ]
+    },
+    {
+      "id": "schedule/insights",
+      "route": "schedule/insights",
+      "status": "PASS",
+      "texts_sample": [
+        "Progress",
+        "Weak points",
+        "Open",
+        "Progress only changes through recorded assessments.",
+        "1",
+        "Total",
+        "1",
+        "Active"
+      ]
+    },
+    {
+      "id": "salary/home",
+      "route": "salary",
+      "status": "PASS",
+      "texts_sample": [
+        "Salary Intelligence",
+        "Salary Intelligence",
+        "Understand your market value, prepare for HR discussions and plan the skills behind your next raise.",
+        "Compare",
+        "Fixed",
+        "Total cash",
+        "Total comp",
+        "Total cash (fixed + variable)"
+      ]
+    },
+    {
+      "id": "salary/market",
+      "route": "salary/market",
+      "status": "PASS",
+      "texts_sample": [
+        "Market research",
+        "\uf399",
+        "How market data works here",
+        "ProgressStack does not scrape salary sites. Open a source yourself, then record what it shows with its URL, date, salary type and sample size. Estimates only use benchmarks of the selected salary type from the last 12 months that match your experience and locations.",
+        "Roles used for the market estimate",
+        "Node.js Developer",
+        "Backend Developer",
+        "Backend Engineer"
+      ]
+    },
+    {
+      "id": "salary/offers",
+      "route": "salary/offers",
+      "status": "PASS",
+      "texts_sample": [
+        "Offers & history",
+        "Offer comparison",
+        "Add offer",
+        "Guaranteed cash is kept separate from variable, retention and equity. The highest CTC is not automatically the best offer.",
+        "No offers recorded",
+        "Add real offers as you receive them, including verbal ones. Only record figures stated by the company.",
+        "\uf103",
+        "Add offer"
+      ]
+    },
+    {
+      "id": "salary/practice",
+      "route": "salary/practice",
+      "status": "PASS",
+      "texts_sample": [
+        "HR negotiation practice",
+        "\uf629",
+        "Add your salary profile so the coach can check your answers against your real figures and experience. Until then, claims cannot be verified.",
+        "HR scenario *",
+        "2. What is your expected CTC?",
+        "\uf232",
+        "What is your expected CTC?",
+        "Question 1 of 2"
+      ]
+    },
+    {
+      "id": "salary/profile",
+      "route": "salary/profile",
+      "status": "PASS",
+      "texts_sample": [
+        "My profile & resume",
+        "My salary profile",
+        "Private to your account. Amounts are annual, in lakhs per annum (LPA).",
+        "\uf399",
+        "Nothing saved yet",
+        "Enter only figures you can verify from your offer letter or payslips. Values stay marked as unconfirmed until you turn on the confirmation switch.",
+        "Current company",
+        "Current job title"
+      ]
+    },
+    {
+      "id": "salary/roadmap",
+      "route": "salary/roadmap",
+      "status": "PASS",
+      "texts_sample": [
+        "Growth roadmap",
+        "\uf399",
+        "Skill-to-salary roadmap",
+        "Gaps combine your resume evidence, ProgressStack assessments, open weak points and the core Node.js backend skill list (save job descriptions in Market research to rank by real demand). Building a skill can make you a stronger candidate; it does not guarantee a higher offer.",
+        "\uf629",
+        "Analyse your resume in My profile to separate employer experience from projects.",
+        "Node.js",
+        "Gap"
+      ]
+    },
+    {
+      "id": "settings/home",
+      "route": "settings",
+      "status": "PASS",
+      "texts_sample": [
+        "Profile & settings",
+        "QV",
+        "QA Visual",
+        "qa.ui.1792997898@progressstack.test",
+        "Member since Oct 26, 2026",
+        "\uf1b2",
+        "Applications",
+        "4"
+      ]
+    },
+    {
+      "id": "settings/profile",
+      "route": "settings/profile",
+      "status": "PASS",
+      "texts_sample": [
+        "Profile information",
+        "QV",
+        "\uf1dc",
+        "Upload photo",
+        "How you appear in the app.",
+        "Full name *",
+        "QA Visual",
+        "Headline"
+      ]
+    },
+    {
+      "id": "settings/appearance",
+      "route": "settings/appearance",
+      "status": "PASS",
+      "texts_sample": [
+        "Appearance",
+        "Theme",
+        "\uf5ae",
+        "Light",
+        "Clean and bright",
+        "\uf461",
+        "Dark",
+        "Easy in low light"
+      ]
+    },
+    {
+      "id": "settings/preferences",
+      "route": "settings/preferences",
+      "status": "PASS",
+      "texts_sample": [
+        "Preferences",
+        "Language & region",
+        "Language *",
+        "English",
+        "\uf232",
+        "Stored on your account; the app interface is English for now.",
+        "Time zone *",
+        "Asia/Kolkata"
+      ]
+    },
+    {
+      "id": "settings/notifications",
+      "route": "settings/notifications",
+      "status": "PASS",
+      "texts_sample": [
+        "Notifications",
+        "In-app reminders from the hourly job. Quiet hours and digest frequency are enforced by the server, so they apply on the website and here.",
+        "Reminder types",
+        "Turning a type off stops the server from creating that reminder.",
+        "Interview reminders",
+        "Upcoming interviews in the next 24 hours.",
+        "Follow-up reminders",
+        "Application follow-up dates that are due."
+      ]
+    },
+    {
+      "id": "settings/account",
+      "route": "settings/account",
+      "status": "PASS",
+      "texts_sample": [
+        "Email & password",
+        "Email address",
+        "Confirm with your current password. Other devices will be signed out.",
+        "Email",
+        "qa.ui.1792997898@progressstack.test",
+        "Current password",
+        "\uf2ea",
+        "Update email"
+      ]
+    },
+    {
+      "id": "settings/connections",
+      "route": "settings/connections",
+      "status": "PASS",
+      "texts_sample": [
+        "Connected accounts",
+        "G",
+        "Google",
+        "Website",
+        "Not enabled on this server",
+        "GH",
+        "GitHub",
+        "Website"
+      ]
+    },
+    {
+      "id": "settings/data",
+      "route": "settings/data",
+      "status": "PASS",
+      "texts_sample": [
+        "Data & privacy",
+        "Privacy",
+        "There is no public profile. Your applications, study logs and journal are visible only to you.",
+        "Download my data",
+        "A full JSON copy of your records, or one CSV per section. Files open in your phone's share sheet.",
+        "\uf2ba",
+        "Export everything (JSON)",
+        "Companies CSV"
+      ]
+    },
+    {
+      "id": "self-care/hub",
+      "route": "self-care",
+      "status": "PASS",
+      "texts_sample": [
+        "Self-Care",
+        "\uf377",
+        "SELF-CARE & WELLNESS",
+        "Take Care of Yourself!",
+        "Small steps every day. Build healthier habits and brighter days.",
+        "Today",
+        "Week",
+        "Month"
+      ]
+    },
+    {
+      "id": "self-care/medicine",
+      "route": "self-care/medicine",
+      "status": "PASS",
+      "texts_sample": [
+        "Medicine",
+        "SELF-CARE & WELLNESS",
+        "Medicine Tracker",
+        "Track your medicines, doses and health routine.",
+        "All",
+        "Active",
+        "Completed",
+        "Paused"
+      ]
+    },
+    {
+      "id": "self-care/medicine-today",
+      "route": "self-care/medicine-today",
+      "status": "PASS",
+      "texts_sample": [
+        "Today's Medicines",
+        "Date",
+        "\uf1d6",
+        "Oct 27, 2026",
+        "Clear",
+        "0 / 1 doses completed",
+        "09:00",
+        "Vitamin D"
+      ]
+    },
+    {
+      "id": "self-care/medicine-history",
+      "route": "self-care/medicine-history",
+      "status": "PASS",
+      "texts_sample": [
+        "Dose History",
+        "\uf229",
+        "Previous month",
+        "October 2026",
+        "\uf23b",
+        "Next month",
+        "S",
+        "M"
+      ]
+    },
+    {
+      "id": "self-care/medicine-inventory",
+      "route": "self-care/medicine-inventory",
+      "status": "PASS",
+      "texts_sample": [
+        "Inventory",
+        "Vitamin D",
+        "Good",
+        "29 doses",
+        "Update stock Vitamin D"
+      ]
+    },
+    {
+      "id": "self-care/water",
+      "route": "self-care/water",
+      "status": "PASS",
+      "texts_sample": [
+        "Water",
+        "SELF-CARE & WELLNESS",
+        "Water Tracking",
+        "Stay hydrated. Build a consistent daily routine.",
+        "Today",
+        "Week",
+        "Month",
+        "Through date"
+      ]
+    },
+    {
+      "id": "self-care/food",
+      "route": "self-care/food",
+      "status": "PASS",
+      "texts_sample": [
+        "Food",
+        "SELF-CARE & WELLNESS",
+        "Food Tracker",
+        "Track your meals, nutrition and eating habits.",
+        "Food search & scanning",
+        "Food database search and barcode scanning are unavailable. Enter nutrition from labels or other known sources.",
+        "Today",
+        "Week"
+      ]
+    },
+    {
+      "id": "self-care/fitness",
+      "route": "self-care/fitness",
+      "status": "PASS",
+      "texts_sample": [
+        "Gym & Fitness",
+        "Today",
+        "Week",
+        "Month",
+        "1",
+        "Workouts \u00b7 no goal",
+        "45 min",
+        "Total Time"
+      ]
+    },
+    {
+      "id": "self-care/gym",
+      "route": "self-care/gym",
+      "status": "PASS",
+      "texts_sample": [
+        "Gym & Fitness",
+        "Tracker not found",
+        "\uf103",
+        "Self-Care"
+      ]
+    },
+    {
+      "id": "self-care/skincare",
+      "route": "self-care/skincare",
+      "status": "PASS",
+      "texts_sample": [
+        "Skincare",
+        "Today",
+        "Week",
+        "Month",
+        "0 / 0",
+        "Routine steps",
+        "0 days",
+        "Streak"
+      ]
+    },
+    {
+      "id": "self-care/sleep",
+      "route": "self-care/sleep",
+      "status": "PASS",
+      "texts_sample": [
+        "Sleep",
+        "Today",
+        "Week",
+        "Month",
+        "7h 30m",
+        "Total Sleep",
+        "Good",
+        "Last recorded: 2026-10-26"
+      ]
+    },
+    {
+      "id": "self-care/reading",
+      "route": "self-care/reading",
+      "status": "PASS",
+      "texts_sample": [
+        "Reading",
+        "Today",
+        "Week",
+        "Month",
+        "0 / \u2014",
+        "Books \u00b7 year goal",
+        "0h 25m",
+        "Reading time \u00b7 range"
+      ]
+    },
+    {
+      "id": "self-care/habits",
+      "route": "self-care/habits",
+      "status": "PASS",
+      "texts_sample": [
+        "Habits & Reminders",
+        "Today",
+        "Week",
+        "Month",
+        "0%",
+        "0 / 1",
+        "0",
+        "1"
+      ]
+    },
+    {
+      "id": "self-care/habit-calendar",
+      "route": "self-care/habit-calendar",
+      "status": "PASS",
+      "texts_sample": [
+        "Habit Calendar",
+        "Previous",
+        "October 2026",
+        "Next",
+        "Today",
+        "M",
+        "T",
+        "W"
+      ]
+    },
+    {
+      "id": "self-care/habit-insights",
+      "route": "self-care/habit-insights",
+      "status": "PASS",
+      "texts_sample": [
+        "Habit Insights",
+        "Weekly",
+        "Monthly",
+        "Yearly",
+        "50%",
+        "Completion",
+        "1 completed \u00b7 0 missed \u00b7 2 scheduled",
+        "Bars show completed / scheduled occurrences. No activity is 0%."
+      ]
+    },
+    {
+      "id": "self-care/habit-settings",
+      "route": "self-care/habit-settings",
+      "status": "PASS",
+      "texts_sample": [
+        "Habits Settings",
+        "Saved reminder preferences are separate from Android delivery. Notification permission is blocked.",
+        "Refresh Android Schedule",
+        "Enable Notifications",
+        "Daily Summary",
+        "Daily summary sends a scheduled prompt to review your live completion insights; counts are calculated when you open it.",
+        "Default View",
+        "Today"
+      ]
+    },
+    {
+      "id": "self-care/appointments",
+      "route": "self-care/appointments",
+      "status": "PASS",
+      "texts_sample": [
+        "Appointments",
+        "SELF-CARE & WELLNESS",
+        "Your next appointment",
+        "Plan your visits. Keep every detail together.",
+        "Search appointments",
+        "Provider, hospital or appointment",
+        "Upcoming",
+        "Past"
+      ]
+    },
+    {
+      "id": "self-care/health",
+      "route": "self-care/health",
+      "status": "PASS",
+      "texts_sample": [
+        "Health Records",
+        "SELF-CARE & WELLNESS",
+        "Health Records",
+        "Your records, vitals and care. All together.",
+        "Overview",
+        "Vitals",
+        "Medicines",
+        "Recorded Health Summary"
+      ]
+    },
+    {
+      "id": "self-care/reports",
+      "route": "self-care/reports",
+      "status": "PASS",
+      "texts_sample": [
+        "Reports Home",
+        "Report period",
+        "Last 30 days",
+        "\uf232",
+        "2026-09-28 \u2014 2026-10-27 \u00b7 Asia/Kolkata",
+        "Reset range",
+        "\uf572",
+        "Export CSV"
+      ]
+    },
+    {
+      "id": "self-care/report-health",
+      "route": "self-care/report-health",
+      "status": "PASS",
+      "texts_sample": [
+        "Health Report",
+        "Report period",
+        "Last 30 days",
+        "\uf232",
+        "2026-09-28 \u2014 2026-10-27 \u00b7 Asia/Kolkata",
+        "Reset range",
+        "\uf572",
+        "Export CSV"
+      ]
+    },
+    {
+      "id": "self-care/report-habits",
+      "route": "self-care/report-habits",
+      "status": "PASS",
+      "texts_sample": [
+        "Habits Report",
+        "Report period",
+        "Last 30 days",
+        "\uf232",
+        "2026-09-28 \u2014 2026-10-27 \u00b7 Asia/Kolkata",
+        "Reset range",
+        "\uf572",
+        "Export CSV"
+      ]
+    },
+    {
+      "id": "companies-edit-focus",
+      "kind": "form",
+      "status": "PASS"
+    }
+  ]
+}

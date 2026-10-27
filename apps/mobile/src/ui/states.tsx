@@ -70,7 +70,7 @@ export function EmptyState({
           style={{
             width: '100%',
             maxWidth: 280,
-            height: 120,
+            height: 132,
             borderRadius: radius.lg,
             overflow: 'hidden',
             backgroundColor: scheme === 'dark' ? colors.muted : colors.primarySoft,
@@ -79,21 +79,22 @@ export function EmptyState({
         >
           <SvgXml xml={illustrationArtwork[category] ?? illustrationArtwork.tasks} width="100%" height="100%" />
         </View>
-      ) : null}
-      <View
-        style={{
-          width: size,
-          height: size,
-          borderRadius: compact ? 14 : 20,
-          borderWidth: 1,
-          borderColor: colors.border,
-          backgroundColor: colors.primarySoft,
-          alignItems: 'center',
-          justifyContent: 'center',
-        }}
-      >
-        <Icon name={icon} size={compact ? 22 : 32} color={colors.primary} />
-      </View>
+      ) : (
+        <View
+          style={{
+            width: size,
+            height: size,
+            borderRadius: 14,
+            borderWidth: 1,
+            borderColor: colors.border,
+            backgroundColor: colors.primarySoft,
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}
+        >
+          <Icon name={icon} size={22} color={colors.primary} />
+        </View>
+      )}
       <Text weight="800" center style={{ fontSize: compact ? 16 : 20, color: colors.text }}>
         {title}
       </Text>
