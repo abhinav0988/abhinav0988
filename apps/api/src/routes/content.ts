@@ -216,9 +216,11 @@ tagRoutes.patch('/:id', validate('json', tagSchema.partial()), async (c) => {
 });
 
 tagRoutes.delete('/:id', async (c) => {
-  await c
+  const deleted = await c
     .get('db')
     .delete(tags)
-    .where(and(eq(tags.id, c.req.param('id')), eq(tags.userId, c.get('userId'))));
+    .where(and(eq(tags.id, c.req.param('id')), eq(tags.userId, c.get('userId'))))
+    .returning({ id: tags.id });
+  if (!deleted.length) throw notFound('Tag');
   return c.json({ ok: true });
 });
