@@ -248,18 +248,20 @@ export function PremiumAuthLayout({
   const bg = scheme === 'dark' ? undefined : premium.background;
 
   return (
-    <KeyboardAvoidingView style={{ flex: 1, backgroundColor: bg }} behavior={Platform.OS === 'ios' ? 'padding' : 'height'} keyboardVerticalOffset={Platform.OS === 'android' ? 0 : 0}>
+    // Android edge-to-edge does not shrink the window; use padding avoidance + scroll so the CTA stays reachable.
+    <KeyboardAvoidingView style={{ flex: 1, backgroundColor: bg }} behavior="padding" keyboardVerticalOffset={Platform.OS === 'android' ? insets.top : 0}>
       <ScrollView
         contentContainerStyle={{
           flexGrow: 1,
           paddingTop: Math.max(insets.top, 12) + (showBack ? 4 : 12),
-          paddingBottom: Math.max(insets.bottom, 24) + 24,
+          paddingBottom: Math.max(insets.bottom, 24) + 48,
           paddingHorizontal: space.lg,
           gap: space.sm,
         }}
         keyboardShouldPersistTaps="handled"
         keyboardDismissMode="on-drag"
         showsVerticalScrollIndicator={false}
+        contentInsetAdjustmentBehavior="always"
       >
         {showBack && onBack ? (
           <Pressable

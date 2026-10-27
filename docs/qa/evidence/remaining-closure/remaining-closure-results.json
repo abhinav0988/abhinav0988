@@ -1,0 +1,21 @@
+{
+  "date": "2026-10-27",
+  "disposableD1": "/tmp/progressstack-ui013-qa-20261027132605",
+  "apiPort": 8790,
+  "persistentLocalStudyTestsTable": false,
+  "checks": [
+    { "name": "UI-013 vitest study-parity (isolated D1 + 0020)", "passed": true, "detail": "6/6 tests" },
+    { "name": "UI-013 disposable migrate apply including 0020", "passed": true, "detail": "study_tests, study_test_attempts, study_timer_controls present" },
+    { "name": "UI-013 API smoke create/start/answer/submit/authz", "passed": true, "detail": "see /tmp/ui013-account.json" },
+    { "name": "UI-013 Android list without migration banner", "passed": true, "detail": "study-practice/list-final.png" },
+    { "name": "UI-013 Android start + submit attempt", "passed": true, "detail": "attempt-submitted.png Score 100%" },
+    { "name": "UI-013 Android cold-start persistence", "passed": true, "detail": "after-restart-final.png + list-final.png" },
+    { "name": "UI-013 persistent local D1 still lacks study_tests", "passed": true, "detail": "intentional — migration not applied to .wrangler/state" },
+    { "name": "AND-005 auth screenshots empty/focus/invalid/long", "passed": true, "detail": "auth/*.png — single focus border, no native underline" },
+    { "name": "AND-005 keyboard CTA mitigation", "passed": true, "detail": "PremiumAuthLayout KeyboardAvoidingView padding + scroll; login-cta-visible.png" },
+    { "name": "AND-004 FAB gradient/empty/scrolled captures", "passed": true, "detail": "fab/*-top.png and *-scrolled.png" },
+    { "name": "mobile typecheck", "passed": true, "exitCode": 0 },
+    { "name": "mobile expo lint", "passed": true, "exitCode": 0 },
+    { "name": "mobile jest", "passed": true, "detail": "26 suites / 456 tests", "exitCode": 0 }
+  ]
+}
