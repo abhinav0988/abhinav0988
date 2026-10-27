@@ -1,6 +1,6 @@
 # Web Final Issue Register
 
-**Date:** 2026-10-26  
+**Date:** 2026-10-27  
 **Supersedes live counts in:** `WEB_VISUAL_DEFECT_REGISTER.md`  
 **Evidence:** `docs/qa/evidence/web-audit/{before,after,closure}/`
 
@@ -8,13 +8,14 @@
 | --- | --- | --- | --- | --- | --- | --- |
 | WEB-001 | Auth `AuthInput` | P1 | Label + placeholder stacked inside short control | External labels, min-h-12, gap-2, a11y ids | `e2e/visual/auth-input-layout.spec.ts` | **Fixed** |
 | WEB-002 | Shared `Field` | P3 | 6px label↔control gap felt tight in sheets | `gap-1.5` → `gap-2` | Companies UI sheet | **Fixed** |
+| WEB-003 | Shared input focus | P1 | Double focus: wrapper/`ps-field` ring + global `:focus-visible` outline | Class-scoped outline opt-out (`.ps-field` / `.ps-focus-within`); AuthInput/TagInput/fieldBase aligned; Login DataSafeNote claims revised | `e2e/visual/input-single-focus.spec.ts` | **Fixed** |
 
 ## Counts
 
 | Metric | Value |
 | --- | ---: |
-| Unique issues found | **2** |
-| Unique issues fixed | **2** |
+| Unique issues found | **3** |
+| Unique issues fixed | **3** |
 | Remaining open | **0** |
 | Blocked | **0** |
 

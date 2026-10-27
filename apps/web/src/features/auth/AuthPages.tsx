@@ -140,9 +140,9 @@ function AuthLayout({
 
 function DataSafeNote() {
   const points = [
-    { icon: <Lock />, title: 'Secure Sign-In', sub: '256-bit encryption' },
-    { icon: <Shield />, title: 'Your Privacy', sub: 'Never shared' },
-    { icon: <Database />, title: 'Encrypted Data', sub: 'Always protected' },
+    { icon: <Lock />, title: 'Secure Sign-In', sub: 'Password protected' },
+    { icon: <Shield />, title: 'Your Privacy', sub: 'Account-scoped data' },
+    { icon: <Database />, title: 'Safe Connection', sub: 'HTTPS in production' },
   ];
   return (
     <div className="mt-6 rounded-2xl border border-primary/10 bg-gradient-to-br from-primary-soft/70 to-violet-50/60 p-4 dark:to-violet-500/5">
@@ -151,8 +151,10 @@ function DataSafeNote() {
           <ShieldCheck className="size-8 fill-primary text-white dark:text-card" />
         </div>
         <div>
-          <p className="text-sm font-semibold">Your Data is Safe</p>
-          <p className="text-xs text-muted-foreground">We keep your information secure and private with industry-standard encryption.</p>
+          <p className="text-sm font-semibold">Your account stays private</p>
+          <p className="text-xs text-muted-foreground">
+            Sign-in is password protected, and your progress stays scoped to your account. Production traffic uses HTTPS.
+          </p>
         </div>
       </div>
       <div className="mt-4 grid grid-cols-3 divide-x divide-primary/10 border-t border-primary/10 pt-3">
@@ -188,7 +190,7 @@ function AuthInput({
       </label>
       <div
         className={cn(
-          'flex min-h-12 items-center gap-3 rounded-xl border border-input bg-card px-4 transition duration-200',
+          'ps-focus-within auth-input-wrapper flex min-h-12 items-center gap-3 rounded-xl border border-input bg-card px-4 transition duration-200',
           'hover:border-muted-foreground/40',
           'focus-within:border-ring focus-within:ring-4 focus-within:ring-ring/10',
           error && 'border-destructive/60 focus-within:border-destructive focus-within:ring-destructive/10',
@@ -202,14 +204,14 @@ function AuthInput({
           type={isPassword && show ? 'text' : type}
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? errorId : undefined}
-          className="h-12 min-w-0 flex-1 bg-transparent py-3 text-sm leading-normal outline-none placeholder:text-muted-foreground/65"
+          className="h-12 min-w-0 flex-1 border-0 bg-transparent py-3 text-sm leading-normal shadow-none outline-none ring-0 placeholder:text-muted-foreground/65 focus:border-0 focus:outline-none focus:ring-0 focus-visible:outline-none focus-visible:ring-0"
           {...props}
         />
         {isPassword && (
           <button
             type="button"
             onClick={() => setShow(!show)}
-            className="shrink-0 rounded-md p-1.5 text-muted-foreground hover:bg-muted hover:text-foreground"
+            className="shrink-0 rounded-md p-1.5 text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
             aria-label={show ? 'Hide password' : 'Show password'}
           >
             {show ? <EyeOff className="size-4" /> : <Eye className="size-4" />}

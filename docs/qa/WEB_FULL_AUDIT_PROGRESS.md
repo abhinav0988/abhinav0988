@@ -1,6 +1,6 @@
 # Web Full Audit Progress
 
-**Updated:** 2026-10-26 (closure continuation)  
+**Updated:** 2026-10-27 (WEB-003 double-focus fix)  
 **Local:** Vite `:5173` + Worker `:8787`  
 **Evidence:** `docs/qa/evidence/web-audit/` · `closure/` · `interactions-inventory.json`
 
@@ -14,8 +14,8 @@
 | Closure UI CRUD + nav + fault + responsive tests | **13/13 PASS** |
 | Error/offline suite | **4/4 PASS** |
 | Viewport matrix (companies sheet + analytics) | **10 widths** 320→1920 PASS |
-| Unique defects found (all-time this audit) | **2** (WEB-001, WEB-002) |
-| Unique defects fixed | **2** |
+| Unique defects found (all-time this audit) | **3** (WEB-001, WEB-002, WEB-003) |
+| Unique defects fixed | **3** |
 | Unique defects open | **0** |
 | Blocked workflows | **0** |
 
@@ -25,8 +25,7 @@
 | --- | --- |
 | WEB-001 AuthInput crowding | **Fixed** (prior) |
 | WEB-002 Shared `Field` gap | **Fixed** (prior) |
-
-No new WEB-003+ product defects confirmed in the closure pass (failures were test-selector / auth-seed races, fixed in suites).
+| WEB-003 Double input focus border | **Fixed** — `.ps-field` / `.ps-focus-within` opt-out of global outline; DataSafeNote copy revised; `e2e/visual/input-single-focus.spec.ts` **8/8 PASS** |
 
 ## Closure E2E executed (all PASS)
 

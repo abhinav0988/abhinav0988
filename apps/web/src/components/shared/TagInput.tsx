@@ -29,7 +29,7 @@ export function TagInput({ value, onChange, placeholder = 'Add Tag', id }: { val
 
   return (
     <div className="relative">
-      <div className="flex min-h-10 flex-wrap items-center gap-1.5 rounded-xl border border-input bg-card px-2.5 py-1.5 focus-within:border-ring focus-within:ring-2 focus-within:ring-ring/20">
+      <div className="ps-focus-within flex min-h-10 flex-wrap items-center gap-1.5 rounded-xl border border-input bg-card px-2.5 py-1.5 focus-within:border-ring focus-within:ring-2 focus-within:ring-ring/20">
         <Tag className="size-4 text-muted-foreground" />
         {value.map((t) => (
           <span key={t} className="inline-flex items-center gap-1 rounded-md bg-indigo-50 px-2 py-0.5 text-xs font-medium text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300">
@@ -46,7 +46,7 @@ export function TagInput({ value, onChange, placeholder = 'Add Tag', id }: { val
           onKeyDown={onKey}
           onBlur={() => draft && add(draft)}
           placeholder={value.length ? '' : placeholder}
-          className="min-w-24 flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground/70"
+          className="min-w-24 flex-1 border-0 bg-transparent text-sm shadow-none outline-none ring-0 placeholder:text-muted-foreground/70 focus:outline-none focus:ring-0 focus-visible:outline-none focus-visible:ring-0"
         />
         {draft && (
           <button type="button" onClick={() => add(draft)} className="text-primary">

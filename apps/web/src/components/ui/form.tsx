@@ -3,14 +3,15 @@ import { ChevronDown } from 'lucide-react';
 import { labelOf } from '@progressstack/shared';
 import { cn } from '@/lib/utils';
 
+/** Shared text-control chrome: one ring on the control (`.ps-field` opts out of global outline). */
 const fieldBase =
-  'w-full min-w-0 rounded-xl border border-input bg-card px-3 text-sm shadow-xs outline-none transition duration-200 placeholder:text-muted-foreground hover:border-muted-foreground/50 focus:border-ring focus:ring-4 focus:ring-ring/10 disabled:cursor-not-allowed disabled:opacity-60';
+  'ps-field w-full min-w-0 rounded-xl border border-input bg-card px-3 text-sm shadow-xs outline-none transition duration-200 placeholder:text-muted-foreground hover:border-muted-foreground/50 focus:border-ring focus:outline-none focus:ring-4 focus:ring-ring/10 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring/10 disabled:cursor-not-allowed disabled:opacity-60';
 
 export const Input = forwardRef<HTMLInputElement, InputHTMLAttributes<HTMLInputElement> & { icon?: ReactNode }>(
   ({ className, icon, ...props }, ref) =>
     icon ? (
-      <div className="relative">
-        <span className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-muted-foreground [&_svg]:size-4">{icon}</span>
+      <div className="relative flex items-center">
+        <span className="pointer-events-none absolute top-1/2 left-3 z-[1] -translate-y-1/2 text-muted-foreground [&_svg]:size-4">{icon}</span>
         <input ref={ref} className={cn(fieldBase, 'h-10 pl-9', className)} {...props} />
       </div>
     ) : (

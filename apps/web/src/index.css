@@ -301,5 +301,36 @@ html[data-motion='reduce'] *::after {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
+/* Keyboard focus for links, buttons, and bare controls without a custom ring. */
 :focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
-input[aria-invalid='true'], textarea[aria-invalid='true'], select[aria-invalid='true'] { border-color: var(--destructive); }
+
+/*
+ * When a shared field paints its own ring (`.ps-field`) or a wrapper owns
+ * focus via `:focus-within` (`.ps-focus-within`), drop the global outline so
+ * only one intentional focus treatment remains. Bare Self-Care / report
+ * inputs keep the global outline above.
+ */
+.ps-field:focus-visible,
+.ps-focus-within input:focus-visible,
+.ps-focus-within textarea:focus-visible,
+.ps-focus-within select:focus-visible {
+  outline: none;
+}
+
+/* Keep autofill from painting opaque yellow over transparent/custom wrappers. */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill,
+select:-webkit-autofill {
+  -webkit-text-fill-color: var(--foreground);
+  caret-color: var(--foreground);
+  transition: background-color 99999s ease-in-out 0s;
+  box-shadow: 0 0 0 1000px var(--card) inset;
+}
+
+input[aria-invalid='true'],
+textarea[aria-invalid='true'],
+select[aria-invalid='true'] {
+  border-color: var(--destructive);
+}
