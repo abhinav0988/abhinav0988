@@ -5,7 +5,7 @@
     "scheme": "progressstack",
     "version": "0.1.0",
     "orientation": "portrait",
-    "icon": "./assets/icon.png",
+    "icon": "./assets/branding/progressstack-icon.png",
     "userInterfaceStyle": "automatic",
     "ios": {
       "supportsTablet": true,
@@ -14,10 +14,10 @@
     "android": {
       "package": "com.progressstack.app",
       "adaptiveIcon": {
-        "backgroundColor": "#4F46E5",
-        "foregroundImage": "./assets/android-icon-foreground.png",
-        "backgroundImage": "./assets/android-icon-background.png",
-        "monochromeImage": "./assets/android-icon-monochrome.png"
+        "backgroundColor": "#1526CC",
+        "foregroundImage": "./assets/branding/progressstack-adaptive-foreground.png",
+        "backgroundImage": "./assets/branding/progressstack-adaptive-background.png",
+        "monochromeImage": "./assets/branding/progressstack-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
       "allowBackup": false
@@ -30,13 +30,13 @@
       [
         "expo-splash-screen",
         {
-          "image": "./assets/splash-icon.png",
+          "image": "./assets/branding/progressstack-splash-mark.png",
           "imageWidth": 160,
           "backgroundColor": "#F4F6FB",
           "dark": { "backgroundColor": "#070B1F" }
         }
       ],
-      ["expo-notifications", { "color": "#4F46E5" }],
+      ["expo-notifications", { "color": "#1526CC" }],
       "./plugins/with-android-new-intent"
     ]
   }
