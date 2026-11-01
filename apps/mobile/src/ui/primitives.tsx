@@ -12,6 +12,7 @@ import {
   type TextStyle,
   type ViewStyle,
 } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { PREMIUM } from '@/theme/premium';
 import { useTheme } from '@/theme/ThemeProvider';
 import { radius, space, TOUCH, typeScale } from '@/theme/tokens';
@@ -114,9 +115,8 @@ export function Button({ title, variant = 'primary', icon, loading, small, disab
   }[variant];
   const isDisabled = disabled || loading;
   const shell: ViewStyle = {
-    minHeight: small ? 40 : 54,
+    height: small ? 40 : 52,
     paddingHorizontal: small ? space.md : space.lg,
-    paddingVertical: small ? space.sm : 14,
     borderRadius: 14,
     flexDirection: 'row',
     alignItems: 'center',
@@ -294,6 +294,7 @@ export function StatCard({ label, value, hint, icon, color, onPress, testID }: {
 
 export function Fab({ onPress, label, icon = 'add', testID }: { onPress: () => void; label: string; icon?: IconName; testID?: string }) {
   const { colors } = useTheme();
+  const insets = useSafeAreaInsets();
   return (
     <Pressable
       testID={testID}
@@ -303,8 +304,8 @@ export function Fab({ onPress, label, icon = 'add', testID }: { onPress: () => v
       style={({ pressed }) => ({
         position: 'absolute',
         right: space.xl,
-        // Clear gesture bar + occasional collapsed LogBox toast without hiding warnings.
-        bottom: space.xl + 28,
+        // Stack screens hide the main tab bar; clear the gesture/home inset only.
+        bottom: Math.max(insets.bottom, 8) + 16,
         width: 58,
         height: 58,
         borderRadius: 29,

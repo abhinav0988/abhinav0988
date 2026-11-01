@@ -98,7 +98,10 @@ export function GradientButton({
       accessibilityState={{ disabled: blocked, busy: !!loading }}
       disabled={blocked}
       onPress={onPress}
-      style={({ pressed }) => [{ opacity: blocked ? 0.55 : pressed ? 0.9 : 1, transform: [{ scale: pressed && !blocked ? 0.98 : 1 }] }]}
+      style={({ pressed }) => [
+        { alignSelf: 'stretch' },
+        { opacity: blocked ? 0.55 : pressed ? 0.9 : 1, transform: [{ scale: pressed && !blocked ? 0.98 : 1 }] },
+      ]}
     >
       <Gradient colors={premium.gradient} start={{ x: 0, y: 0.5 }} end={{ x: 1, y: 0.5 }} style={styles.gradientBtn}>
         {loading ? <ActivityIndicator color="#fff" /> : <Text style={styles.gradientBtnText}>{label}</Text>}
@@ -246,24 +249,14 @@ export function PremiumAuthLayout({
   }, [fade]);
 
   const bg = scheme === 'dark' ? undefined : premium.background;
+  const topPad = Math.max(insets.top, Platform.OS === 'android' ? 28 : 12);
 
   return (
-    // Android edge-to-edge does not shrink the window; use padding avoidance + scroll so the CTA stays reachable.
-    <KeyboardAvoidingView style={{ flex: 1, backgroundColor: bg }} behavior="padding" keyboardVerticalOffset={Platform.OS === 'android' ? insets.top : 0}>
-      <ScrollView
-        contentContainerStyle={{
-          flexGrow: 1,
-          paddingTop: Math.max(insets.top, 12) + (showBack ? 4 : 12),
-          paddingBottom: Math.max(insets.bottom, 24) + 48,
-          paddingHorizontal: space.lg,
-          gap: space.sm,
-        }}
-        keyboardShouldPersistTaps="handled"
-        keyboardDismissMode="on-drag"
-        showsVerticalScrollIndicator={false}
-        contentInsetAdjustmentBehavior="always"
-      >
-        {showBack && onBack ? (
+    // Android edge-to-edge does not shrink the window; keep the back control outside the scroll
+    // so status-bar insets always apply, and scroll the form so the CTA stays reachable.
+    <KeyboardAvoidingView style={{ flex: 1, backgroundColor: bg }} behavior="padding" keyboardVerticalOffset={Platform.OS === 'android' ? topPad : 0}>
+      {showBack && onBack ? (
+        <View style={{ paddingTop: topPad + 8, paddingHorizontal: space.lg, paddingBottom: 4 }}>
           <Pressable
             testID="auth-back"
             accessibilityRole="button"
@@ -274,8 +267,23 @@ export function PremiumAuthLayout({
           >
             <Ionicons name="arrow-back" size={22} color={premium.navy} />
           </Pressable>
-        ) : null}
-
+        </View>
+      ) : (
+        <View style={{ height: topPad + 8 }} />
+      )}
+      <ScrollView
+        contentContainerStyle={{
+          flexGrow: 1,
+          paddingTop: space.sm,
+          paddingBottom: Math.max(insets.bottom, 24) + 48,
+          paddingHorizontal: space.lg,
+          gap: space.sm,
+        }}
+        keyboardShouldPersistTaps="handled"
+        keyboardDismissMode="on-drag"
+        showsVerticalScrollIndicator={false}
+        contentInsetAdjustmentBehavior="always"
+      >
         <Animated.View style={{ opacity: fade, alignItems: 'center', gap: space.sm }}>
           <PremiumLogo size={52} />
           <Text weight="800" style={{ color: premium.navy, fontSize: 22, letterSpacing: -0.3 }}>
@@ -310,11 +318,12 @@ export function PremiumAuthLayout({
 
 const styles = StyleSheet.create({
   gradientBtn: {
-    minHeight: 52,
+    height: 52,
     borderRadius: 14,
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: space.lg,
+    width: '100%',
   },
   gradientBtnText: {
     color: '#FFFFFF',

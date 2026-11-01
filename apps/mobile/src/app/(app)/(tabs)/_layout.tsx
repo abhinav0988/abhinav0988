@@ -1,6 +1,7 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Tabs } from 'expo-router/js-tabs';
 import type { ComponentProps } from 'react';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { premium } from '@/features/auth/premium';
 import { useTheme } from '@/theme/ThemeProvider';
 
@@ -16,8 +17,10 @@ const TABS: { name: string; title: string; icon: IconName; active: IconName }[] 
 
 export default function TabsLayout() {
   const { colors, scheme } = useTheme();
+  const insets = useSafeAreaInsets();
   const active = scheme === 'dark' ? colors.primary : premium.purple;
   const inactive = scheme === 'dark' ? colors.textMuted : premium.muted;
+  const bottom = Math.max(insets.bottom, 8);
   return (
     <Tabs
       screenOptions={{
@@ -28,9 +31,10 @@ export default function TabsLayout() {
           backgroundColor: colors.card,
           borderTopColor: scheme === 'dark' ? colors.border : premium.border,
           paddingTop: 4,
-          height: 62,
+          paddingBottom: bottom,
+          height: 54 + bottom,
         },
-        tabBarLabelStyle: { fontSize: 11, fontWeight: '600', marginBottom: 4 },
+        tabBarLabelStyle: { fontSize: 11, fontWeight: '600', marginBottom: 2 },
         sceneStyle: { backgroundColor: scheme === 'dark' ? colors.background : premium.background },
       }}
     >

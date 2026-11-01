@@ -1,6 +1,7 @@
 import { Stack, useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { FlatList, RefreshControl, ScrollView, TextInput, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { IllustratedHeader } from '@/ui/IllustratedHeader';
 import { useTheme } from '@/theme/ThemeProvider';
 import { radius, space, TOUCH } from '@/theme/tokens';
@@ -13,6 +14,7 @@ import type { ResourceConfig } from './types';
 
 export function ResourceListScreen({ config, fixedQuery, headerShown = true }: { config: ResourceConfig; fixedQuery?: Record<string, string>; headerShown?: boolean }) {
   const router = useRouter();
+  const insets = useSafeAreaInsets();
   const { colors } = useTheme();
   const [search, setSearch] = useState('');
   const q = useDebounced(search.trim(), 350);
@@ -60,7 +62,7 @@ export function ResourceListScreen({ config, fixedQuery, headerShown = true }: {
         testID={`list-${config.key}`}
         data={items}
         keyExtractor={(it: { id: string }) => it.id}
-        contentContainerStyle={{ padding: space.lg, gap: space.md, paddingBottom: 120 }}
+        contentContainerStyle={{ padding: space.lg, gap: space.md, paddingBottom: Math.max(insets.bottom, 8) + 88 }}
         ListHeaderComponent={header}
         renderItem={({ item }) => <ListRow view={config.row(item)} icon={config.icon} onPress={() =>
             router.push(config.noDetail ? { pathname: '/r/[resource]/edit', params: { resource: config.key, id: item.id } } : `/r/${config.key}/${item.id}`)

@@ -48,41 +48,43 @@ export function TabHeader({ title, subtitle, actions }: { title: string; subtitl
       >
         <SvgXml xml={illustrationArtwork[category]} width="100%" height="100%" />
       </View>
-      <View style={{ paddingTop: 44, paddingHorizontal: space.xs, paddingRight: 96, zIndex: 1 }}>
-        <Text weight="800" accessibilityRole="header" style={{ fontSize: 24, letterSpacing: -0.4, color: colors.text }}>
-          {title}
-        </Text>
-        {subtitle ? (
-          <Text variant="small" tone="muted" style={{ marginTop: 4, lineHeight: 18 }}>
-            {subtitle}
+      <Row style={{ alignItems: 'flex-start', zIndex: 1 }}>
+        <View style={{ flex: 1, paddingRight: space.sm, gap: 4 }}>
+          <Text weight="800" accessibilityRole="header" style={{ fontSize: 24, letterSpacing: -0.4, color: colors.text }}>
+            {title}
           </Text>
-        ) : null}
-      </View>
-      <Row gap={0} style={{ position: 'absolute', right: 4, top: 0, zIndex: 2 }}>
-        {actions}
-        <IconButton testID="header-search" icon="search" label="Search" onPress={() => router.push('/search')} />
-        <View>
-          <IconButton
-            testID="header-notifications"
-            icon="notifications-outline"
-            label={unread ? `Notifications, ${unread} unread` : 'Notifications'}
-            onPress={() => router.push('/notifications')}
-          />
-          {unread > 0 ? (
-            <View
-              pointerEvents="none"
-              style={{
-                position: 'absolute',
-                top: 8,
-                right: 8,
-                minWidth: 10,
-                height: 10,
-                borderRadius: 5,
-                backgroundColor: PREMIUM.danger,
-              }}
-            />
+          {subtitle ? (
+            <Text variant="small" tone="muted" style={{ lineHeight: 18 }}>
+              {subtitle}
+            </Text>
           ) : null}
         </View>
+        <Row gap={0}>
+          {actions}
+          <IconButton testID="header-search" icon="search" label="Search" onPress={() => router.push('/search')} />
+          <View>
+            <IconButton
+              testID="header-notifications"
+              icon="notifications-outline"
+              label={unread ? `Notifications, ${unread} unread` : 'Notifications'}
+              onPress={() => router.push('/notifications')}
+            />
+            {unread > 0 ? (
+              <View
+                pointerEvents="none"
+                style={{
+                  position: 'absolute',
+                  top: 8,
+                  right: 8,
+                  minWidth: 10,
+                  height: 10,
+                  borderRadius: 5,
+                  backgroundColor: PREMIUM.danger,
+                }}
+              />
+            ) : null}
+          </View>
+        </Row>
       </Row>
     </View>
   );

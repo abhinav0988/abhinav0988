@@ -13,7 +13,7 @@ import { Text } from '@/ui/primitives';
 
 /**
  * Illustrated Get Started onboarding (not the native Expo splash).
- * Single panel — no fake carousel; matches mockup panel 01.
+ * Single panel — no carousel dots.
  */
 export default function Welcome() {
   const router = useRouter();
@@ -56,11 +56,6 @@ export default function Welcome() {
           <Text variant="body" style={{ color: premium.muted, textAlign: 'center', lineHeight: 22, paddingHorizontal: space.sm }}>
             Track applications, learn, and achieve your goals — all in one place.
           </Text>
-          <View accessible accessibilityLabel="Onboarding step 1 of 1" style={{ flexDirection: 'row', gap: 6, justifyContent: 'center' }}>
-            <View style={{ width: 22, height: 8, borderRadius: 4, backgroundColor: premium.purple }} />
-            <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: premium.border }} />
-            <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: premium.border }} />
-          </View>
           <GradientButton testID="welcome-login" label="Get Started →" onPress={() => router.push('/login')} />
           <Text
             testID="welcome-signup"

@@ -33,7 +33,13 @@ export function Screen({ children, onRefresh, scroll = true, overlay, topInset, 
         }
       }
     : undefined;
-  const padding: ViewStyle = { padding: space.lg, paddingTop: (topInset ? insets.top : 0) + space.lg, paddingBottom: space.xxl * 3, gap: space.md };
+  // Extra bottom padding clears the tab bar + gesture inset so list CTAs / FABs stay reachable.
+  const padding: ViewStyle = {
+    padding: space.lg,
+    paddingTop: (topInset ? insets.top : 0) + space.lg,
+    paddingBottom: space.xxl * 2 + Math.max(insets.bottom, 8),
+    gap: space.md,
+  };
   return (
     // Android runs edge-to-edge (`edgeToEdgeEnabled`), so `adjustResize` no longer shrinks the window for the keyboard.
     // The avoiding view measures itself relative to its parent, so it is offset by its distance from the window top (the header).

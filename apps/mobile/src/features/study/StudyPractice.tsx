@@ -1,5 +1,5 @@
 import { useState, useRef } from 'react';
-import { useRouter } from 'expo-router';
+import { Stack as RouterStack, useRouter } from 'expo-router';
 import { useGet } from '@/core/api/useGet';
 import { api } from '@/core/api/client';
 import { useApiMutation } from '@/features/resources/hooks';
@@ -47,15 +47,24 @@ export function StudyPracticeScreen() {
     busy = start.isPending || answer.isPending || submit.isPending,
     q = attempt?.questions[index];
   const update = (i: number, patch: Partial<StudyQuestion>) => setQuestions((qs) => qs.map((q, j) => (i === j ? { ...q, ...patch } : q)));
+  const headerTitle = attempt ? 'Practice attempt' : author ? 'Create practice test' : 'Practice Test';
   return (
-    <Screen topInset onRefresh={() => tests.refetch()}>
-      <Row>
-        <Button small variant="ghost" title="Back" onPress={() => (attempt ? setAttempt(null) : author ? setAuthor(false) : r.back())} />
-        <Text variant="title" style={{ flex: 1 }}>
-          Practice Test
-        </Text>
-        {!attempt && !author && <Button small title="Create Test" onPress={() => setAuthor(true)} />}
-      </Row>
+    <Screen onRefresh={() => tests.refetch()}>
+      <RouterStack.Screen options={{ title: headerTitle }} />
+      {attempt || author ? (
+        <Row>
+          <Button
+            small
+            variant="ghost"
+            title={attempt ? 'Back to tests' : 'Cancel'}
+            onPress={() => (attempt ? setAttempt(null) : setAuthor(false))}
+          />
+        </Row>
+      ) : (
+        <Row style={{ justifyContent: 'flex-end' }}>
+          <Button small title="Create Test" onPress={() => setAuthor(true)} />
+        </Row>
+      )}
       {tests.error && (
         <Card>
           <Text tone="danger">

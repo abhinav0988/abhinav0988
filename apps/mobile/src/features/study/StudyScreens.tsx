@@ -1,5 +1,5 @@
 import { useEffect, useState, useRef, type ReactNode } from 'react';
-import { useLocalSearchParams, useRouter } from 'expo-router';
+import { Stack as RouterStack, useLocalSearchParams, useRouter } from 'expo-router';
 import { ScrollView, View } from 'react-native';
 import {
   studyPercent,
@@ -53,16 +53,13 @@ function Subject({ category }: { category: string }) {
     </View>
   );
 }
+/** Title actions only — native stack header owns Back (study/_layout). */
 function Heading({ title, children }: { title: string; children?: ReactNode }) {
-  const r = useRouter();
   return (
-    <Row style={{ alignItems: 'center', gap: 8 }}>
-      <Button small variant="ghost" title="Back" onPress={() => r.back()} />
-      <Text variant="title" numberOfLines={1} style={{ flex: 1, minWidth: 0 }}>
-        {title}
-      </Text>
-      {children}
-    </Row>
+    <>
+      <RouterStack.Screen options={{ title }} />
+      {children ? <Row style={{ alignItems: 'center', justifyContent: 'flex-end', gap: 8 }}>{children}</Row> : null}
+    </>
   );
 }
 function Tabs({ values, value, onChange }: { values: string[]; value: string; onChange: (v: string) => void }) {
@@ -210,7 +207,7 @@ export function StudyTopicsScreen() {
     [category, setCategory] = useState('All'),
     ts = q.data?.items ?? [];
   return (
-    <Screen topInset onRefresh={() => q.refetch()}>
+    <Screen onRefresh={() => q.refetch()}>
       <Heading title="Study Topics">
         <Button small title="Add" onPress={() => r.push('/r/study-topics/edit')} />
       </Heading>
@@ -265,7 +262,7 @@ export function StudyTopicScreen() {
     t = q.data,
     notes = useGet<ListResponse<Note>>('/notes', { topicId: id, limit: 100 });
   return (
-    <Screen topInset onRefresh={() => q.refetch()}>
+    <Screen onRefresh={() => q.refetch()}>
       <Heading title={t?.name ?? 'Topic Details'}>
         <Button small title="Edit" onPress={() => r.push({ pathname: '/r/[resource]/edit', params: { resource: 'study-topics', id } })} />
       </Heading>
@@ -388,7 +385,7 @@ export function StudyTaskScreen() {
       return api.post('/tasks/study-session', { ...body, operationId: operation.current.id });
     });
   return (
-    <Screen topInset>
+    <Screen>
       <Heading title="Add Study Task" />
       <SelectField
         label="Topic"
@@ -459,7 +456,7 @@ export function StudyTimerScreen() {
     limit = focus ? (t?.durationMin ?? 45) * 60 : c?.mode === 'Short Break' ? 300 : 900,
     seconds = focus ? elapsed : Math.max(0, limit - elapsed);
   return (
-    <Screen topInset onRefresh={() => q.refetch()}>
+    <Screen onRefresh={() => q.refetch()}>
       <Heading title="Study Timer" />
       {q.error && <ErrorState error={q.error} onRetry={() => q.refetch()} />}
       {t && c ? (
@@ -554,7 +551,7 @@ export function StudyNotesScreen() {
     }
   }, [q.data]);
   return (
-    <Screen topInset>
+    <Screen>
       <Heading title="Study Notes" />
       <TextField label="Notes Title" value={title} onChangeText={setTitle} />
       <SelectField
@@ -589,7 +586,7 @@ export function StudyProgressScreen() {
     r = useRouter(),
     s = stats.data;
   return (
-    <Screen topInset onRefresh={() => stats.refetch()}>
+    <Screen onRefresh={() => stats.refetch()}>
       <Heading title="Progress & Goals" />
       <Tabs values={['Hours', 'Topics', 'Tests', 'Goals']} value={tab} onChange={setTab} />
       <Tabs values={['Daily', 'Weekly', 'Monthly']} value={period} onChange={setPeriod} />

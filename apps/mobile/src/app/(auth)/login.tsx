@@ -78,22 +78,24 @@ export default function Login() {
           autoComplete="current-password"
           placeholder="Enter your password"
         />
-        <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+        <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', minHeight: 28, gap: 12 }}>
           <Pressable
             accessibilityRole="checkbox"
             accessibilityState={{ checked: remember }}
             accessibilityLabel="Remember me"
             onPress={() => f.set('remember')(!remember)}
-            style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}
+            style={{ flexDirection: 'row', alignItems: 'center', gap: 8, flexShrink: 1 }}
             hitSlop={6}
           >
-            <Ionicons name={remember ? 'checkbox' : 'square-outline'} size={22} color={remember ? premium.purple : premium.muted} />
-            <Text variant="small" style={{ color: premium.text }}>
+            <View style={{ width: 22, height: 22, alignItems: 'center', justifyContent: 'center' }}>
+              <Ionicons name={remember ? 'checkbox' : 'square-outline'} size={22} color={remember ? premium.purple : premium.muted} />
+            </View>
+            <Text variant="small" style={{ color: premium.text, lineHeight: 20 }}>
               Remember me
             </Text>
           </Pressable>
-          <Link href="/forgot-password">
-            <Text variant="small" weight="600" style={{ color: premium.purple }}>
+          <Link href="/forgot-password" style={{ flexShrink: 0 }}>
+            <Text variant="small" weight="600" style={{ color: premium.purple, lineHeight: 20 }}>
               Forgot password?
             </Text>
           </Link>
