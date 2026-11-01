@@ -27,6 +27,11 @@ import { salaryRoutes } from './routes/salary';
 import { scheduleRoutes } from './routes/schedule';
 import { taskRoutes } from './routes/tasks';
 import { isHourlyTick, runScheduled } from './scheduled';
+import {
+  attachD1Budget,
+  d1BudgetRetryAfterSec,
+  isD1BudgetExemptPath,
+} from './lib/d1Budget';
 
 const app = new Hono<AppEnv>();
 
@@ -96,8 +101,40 @@ app.all('*', (c) => c.env.ASSETS.fetch(c.req.raw));
 export { app };
 
 export default {
-  fetch: app.fetch,
+  async fetch(request, env, ctx) {
+    const path = new URL(request.url).pathname;
+    if (isD1BudgetExemptPath(path)) return app.fetch(request, env, ctx);
+
+    const budget = attachD1Budget(env);
+    if (await budget.isOverHardLimit()) {
+      return Response.json(
+        { error: 'Daily database read budget reached. Try again after UTC midnight.' },
+        { status: 503, headers: { 'Retry-After': String(d1BudgetRetryAfterSec()) } },
+      );
+    }
+    try {
+      return await app.fetch(request, budget.env, ctx);
+    } finally {
+      ctx.waitUntil(budget.flush());
+    }
+  },
   async scheduled(event: ScheduledController, env: Bindings, ctx: ExecutionContext) {
-    ctx.waitUntil(runScheduled(env, event.scheduledTime, { hourly: isHourlyTick(event.scheduledTime) }));
+    ctx.waitUntil(
+      (async () => {
+        const budget = attachD1Budget(env);
+        if (await budget.isOverSoftLimit()) {
+          console.warn('[d1-budget] soft limit reached — skipping scheduled jobs', {
+            softLimit: budget.softLimit,
+            usage: await budget.getUsage(),
+          });
+          return;
+        }
+        try {
+          await runScheduled(budget.env, event.scheduledTime, { hourly: isHourlyTick(event.scheduledTime) });
+        } finally {
+          await budget.flush();
+        }
+      })(),
+    );
   },
 } satisfies ExportedHandler<Bindings>;

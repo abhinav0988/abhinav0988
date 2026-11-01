@@ -8,6 +8,8 @@ export type Bindings = {
   FILES: R2Bucket;
   ASSETS: Fetcher;
   SESSION_TTL_DAYS?: string;
+  /** Daily D1 rows_read hard cap for this Worker (account free tier is 5M shared). */
+  D1_DAILY_ROWS_READ_LIMIT?: string;
   APP_URL?: string;
   GOOGLE_CLIENT_ID?: string;
   GOOGLE_CLIENT_SECRET?: string;

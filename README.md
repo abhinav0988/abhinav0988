@@ -61,7 +61,7 @@ Open http://localhost:5173 during development. You can also use http://127.0.0.1
    pnpm exec wrangler secret put GOOGLE_CLIENT_SECRET
    pnpm exec wrangler secret put GITHUB_CLIENT_ID
    pnpm exec wrangler secret put GITHUB_CLIENT_SECRET
-   pnpm exec wrangler secret put APP_URL   # e.g. https://progressstack.blobforges.workers.dev
+   pnpm exec wrangler secret put APP_URL   # e.g. https://progressstack.flownest.workers.dev
    ```
    Register `https://<your-domain>/api/auth/oauth/<google|github>/callback` as the redirect URI with each provider. See [docs/OAUTH_SETUP.md](docs/OAUTH_SETUP.md).
 3. Forgot password needs no email setup: the page takes the account email plus a new password and updates it directly (no email verification), rate-limited per IP and per email.

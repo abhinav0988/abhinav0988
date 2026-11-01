@@ -27,10 +27,14 @@
     }
   ],
   "triggers": {
-    // Every 5 minutes for task start reminders; hourly jobs run on the first tick of each hour.
-    "crons": ["*/5 * * * *"]
+    // DISABLED 2026-11-01: D1 free-tier rows_read near daily cap — empty crons to stop scheduled reads.
+    // Was: */5 * * * * (task start reminders; hourly jobs on first tick of each hour)
+    "crons": []
   },
   "vars": {
-    "SESSION_TTL_DAYS": "30"
+    "SESSION_TTL_DAYS": "30",
+    "APP_URL": "https://progressstack.flownest.workers.dev",
+    // Free-tier account cap is 5M rows_read/day shared; keep ProgressStack under 2M.
+    "D1_DAILY_ROWS_READ_LIMIT": "2000000"
   }
 }

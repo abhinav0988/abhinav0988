@@ -1,6 +1,6 @@
 /**
  * Post-deploy production checklist. Run with:
- *   E2E_BASE_URL=https://progressstack.blobforges.workers.dev pnpm --filter web exec playwright test e2e/prod
+ *   E2E_BASE_URL=https://progressstack.flownest.workers.dev pnpm --filter web exec playwright test e2e/prod
  *
  * Does not start local servers. Uses disposable signup; cleans up created job entities.
  */

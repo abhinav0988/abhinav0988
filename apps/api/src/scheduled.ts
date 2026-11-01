@@ -34,9 +34,11 @@ export async function runScheduled(env: Bindings, nowMs = Date.now(), opts: { ho
   const DB = env.DB;
   await clearStaleStartReminders(DB);
   await taskStartReminders(DB, nowMs);
-  if (opts.hourly !== false) await hourlyJobs(DB, nowMs);
-  await selfCareReminders(DB, nowMs);
-  await applyDeliveryWindows(DB, nowMs);
+  if (opts.hourly !== false) {
+    await hourlyJobs(DB, nowMs);
+    await selfCareReminders(DB, nowMs);
+    await applyDeliveryWindows(DB, nowMs);
+  }
 }
 
 /** The cron fires every 5 minutes for start reminders; everything else runs on the first tick of each hour. */

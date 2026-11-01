@@ -6,7 +6,7 @@ import { Platform } from 'react-native';
  * the local `wrangler dev` server; the Android emulator reaches the host machine at 10.0.2.2.
  */
 const DEV_FALLBACK = Platform.OS === 'android' ? 'http://10.0.2.2:8787' : 'http://127.0.0.1:8787';
-const PRODUCTION = 'https://progressstack.blobforges.workers.dev';
+const PRODUCTION = 'https://progressstack.flownest.workers.dev';
 
 export function resolveApiOrigin(envValue: string | undefined, isDev: boolean): string {
   const raw = (envValue ?? '').trim().replace(/\/+$/, '');

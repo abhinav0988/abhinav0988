@@ -33,7 +33,7 @@ Set `APP_URL` to the public origin (no trailing slash) so OAuth state and passwo
 
 ```bash
 pnpm exec wrangler secret put APP_URL
-# example: https://progressstack.blobforges.workers.dev
+# example: https://progressstack.flownest.workers.dev
 ```
 
 After secrets are set, redeploy (`pnpm run deploy`). `GET /api/auth/capabilities` reports which providers are live.
