@@ -1,3 +1,4 @@
+import { d1Files } from '../src/lib/fileStore';
 /**
  * Contract-level API coverage: named cases execute exact method+path handlers.
  * Emits CONTRACT_EVIDENCE_JSON for docs/release coverage matrix updates.
@@ -889,7 +890,7 @@ describe('CONTRACT interviews remaining + documents delete', () => {
     const key = doc.json.r2Key as string;
     expect((await b.client.del(`/documents/${doc.json.id}`)).status).toBe(404);
     expect((await a.client.del(`/documents/${doc.json.id}`)).status).toBe(200);
-    expect(await env.FILES.head(key)).toBeNull();
+    expect(await d1Files(env.DB).head(key)).toBeNull();
     for (const [method, path] of [
       ['POST', '/api/interviews'],
       ['GET', '/api/interviews/:id'],

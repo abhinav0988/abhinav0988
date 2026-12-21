@@ -1,3 +1,4 @@
+import { d1Files } from '../lib/fileStore';
 import { Hono, type Context } from 'hono';
 import { and, desc, eq } from 'drizzle-orm';
 import { applications, documents, interviews } from '../db/schema';
@@ -25,7 +26,7 @@ async function readFile(c: Context<AppEnv>) {
 const safeName = (name: string) => name.replace(/[^\w.\-]+/g, '_').slice(-120);
 
 async function putFile(c: Context<AppEnv>, key: string, file: File) {
-  await c.env.FILES.put(key, file.stream(), {
+  await d1Files(c.env.DB).put(key, file.stream(), {
     httpMetadata: { contentType: file.type },
     customMetadata: { fileName: file.name },
   });
@@ -48,7 +49,7 @@ export const fileRoutes = new Hono<AppEnv>();
 fileRoutes.get('/*', async (c) => {
   const key = decodeURIComponent(c.req.path.replace(/^\/api\/files\//, ''));
   if (!key.startsWith(`${c.get('userId')}/`)) throw notFound('File');
-  const obj = await c.env.FILES.get(key);
+  const obj = await d1Files(c.env.DB).get(key);
   if (!obj) throw notFound('File');
   const headers = new Headers();
   obj.writeHttpMetadata(headers);
@@ -118,7 +119,7 @@ documentRoutes.post('/', async (c) => {
 
 documentRoutes.delete('/:id', async (c) => {
   const doc = await getOwned(c, documents, c.req.param('id'), 'document');
-  await c.env.FILES.delete(doc.r2Key);
+  await d1Files(c.env.DB).delete(doc.r2Key);
   await c.get('db').delete(documents).where(eq(documents.id, doc.id));
   return c.json({ ok: true });
 });

@@ -1,3 +1,4 @@
+import { d1Files } from '../src/lib/fileStore';
 import { syncCareRoutines } from '../src/lib/selfCareRoutines';
 import { describe, expect, it } from 'vitest';
 import { env } from 'cloudflare:test';
@@ -81,7 +82,7 @@ describe('Self-care', () => {
   it('keeps attachments private and rejects foreign or missing file references', async () => {
     const { client, user } = await signup();
     const key = `${user.id}/docs/health-report.pdf`;
-    await env.FILES.put(key, 'report');
+    await d1Files(env.DB).put(key, 'report');
     expect((await client.post('/self-care/entries', { ...log, module: 'health', fileKey: key, fileName: 'health-report.pdf' })).status).toBe(201);
     expect((await client.post('/self-care/entries', { ...log, fileKey: 'other-user/docs/report.pdf' })).status).toBe(400);
     expect((await client.post('/self-care/entries', { ...log, fileKey: `${user.id}/missing.pdf` })).status).toBe(400);

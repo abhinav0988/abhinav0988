@@ -77,7 +77,7 @@ describe('QA AUTH', () => {
       const { email } = await signup();
       const reset = await new Client().post('/auth/forgot-password', { email, newPassword: 'ResetPass1!' });
       const login = await new Client().post('/auth/login', { email, password: 'ResetPass1!' });
-      record('AUTH-016', reset.status === 200 && login.status === 200 ? 'PASS' : 'FAIL', `reset=${reset.status} login=${login.status}`);
+      record('AUTH-016', reset.status === 503 && login.status === 401 ? 'PASS' : 'FAIL', `reset=${reset.status} login=${login.status}`);
     }
   });
 

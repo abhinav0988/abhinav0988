@@ -1,0 +1,83 @@
+import { useEffect,useRef,useState } from 'react';
+import { useSearchParams,Link } from 'react-router';
+import { useQuery,useMutation,useQueryClient } from '@tanstack/react-query';
+import { Code2,CheckCircle2,Search,Play,Save,ArrowLeft,ListChecks,Timer,History } from 'lucide-react';
+import { toast } from 'sonner';
+import { CODING_BANK,CODING_ASSESSMENTS } from '@progressstack/shared';
+import { api } from '@/lib/api';
+import { Button } from '@/components/ui/button';
+import { Input,Select,Textarea } from '@/components/ui/form';
+import { runCode } from './run';
+import type { CaseResult } from './execute';
+type Answer={code:string;passed:number|null;total:number;testedAt:number|null};
+type Attempt={id:string;mode:'practice'|'timed';packKey:string;title:string;problemIds:string[];answers:Record<string,Answer>;status:'in_progress'|'submitted'|'expired';score:number|null;version:number;createdAt:number;deadlineAt:number|null;submittedAt:number|null;updatedAt:number;serverNow:number};
+type List={items:Omit<Attempt,'answers'>[];progress:{problemId:string;solved:number;attempts:number}[];serverNow:number};
+const formatTime=(ms:number)=>{const s=Math.max(0,Math.ceil(ms/1000));return [Math.floor(s/3600),Math.floor(s/60)%60,s%60].map(n=>String(n).padStart(2,'0')).join(':');};
+function useRemaining(deadline:number|null,serverNow:number){
+ const offset=useRef(serverNow-Date.now()),[now,setNow]=useState(()=>Date.now()+offset.current);
+ useEffect(()=>{const i=setInterval(()=>setNow(Date.now()+offset.current),500);return ()=>clearInterval(i);},[]);
+ return deadline===null?null:Math.max(0,deadline-now);
+}
+function Workspace({initial,onBack}:{initial:Attempt;onBack:()=>void}){
+ const [attempt,setAttempt]=useState(initial),[problemId,setProblemId]=useState(initial.problemIds[0]),[drafts,setDrafts]=useState<Record<string,string>>(()=>Object.fromEntries(initial.problemIds.map(id=>[id,initial.answers[id]?.code??CODING_BANK.find(p=>p.id===id)?.starter??'']))),[result,setResult]=useState<Record<string,{code:string;rows:CaseResult[]}>>({}),[busy,setBusy]=useState(false),[error,setError]=useState(''),[reference,setReference]=useState(false);
+ const qc=useQueryClient(),remaining=useRemaining(attempt.deadlineAt,initial.serverNow),ended=attempt.status!=='in_progress'||remaining===0;
+ const ref=useRef<AbortController|null>(null),expiredRef=useRef(false),mounted=useRef(true);
+ const p=CODING_BANK.find(x=>x.id===problemId)!;
+ const code=drafts[problemId]??p.starter;
+ const currentResult=result[problemId]?.code===code?result[problemId].rows:undefined;
+ const saved=attempt.answers[problemId],sameSaved=saved?.code===code;
+ const dirty=attempt.problemIds.some(id=>drafts[id]!== (attempt.answers[id]?.code??CODING_BANK.find(p=>p.id===id)?.starter));
+ useEffect(()=>{mounted.current=true;return ()=>{mounted.current=false;ref.current?.abort();};},[]);
+ useEffect(()=>{if(!dirty||ended)return;const f=(e:BeforeUnloadEvent)=>{e.preventDefault();e.returnValue='';};window.addEventListener('beforeunload',f);return ()=>window.removeEventListener('beforeunload',f);},[dirty,ended]);
+ useEffect(()=>{if(remaining!==0||attempt.status!=='in_progress'||expiredRef.current)return;expiredRef.current=true;ref.current?.abort();api.get<Attempt>('/coding-assessments/attempts/'+attempt.id).then(a=>{if(mounted.current)setAttempt(a);qc.invalidateQueries({queryKey:['coding-attempts']});}).catch(()=>setError('Time ended. Reopen the attempt to refresh its status.'));},[remaining,attempt.id,attempt.status,qc]);
+ async function saveOne(a:Attempt,id:string,value:string,passed:number|null){
+  const next=await api.patch<Attempt>('/coding-assessments/attempts/'+a.id,{version:a.version,problemId:id,code:value,passed});
+  setAttempt(next);qc.setQueryData(['coding-attempt',a.id],next);qc.invalidateQueries({queryKey:['coding-attempts']});return next;
+ }
+ async function save(){
+  if(busy||ended)return;setBusy(true);setError('');
+  try{await saveOne(attempt,problemId,code,currentResult?currentResult.filter(x=>x.passed).length:sameSaved?saved.passed:null);toast.success('Draft saved');}catch(e){setError((e as Error).message);}finally{setBusy(false);}
+ }
+ async function run(){
+  if(busy||ended)return;setBusy(true);setError('');const controller=new AbortController();ref.current=controller;
+  try{const rows=await runCode(problemId,code,controller.signal);if(!mounted.current)return;setResult(x=>({...x,[problemId]:{code,rows}}));await saveOne(attempt,problemId,code,rows.filter(r=>r.passed).length);toast.success(rows.filter(r=>r.passed).length+' / '+rows.length+' tests passed');}
+  catch(e){if(mounted.current)setError((e as Error).message);}finally{ref.current=null;if(mounted.current)setBusy(false);}
+ }
+ async function submit(){
+  if(busy||ended||!window.confirm('Submit this attempt? Saved results will be final. Untested answers receive zero practice points.'))return;
+  setBusy(true);setError('');
+  try{let a=attempt;for(const id of a.problemIds){const old=a.answers[id],value=drafts[id],r=result[id];if(value!==undefined&&value!==old?.code) a=await saveOne(a,id,value,r?.code===value?r.rows.filter(x=>x.passed).length:null);}
+   const next=await api.post<Attempt>('/coding-assessments/attempts/'+a.id+'/submit',{version:a.version});setAttempt(next);qc.setQueryData(['coding-attempt',next.id],next);qc.invalidateQueries({queryKey:['coding-attempts']});toast.success('Attempt saved to history');
+  }catch(e){setError((e as Error).message);}finally{setBusy(false);}
+ }
+ return <div className="space-y-5"><div className="flex flex-wrap items-center gap-3"><Button variant="ghost" disabled={busy} onClick={()=>{if(!dirty||ended||window.confirm('Leave with unsaved code?'))onBack();}}><ArrowLeft/> Back</Button><div className="flex-1 min-w-0"><h1 className="text-xl sm:text-2xl font-semibold">{attempt.title}</h1><p className="text-xs text-muted-foreground capitalize">{attempt.mode} · {attempt.status.replace('_',' ')}</p></div>{remaining!==null&&<div className={'rounded-xl border px-4 py-2 font-mono text-lg flex items-center gap-2 '+(remaining<60000?'text-destructive':'')}><Timer className="size-5"/>{formatTime(remaining)}</div>}{attempt.score!==null&&<span className="rounded-xl border px-4 py-2 font-semibold">{attempt.score}% practice score</span>}</div>
+ <div className="rounded-xl border bg-muted/30 p-3 text-sm">JavaScript · public test cases · results calculated locally in an isolated interpreter. The timer is enforced by the server; the score is for personal practice, not a certified assessment result.</div>
+ {error&&<p role="alert" className="text-destructive text-sm">{error} <button type="button" className="underline" onClick={()=>window.location.reload()}>Reload saved attempt</button></p>}
+ {!!attempt.problemIds.length&&<div className="flex flex-wrap gap-2">{attempt.problemIds.map((id,i)=><Button key={id} disabled={busy} variant={id===problemId?'default':'outline'} onClick={()=>{setProblemId(id);setReference(false);}}>{i+1}. {CODING_BANK.find(x=>x.id===id)?.title}</Button>)}</div>}
+ <div className="grid gap-4 xl:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
+  <section className="rounded-2xl border bg-card p-5 space-y-4 min-w-0"><div className="flex flex-wrap gap-2 text-xs text-muted-foreground"><span>{p.category}</span><span>· {p.difficulty}</span><span>· {p.cases.length} test cases</span></div><h2 className="text-xl font-semibold">{p.title}</h2><p className="text-sm leading-relaxed">{p.prompt}</p><h3 className="font-semibold text-sm">Examples</h3>{p.cases.slice(0,2).map((t,i)=><div key={i} className="rounded-xl bg-muted p-3 text-xs font-mono break-all"><p>Input: {JSON.stringify(t.args)}</p><p className="mt-2">Expected: {JSON.stringify(t.expected)}</p></div>)}<p className="text-sm text-muted-foreground">Implement the function <code>solve</code> and return a JSON-compatible value. Tests call your function with the input arguments.</p>{(ended||attempt.mode==='practice')&&<><Button variant="outline" onClick={()=>setReference(v=>!v)}>{reference?'Hide reference':'Show reference solution'}</Button>{reference&&<><pre className="overflow-x-auto rounded-xl bg-slate-950 text-slate-100 p-3 text-xs">{p.solution}</pre><p className="text-sm">{p.explanation}</p></>}</>}</section>
+  <section className="rounded-2xl border bg-card p-4 space-y-4 min-w-0"><div className="flex items-center justify-between gap-2"><h2 className="font-semibold flex items-center gap-2"><Code2 className="size-5 text-primary"/> Your solution</h2><span className="text-xs text-muted-foreground">{sameSaved?'Saved':ended?'Read only':'Unsaved draft'}</span></div><Textarea aria-label="JavaScript solution" spellCheck={false} disabled={busy||ended} value={code} maxLength={20000} onChange={e=>setDrafts(d=>({...d,[problemId]:e.target.value}))} className="min-h-80 font-mono bg-slate-950 text-slate-100 leading-relaxed"/>
+  <div className="flex flex-wrap gap-2"><Button disabled={ended||busy} onClick={()=>void run()}><Play/> Run test cases</Button>{busy&&ref.current?<Button variant="outline" onClick={()=>ref.current?.abort()}>Stop run</Button>:null}<Button variant="outline" disabled={ended||busy} onClick={()=>void save()}><Save/> Save draft</Button><Button variant="outline" disabled={ended||busy} onClick={()=>{if(window.confirm('Reset code to starter?'))setDrafts(d=>({...d,[problemId]:p.starter}));}}>Reset</Button></div>
+  <div className="border-t pt-3 space-y-2"><h3 className="font-semibold text-sm">Test results</h3>{currentResult?currentResult.map(r=><div key={r.index} className="rounded-lg border p-3 text-sm min-w-0"><p className={r.passed?'font-medium text-emerald-600':'font-medium text-destructive'}>Case {r.index+1}: {r.passed?'Passed':'Failed'}</p><p className="text-xs break-all mt-1">Expected: {JSON.stringify(p.cases[r.index].expected)}</p><p className="text-xs break-all">Actual: {r.error??JSON.stringify(r.actual)}</p></div>):<p className="text-sm text-muted-foreground">{sameSaved&&saved.passed!==null?saved.passed+' / '+saved.total+' passed in last saved run.':'Run your code to view test results.'}</p>}</div></section>
+ </div><div className="flex justify-end"><Button variant="gradient" disabled={ended||busy} onClick={()=>void submit()}><CheckCircle2/> Submit attempt</Button></div></div>;
+}
+function AttemptView({id,onBack}:{id:string;onBack:()=>void}){
+ const q=useQuery({queryKey:['coding-attempt',id],queryFn:()=>api.get<Attempt>('/coding-assessments/attempts/'+id),staleTime:0});
+ return q.isPending?<p>Loading attempt…</p>:q.isError?<div><p role="alert">{q.error.message}</p><Button onClick={onBack}>Back</Button></div>:<Workspace key={id} initial={q.data} onBack={onBack}/>;
+}
+export function CodingLab(){
+ const [params,setParams]=useSearchParams(),attempt=params.get('attempt'),[tab,setTab]=useState('Problems'),[search,setSearch]=useState(''),[difficulty,setDifficulty]=useState('All'),[category,setCategory]=useState('All'),[stateFilter,setStateFilter]=useState('All');
+ const qc=useQueryClient(),q=useQuery({queryKey:['coding-attempts'],queryFn:()=>api.get<List>('/coding-assessments/attempts'),enabled:!attempt});
+ const start=useMutation({mutationFn:({mode,key}:{mode:'practice'|'timed';key:string})=>api.post<Attempt>('/coding-assessments/attempts',{mode,key}),onSuccess:a=>{qc.invalidateQueries({queryKey:['coding-attempts']});setParams({attempt:a.id});},onError:(e:Error)=>toast.error(e.message)});
+ const status=(id:string)=>q.data?.progress.find(x=>x.problemId===id)?.solved?'Solved':q.data?.progress.some(x=>x.problemId===id)||q.data?.items.some(a=>a.problemIds.includes(id))?'Attempted':'Not started';
+ const filtered=CODING_BANK.filter(p=>(difficulty==='All'||p.difficulty===difficulty)&&(category==='All'||p.category===category)&&(stateFilter==='All'||status(p.id)===stateFilter)&&[p.title,p.category,p.prompt].join(' ').toLowerCase().includes(search.toLowerCase()));
+ if(attempt)return <AttemptView key={attempt} id={attempt} onBack={()=>{setParams({});setTab('History');}}/>;
+ return <div className="space-y-5"><header className="flex flex-wrap items-start justify-between gap-3"><div><h1 className="text-2xl font-semibold tracking-tight">Coding Lab</h1><p className="text-sm text-muted-foreground mt-1">Build DSA fluency, run test cases, and practice timed coding assessments.</p></div><Link className="text-sm text-primary font-medium" to="/practice-arena">Backend scenario drills →</Link><Link className="text-sm text-primary font-medium" to="/revision-center">Review mistakes →</Link></header>
+ <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">{[{label:'Problems',value:CODING_BANK.length,icon:Code2},{label:'Public test cases',value:CODING_BANK.reduce((n,p)=>n+p.cases.length,0),icon:ListChecks},{label:'Solved in practice',value:q.data?.progress.filter(p=>p.solved).length??'—',icon:CheckCircle2},{label:'Timed screens',value:CODING_ASSESSMENTS.length,icon:Timer}].map(x=><div key={x.label} className="rounded-2xl border bg-card p-4"><x.icon className="size-5 text-primary"/><p className="mt-2 text-2xl font-semibold">{x.value}</p><p className="text-sm text-muted-foreground">{x.label}</p></div>)}</div>
+ <div className="flex gap-2 border-b">{['Problems','Timed assessments','History'].map(t=><button type="button" key={t} className={'px-3 py-3 text-sm border-b-2 '+(tab===t?'border-primary text-primary font-semibold':'border-transparent text-muted-foreground')} onClick={()=>setTab(t)}>{t}</button>)}</div>
+ {q.isError&&<p role="alert" className="text-destructive">Unable to load attempt history. Apply the latest database migration and retry.</p>}
+ {tab==='Problems'&&<><div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-4"><Input aria-label="Search problems" icon={<Search/>} placeholder="Search problem..." value={search} onChange={e=>setSearch(e.target.value)}/><Select aria-label="Difficulty" value={difficulty} onChange={e=>setDifficulty(e.target.value)} options={['All','Easy','Medium','Hard'].map(value=>({value,label:value==='All'?'All difficulties':value}))}/><Select aria-label="Topic" value={category} onChange={e=>setCategory(e.target.value)} options={['All',...new Set(CODING_BANK.map(p=>p.category))].map(value=>({value,label:value==='All'?'All topics':value}))}/><Select aria-label="Progress" value={stateFilter} onChange={e=>setStateFilter(e.target.value)} options={['All','Not started','Attempted','Solved'].map(value=>({value,label:value==='All'?'All statuses':value}))}/></div><div className="rounded-2xl border bg-card divide-y">{filtered.map(p=><div key={p.id} className="flex flex-wrap items-center gap-3 p-4"><div className="min-w-0 flex-1"><h3 className="font-semibold">{p.title}</h3><p className="text-xs text-muted-foreground mt-1">{p.category} · {p.minutes} min · {p.cases.length} cases</p></div><span className={'text-xs font-medium '+(p.difficulty==='Easy'?'text-emerald-600':p.difficulty==='Hard'?'text-destructive':'text-amber-600')}>{p.difficulty}</span><span className="rounded-full bg-muted px-2.5 py-1 text-xs">{status(p.id)}</span><Button variant="outline" disabled={start.isPending||q.isError} onClick={()=>start.mutate({mode:'practice',key:p.id})}>{status(p.id)==='Not started'?'Solve':'Practice'}</Button></div>)}{!filtered.length&&<p className="p-5 text-muted-foreground text-sm">No matching problems.</p>}</div></>}
+ {tab==='Timed assessments'&&<div className="grid gap-4 lg:grid-cols-3">{CODING_ASSESSMENTS.map(a=><section key={a.id} className="rounded-2xl border bg-card p-5 space-y-3"><Timer className="size-6 text-primary"/><h3 className="font-semibold text-lg">{a.title}</h3><p className="text-sm text-muted-foreground">{a.minutes} minutes · {a.problemIds.length} coding questions</p>{a.problemIds.map(id=><p key={id} className="text-sm">• {CODING_BANK.find(p=>p.id===id)?.title}</p>)}<Button disabled={start.isPending||q.isError} onClick={()=>{if(window.confirm('Start or resume this timed screen? The timer continues while you are away.'))start.mutate({mode:'timed',key:a.id});}}>Start / resume</Button></section>)}</div>}
+ {tab==='History'&&<div className="rounded-2xl border bg-card divide-y">{q.data?.items.map(a=><div key={a.id} className="p-4 flex flex-wrap gap-3 items-center"><History className="size-5 text-muted-foreground"/><div className="flex-1 min-w-0"><p className="font-medium">{a.title}</p><p className="text-xs text-muted-foreground">{new Date(a.createdAt).toLocaleString()} · {a.mode} · {a.status.replace('_',' ')}</p></div><span className="text-sm">{a.score===null?'Unsubmitted':a.score+'%'}</span><Button variant="outline" onClick={()=>setParams({attempt:a.id})}>{a.status==='in_progress'?'Resume':'Review'}</Button></div>)}{!q.data?.items.length&&<p className="p-5 text-sm text-muted-foreground">No attempts yet.</p>}</div>}
+ </div>;
+}

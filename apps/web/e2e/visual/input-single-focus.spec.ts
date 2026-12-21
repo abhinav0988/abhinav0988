@@ -79,7 +79,7 @@ async function assertPsFieldFocus(input: Locator) {
 test.describe('WEB-003 AuthInput single focus ring', () => {
   test.use({ storageState: { cookies: [], origins: [] } });
 
-  for (const route of ['/login', '/signup', '/forgot-password'] as const) {
+  for (const route of ['/login', '/signup'] as const) {
     test(`${route}: password/email focus has one ring (keyboard)`, async ({ page }, testInfo) => {
       await page.setViewportSize({ width: 1440, height: 900 });
       await page.goto(route);

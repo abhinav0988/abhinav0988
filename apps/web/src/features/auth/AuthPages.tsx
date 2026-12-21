@@ -21,9 +21,8 @@ import {
   Target,
   User,
 } from 'lucide-react';
-import { forgotPasswordSchema, loginSchema, signupSchema } from '@progressstack/shared';
+import { loginSchema, signupSchema } from '@progressstack/shared';
 import { ApiError, api } from '@/lib/api';
-import { toast } from 'sonner';
 import '@fontsource/caveat/latin-600.css';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
@@ -389,54 +388,14 @@ export function LoginPage() {
   );
 }
 
-const forgotFormSchema = forgotPasswordSchema
-  .extend({ confirm: z.string() })
-  .refine((v) => v.newPassword === v.confirm, { message: 'Passwords do not match', path: ['confirm'] });
-
 export function ForgotPasswordPage() {
-  const navigate = useNavigate();
-  const [serverError, setServerError] = useState<string | null>(null);
-  const { register, handleSubmit, watch, formState } = useForm<z.infer<typeof forgotFormSchema>>({
-    resolver: zodResolver(forgotFormSchema),
-    defaultValues: { email: '', newPassword: '', confirm: '' },
-  });
-  const password = watch('newPassword') ?? '';
-  const rules = [
-    { ok: password.length >= 6, label: 'At least 6 characters' },
-    { ok: /\d/.test(password), label: 'Include a number' },
-    { ok: /[^A-Za-z0-9]/.test(password), label: 'Include a special character (e.g. @, #, $)' },
-  ];
-
-  const onSubmit = handleSubmit(async ({ email, newPassword }) => {
-    setServerError(null);
-    try {
-      const res = await api.post<{ ok: boolean; message: string }>('/auth/forgot-password', { email, newPassword });
-      toast.success(res.message);
-      navigate('/login');
-    } catch (e) {
-      setServerError(e instanceof ApiError ? (e.status === 404 ? 'No account found with this email.' : e.message) : 'Something went wrong');
-    }
-  });
-
   return (
     <AuthLayout footer={{ prompt: 'Remembered it?', to: '/login', action: 'Back to login' }}>
-      <CardTitle title="Reset password" subtitle="Enter your account email and choose a new password" />
-      <form onSubmit={onSubmit} className="space-y-3">
-        <AuthInput icon={<Mail />} label="Email Address" type="email" placeholder="Enter your email address" error={formState.errors.email?.message} {...register('email')} />
-        <AuthInput icon={<Lock />} label="New Password" type="password" placeholder="Create a new password" {...register('newPassword')} />
-        <ul className="space-y-0.5 pl-1 text-xs">
-          {rules.map((r) => (
-            <li key={r.label} className={cn('flex items-center gap-1.5', r.ok ? 'text-emerald-700 dark:text-emerald-400' : 'text-muted-foreground')}>
-              <Check className="size-3.5" /> {r.label}
-            </li>
-          ))}
-        </ul>
-        <AuthInput icon={<Lock />} label="Confirm Password" type="password" placeholder="Confirm your new password" error={formState.errors.confirm?.message} {...register('confirm')} />
-        {serverError && <p className="text-sm text-destructive">{serverError}</p>}
-        <Button type="submit" variant="gradient" size="lg" className="w-full" loading={formState.isSubmitting}>
-          Update password <ArrowRight />
-        </Button>
-      </form>
+      <CardTitle title="Password recovery" subtitle="Self-service password recovery is temporarily unavailable." />
+      <p className="text-sm leading-relaxed text-muted-foreground">
+        If you have a connected sign-in method, use it to sign in. If you are already signed in and know your current password,
+        change it in Account Settings. Otherwise contact your account administrator.
+      </p>
     </AuthLayout>
   );
 }

@@ -14,7 +14,7 @@ import { OfflineBanner } from '@/components/shared/QueryState';
 import { Button } from '@/components/ui/button';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/misc';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/overlay';
-import { NAV_CARE, NAV_DEV, NAV_MAIN, type NavItem } from './nav';
+import { NAV_CARE, NAV_DEV, NAV_GROUPS, type NavItem } from './nav';
 
 const CommandMenu = lazy(() => import('./CommandMenu').then((m) => ({ default: m.CommandMenu })));
 
@@ -94,8 +94,11 @@ function Sidebar({
         )}
       </div>
       <nav className={cn('scrollbar-thin relative flex-1 space-y-1 overflow-y-auto overflow-x-hidden pb-3', collapsed ? 'px-2' : 'px-3')}>
-        {NAV_MAIN.map((item) => (
-          <NavEntry key={item.to} item={item} onNavigate={onNavigate} collapsed={collapsed} />
+        {NAV_GROUPS.map(group => (
+          <div key={group.label} className="space-y-1 pt-2">
+            {!collapsed && <p className="px-3 pb-1 text-[10px] uppercase tracking-wider font-semibold text-sidebar-foreground/50">{group.label}</p>}
+            {group.items.map(item => <NavEntry key={item.to} item={item} onNavigate={onNavigate} collapsed={collapsed} />)}
+          </div>
         ))}
         <button
           type="button"

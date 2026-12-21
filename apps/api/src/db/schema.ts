@@ -262,6 +262,7 @@ export const studyTopics = sqliteTable(
     startDate: text('start_date'),
     targetDate: text('target_date'),
     estimatedHours: real('estimated_hours'),
+    planningRole: text('planning_role', { enum: ['standalone','day','rollup','reference'] }).notNull().default('standalone'),
     dailyGoalHours: real('daily_goal_hours'),
     daysPerWeek: integer('days_per_week'),
     resourceLinks: text('resource_links', { mode: 'json' }).$type<string[]>(),
@@ -1080,3 +1081,58 @@ export const careReminders = sqliteTable('care_reminders', {
   date: text('date').notNull(), time: text('time').notNull(), repeat: text('repeat').notNull(),
   enabled: bool('enabled'), weekdays: text('weekdays').notNull().default(''), timezone: text('timezone').notNull(), createdAt: createdAt(), updatedAt: updatedAt(),
 }, t => [index('idx_care_reminder_user').on(t.userId)]);
+
+export const learningCurricula = sqliteTable('learning_curricula', {
+  userId: userId(), importKey: text('import_key').notNull(), title: text('title').notNull(),
+  contentHash: text('content_hash').notNull(), manifestJson: text('manifest_json').notNull(), updatedAt: updatedAt(),
+}, t => [primaryKey({columns:[t.userId,t.importKey]}), check('chk_learning_manifest_json',sql`json_valid(${t.manifestJson})`)]);
+export const learningDrillDrafts = sqliteTable('learning_drill_drafts',{
+  userId: userId(), drillKey:text('drill_key').notNull(),language:text('language').notNull(),
+  draft:text('draft').notNull(),selfScore:integer('self_score'),updatedAt:updatedAt(),
+}, t=>[primaryKey({columns:[t.userId,t.drillKey]}),check('chk_drill_score',sql`${t.selfScore} BETWEEN 0 AND 30`)]);
+export const learningReviews = sqliteTable('learning_reviews',{
+  id:id(), userId:userId(),concept:text('concept').notNull(),prompt:text('prompt').notNull(),answer:text('answer').notNull(),
+  dueDate:text('due_date').notNull(),step:integer('step').notNull().default(0),version:integer('version').notNull().default(0),updatedAt:updatedAt(),
+  sourceKind:text('source_kind',{enum:['mcq','coding','interview','manual']}).notNull().default('mcq'),sourceKey:text('source_key'),archivedAt:integer('archived_at'),
+},t=>[index('idx_learning_reviews_due').on(t.userId,t.dueDate),uniqueIndex('idx_review_source').on(t.userId,t.sourceKey).where(sql`${t.sourceKey} IS NOT NULL`),index('idx_review_active_due').on(t.userId,t.archivedAt,t.dueDate)]);
+
+export const revisionEvents=sqliteTable('revision_events',{
+ id:id(),userId:userId(),cardId:text('card_id').notNull().references(()=>learningReviews.id,{onDelete:'cascade'}),cardVersion:integer('card_version').notNull(),rating:text('rating',{enum:['again','hard','good','easy']}).notNull(),sourceKind:text('source_kind',{enum:['mcq','coding','interview','manual']}).notNull(),ratedDate:text('rated_date').notNull(),previousStep:integer('previous_step').notNull(),nextStep:integer('next_step').notNull(),nextDueDate:text('next_due_date').notNull(),createdAt:createdAt()
+},t=>[uniqueIndex('revision_events_card_version').on(t.cardId,t.cardVersion),index('idx_revision_events_day').on(t.userId,t.ratedDate)]);
+
+export const codingAttempts=sqliteTable('coding_attempts',{
+ id:id(),userId:userId(),mode:text('mode',{enum:['practice','timed']}).notNull(),packKey:text('pack_key').notNull(),title:text('title').notNull(),
+ problemIds:text('problem_ids').notNull(),answersJson:text('answers_json').notNull().default('{}'),status:text('status',{enum:['in_progress','submitted','expired']}).notNull().default('in_progress'),
+ score:integer('score'),version:integer('version').notNull().default(0),createdAt:createdAt(),deadlineAt:integer('deadline_at'),submittedAt:integer('submitted_at'),updatedAt:updatedAt()
+},t=>[index('idx_coding_attempts_user').on(t.userId,t.updatedAt),uniqueIndex('idx_coding_active_pack').on(t.userId,t.mode,t.packKey).where(sql`${t.status}='in_progress'`)]);
+export const interviewPracticeSessions=sqliteTable('interview_practice_sessions',{
+ id:id(),userId:userId(),packKey:text('pack_key').notNull(),title:text('title').notNull(),questionIds:text('question_ids').notNull(),answersJson:text('answers_json').notNull().default('{}'),
+ status:text('status',{enum:['in_progress','submitted','expired']}).notNull().default('in_progress'),score:integer('score'),version:integer('version').notNull().default(0),
+ createdAt:createdAt(),deadlineAt:integer('deadline_at').notNull(),submittedAt:integer('submitted_at'),updatedAt:updatedAt()
+},t=>[index('idx_interview_practice_user').on(t.userId,t.updatedAt),uniqueIndex('idx_interview_practice_active_pack').on(t.userId,t.packKey).where(sql`${t.status}='in_progress'`)]);
+export const interviewAiFeedback=sqliteTable('interview_ai_feedback',{
+ sessionId:text('session_id').notNull().references(()=>interviewPracticeSessions.id,{onDelete:'cascade'}),questionId:text('question_id').notNull(),userId:userId(),
+ status:text('status',{enum:['pending','complete','failed']}).notNull(),resultJson:text('result_json'),model:text('model').notNull(),createdAt:createdAt(),updatedAt:updatedAt()
+},t=>[primaryKey({columns:[t.sessionId,t.questionId]}),index('idx_interview_feedback_user').on(t.userId,t.createdAt)]);
+
+export const interviewCoachSessions=sqliteTable('interview_coach_sessions',{
+ id:text('id').primaryKey(),userId:userId(),profile:text('profile').notNull(),role:text('role').notNull(),context:text('context').notNull(),mode:text('mode',{enum:['guided','ai']}).notNull(),
+ planJson:text('plan_json').notNull(),turnsJson:text('turns_json').notNull(),status:text('status',{enum:['active','complete','expired']}).notNull(),version:integer('version').notNull().default(1),
+ pendingAt:integer('pending_at'),createdAt:createdAt(),deadlineAt:integer('deadline_at').notNull(),updatedAt:updatedAt()
+},t=>[index('coach_session_history').on(t.userId,t.createdAt),uniqueIndex('coach_one_active').on(t.userId).where(sql`${t.status}='active'`)]);
+export const interviewCoachUsage=sqliteTable('interview_coach_usage',{
+ id:text('id').primaryKey(),userId:userId(),sessionId:text('session_id').notNull().references(()=>interviewCoachSessions.id,{onDelete:'cascade'}),operationKey:text('operation_key').notNull(),
+ kind:text('kind',{enum:['feedback','transcription']}).notNull(),status:text('status',{enum:['pending','complete','failed']}).notNull(),
+ createdAt:createdAt(),updatedAt:updatedAt()
+},t=>[uniqueIndex('coach_usage_operation').on(t.sessionId,t.operationKey),index('coach_usage_day').on(t.userId,t.createdAt)]);
+
+export const revisionPreferences=sqliteTable('revision_preferences',{
+ userId:text('user_id').primaryKey().references(()=>users.id,{onDelete:'cascade'}),dailyMinutes:integer('daily_minutes').notNull(),createdAt:createdAt(),updatedAt:updatedAt(),
+});
+
+export const careerPlans=sqliteTable('career_plans',{
+ id:id(),userId:userId(),applicationId:text('application_id').references(()=>applications.id,{onDelete:'set null'}),
+ resumeId:text('resume_id').references(()=>salaryResumes.id,{onDelete:'set null'}),jobPostId:text('job_post_id').references(()=>salaryJobPosts.id,{onDelete:'set null'}),
+ company:text('company').notNull(),role:text('role').notNull(),description:text('description').notNull(),reportJson:text('report_json').notNull(),completedJson:text('completed_json').notNull().default('[]'),
+ version:integer('version').notNull().default(0),archivedAt:integer('archived_at'),requestId:text('request_id').notNull(),requestHash:text('request_hash').notNull(),createdAt:createdAt(),updatedAt:updatedAt()
+},t=>[uniqueIndex('idx_career_request').on(t.userId,t.requestId),index('idx_career_plans_user').on(t.userId,t.updatedAt)]);

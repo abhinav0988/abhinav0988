@@ -64,7 +64,7 @@ Open http://localhost:5173 during development. You can also use http://127.0.0.1
    pnpm exec wrangler secret put APP_URL   # e.g. https://progressstack.flownest.workers.dev
    ```
    Register `https://<your-domain>/api/auth/oauth/<google|github>/callback` as the redirect URI with each provider. See [docs/OAUTH_SETUP.md](docs/OAUTH_SETUP.md).
-3. Forgot password needs no email setup: the page takes the account email plus a new password and updates it directly (no email verification), rate-limited per IP and per email.
+3. Self-service password recovery is intentionally disabled in the audited release until verified email recovery is implemented and configured. Signed-in password changes remain available in Settings; connected OAuth sign-in continues to use its existing configuration.
 4. `pnpm db:migrate:remote && pnpm run deploy`
 
 ### CI
@@ -76,4 +76,24 @@ Add the repository secrets `CLOUDFLARE_API_TOKEN` (the token needs Workers Scrip
 
 - Auth uses email and password (PBKDF2-SHA256) with D1-backed sessions in an httpOnly cookie. Google and GitHub OAuth are optional. Login and signup are rate limited; see [docs/SECURITY.md](docs/SECURITY.md) for the auth, validation and security-header policies.
 - Global search (Ctrl K) uses a D1 FTS5 table that is kept in sync by the API on every create, update and delete.
-- An hourly cron creates in-app notifications for upcoming interviews, follow-ups, due tasks and targets at risk. Each kind can be switched off in Settings; quiet hours and digest frequency (hourly / daily / weekly) are enforced server-side in the user's timezone.
+- When enabled, the hourly cron creates in-app notifications for upcoming interviews, follow-ups, due tasks and targets at risk. Each kind can be switched off in Settings; quiet hours and digest frequency (hourly / daily / weekly) are enforced server-side in the user's timezone. Scheduled triggers are currently disabled in the default Wrangler configuration to control D1 read usage.
+
+### Learning Hub upgrade
+
+For the built-in 30-day interview preparation course, safe import, practice arena, revision queue, migration and deployment checklist, see [Learning Hub upgrade](docs/learning/LEARNING_HUB_UPGRADE.md).
+
+### Phase 2/3: Coding Lab and Interview Studio
+
+See [the assessment and interview upgrade guide](docs/learning/ASSESSMENT_INTERVIEW_UPGRADE.md) for the runnable JavaScript judge, timed practice, interview workflows, optional Workers AI configuration and migration checklist.
+
+### Phase 3: Interview Coach
+
+See [Adaptive Interview Coach instructions](docs/PHASE_3_INTERVIEW_COACH.md) for guided/AI practice, voice transcription, migration 0023, configuration and privacy.
+
+### Phase 4: Revision Center
+
+See [Smart Revision Center instructions](docs/PHASE_4_REVISION_CENTER.md) for integrated revision cards, spaced review ratings, the daily budget, native schedule task setup and migration 0024.
+
+### Phase 5: Career Intelligence
+
+See [Career Intelligence instructions](docs/PHASE_5_CAREER_INTELLIGENCE.md) for resume/JD matching, role-specific plans, follow-ups, schedule integration, migration 0025 and analytics.

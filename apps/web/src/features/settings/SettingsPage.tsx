@@ -782,7 +782,8 @@ function DataSection() {
   };
 
   const actions = [
-    ['Download My Data', 'Get a copy of all your data (JSON/CSV).', Download, () => window.open('/api/me/export?format=json', '_blank')],
+    ['Download My Data', 'Export core learning, career, health and schedule records (JSON; limits apply).', Download, () => window.open('/api/me/export?format=json', '_blank')],
+    ['Download Additional Data', 'Export preferences, communication, documents, tags and activity records (JSON; limits apply).', Download, () => window.open('/api/me/export?format=json&group=additional', '_blank')],
     ['View My Data', 'See what data we store about you.', Database, () => toast.info('Your account data is securely stored in ProgressStack.')],
     ['Request Data Deletion', 'Permanently delete your account and data.', Trash2, () => document.getElementById('delete-account')?.scrollIntoView({ behavior: 'smooth' })],
   ] as const;

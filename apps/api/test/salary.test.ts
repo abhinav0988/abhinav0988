@@ -1,3 +1,4 @@
+import { d1Files } from '../src/lib/fileStore';
 import { env } from 'cloudflare:test';
 import { describe, expect, it } from 'vitest';
 import {
@@ -440,12 +441,12 @@ describe('salary API', () => {
     expect(latest.resume.fileName).toBe('Resume Latest.pdf');
     expect(latest.history).toHaveLength(2);
     const key = latest.resume.fileKey as string;
-    expect(await env.FILES.head(key)).not.toBeNull();
+    expect(await d1Files(env.DB).head(key)).not.toBeNull();
     expect((await other.get(`/files/${key}`)).status).toBe(404);
     expect((await other.del(`/salary/resume/${up.json.id}`)).status).toBe(404);
 
     expect((await client.del(`/salary/resume/${up.json.id}`)).status).toBe(200);
-    expect(await env.FILES.head(key)).toBeNull();
+    expect(await d1Files(env.DB).head(key)).toBeNull();
   });
 
   it('evaluates practice answers and feeds low scores into Weak Points', async () => {

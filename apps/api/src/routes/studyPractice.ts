@@ -1,3 +1,4 @@
+import { addDays, todayIn } from '../lib/dates';
 import { Hono } from 'hono';
 import {
   gradeStudy,
@@ -137,26 +138,27 @@ studyPracticeRoutes.post('/attempts/:id/submit', validate('json', studySubmitSch
       "UPDATE study_test_attempts SET score=?,status='submitted',submitted_at=?,version=version+1 WHERE id=? AND user_id=? AND version=? AND status='draft'",
     ).bind(score, now, a.id, c.get('userId'), b.version),
   ];
-  for (let i=0;i<qs.length;i++) {
-    const q=qs[i];
-    if (q.correct === answers[i]) continue;
-    statements.push(
-      c.env.DB.prepare(
-        `INSERT OR IGNORE INTO weak_points(id,user_id,title,category,priority,status,progress,study_topic_id,description,identified_source_type,identified_source_text,created_at,updated_at) SELECT ?,?,?, 'other','high','in_progress',0,?,?, 'self',?,?,? WHERE EXISTS(SELECT 1 FROM study_test_attempts WHERE id=? AND user_id=? AND status='submitted' AND version=?) ON CONFLICT(id) DO UPDATE SET description=excluded.description,status='in_progress',priority='high',updated_at=excluded.updated_at`,
-      ).bind(
-        await operationId(c.get('userId'),`study-weak:${a.topicId??''}:${q.concept.trim().toLowerCase()}`),
-        c.get('userId'),
-        q.concept,
-        a.topicId,
-        `Practice question: ${q.prompt}\nYour answer: ${q.options[answers[i]!]}\nExpected: ${q.options[q.correct]}\n${q.explanation}`,
-        `Study test: ${a.title}`,
-        now,
-        now,
-        a.id,
-        c.get('userId'),
-        b.version + 1,
-      ),
-    );
+  // A maximum-size (100 question) test must not require hundreds of D1 statements.
+  const missed = await Promise.all(qs.flatMap((q,i) => q.correct === answers[i] ? [] : [(async () => ({
+    weakId: await operationId(c.get('userId'),`study-weak:${a.topicId??''}:${q.concept.trim().toLowerCase()}`),
+    reviewId: await operationId(c.get('userId'),JSON.stringify(['learning-review',a.topicId,q.concept,q.prompt])),
+    concept:q.concept,prompt:q.prompt,answer:q.options[q.correct]+' — '+q.explanation,
+    description:`Practice question: ${q.prompt}\nYour answer: ${q.options[answers[i]!]}\nExpected: ${q.options[q.correct]}\n${q.explanation}`,
+  }))()]));
+  if (missed.length) {
+    const payload=JSON.stringify(missed),user=c.get('userId');
+    // changes() observes the versioned update in this atomic D1 batch. A stale submission
+    // cannot reinsert cards or reopen weak points even if another submit has succeeded.
+    statements.push(c.env.DB.prepare(`INSERT INTO learning_reviews(id,user_id,concept,prompt,answer,due_date,step,version,updated_at)
+      SELECT json_extract(value,'$.reviewId'),?,json_extract(value,'$.concept'),json_extract(value,'$.prompt'),json_extract(value,'$.answer'),?,0,0,?
+      FROM json_each(?) WHERE changes()>0
+      ON CONFLICT(id) DO UPDATE SET prompt=excluded.prompt,answer=excluded.answer,due_date=excluded.due_date,step=0,version=learning_reviews.version+1,updated_at=excluded.updated_at`)
+      .bind(user,addDays(todayIn(c.get('tz')),1),now,payload));
+    statements.push(c.env.DB.prepare(`INSERT INTO weak_points(id,user_id,title,category,priority,status,progress,study_topic_id,description,identified_source_type,identified_source_text,created_at,updated_at)
+      SELECT json_extract(value,'$.weakId'),?,json_extract(value,'$.concept'),'other','high','in_progress',0,?,json_extract(value,'$.description'),'self',?,?,?
+      FROM json_each(?) WHERE changes()>0
+      ON CONFLICT(id) DO UPDATE SET description=excluded.description,status='in_progress',priority='high',updated_at=excluded.updated_at`)
+      .bind(user,a.topicId,`Study test: ${a.title}`,now,now,payload));
   }
   const results = await c.env.DB.batch(statements);
   if (!results[0].meta.changes) throw conflict('This attempt changed. Reload before submitting.');

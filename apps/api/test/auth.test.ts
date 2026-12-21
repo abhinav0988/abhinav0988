@@ -102,22 +102,26 @@ describe('signup throttling', () => {
   });
 });
 
-describe('password reset', () => {
-  it('sets a new password for an existing email and signs out old sessions', async () => {
+describe('password recovery safety', () => {
+  it('rejects unauthenticated password changes without altering credentials or sessions', async () => {
     const { email, client: old } = await signup();
     const reset = await new Client().post('/auth/forgot-password', { email, newPassword: 'NewPass1!' });
-    expect(reset.status).toBe(200);
-    expect((await old.get('/auth/me')).status).toBe(401);
-    expect((await new Client().post('/auth/login', { email, password: PASSWORD })).status).toBe(401);
-    expect((await new Client().post('/auth/login', { email, password: 'NewPass1!' })).status).toBe(200);
+    expect(reset.status).toBe(503);
+    expect((await old.get('/auth/me')).status).toBe(200);
+    expect((await new Client().post('/auth/login', { email, password: PASSWORD })).status).toBe(200);
+    expect((await new Client().post('/auth/login', { email, password: 'NewPass1!' })).status).toBe(401);
   });
 
-  it('rejects unknown emails and weak passwords', async () => {
+  it('gives the same unavailable response for an unknown account and malformed request', async () => {
     const missing = await new Client().post('/auth/forgot-password', { email: freshEmail('missing'), newPassword: 'NewPass1!' });
-    expect(missing.status).toBe(404);
     const { email } = await signup();
+    const known = await new Client().post('/auth/forgot-password', { email, newPassword: 'NewPass1!' });
     const weak = await new Client().post('/auth/forgot-password', { email, newPassword: 'short' });
-    expect(weak.status).toBe(400);
+    expect(missing.status).toBe(503);
+    expect(known.status).toBe(503);
+    expect(weak.status).toBe(503);
+    expect(missing.json).toEqual(known.json);
+    expect(weak.json).toEqual(known.json);
     expect((await new Client().post('/auth/login', { email, password: PASSWORD })).status).toBe(200);
   });
 });

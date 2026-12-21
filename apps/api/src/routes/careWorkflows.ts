@@ -1,3 +1,4 @@
+import { d1Files } from '../lib/fileStore';
 import {syncHabitReminders} from '../lib/habitReminders';
 import { syncAppointmentReminders } from '../lib/appointmentReminders';
 import { saveSleepReminder, syncSleepBedReminder } from '../lib/sleepReminders';
@@ -19,7 +20,7 @@ export async function prepareCareWorkflow(c: Ctx, input: CareInput, existing?: {
   const issue = validateCareDetails(data); if (issue) throw badRequest(issue);
   if (data.fileKey) {
     if (!data.fileKey.startsWith(`${c.get('userId')}/`)) throw badRequest('Attachment not found in your account');
-    const file = await c.env.FILES.head(data.fileKey);
+    const file = await d1Files(c.env.DB).head(data.fileKey);
     if (!file) throw badRequest('Attachment not found in your account');
     if(data.module==='reading'&&data.details.readingKind==='Book'&&!['image/jpeg','image/png','image/webp'].includes(file.httpMetadata?.contentType??''))throw badRequest('Choose a JPG, PNG or WebP book cover');
     if ((data.module === 'skincare' || data.module === 'fitness' && data.details.fitnessKind === 'Exercise') && !['image/jpeg','image/png','image/webp'].includes(file.httpMetadata?.contentType ?? '')) throw badRequest('Choose a JPG, PNG or WebP exercise photo');

@@ -1,0 +1,98 @@
+import { describe,expect,it,vi } from 'vitest';
+import { env } from 'cloudflare:test';
+import { signup,type Client } from './helpers';
+import { app } from '../src/index';
+import { CODING_BANK,INTERVIEW_BANK } from '@progressstack/shared';
+
+describe('Coding Lab and Interview Studio',()=>{
+ it('stores private code, preserves versioned saves, tracks personal test results and resumes an active attempt',async()=>{
+  const {client}=await signup(),{client:other}=await signup();
+  const start=await client.post('/coding-assessments/attempts',{mode:'practice',key:'two-sum'});
+  expect(start.status).toBe(201);
+  const a=start.json,url='/coding-assessments/attempts/'+a.id;
+  expect(a.deadlineAt).toBeNull();expect(a.scoreSource).toBe('browser_practice');
+  expect((await client.post('/coding-assessments/attempts',{mode:'practice',key:'two-sum'})).json.id).toBe(a.id);
+  expect((await other.get(url)).status).toBe(404);
+  expect((await other.patch(url,{version:0,problemId:'two-sum',code:'x',passed:0})).status).toBe(404);
+  expect((await client.patch(url,{version:0,problemId:'count-pairs',code:'x',passed:1})).status).toBe(400);
+  expect((await client.patch(url,{version:0,problemId:'two-sum',code:'x',passed:999})).status).toBe(400);
+  const problem=CODING_BANK.find(p=>p.id==='two-sum')!;
+  const saved=await client.patch(url,{version:0,problemId:problem.id,code:problem.solution,passed:problem.cases.length});
+  expect(saved.status).toBe(200);expect(saved.json.version).toBe(1);
+  expect((await client.patch(url,{version:0,problemId:problem.id,code:'stale',passed:null})).status).toBe(409);
+  expect((await client.get('/coding-assessments/attempts')).json.progress[0].solved).toBe(0);
+  const submit=await client.post(url+'/submit',{version:1});
+  expect(submit.json.score).toBe(100);expect(submit.json.status).toBe('submitted');
+  expect((await client.post(url+'/submit',{version:1})).json.score).toBe(100);
+  expect((await client.patch(url,{version:2,problemId:problem.id,code:'late',passed:null})).status).toBe(409);
+  const history=await client.get('/coding-assessments/attempts');
+  expect(history.json.progress[0]).toMatchObject({problemId:problem.id,solved:1});
+  expect(history.json.items[0].answers[problem.id].code).toBeUndefined();
+  const next=await client.post('/coding-assessments/attempts',{mode:'practice',key:'two-sum'});
+  expect(next.status).toBe(201);expect(next.json.id).not.toBe(a.id);
+ });
+ it('server deadline expires a timed screen and preserves previously saved code and partial score',async()=>{
+  const {client,user}=await signup();
+  const s=await client.post('/coding-assessments/attempts',{mode:'timed',key:'backend-screen'});
+  expect(s.status).toBe(201);expect(s.json.problemIds).toEqual(['triplet-divisible','coupon-validation']);
+  expect(s.json.deadlineAt-s.json.createdAt).toBe(60*60000);
+  const url='/coding-assessments/attempts/'+s.json.id;
+  expect((await client.patch(url,{version:0,problemId:'triplet-divisible',code:'my solution',passed:3})).status).toBe(200);
+  await env.DB.prepare('UPDATE coding_attempts SET deadline_at=? WHERE user_id=? AND id=?').bind(Date.now()-100,user.id,s.json.id).run();
+  expect((await client.patch(url,{version:1,problemId:'coupon-validation',code:'late',passed:5})).status).toBe(409);
+  const after=await client.get(url);expect(after.json.status).toBe('expired');expect(after.json.score).toBe(30);expect(after.json.answers['triplet-divisible'].code).toBe('my solution');
+  expect((await client.post(url+'/submit',{version:1})).json.status).toBe('expired');
+ });
+ it('stores interview answers, refuses external access, does not fabricate AI feedback and exports new data',async()=>{
+  const {client}=await signup(),{client:other}=await signup();
+  const start=await client.post('/interview-practice/sessions',{key:'api-payments'});
+  expect(start.status).toBe(201);expect(start.json.aiAvailable).toBe(false);
+  expect(start.json.questionIds[0]).toBe('coupon');
+  const url='/interview-practice/sessions/'+start.json.id;
+  expect((await client.post('/interview-practice/sessions',{key:'api-payments'})).json.id).toBe(start.json.id);
+  expect((await other.get(url)).status).toBe(404);
+  expect((await client.patch(url,{version:0,questionId:'event-loop',text:'wrong pack',selfScore:4})).status).toBe(400);
+  expect((await client.patch(url,{version:0,questionId:'coupon',text:'',selfScore:10})).status).toBe(400);
+  expect((await client.patch(url,{version:0,questionId:'coupon',text:'Validate date then reserve atomically.',selfScore:8})).status).toBe(200);
+  expect((await client.post(url+'/feedback',{questionId:'coupon',consent:true})).status).toBe(409);
+  expect((await client.post(url+'/submit',{version:0})).status).toBe(409);
+  const sub=await client.post(url+'/submit',{version:1});expect(sub.status).toBe(200);expect(sub.json.score).toBe(16);expect(sub.json.scoreSource).toBe('self_assessment');
+  expect((await client.post(url+'/feedback',{questionId:'coupon',consent:false})).status).toBe(400);
+  expect((await client.post(url+'/feedback',{questionId:'coupon',consent:true})).status).toBe(503);
+  const dump=await client.get('/me/export?format=json');expect(dump.status).toBe(200);expect(dump.json.interview_practice_sessions).toHaveLength(1);
+ });
+ it('expires interview sessions on server and rejects late edits',async()=>{
+  const {client,user}=await signup();
+  const start=await client.post('/interview-practice/sessions',{key:'backend-core'});
+  const url='/interview-practice/sessions/'+start.json.id;
+  await client.patch(url,{version:0,questionId:'event-loop',text:'Asynchronous I/O',selfScore:5});
+  await env.DB.prepare('UPDATE interview_practice_sessions SET deadline_at=? WHERE user_id=? AND id=?').bind(Date.now()-100,user.id,start.json.id).run();
+  expect((await client.get(url)).json.status).toBe('expired');
+  expect((await client.patch(url,{version:2,questionId:'event-loop',text:'too late',selfScore:10})).status).toBe(409);
+  expect((await client.post(url+'/submit',{version:2})).json.score).toBe(10);
+ });
+ it('uses optional AI only after explicit consent, validates and caches provider response, isolates ownership',async()=>{
+  const {client,user}=await signup(),{client:other}=await signup();
+  const start=await client.post('/interview-practice/sessions',{key:'api-payments'}),url='/interview-practice/sessions/'+start.json.id;
+  await client.patch(url,{version:0,questionId:'coupon',text:'date and currency checks',selfScore:4});
+  await client.patch(url,{version:1,questionId:'payment',text:'webhook event ID',selfScore:4});
+  await client.post(url+'/submit',{version:2});
+  const run=vi.fn(async()=>({response:JSON.stringify({score:6,strengths:['Correct boundary'],improvements:['Cover atomic usage'],followUp:'How do you handle payment failure?',sampleAnswer:'Reserve usage atomically and reconcile.'})}));
+  const bindings={...env,AI:{run},INTERVIEW_AI_MODEL:'test-model'};
+  const call=(c:Client,questionId:string,consent:boolean)=>app.request('http://localhost/api'+url+'/feedback',{method:'POST',headers:{'Content-Type':'application/json',Cookie:c.cookie,'CF-Connecting-IP':c.ip},body:JSON.stringify({questionId,consent})},bindings);
+  expect((await call(other,'coupon',true)).status).toBe(404);expect(run).toHaveBeenCalledTimes(0);
+  expect((await call(client,'coupon',false)).status).toBe(400);expect(run).toHaveBeenCalledTimes(0);
+  const res=await call(client,'coupon',true);expect(res.status).toBe(200);expect(await res.json()).toMatchObject({status:'complete',result:{score:6},model:'test-model'});expect(run).toHaveBeenCalledTimes(1);
+  expect((await call(client,'coupon',true)).status).toBe(200);expect(run).toHaveBeenCalledTimes(1);
+  expect(JSON.stringify(run.mock.calls)).not.toContain(user.id);
+  run.mockResolvedValueOnce({response:'invalid JSON'});
+  const failed=await call(client,'payment',true);expect(await failed.json()).toMatchObject({status:'failed',result:null});expect(run).toHaveBeenCalledTimes(2);
+  // Seed independent historical reservations to verify the UTC daily budget guard.
+  for(let i=0;i<8;i++)await env.DB.prepare("INSERT INTO interview_ai_feedback(session_id,question_id,user_id,status,model,created_at,updated_at) VALUES(?,?,?,'failed','test',?,?)").bind(start.json.id,'synthetic-'+i,user.id,Date.now(),Date.now()).run();
+  const next=await client.post('/interview-practice/sessions',{key:'backend-core'}),nextUrl='/interview-practice/sessions/'+next.json.id;
+  await client.patch(nextUrl,{version:0,questionId:'event-loop',text:'I/O',selfScore:5});await client.post(nextUrl+'/submit',{version:1});
+  const limited=await app.request('http://localhost/api'+nextUrl+'/feedback',{method:'POST',headers:{'Content-Type':'application/json',Cookie:client.cookie},body:JSON.stringify({questionId:'event-loop',consent:true})},bindings);
+  expect(limited.status).toBe(429);expect(run).toHaveBeenCalledTimes(2);
+  expect(INTERVIEW_BANK.length).toBe(29);
+ });
+});

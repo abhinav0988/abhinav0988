@@ -1,3 +1,4 @@
+import { d1Files } from '../lib/fileStore';
 import { Hono } from 'hono';
 import { and, eq } from 'drizzle-orm';
 import {
@@ -243,6 +244,41 @@ const EXPORTABLE: Record<string, string> = {
   self_care_reminders: 'care_reminders',
   self_care_goals: 'care_goals',
   weak_points: 'weak_points',
+  learning_curricula: 'learning_curricula',
+  learning_drill_drafts: 'learning_drill_drafts',
+  learning_reviews: 'learning_reviews',
+  revision_events: 'revision_events',
+  revision_preferences: 'revision_preferences',
+  career_plans: 'career_plans',
+  coding_attempts: 'coding_attempts',
+  interview_practice_sessions: 'interview_practice_sessions',
+  interview_coach_sessions: 'interview_coach_sessions',
+  interview_coach_usage: 'interview_coach_usage',
+  interview_ai_feedback: 'interview_ai_feedback',
+  application_events: 'application_events',
+  assessment_attempts: 'assessment_attempts',
+  study_tests: 'study_tests',
+  study_test_attempts: 'study_test_attempts',
+  salary_profiles: 'salary_profiles',
+  salary_benchmarks: 'salary_benchmarks',
+  salary_job_posts: 'salary_job_posts',
+  salary_negotiations: 'salary_negotiations',
+  salary_offers: 'salary_offers',
+  salary_practice_attempts: 'salary_practice_attempts',
+  salary_resumes: 'salary_resumes',
+  schedule_recurrences: 'schedule_recurrences',
+  schedule_settings: 'schedule_settings',
+  user_preferences: 'user_preferences',
+  activities: 'activities',
+  communication_entries: 'communication_entries',
+  documents: 'documents',
+  microservices: 'microservices',
+  notifications: 'notifications',
+  tags: 'tags',
+  weak_point_actions: 'weak_point_actions',
+  weak_point_links: 'weak_point_links',
+  weak_point_logs: 'weak_point_logs',
+  weak_point_milestones: 'weak_point_milestones',
 };
 
 function toCsv(rows: Record<string, unknown>[]): string {
@@ -250,7 +286,8 @@ function toCsv(rows: Record<string, unknown>[]): string {
   const cols = Object.keys(rows[0]).filter((k) => k !== 'user_id');
   const esc = (v: unknown) => {
     if (v === null || v === undefined) return '';
-    const s = String(v);
+    // Prevent spreadsheet apps interpreting untrusted string cells as formulas. JSON remains exact.
+    const s = typeof v === 'string' && /^[\s]*[=+@-]/.test(v) ? "'" + v : String(v);
     return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
   };
   return [cols.join(','), ...rows.map((r) => cols.map((col) => esc(r[col])).join(','))].join('\n');
@@ -262,24 +299,31 @@ meRoutes.get('/export', async (c) => {
   const userId = c.get('userId');
 
   const EXPORT_ROW_CAP = 10_000;
+  // Resume text can be up to 60 KB per row. Limit this newly exported large entity.
+  const rowCap = (key:string) => key === 'salary_resumes' ? 100 : EXPORT_ROW_CAP;
+  const orderColumn = (key:string) => key === 'application_events' ? 'occurred_at' : key === 'tags' ? 'name' : ['self_care_goals','salary_profiles','schedule_settings','user_preferences'].includes(key) || key.startsWith('learning_') ? 'updated_at' : 'created_at';
+  const additional = new Set(['user_preferences','activities','communication_entries','documents','microservices','notifications','tags','weak_point_actions','weak_point_links','weak_point_logs','weak_point_milestones']);
   if (format === 'json') {
+    const group=c.req.query('group') ?? 'core';
+    if(group!=='core'&&group!=='additional')throw badRequest('Choose core or additional export group');
     const dump: Record<string, unknown[]> = {};
     for (const [key, table] of Object.entries(EXPORTABLE)) {
-      const { results } = await c.env.DB.prepare(`SELECT * FROM ${table} WHERE user_id = ? LIMIT ?`)
-        .bind(userId, EXPORT_ROW_CAP)
+      if(additional.has(key)!==(group==='additional'))continue;
+      const { results } = await c.env.DB.prepare(`SELECT * FROM ${table} WHERE user_id = ? ORDER BY ${orderColumn(key)} DESC LIMIT ?`)
+        .bind(userId, rowCap(key))
         .all();
       dump[key] = results;
     }
-    c.header('Content-Disposition', 'attachment; filename="progressstack-export.json"');
+    c.header('Content-Disposition', group==='additional'?'attachment; filename="progressstack-export-additional.json"':'attachment; filename="progressstack-export.json"');
     return c.json(dump);
   }
 
+  if (!Object.hasOwn(EXPORTABLE,entity)) throw notFound('Export entity');
   const table = EXPORTABLE[entity];
-  if (!table) throw notFound('Export entity');
   const { results } = await c.env.DB.prepare(
-    `SELECT * FROM ${table} WHERE user_id = ? ORDER BY ${entity === 'self_care_goals' ? 'updated_at' : 'created_at'} DESC LIMIT ?`,
+    `SELECT * FROM ${table} WHERE user_id = ? ORDER BY ${orderColumn(entity)} DESC LIMIT ?`,
   )
-    .bind(userId, EXPORT_ROW_CAP)
+    .bind(userId, rowCap(entity))
     .all<Record<string, unknown>>();
   return c.body(toCsv(results), 200, {
     'Content-Type': 'text/csv; charset=utf-8',
@@ -294,8 +338,8 @@ meRoutes.delete('/', validate('json', accountDeleteSchema), async (c) => {
   const userId = user.id;
   let cursor: string | undefined;
   do {
-    const listed = await c.env.FILES.list({ prefix: `${userId}/`, cursor });
-    if (listed.objects.length) await c.env.FILES.delete(listed.objects.map((o) => o.key));
+    const listed = await d1Files(c.env.DB).list({ prefix: `${userId}/`, cursor });
+    if (listed.objects.length) await d1Files(c.env.DB).delete(listed.objects.map((o) => o.key));
     cursor = listed.truncated ? listed.cursor : undefined;
   } while (cursor);
   await c.env.DB.prepare('DELETE FROM search_index WHERE user_id = ?').bind(userId).run();

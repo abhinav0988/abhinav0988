@@ -31,17 +31,11 @@ test.describe('SMOKE-001 Authentication', () => {
 
     await page.getByRole('link', { name: /forgot password/i }).click();
     await expect(page).toHaveURL(/\/forgot-password/);
-    await expect(page.getByText('Enter your account email and choose a new password')).toBeVisible();
-    const newPassword = 'Reset@123';
-    await page.getByPlaceholder('Enter your email address').fill(email);
-    await page.getByPlaceholder('Create a new password').fill(newPassword);
-    await page.getByPlaceholder('Confirm your new password').fill('Mismatch@1');
-    await page.getByRole('button', { name: /update password/i }).click();
-    await expect(page.getByText('Passwords do not match')).toBeVisible();
-    await page.getByPlaceholder('Confirm your new password').fill(newPassword);
-    await page.getByRole('button', { name: /update password/i }).click();
+    await expect(page.getByText('Self-service password recovery is temporarily unavailable.')).toBeVisible();
+    await expect(page.locator('input[type="password"]')).toHaveCount(0);
+    await page.getByRole('link', { name: /back to login/i }).click();
     await expect(page).toHaveURL(/\/login/);
-    await loginViaUi(page, email, newPassword);
+    await loginViaUi(page, email, password);
     await expect(page.getByRole('heading').first()).toBeVisible();
 
     runtime.assertClean();

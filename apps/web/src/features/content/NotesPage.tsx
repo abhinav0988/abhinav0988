@@ -15,7 +15,8 @@ import { useConfirm } from '@/components/shared/confirm';
 import { TagInput } from '@/components/shared/TagInput';
 import { QueryError } from '@/components/shared/QueryState';
 import { PageHeader } from '@/components/shared/StatCard';
-import { noteText } from './noteContent';
+import { noteText, parseNoteContent } from './noteContent';
+import { MarkdownReader } from '@/features/learning/MarkdownReader';
 
 const NoteEditor = lazy(() => import('./NoteEditor').then((m) => ({ default: m.NoteEditor })));
 
@@ -52,8 +53,13 @@ function NotePanel({ note, preset, onCreated, onClose }: { note: Note | null; pr
   const [dirty, setDirty] = useState(false);
   const [saved, setSaved] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const revision=useRef(0), pending=useRef(false), version=useRef(note?.updatedAt);
+  const [saveError,setSaveError]=useState('');
+  const [preview,setPreview]=useState(()=>typeof parseNoteContent(note?.content??'')==='string'&&/^\s*(#|```|[-*] )/m.test(note?.content??''));
 
   const update = (patch: Partial<Draft>) => {
+    revision.current++;
+    setSaveError('');
     setDraft((d) => ({ ...d, ...patch }));
     setDirty(true);
     setSaved(false);
@@ -62,27 +68,39 @@ function NotePanel({ note, preset, onCreated, onClose }: { note: Note | null; pr
   const payload = (d: Draft) => ({ ...d, title: d.title.trim() || 'Untitled note' });
 
   const persist = async () => {
-    if (note) {
-      await save.mutateAsync({ id: note.id, data: payload(draft) });
-      setDirty(false);
-      setSaved(true);
-      return;
-    }
-    const row = await create.mutateAsync({ data: payload(draft) });
-    onCreated(row.id);
+    if(pending.current)return;
+    pending.current=true;
+    clearTimeout(timer.current);
+    setSaveError('');
+    const savingRevision=revision.current;
+    try {
+      if (note) {
+        const row=await save.mutateAsync({ id: note.id, data: {...payload(draft),version:version.current} });
+        version.current=row.updatedAt;
+        // Keystrokes that arrived during the request remain dirty and get another save.
+        if(revision.current===savingRevision){setDirty(false);setSaved(true);}
+        return;
+      }
+      const row = await create.mutateAsync({ data: payload(draft) });
+      onCreated(row.id);
+    } catch(e){setSaveError(e instanceof Error?e.message:'Could not save note. Retry.');}
+    finally {pending.current=false;}
   };
 
   useEffect(() => {
-    if (!note || !dirty) return;
-    clearTimeout(timer.current);
-    timer.current = setTimeout(async () => {
-      await save.mutateAsync({ id: note.id, data: payload(draft) });
-      setDirty(false);
-      setSaved(true);
-    }, 800);
+    if (!note || !dirty || save.isPending || saveError) return;
+    timer.current = setTimeout(() => {void persist();}, 800);
     return () => clearTimeout(timer.current);
+    // persist captures the draft belonging to this effect.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [draft, dirty, note?.id]);
+  }, [draft, dirty, note?.id,save.isPending,saveError]);
+  useEffect(()=>{
+    if(!dirty)return;
+    const hold=(e:BeforeUnloadEvent)=>{e.preventDefault();e.returnValue='';};
+    window.addEventListener('beforeunload',hold);
+    return ()=>window.removeEventListener('beforeunload',hold);
+  },[dirty]);
+  const closeSafely=async()=>{if(!dirty||await confirm({message:'Leave this note with unsaved changes?'}))onClose();};
 
   return (
     <Card className="flex h-full flex-col">
@@ -95,7 +113,7 @@ function NotePanel({ note, preset, onCreated, onClose }: { note: Note | null; pr
         {note && (
           <span className="flex items-center gap-1 text-xs text-muted-foreground">
             {save.isPending ? <Loader2 className="size-3.5 animate-spin" /> : saved ? <Check className="size-3.5 text-emerald-500" /> : null}
-            {save.isPending ? 'Saving' : saved ? 'Saved' : dirty ? 'Editing' : `Updated ${timeAgo(note.updatedAt)}`}
+            {save.isPending ? 'Saving' : saveError ? 'Not saved' : saved ? 'Saved' : dirty ? 'Editing' : `Updated ${timeAgo(note.updatedAt)}`}
           </span>
         )}
         <Button variant="ghost" size="icon-sm" onClick={() => update({ pinned: !draft.pinned })} aria-label={draft.pinned ? 'Unpin' : 'Pin'}>
@@ -116,7 +134,7 @@ function NotePanel({ note, preset, onCreated, onClose }: { note: Note | null; pr
             <Trash2 />
           </Button>
         )}
-        <Button variant="ghost" size="icon-sm" onClick={onClose} aria-label="Close">
+        <Button variant="ghost" size="icon-sm" onClick={()=>void closeSafely()} aria-label="Close">
           <X />
         </Button>
       </div>
@@ -134,13 +152,15 @@ function NotePanel({ note, preset, onCreated, onClose }: { note: Note | null; pr
         </Field>
       </div>
       <div className="flex-1 p-5">
-        <Suspense fallback={<Skeleton className="h-72 w-full rounded-xl" />}>
+        {typeof parseNoteContent(draft.content)==='string'&&<div className="mb-3 flex justify-end"><Button variant="outline" size="sm" onClick={()=>setPreview(v=>!v)}>{preview?'Edit Markdown':'Read formatted'}</Button></div>}
+        {typeof parseNoteContent(draft.content)==='string'&&preview?<MarkdownReader content={draft.content}/>:typeof parseNoteContent(draft.content)==='string'&&draft.content!==''?<textarea aria-label="Markdown content" rows={18} className="w-full rounded-xl border bg-card p-3 font-mono text-sm" value={draft.content} onChange={e=>update({content:e.target.value})}/>:<Suspense fallback={<Skeleton className="h-72 w-full rounded-xl" />}>
           <NoteEditor key={note?.id ?? 'new'} content={draft.content} onChange={(content) => update({ content })} />
-        </Suspense>
+        </Suspense>}
+        {saveError&&<p role="alert" className="mt-3 text-sm text-destructive">{saveError} Your current draft is still in the editor.</p>}
       </div>
       <div className="flex items-center justify-end gap-2 border-t px-5 py-3">
-        {note && <span className="mr-auto text-xs text-muted-foreground">{save.isPending ? 'Saving…' : saved ? 'Saved' : 'Changes are saved automatically'}</span>}
-        <Button variant="outline" onClick={onClose}>Cancel</Button>
+        {note && <span className="mr-auto text-xs text-muted-foreground">{save.isPending ? 'Saving…' : saved ? 'Saved' : saveError ? 'Not saved — retry or copy your draft' : 'Changes are saved automatically'}</span>}
+        <Button variant="outline" onClick={()=>void closeSafely()}>Cancel</Button>
         <Button variant="gradient" loading={note ? save.isPending : create.isPending} onClick={persist}><FileText /> Save Note</Button>
       </div>
     </Card>

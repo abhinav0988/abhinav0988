@@ -20,12 +20,6 @@
       "migrations_dir": "migrations"
     }
   ],
-  "r2_buckets": [
-    {
-      "binding": "FILES",
-      "bucket_name": "progressstack-files"
-    }
-  ],
   "triggers": {
     // DISABLED 2026-11-01: D1 free-tier rows_read near daily cap — empty crons to stop scheduled reads.
     // Was: */5 * * * * (task start reminders; hourly jobs on first tick of each hour)

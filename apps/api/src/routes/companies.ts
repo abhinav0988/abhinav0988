@@ -1,3 +1,4 @@
+import { d1Files } from '../lib/fileStore';
 import { Hono } from 'hono';
 import { companySchema } from '@progressstack/shared';
 import { applications, companies, interviews } from '../db/schema';
@@ -90,7 +91,7 @@ async function cleanupCompanyCascade(c: Ctx, company: Row) {
   }
   if (company.logoKey) {
     try {
-      await c.env.FILES.delete(company.logoKey);
+      await d1Files(c.env.DB).delete(company.logoKey);
     } catch {
       /* best-effort */
     }

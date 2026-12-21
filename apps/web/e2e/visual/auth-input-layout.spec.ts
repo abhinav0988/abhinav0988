@@ -8,7 +8,7 @@ test.describe('WEB-001 AuthInput layout', () => {
   // Must run logged-out; default chromium project injects storageState.
   test.use({ storageState: { cookies: [], origins: [] } });
 
-  for (const path of ['/login', '/signup', '/forgot-password'] as const) {
+  for (const path of ['/login', '/signup'] as const) {
     test(`${path} uses external labels with associated controls`, async ({ page }) => {
       await page.goto(path);
       await expect(page.getByRole('heading', { name: 'ProgressStack' })).toBeVisible();

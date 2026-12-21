@@ -101,7 +101,7 @@ function trackPrepared(stmt: D1PreparedStatement, sink: { add(n: number): void }
       return result;
     },
     raw<T = unknown[]>(options?: { columnNames?: boolean }) {
-      return unwrapStmt(stmt).raw<T>(options);
+      return options?.columnNames ? unwrapStmt(stmt).raw<T>({ columnNames: true }) : unwrapStmt(stmt).raw<T>({ columnNames: false });
     },
   };
   return wrapped as unknown as D1PreparedStatement;

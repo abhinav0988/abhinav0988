@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useSearchParams } from 'react-router';
+import { Link, useSearchParams } from 'react-router';
 import { useQuery } from '@tanstack/react-query';
 import { ArrowUpDown, Briefcase, CalendarDays, CheckCircle2, Clock, ExternalLink, Filter, Link2, MapPin, Pencil, Plus, Search, Trash2, Trophy, User, Users, Video, XCircle } from 'lucide-react';
 import { INTERVIEW_MODES, INTERVIEW_ROUNDS, INTERVIEW_STATUSES, interviewSchema, labelOf, type Interview } from '@progressstack/shared';
@@ -309,11 +309,7 @@ export function InterviewsPage() {
       <PageHeader
         title="Interviews"
         subtitle="Manage your interviews, prepare better and track your progress."
-        actions={
-          <Button variant="gradient" onClick={() => setCreating(true)}>
-            <Plus /> Add Interview
-          </Button>
-        }
+        actions={<><Link className="text-sm font-medium text-primary" to="/career-intelligence">Career Intelligence →</Link><Button variant="gradient" onClick={() => setCreating(true)}><Plus /> Add Interview</Button></>}
       />
       <div className="mb-5 grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-5">
         <StatCard icon={<Briefcase />} label="Total Interviews" value={stats?.total ?? 0} tone="violet" />

@@ -2,6 +2,7 @@ import { StudyTaskForm } from './StudyTaskForm';
 import { StudyPractice } from './StudyPractice';
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
 import { useNavigate } from 'react-router';
+import { useUrlDrawer } from '@/lib/useUrlState';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { BookOpen, Clock, Flame, Code, Database, Cloud, FileText, Play, Plus, Target, Server, CheckCircle, Pause } from 'lucide-react';
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
@@ -45,6 +46,7 @@ function Panel({ title, children, action }: { title: string; children: ReactNode
   );
 }
 export function StudyDashboard() {
+  const {selectedId:selected,select:setSelected}=useUrlDrawer();
   const nav = useNavigate(),
     qc = useQueryClient(),
     today = todayStr(),
@@ -52,7 +54,6 @@ export function StudyDashboard() {
     [practice, setPractice] = useState(false),
     [library, setLibrary] = useState(false),
     [creating, setCreating] = useState(false),
-    [selected, setSelected] = useState<string | null>(null),
     [editing, setEditing] = useState<StudyTopic | null>(null),
     [period, setPeriod] = useState<'Daily' | 'Weekly' | 'Monthly' | 'Yearly'>('Daily'),
     [timer, setTimer] = useState<ScheduleItem | null>(null);
@@ -91,6 +92,7 @@ export function StudyDashboard() {
     onSuccess: () => qc.invalidateQueries({ queryKey: ['study-topics'] }),
   });
   const ts = topics.data?.items ?? [],
+    planned = ts.filter(t=>t.planningRole!=='reference'&&t.planningRole!=='rollup'),
     s = stats.data,
     items = (tasks.data?.items ?? []).filter(
       (t) =>
@@ -100,7 +102,7 @@ export function StudyDashboard() {
       (t.studyTopicId || t.category === 'study') && /^(Test|Practice):/i.test(t.title)),
     current = ts.find((t) => t.status === 'in_progress') ?? ts[0],
     studyGoals = (goals.data?.items ?? []).filter((g) => g.category === 'study' || /study|learning|practice|reading/i.test(g.title)),
-    overall = ts.length ? Math.round(ts.reduce((n, t) => n + studyPercent(t), 0) / ts.length) : 0;
+    overall = planned.length ? Math.round(planned.reduce((n, t) => n + studyPercent(t), 0) / planned.length) : 0;
   if (library)
     return (
       <>
@@ -133,6 +135,7 @@ export function StudyDashboard() {
         </div>
         <img src={hero} alt="Person studying at a desk with books and a laptop" />
       </div>
+      <div className="flex flex-wrap gap-2 mb-4"><Button onClick={()=>nav('/learning-hub')}><BookOpen/> Learning Hub</Button><Button variant="outline" onClick={()=>nav('/practice-arena')}><Code/> Practice Arena</Button></div>
       <div className="study-kpis">
         {[
           [
@@ -152,7 +155,7 @@ export function StudyDashboard() {
               : 'Unavailable',
             practiceStats.data ? 'Submitted answers' : 'Storage migration pending',
           ],
-          [Target, 'Overall Progress', `${overall}%`, 'Mean saved topic progress'],
+          [Target, 'Overall Progress', `${overall}%`, 'Mean daily and independent topic progress'],
         ].map(([Icon, label, value, caption]) => {
           const I = Icon as typeof BookOpen;
           return (
@@ -181,7 +184,7 @@ export function StudyDashboard() {
                   className="study-topic-button"
                   onClick={() => {
                     if (t.studyTopicId) setSelected(t.studyTopicId);
-                    else nav('/my-schedule');
+                    else nav('/schedule');
                   }}
                 >
                   <SubjectIcon category={t.category ?? 'other'} />
@@ -332,10 +335,10 @@ export function StudyDashboard() {
               <Button onClick={() => setCreating(true)}>+ Add Topic</Button>
             )}
           </Panel>
-          <Panel title="Upcoming Tests & Deadlines" action={<button onClick={() => nav('/my-schedule')}>View All</button>}>
+          <Panel title="Upcoming Tests & Deadlines" action={<button onClick={() => nav('/schedule')}>View All</button>}>
             {upcoming.error && <p role="alert">{upcoming.error.message}</p>}
             {testsDue.slice(0, 5).map((t) => (
-              <button className="study-deadline" key={t.id} onClick={() => nav('/my-schedule')}>
+              <button className="study-deadline" key={t.id} onClick={() => nav('/schedule')}>
                 <SubjectIcon category="test" />
                 <span><strong>{t.title}</strong><small>{t.dueDate} · {t.dueTime ?? 'Any time'}</small></span>
               </button>

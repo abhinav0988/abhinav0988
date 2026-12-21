@@ -1,3 +1,4 @@
+import { d1Files } from '../lib/fileStore';
 import { Hono } from 'hono';
 import { and, eq, inArray } from 'drizzle-orm';
 import {
@@ -228,7 +229,7 @@ salaryRoutes.post('/resume', async (c) => {
   let fileKey: string | null = null;
   if (file) {
     fileKey = `${userId}/salary/${id}-${safeName(file.name)}`;
-    await c.env.FILES.put(fileKey, file.stream(), { httpMetadata: { contentType: file.type }, customMetadata: { fileName: file.name } });
+    await d1Files(c.env.DB).put(fileKey, file.stream(), { httpMetadata: { contentType: file.type }, customMetadata: { fileName: file.name } });
   }
   const analysis = analyzeResume(parsed.data.text, today(c));
   await c
@@ -241,7 +242,7 @@ salaryRoutes.post('/resume', async (c) => {
 
 salaryRoutes.delete('/resume/:id', async (c) => {
   const row = await getOwned(c, salaryResumes, c.req.param('id'), 'resume');
-  if (row.fileKey) await c.env.FILES.delete(row.fileKey);
+  if (row.fileKey) await d1Files(c.env.DB).delete(row.fileKey);
   await c.get('db').delete(salaryResumes).where(and(eq(salaryResumes.id, row.id), eq(salaryResumes.userId, c.get('userId'))));
   return c.json({ ok: true });
 });

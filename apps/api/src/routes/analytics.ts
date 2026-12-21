@@ -145,9 +145,8 @@ async function studySection(c: Ctx, r: Range) {
     ),
     all(
       c,
-      `SELECT t.status, t.target_date AS targetDate, COALESCE(t.estimated_hours, 0) AS estimatedHours,
-              COALESCE((SELECT SUM(l.duration_min) FROM daily_logs l WHERE l.topic_id = t.id), 0) AS minutes
-       FROM study_topics t WHERE t.user_id = ?`,
+      `SELECT t.status, t.target_date AS targetDate, COALESCE(t.estimated_hours, 0) AS estimatedHours
+       FROM study_topics t WHERE t.user_id = ? AND t.planning_role IN ('standalone','day')`,
       userId,
     ),
   ]);
@@ -157,7 +156,7 @@ async function studySection(c: Ctx, r: Range) {
   for (const t of topicStatus) {
     plannedHours += t.estimatedHours;
     const key = t.status !== 'completed' && t.targetDate && t.targetDate < today ? 'overdue' : t.status;
-    statusHours[key] += key === 'not_started' ? t.estimatedHours : t.minutes / 60;
+    statusHours[key] = (statusHours[key] ?? 0) + t.estimatedHours;
   }
   const weeks = new Map<string, number>();
   for (const d of daily) {

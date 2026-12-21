@@ -159,6 +159,7 @@ export interface StudyTopic extends Owned, Tagged {
   startDate: string | null;
   targetDate: string | null;
   estimatedHours: number | null;
+  planningRole?: 'standalone' | 'day' | 'rollup' | 'reference';
   dailyGoalHours: number | null;
   daysPerWeek: number | null;
   resourceLinks: string[] | null;

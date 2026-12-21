@@ -6,7 +6,7 @@ import { api } from './api';
 export type ListParams = Record<string, string | number | boolean | undefined | null>;
 
 /** Dashboard-style aggregates depend on almost every entity, so writes refresh them too. */
-const DERIVED_KEYS = ['dashboard', 'analytics', 'calendar', 'activities', 'stats', 'profile-summary', 'tags', 'schedule'];
+const DERIVED_KEYS = ['dashboard', 'analytics', 'calendar', 'activities', 'stats', 'profile-summary', 'tags', 'schedule', 'learning-course', 'learning-reviews'];
 
 export function useInvalidate() {
   const qc = useQueryClient();

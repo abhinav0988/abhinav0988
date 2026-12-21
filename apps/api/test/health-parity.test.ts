@@ -1,3 +1,4 @@
+import { d1Files } from '../src/lib/fileStore';
 import { describe, expect, it } from 'vitest';
 import { env } from 'cloudflare:test';
 import { healthSeries, healthTimeline } from '@progressstack/shared';
@@ -31,15 +32,15 @@ describe('Health records parity with real D1 and R2',()=>{
  });
  it('allows only owned existing R2 attachments',async()=>{
   const {client,user}=await signup(),other=await signup(),key=user.id+'/docs/health.pdf';
-  await env.FILES.put(key,'%PDF-1.4 synthetic report',{httpMetadata:{contentType:'application/pdf'},customMetadata:{fileName:'health.pdf'}});
+  await d1Files(env.DB).put(key,'%PDF-1.4 synthetic report',{httpMetadata:{contentType:'application/pdf'},customMetadata:{fileName:'health.pdf'}});
   const record=await client.post('/self-care/entries',{...base,kind:'item',status:'active',details:{recordType:'Lab report'},fileKey:key,fileName:'health.pdf'});expect(record.status).toBe(201);
   expect((await client.get('/files/'+key)).status).toBe(200);expect((await other.client.get('/files/'+key)).status).toBe(404);
   expect((await other.client.post('/self-care/entries',{...base,fileKey:key})).status).toBe(400);
   expect((await client.post('/self-care/entries',{...base,fileKey:user.id+'/docs/missing.pdf'})).status).toBe(400);
   const shared=await client.post('/self-care/entries',{...base,kind:'item',status:'active',details:{recordType:'Lab report'},fileKey:key,fileName:'shared.pdf'});expect(shared.status).toBe(201);
-  const replacement=user.id+'/docs/replacement.pdf';await env.FILES.put(replacement,'synthetic replacement',{httpMetadata:{contentType:'application/pdf'}});
-  expect((await client.patch('/self-care/entries/'+record.json.id,{fileKey:replacement,fileName:'replacement.pdf'})).status).toBe(200);expect(await env.FILES.head(key)).not.toBeNull();
-  await client.del('/self-care/entries/'+shared.json.id);expect(await env.FILES.head(key)).toBeNull();
-  expect((await client.del('/self-care/entries/'+record.json.id)).status).toBe(200);expect(await env.FILES.head(replacement)).toBeNull();
+  const replacement=user.id+'/docs/replacement.pdf';await d1Files(env.DB).put(replacement,'synthetic replacement',{httpMetadata:{contentType:'application/pdf'}});
+  expect((await client.patch('/self-care/entries/'+record.json.id,{fileKey:replacement,fileName:'replacement.pdf'})).status).toBe(200);expect(await d1Files(env.DB).head(key)).not.toBeNull();
+  await client.del('/self-care/entries/'+shared.json.id);expect(await d1Files(env.DB).head(key)).toBeNull();
+  expect((await client.del('/self-care/entries/'+record.json.id)).status).toBe(200);expect(await d1Files(env.DB).head(replacement)).toBeNull();
  });
 });

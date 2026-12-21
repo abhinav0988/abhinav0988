@@ -73,6 +73,7 @@ registerCrud(noteRoutes, {
   defaultSort: 'updated',
   taggable: true,
   hasUpdatedAt: true,
+  versionColumn: notes.updatedAt,
   titleOf: (r) => r.title,
   searchBody: (r) => noteText(r.content ?? '').slice(0, 20000),
   async prepare(c, data) {

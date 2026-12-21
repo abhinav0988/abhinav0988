@@ -1,10 +1,10 @@
 import { Hono } from 'hono';
 import { eq } from 'drizzle-orm';
-import { forgotPasswordSchema, loginSchema, signupSchema } from '@progressstack/shared';
-import { sessions, userPreferences, users } from '../db/schema';
+import { loginSchema, signupSchema } from '@progressstack/shared';
+import { userPreferences, users } from '../db/schema';
 import type { AppEnv } from '../env';
 import { hashPassword, verifyPassword } from '../lib/crypto';
-import { conflict, notFound, now, unauthorized, validate } from '../lib/http';
+import { conflict, unauthorized, validate } from '../lib/http';
 import { AUTH_LIMITS, clientIp, consume, enforce, enforceNotBlocked, resetLimit } from '../lib/rateLimit';
 import { createSession, destroySession } from '../lib/session';
 import { createUser, hasPasswordHash, publicUser } from '../lib/users';
@@ -68,22 +68,9 @@ authRoutes.get('/capabilities', (c) =>
   }),
 );
 
-authRoutes.post('/forgot-password', validate('json', forgotPasswordSchema), async (c) => {
-  const db = c.get('db');
-  const { email, newPassword } = c.req.valid('json');
-  await enforce(c.env.DB, AUTH_LIMITS.forgotIp, clientIp(c));
-  await enforce(c.env.DB, AUTH_LIMITS.forgotEmail, email);
-
-  const [user] = await db.select({ id: users.id }).from(users).where(eq(users.email, email));
-  if (!user) throw notFound('Account');
-
-  const passwordHash = await hashPassword(newPassword);
-  await db.batch([
-    db.update(users).set({ passwordHash, updatedAt: now() }).where(eq(users.id, user.id)),
-    db.delete(sessions).where(eq(sessions.userId, user.id)),
-  ]);
-  await resetLimit(c.env.DB, AUTH_LIMITS.loginEmail, email);
-  return c.json({ ok: true, message: 'Password updated. Log in with your new password.' });
-});
+// Fail closed until a verified, expiring, single-use recovery flow is configured.
+authRoutes.post('/forgot-password', (c) =>
+  c.json({ error: 'Password recovery is unavailable. Use an existing connected sign-in method or contact your account administrator.' }, 503),
+);
 
 authRoutes.route('/oauth', oauthRoutes);

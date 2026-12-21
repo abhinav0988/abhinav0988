@@ -126,6 +126,7 @@ export function ApplicationsPage() {
             { label: 'View Details', icon: <Eye />, onClick: () => select(a.id) },
             { label: 'Edit', icon: <Pencil />, onClick: () => setEditing(a) },
             { label: 'Add Interview', icon: <Users />, onClick: () => navigate(`/interviews?new=1&applicationId=${a.id}`) },
+            { label: 'Prepare for role', icon: <ClipboardList />, onClick: () => navigate(`/career-intelligence?application=${encodeURIComponent(a.id)}`) },
             {
               label: 'Delete',
               icon: <Trash2 />,
@@ -143,11 +144,7 @@ export function ApplicationsPage() {
       <PageHeader
         title="Applications"
         subtitle="Track and manage all your job applications in one place."
-        actions={
-          <Button variant="gradient" onClick={() => setCreating(true)}>
-            <Plus /> Add Application
-          </Button>
-        }
+        actions={<><Button variant="outline" onClick={() => navigate("/career-intelligence")}>Career Intelligence</Button><Button variant="gradient" onClick={() => setCreating(true)}><Plus /> Add Application</Button></>}
       />
       <div className="mb-5 grid grid-cols-2 gap-3 md:grid-cols-4 xl:grid-cols-7">
         <StatCard icon={<Send />} label="Total" value={stats?.total ?? 0} tone="blue" />

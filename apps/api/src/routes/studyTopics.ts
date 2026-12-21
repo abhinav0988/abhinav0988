@@ -71,7 +71,8 @@ studyTopicRoutes.get('/stats', async (c) => {
       `SELECT COUNT(*) AS topics,
               SUM(CASE WHEN status = 'completed' THEN 1 ELSE 0 END) AS completed,
               SUM(CASE WHEN status = 'in_progress' THEN 1 ELSE 0 END) AS inProgress,
-              COALESCE(SUM(estimated_hours), 0) AS plannedHours
+              COALESCE(SUM(CASE WHEN planning_role IN ('standalone','day') THEN estimated_hours ELSE 0 END), 0) AS plannedHours,
+              COALESCE(SUM(CASE WHEN planning_role = 'reference' THEN estimated_hours ELSE 0 END), 0) AS referenceHours
        FROM study_topics WHERE user_id = ?`,
     ).bind(userId),
   ]);
@@ -157,7 +158,7 @@ registerCrud(studyTopicRoutes, {
   noun: 'study topic',
   createSchema: studyTopicSchema,
   updateSchema: studyTopicUpdateSchema,
-  filters: { status: studyTopics.status, category: studyTopics.category, priority: studyTopics.priority },
+  filters: { status: studyTopics.status, category: studyTopics.category, priority: studyTopics.priority, planningRole:studyTopics.planningRole },
   searchColumns: [studyTopics.name, studyTopics.description],
   sorts: { name: studyTopics.name, created: studyTopics.createdAt, target: studyTopics.targetDate },
   defaultSort: 'created',

@@ -271,6 +271,7 @@ const studyTopicFields = z.object({
   startDate: optDate(),
   targetDate: optDate(),
   estimatedHours: optNum(0, 10000),
+  planningRole: z.enum(['standalone','day','rollup','reference']).optional(),
   dailyGoalHours: optNum(0, 24),
   daysPerWeek: optNum(0, 7),
   resourceLinks: z.array(httpUrl()).max(20).optional(),
@@ -463,7 +464,7 @@ export const noteSchema = z.object({
   topicId: optId(),
   tags: tagsField(),
 });
-export const noteUpdateSchema = noteSchema.partial();
+export const noteUpdateSchema = noteSchema.partial().extend({version:z.number().int().nonnegative().optional()});
 
 export const resourceSchema = z.object({
   title: z.string().trim().min(1, 'Title is required').max(200),

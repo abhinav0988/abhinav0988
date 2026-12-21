@@ -5,6 +5,7 @@ import {
   AlertTriangle,
   BarChart3,
   BookOpen,
+  BrainCircuit,
   Briefcase,
   Building2,
   Calendar,
@@ -28,22 +29,36 @@ import {
 
 export type NavItem = { to: string; label: string; icon: LucideIcon };
 
-export const NAV_MAIN: NavItem[] = [
+export const NAV_GROUPS: {label:string;items:NavItem[]}[] = [
+ {label:'Overview',items:[
   { to: '/', label: 'Dashboard', icon: LayoutDashboard },
+  { to: '/schedule', label: 'My Schedule', icon: CalendarDays },
+  { to: '/calendar', label: 'Calendar', icon: Calendar },
+  { to: '/tasks', label: 'Tasks', icon: ListChecks },
+  { to: '/targets', label: 'Targets', icon: Target },
+ ]},
+ {label:'Learning & preparation',items:[
+  { to: '/learning-hub', label: 'Learning Hub', icon: BookOpen },
+  { to: '/practice-arena', label: 'Practice Arena', icon: Code2 },
+  { to: '/coding-lab', label: 'Coding Lab', icon: Terminal },
+  { to: '/interview-studio', label: 'Interview Studio', icon: MessageSquare },
+  { to: '/interview-coach', label: 'Interview Coach', icon: Sparkles },
+  { to: '/revision-center', label: 'Revision Center', icon: BrainCircuit },
+  { to: '/study-plan', label: 'Study Plan', icon: GraduationCap },
+  { to: '/daily-log', label: 'Daily Log', icon: ClipboardCheck },
+  { to: '/notes', label: 'Notes', icon: FileText },
+  { to: '/resources', label: 'Resources', icon: FolderOpen },
+ ]},
+ {label:'Career',items:[
   { to: '/companies', label: 'Companies', icon: Building2 },
   { to: '/applications', label: 'Applications', icon: Briefcase },
   { to: '/interviews', label: 'Interviews', icon: Users },
+  { to: '/career-intelligence', label: 'Career Intelligence', icon: Target },
   { to: '/salary-intelligence', label: 'Salary Intelligence', icon: IndianRupee },
-  { to: '/study-plan', label: 'Study Plan', icon: GraduationCap },
-  { to: '/daily-log', label: 'Daily Log', icon: ClipboardCheck },
-  { to: '/targets', label: 'Targets', icon: Target },
-  { to: '/schedule', label: 'My Schedule', icon: CalendarDays },
-  { to: '/tasks', label: 'Tasks', icon: ListChecks },
-  { to: '/analytics', label: 'Analytics', icon: BarChart3 },
-  { to: '/calendar', label: 'Calendar', icon: Calendar },
-  { to: '/notes', label: 'Notes', icon: FileText },
-  { to: '/resources', label: 'Resources', icon: FolderOpen },
+ ]},
+ {label:'Reports',items:[{ to: '/analytics', label: 'Analytics', icon: BarChart3 }]},
 ];
+export const NAV_MAIN: NavItem[] = NAV_GROUPS.flatMap(group=>group.items);
 
 export const NAV_DEV: NavItem[] = [
   { to: '/dev', label: 'Dev Dashboard', icon: Terminal },

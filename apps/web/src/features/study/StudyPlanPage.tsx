@@ -23,7 +23,7 @@ import { PageHeader, StatCard } from '@/components/shared/StatCard';
 type StudyStats = {
   daily: { date: string; minutes: number }[];
   byTopic: { name: string; minutes: number }[];
-  totals: { topics: number; completed: number; inProgress: number; plannedHours: number; completedMinutes: number };
+  totals: { topics: number; completed: number; inProgress: number; plannedHours: number; completedMinutes: number; referenceHours?:number };
   todayMinutes: number;
   monthMinutes: number;
   goalMin: number;
@@ -42,6 +42,7 @@ const FIELDS: FieldDef[] = [
   { name: 'priority', label: 'Priority', type: 'select', options: toOptions(PRIORITIES), span: 1 },
   { name: 'status', label: 'Status', type: 'select', required: true, options: toOptions(STUDY_STATUSES), span: 1 },
   { name: 'description', label: 'Description', type: 'textarea', optional: true, placeholder: 'What will you learn?', rows: 3 },
+  { name: 'planningRole', label: 'Planning role', type: 'select', options: [{value:'standalone',label:'Independent study'},{value:'day',label:'Daily plan'},{value:'rollup',label:'Course / phase rollup (not counted)'},{value:'reference',label:'Reference only (not counted)'}], span: 1 },
   { name: 'estimatedHours', label: 'Estimated Hours', type: 'number', span: 1, step: '0.5', placeholder: 'e.g. 20' },
   { name: 'startDate', label: 'Start Date', type: 'date', span: 1 },
   { name: 'targetDate', label: 'Target Date', type: 'date', span: 1 },
@@ -59,6 +60,7 @@ export function TopicFormSheet({ open, onOpenChange, topic }: { open: boolean; o
     priority: 'medium',
     status: 'not_started',
     estimatedHours: '',
+    planningRole: 'standalone',
     startDate: '',
     targetDate: '',
     dailyGoalHours: '',
@@ -227,7 +229,7 @@ function TopicListRow({ t, onOpen, onEdit, onDelete }: { t: StudyTopic; onOpen: 
       <span className="flex size-10 items-center justify-center rounded-xl text-white" style={{ background: color }}><Layers className="size-5" /></span>
       <span className="min-w-0">
         <span className="block truncate text-sm font-semibold">{t.name}</span>
-        <span className="block truncate text-xs text-muted-foreground">{t.description || labelOf(t.category)}</span>
+        <span className="block truncate text-xs text-muted-foreground">{t.planningRole==='reference'?'Reference only · ':t.planningRole==='rollup'?'Rollup · ':t.planningRole==='day'?'Daily plan · ':''}{t.description || labelOf(t.category)}</span>
       </span>
       <span className="flex items-center gap-2">
         <span className="w-8 text-right text-xs font-medium">{p}%</span>
@@ -248,10 +250,11 @@ export function StudyPlanLibrary() {
   const { selectedId, select, creating, setCreating, close } = useUrlDrawer();
   const [status, setStatus] = useState('');
   const [category, setCategory] = useState('');
+  const [planningRole,setPlanningRole]=useState('');
   const [q, setQ] = useState('');
   const [days, setDays] = useState(30);
   const [editing, setEditing] = useState<StudyTopic | null>(null);
-  const { data, isLoading, isError, error, refetch } = studyTopicsApi.useList({ status, category, q, limit: 200 });
+  const { data, isLoading, isError, error, refetch } = studyTopicsApi.useList({ status, category, planningRole, q, limit: 200 });
   const { data: todayTasks } = tasksApi.useList({ dueDate: todayStr(), sort: 'time', dir: 'asc', limit: 6 });
   const saveTask = tasksApi.useSave({ silent: true });
   const { data: stats } = useApiQuery<StudyStats>(['stats', 'study'], '/study-topics/stats', { days });
@@ -285,7 +288,7 @@ export function StudyPlanLibrary() {
           icon={<Clock />}
           label="Total Planned Hours"
           value={`${tot?.plannedHours ?? 0} hrs`}
-          sub={`${fmtHours(tot?.completedMinutes ?? 0)} completed`}
+          sub={`${fmtHours(tot?.completedMinutes ?? 0)} logged · ${tot?.referenceHours??0}h reference (excluded)`}
           tone="violet"
         />
         <StatCard
@@ -309,6 +312,7 @@ export function StudyPlanLibrary() {
       <div className="flex flex-wrap items-center justify-between gap-3 border-b px-4 py-2">
         <PillTabs value={status} onChange={setStatus} items={[{ value: '', label: 'All' }, ...toOptions(STUDY_STATUSES)]} />
         <div className="flex gap-2">
+          <div className="w-44"><Select aria-label="Filter planning role" placeholder="All planning roles" value={planningRole} onChange={e=>setPlanningRole(e.target.value)} options={[{value:'day',label:'Daily plan'},{value:'standalone',label:'Independent study'},{value:'rollup',label:'Course / phase'},{value:'reference',label:'Reference only'}]}/></div>
           <div className="w-44">
             <Select aria-label="Filter by category" options={toOptions(STUDY_CATEGORIES)} placeholder="All categories" value={category} onChange={(e) => setCategory(e.target.value)} />
           </div>
